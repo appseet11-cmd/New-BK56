@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Materi Bimbingan Konseling Kelas VII SMPN 56 Jakarta - Topik Komunikasi Asertif.">
+<meta name="keywords" content="materi BK kelas VII, komunikasi asertif, asertivitas, I-Message, hak asertif, komunikasi efektif, empati, konflik, assertive communication, SMPN 56 Jakarta">
+<meta name="author" content="Tim BK SMPN 56 Jakarta">
+<title>Komunikasi Asertif | Materi BK Kelas VII - SMPN 56 Jakarta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+--primary: #1E3A8A; --primary-dark: #1E2F5A; --secondary: #3B82F6; --accent: #06B6D4;
+--belajar: #2563EB; --belajar-light: #DBEAFE; --belajar-dark: #1E3A8A;
+--pribadi: #6366F1; --pribadi-light: #E0E7FF; --pribadi-dark: #4338CA;
+--dark: #0F172A; --gray: #64748B; --light: #F1F5F9; --white: #FFFFFF;
+--shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+--ppt: #D97706; --doc: #2563EB; --pdf: #DC2626; --mp4: #059669;
+--ready: #06B6D4; --ready-light: #CFFAFE; --ready-dark: #155E75;
+--warning: #F59E0B;
+--exam: #3B82F6; --exam-light: #DBEAFE; --exam-dark: #1E40AF;
+--platinum: #94A3B8; --platinum-light: #F1F5F9; --platinum-dark: #475569;
+--gold: #F59E0B; --gold-light: #FEF3C7; --gold-dark: #B45309;
+--electric: #0EA5E9; --electric-light: #E0F2FE; --electric-dark: #075985;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+font-family: 'Poppins', sans-serif;
+background: linear-gradient(135deg, #0F172A 0%, #1E293B 50%, #0F172A 100%);
+color: var(--dark); line-height: 1.7; min-height: 100vh;
+}
+/* ============ HERO ============ */
+.hero {
+background: linear-gradient(135deg, #1E3A8A 0%, #0F172A 50%, #1E293B 100%);
+color: var(--white); padding: 50px 20px 70px; text-align: center;
+position: relative; overflow: hidden;
+}
+.hero::before {
+content: ''; position: absolute; top: -50%; left: -50%;
+width: 200%; height: 200%;
+background: radial-gradient(circle, rgba(6, 182, 212, 0.15) 1px, transparent 1px);
+background-size: 30px 30px; animation: float 20s linear infinite;
+}
+.hero::after {
+content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+background: radial-gradient(ellipse at top, rgba(59, 130, 246, 0.2), transparent 70%);
+pointer-events: none;
+}
+@keyframes float { 0% { transform: translate(0, 0); } 100% { transform: translate(30px, 30px); } }
+.hero-content { position: relative; z-index: 2; max-width: 900px; margin: 0 auto; }
+.hero .breadcrumb {
+display: inline-block; background: rgba(6, 182, 212, 0.15);
+padding: 6px 16px; border-radius: 50px; font-size: 0.8rem;
+font-weight: 500; margin-bottom: 15px; backdrop-filter: blur(10px);
+border: 1px solid rgba(6, 182, 212, 0.3); color: #67E8F9;
+}
+.hero .badge {
+display: inline-block; background: rgba(59, 130, 246, 0.2);
+padding: 8px 20px; border-radius: 50px; font-size: 0.85rem;
+font-weight: 500; margin-bottom: 20px; backdrop-filter: blur(10px);
+border: 1px solid rgba(59, 130, 246, 0.4); color: #BFDBFE;
+}
+.hero h1 {
+font-family: 'Playfair Display', serif;
+font-size: clamp(1.8rem, 5vw, 3rem); font-weight: 800;
+margin-bottom: 15px; line-height: 1.2;
+text-shadow: 0 2px 20px rgba(6, 182, 212, 0.4);
+background: linear-gradient(135deg, #FFFFFF 0%, #67E8F9 100%);
+-webkit-background-clip: text; -webkit-text-fill-color: transparent;
+background-clip: text;
+}
+.hero p { font-size: 1.05rem; opacity: 0.95; max-width: 700px; margin: 0 auto; color: #CBD5E1; }
+.hero .topic-meta { display: flex; gap: 15px; justify-content: center; margin-top: 25px; flex-wrap: wrap; }
+.hero .meta-item {
+background: rgba(6, 182, 212, 0.15); padding: 8px 18px; border-radius: 50px;
+font-size: 0.85rem; backdrop-filter: blur(10px); border: 1px solid rgba(6, 182, 212, 0.3);
+color: #BAE6FD;
+}
+.hero .school-badge {
+display: inline-block; background: rgba(245, 158, 11, 0.15);
+padding: 10px 24px; border-radius: 50px; font-size: 0.9rem;
+font-weight: 600; margin-top: 20px; backdrop-filter: blur(10px);
+border: 2px solid rgba(245, 158, 11, 0.4); color: #FDE68A;
+}
+/* ============ NAVIGASI AKRONIM ============ */
+.page-nav-wrapper {
+position: sticky; top: 0; z-index: 50;
+background: rgba(15, 23, 42, 0.95);
+backdrop-filter: blur(10px);
+box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+border-bottom: 2px solid var(--accent);
+}
+.page-nav {
+max-width: 1200px; margin: 0 auto;
+padding: 12px 20px;
+display: flex; gap: 8px; flex-wrap: wrap;
+justify-content: center; align-items: center;
+}
+.page-nav-btn {
+padding: 8px 14px;
+border: 2px solid rgba(6, 182, 212, 0.3);
+background: rgba(30, 58, 138, 0.3);
+color: #BAE6FD;
+border-radius: 50px;
+font-family: 'Poppins', sans-serif;
+font-size: 0.78rem;
+font-weight: 700;
+cursor: pointer;
+transition: all 0.3s ease;
+display: inline-flex; align-items: center; gap: 6px;
+letter-spacing: 0.5px;
+text-transform: uppercase;
+position: relative;
+}
+.page-nav-btn .btn-label {
+font-size: 0.7rem; font-weight: 500;
+color: #94A3B8; text-transform: none;
+letter-spacing: 0; display: none;
+}
+.page-nav-btn:hover {
+background: rgba(6, 182, 212, 0.2);
+border-color: var(--accent);
+transform: translateY(-2px);
+box-shadow: 0 6px 15px rgba(6, 182, 212, 0.3);
+color: #FFFFFF;
+}
+.page-nav-btn:hover .btn-label { display: inline; }
+.page-nav-btn.active {
+background: linear-gradient(135deg, var(--accent) 0%, var(--electric) 100%);
+color: var(--white);
+border-color: var(--accent);
+box-shadow: 0 6px 18px rgba(6, 182, 212, 0.5);
+transform: translateY(-2px);
+}
+.page-nav-btn.active .btn-label { display: inline; color: rgba(255,255,255,0.9); }
+.page-nav-btn[data-page="MFP"].active {
+background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+border-color: var(--gold-dark);
+box-shadow: 0 6px 18px rgba(245, 158, 11, 0.5);
+}
+/* ============ PAGE SYSTEM ============ */
+.page { display: none; }
+.page.active { display: block; animation: pageFadeIn 0.4s ease; }
+@keyframes pageFadeIn {
+from { opacity: 0; transform: translateY(10px); }
+to { opacity: 1; transform: translateY(0); }
+}
+.container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+/* ============ PAGE HEADER ============ */
+.page-header {
+background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+border-radius: 20px;
+padding: 30px; box-shadow: var(--shadow);
+margin-bottom: 25px;
+border-left: 6px solid var(--accent);
+display: flex; align-items: center; gap: 15px;
+color: var(--white);
+}
+.page-header .page-icon {
+font-size: 2.5rem;
+background: linear-gradient(135deg, rgba(6, 182, 212, 0.2) 0%, rgba(59, 130, 246, 0.2) 100%);
+width: 70px; height: 70px;
+border-radius: 18px;
+display: flex; align-items: center; justify-content: center;
+flex-shrink: 0;
+border: 1px solid rgba(6, 182, 212, 0.3);
+}
+.page-header h2 {
+font-family: 'Playfair Display', serif;
+color: #BAE6FD;
+font-size: 1.6rem; margin-bottom: 4px;
+}
+.page-header .page-subtitle { color: #94A3B8; font-size: 0.9rem; }
+/* ============ OVERVIEW ============ */
+.overview-card {
+background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+border-radius: 20px;
+padding: 30px; box-shadow: var(--shadow);
+margin-bottom: 20px;
+border: 1px solid rgba(6, 182, 212, 0.15);
+color: #E2E8F0;
+}
+.overview-card p { color: #CBD5E1; margin-bottom: 12px; text-align: justify; }
+.overview-card .highlight {
+background: linear-gradient(120deg, rgba(6, 182, 212, 0.15) 0%, rgba(59, 130, 246, 0.15) 100%);
+padding: 18px 22px; border-radius: 12px;
+border-left: 5px solid var(--accent);
+margin-top: 20px; font-weight: 500; color: #BAE6FD;
+}
+.learning-objectives {
+background: rgba(6, 182, 212, 0.08); border-radius: 12px;
+padding: 20px; margin-top: 20px;
+border: 1px solid rgba(6, 182, 212, 0.2);
+}
+.learning-objectives h3 { color: #67E8F9; margin-bottom: 12px; font-size: 1.05rem; }
+.learning-objectives ul { list-style: none; padding: 0; }
+.learning-objectives li {
+padding: 8px 0 8px 30px; position: relative; color: #E2E8F0;
+}
+.learning-objectives li::before {
+content: '✓'; position: absolute; left: 0; top: 8px;
+background: var(--accent); color: var(--white);
+width: 20px; height: 20px; border-radius: 50%;
+display: flex; align-items: center; justify-content: center;
+font-size: 0.75rem; font-weight: bold;
+}
+.key-concepts {
+display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+gap: 15px; margin-top: 25px;
+}
+.concept-card {
+background: linear-gradient(135deg, rgba(30, 58, 138, 0.4) 0%, rgba(15, 23, 42, 0.6) 100%);
+padding: 20px; border-radius: 14px; text-align: center;
+border: 1px solid rgba(6, 182, 212, 0.2);
+transition: all 0.3s ease;
+}
+.concept-card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(6, 182, 212, 0.2); border-color: var(--accent); }
+.concept-card .emoji { font-size: 2.5rem; margin-bottom: 10px; display: block; }
+.concept-card h4 { color: #67E8F9; margin-bottom: 6px; font-size: 1rem; }
+.concept-card p { color: #94A3B8; font-size: 0.85rem; text-align: center; }
+/* ============ STYLE COMPARISON ============ */
+.style-section {
+padding: 25px;
+background: linear-gradient(135deg, rgba(30, 58, 138, 0.3) 0%, rgba(15, 23, 42, 0.5) 100%);
+border-radius: 16px; border: 1px solid rgba(6, 182, 212, 0.2);
+}
+.style-section h3 { color: #67E8F9; margin-bottom: 8px; font-size: 1.15rem; text-align: center; }
+.style-section .subtitle { text-align: center; font-size: 0.9rem; color: #94A3B8; margin-bottom: 20px; }
+.style-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; }
+.style-item {
+background: linear-gradient(135deg, rgba(15, 23, 42, 0.8) 0%, rgba(30, 41, 59, 0.8) 100%);
+padding: 20px 15px; border-radius: 14px;
+text-align: center; border-top: 4px solid var(--platinum);
+box-shadow: 0 4px 10px rgba(0,0,0,0.3); transition: all 0.3s ease;
+}
+.style-item:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(6, 182, 212, 0.2); }
+.style-item .emoji { font-size: 2.2rem; display: block; margin-bottom: 8px; }
+.style-item .name { font-weight: 700; font-size: 0.95rem; color: #BAE6FD; margin-bottom: 6px; }
+.style-item .desc { font-size: 0.8rem; color: #94A3B8; line-height: 1.5; }
+.style-item.passive { border-top-color: #64748B; }
+.style-item.passive .name { color: #94A3B8; }
+.style-item.assertive { border-top-color: var(--accent); background: linear-gradient(135deg, rgba(6, 182, 212, 0.15) 0%, rgba(15, 23, 42, 0.8) 100%); }
+.style-item.assertive .name { color: #67E8F9; }
+.style-item.aggressive { border-top-color: #DC2626; }
+.style-item.aggressive .name { color: #FCA5A5; }
+.style-item.passive-aggressive { border-top-color: #F59E0B; }
+.style-item.passive-aggressive .name { color: #FCD34D; }
+/* ============ RIGHTS ============ */
+.rights-section {
+padding: 25px;
+background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(15, 23, 42, 0.5) 100%);
+border-radius: 16px; border: 1px solid rgba(245, 158, 11, 0.3);
+}
+.rights-section h3 { color: #FCD34D; margin-bottom: 8px; font-size: 1.15rem; text-align: center; }
+.rights-section .subtitle { text-align: center; font-size: 0.9rem; color: #94A3B8; margin-bottom: 20px; }
+.rights-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+.rights-item {
+background: linear-gradient(135deg, rgba(15, 23, 42, 0.8) 0%, rgba(30, 41, 59, 0.8) 100%);
+padding: 15px; border-radius: 12px;
+border-left: 4px solid var(--gold);
+display: flex; align-items: center; gap: 12px;
+transition: all 0.3s ease;
+}
+.rights-item:hover { transform: translateX(5px); box-shadow: 0 6px 15px rgba(245, 158, 11, 0.2); }
+.rights-item .num {
+background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+color: var(--white); width: 36px; height: 36px;
+border-radius: 50%; display: flex; align-items: center; justify-content: center;
+font-weight: 800; font-size: 0.9rem; flex-shrink: 0;
+}
+.rights-item .text { color: #E2E8F0; font-size: 0.85rem; font-weight: 500; }
+/* ============ TECHNIQUES ============ */
+.tech-section {
+padding: 25px;
+background: linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(15, 23, 42, 0.5) 100%);
+border-radius: 16px; border: 1px solid rgba(6, 182, 212, 0.3);
+}
+.tech-section h3 { color: #67E8F9; margin-bottom: 8px; font-size: 1.15rem; text-align: center; }
+.tech-section .subtitle { text-align: center; font-size: 0.9rem; color: #94A3B8; margin-bottom: 20px; }
+.tech-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; }
+.tech-item {
+background: linear-gradient(135deg, rgba(15, 23, 42, 0.8) 0%, rgba(30, 41, 59, 0.8) 100%);
+padding: 20px 15px; border-radius: 14px;
+text-align: center; border-top: 4px solid var(--accent);
+box-shadow: 0 4px 10px rgba(0,0,0,0.3); transition: all 0.3s ease;
+}
+.tech-item:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(6, 182, 212, 0.3); }
+.tech-item .emoji { font-size: 2.2rem; display: block; margin-bottom: 8px; }
+.tech-item .name { font-weight: 700; font-size: 0.95rem; color: #67E8F9; margin-bottom: 6px; }
+.tech-item .desc { font-size: 0.8rem; color: #94A3B8; line-height: 1.5; margin-bottom: 8px; }
+.tech-item .example {
+font-size: 0.75rem; font-style: italic; color: #BAE6FD;
+background: rgba(6, 182, 212, 0.1); padding: 6px 10px;
+border-radius: 8px; border-left: 3px solid var(--accent);
+}
+/* ============ CHECKLIST ============ */
+.checklist-section {
+padding: 25px;
+background: linear-gradient(135deg, rgba(30, 58, 138, 0.3) 0%, rgba(15, 23, 42, 0.5) 100%);
+border-radius: 16px; border: 1px solid rgba(6, 182, 212, 0.2);
+}
+.checklist-section h3 { color: #67E8F9; margin-bottom: 8px; font-size: 1.15rem; text-align: center; }
+.checklist-section .subtitle { text-align: center; font-size: 0.9rem; color: #94A3B8; margin-bottom: 20px; }
+.checklist-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; }
+.checklist-category {
+background: linear-gradient(135deg, rgba(15, 23, 42, 0.8) 0%, rgba(30, 41, 59, 0.8) 100%);
+padding: 20px; border-radius: 14px;
+border-left: 5px solid var(--accent); box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+.checklist-category h4 {
+color: #67E8F9; margin-bottom: 12px; font-size: 1rem;
+display: flex; align-items: center; gap: 8px;
+}
+.checklist-category ul { list-style: none; padding: 0; }
+.checklist-category li {
+padding: 6px 0 6px 28px; position: relative;
+font-size: 0.85rem; color: #E2E8F0;
+border-bottom: 1px dashed rgba(100, 116, 139, 0.3);
+}
+.checklist-category li:last-child { border-bottom: none; }
+.checklist-category li::before {
+content: '☐'; position: absolute; left: 0; top: 6px;
+color: var(--accent); font-size: 1.1rem; font-weight: bold;
+}
+/* ============ SCENARIOS ============ */
+.scenarios-section {
+padding: 25px;
+background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(15, 23, 42, 0.5) 100%);
+border-radius: 16px; border-left: 5px solid var(--gold);
+}
+.scenarios-section h3 { color: #FCD34D; margin-bottom: 15px; font-size: 1.1rem; display: flex; align-items: center; gap: 10px; }
+.scenario-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+.scenario-item {
+background: linear-gradient(135deg, rgba(15, 23, 42, 0.8) 0%, rgba(30, 41, 59, 0.8) 100%);
+padding: 18px; border-radius: 12px;
+border-left: 4px solid var(--accent);
+box-shadow: 0 4px 10px rgba(0,0,0,0.3); transition: all 0.3s ease;
+}
+.scenario-item:hover { transform: translateX(5px); box-shadow: 0 8px 20px rgba(6, 182, 212, 0.2); }
+.scenario-item strong { color: #67E8F9; display: block; margin-bottom: 6px; font-size: 0.95rem; }
+.scenario-item p { font-size: 0.85rem; color: #CBD5E1; margin-bottom: 8px; }
+.scenario-item .challenge {
+font-size: 0.8rem; color: #BAE6FD; font-style: italic;
+background: rgba(6, 182, 212, 0.1); padding: 6px 10px; border-radius: 8px;
+border-left: 3px solid var(--accent);
+}
+/* ============ TIMELINE ============ */
+.timeline-section {
+padding: 25px;
+background: linear-gradient(135deg, rgba(30, 58, 138, 0.3) 0%, rgba(15, 23, 42, 0.5) 100%);
+border-radius: 16px; border: 1px solid rgba(6, 182, 212, 0.2);
+}
+.timeline-section h3 { color: #67E8F9; margin-bottom: 8px; font-size: 1.15rem; text-align: center; }
+.timeline-section .subtitle { text-align: center; font-size: 0.9rem; color: #94A3B8; margin-bottom: 20px; }
+.timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.timeline-item {
+background: linear-gradient(135deg, rgba(15, 23, 42, 0.8) 0%, rgba(30, 41, 59, 0.8) 100%);
+padding: 18px 12px; border-radius: 12px;
+text-align: center; border-top: 4px solid var(--accent);
+box-shadow: 0 4px 10px rgba(0,0,0,0.3); transition: all 0.3s ease;
+}
+.timeline-item:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(6, 182, 212, 0.3); }
+.timeline-item .time {
+display: inline-block; background: linear-gradient(135deg, var(--accent) 0%, var(--electric) 100%); color: var(--white);
+padding: 4px 12px; border-radius: 20px; font-size: 0.75rem;
+font-weight: 700; margin-bottom: 10px;
+}
+.timeline-item .focus { font-weight: 700; font-size: 0.9rem; color: #BAE6FD; margin-bottom: 6px; }
+.timeline-item .activity { font-size: 0.75rem; color: #94A3B8; line-height: 1.4; }
+/* ============ DO'S & DON'TS ============ */
+.dosdonts-section { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.dosdonts-box { padding: 22px; border-radius: 14px; border: 2px solid; }
+.dosdonts-box.dos {
+background: linear-gradient(135deg, rgba(6, 182, 212, 0.15) 0%, rgba(15, 23, 42, 0.8) 100%);
+border-color: var(--accent);
+}
+.dosdonts-box.donts {
+background: linear-gradient(135deg, rgba(220, 38, 38, 0.15) 0%, rgba(15, 23, 42, 0.8) 100%);
+border-color: #DC2626;
+}
+.dosdonts-box h4 { font-size: 1.05rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+.dosdonts-box.dos h4 { color: #67E8F9; }
+.dosdonts-box.donts h4 { color: #FCA5A5; }
+.dosdonts-box ul { list-style: none; padding: 0; }
+.dosdonts-box li { padding: 6px 0 6px 25px; position: relative; font-size: 0.9rem; color: #E2E8F0; }
+.dosdonts-box.dos li::before { content: '✓'; position: absolute; left: 0; color: var(--accent); font-weight: bold; }
+.dosdonts-box.donts li::before { content: '✕'; position: absolute; left: 0; color: #DC2626; font-weight: bold; }
+/* ============ FILE SECTION ============ */
+.file-section {
+background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+border-radius: 20px;
+padding: 30px; box-shadow: var(--shadow);
+border: 1px solid rgba(6, 182, 212, 0.15);
+}
+.file-tabs {
+display: flex; gap: 10px; margin-bottom: 25px; flex-wrap: wrap;
+background: rgba(15, 23, 42, 0.5); padding: 10px; border-radius: 14px;
+}
+.file-tab {
+padding: 12px 22px; border-radius: 10px; cursor: pointer;
+font-weight: 600; font-size: 0.9rem; transition: all 0.3s ease;
+background: rgba(30, 41, 59, 0.5); color: #94A3B8;
+border: 2px solid transparent;
+display: flex; align-items: center; gap: 8px;
+flex: 1; justify-content: center; min-width: 140px;
+}
+.file-tab:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(6, 182, 212, 0.2); color: #BAE6FD; }
+.file-tab.active[data-type="ppt"] { background: linear-gradient(135deg, var(--ppt) 0%, #B45309 100%); color: var(--white); box-shadow: 0 8px 20px rgba(217, 119, 6, 0.3); }
+.file-tab.active[data-type="doc"] { background: linear-gradient(135deg, var(--doc) 0%, #1E40AF 100%); color: var(--white); box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3); }
+.file-tab.active[data-type="pdf"] { background: linear-gradient(135deg, var(--pdf) 0%, #991B1B 100%); color: var(--white); box-shadow: 0 8px 20px rgba(220, 38, 38, 0.3); }
+.file-tab.active[data-type="mp4"] { background: linear-gradient(135deg, var(--mp4) 0%, #065F46 100%); color: var(--white); box-shadow: 0 8px 20px rgba(5, 150, 105, 0.3); }
+.file-tab .icon { font-size: 1.2rem; }
+.file-tab .count { background: rgba(255,255,255,0.25); padding: 2px 8px; border-radius: 10px; font-size: 0.75rem; }
+.file-tab.active .count { background: rgba(255,255,255,0.3); }
+.file-panel { display: none; animation: fadeIn 0.4s ease; }
+.file-panel.show { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.file-panel-header {
+display: flex; justify-content: space-between; align-items: center;
+margin-bottom: 20px; padding: 15px 20px; border-radius: 12px;
+color: var(--white); font-weight: 600; font-size: 1rem;
+}
+.file-panel-header.ppt { background: linear-gradient(135deg, var(--ppt) 0%, #B45309 100%); }
+.file-panel-header.doc { background: linear-gradient(135deg, var(--doc) 0%, #1E40AF 100%); }
+.file-panel-header.pdf { background: linear-gradient(135deg, var(--pdf) 0%, #991B1B 100%); }
+.file-panel-header.mp4 { background: linear-gradient(135deg, var(--mp4) 0%, #065F46 100%); }
+.file-panel-header .info { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; opacity: 0.9; }
+/* ============ SYNC STATUS BAR ============ */
+.sync-status-bar {
+display: flex; align-items: center; justify-content: space-between;
+flex-wrap: wrap; gap: 10px;
+background: linear-gradient(135deg, rgba(6, 182, 212, 0.15) 0%, rgba(30, 58, 138, 0.15) 100%);
+padding: 12px 18px; border-radius: 12px;
+margin-bottom: 20px;
+border: 1px solid rgba(6, 182, 212, 0.3);
+font-size: 0.82rem;
+}
+.sync-status-bar .sync-info { display: flex; align-items: center; gap: 8px; color: #67E8F9; font-weight: 500; }
+.sync-status-bar .sync-dot {
+width: 10px; height: 10px; border-radius: 50%;
+background: var(--gray); transition: all 0.3s ease;
+}
+.sync-status-bar .sync-dot.online { background: var(--accent); box-shadow: 0 0 8px rgba(6,182,212,0.6); }
+.sync-status-bar .sync-dot.syncing { background: var(--gold); animation: pulse 1s infinite; }
+.sync-status-bar .sync-dot.offline { background: var(--pdf); }
+@keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.4; } }
+.btn-sync {
+background: linear-gradient(135deg, var(--accent) 0%, var(--electric) 100%);
+color: var(--white); border: none;
+padding: 8px 16px; border-radius: 8px;
+font-family: 'Poppins', sans-serif; font-size: 0.8rem; font-weight: 600;
+cursor: pointer; display: flex; align-items: center; gap: 6px;
+transition: all 0.3s ease;
+}
+.btn-sync:hover { background: linear-gradient(135deg, var(--electric) 0%, var(--accent) 100%); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(6,182,212,0.4); }
+.btn-sync:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+.btn-sync .spinner {
+width: 14px; height: 14px;
+border: 2px solid rgba(255,255,255,0.3);
+border-top-color: var(--white);
+border-radius: 50%;
+animation: spin 0.8s linear infinite;
+display: none;
+}
+.btn-sync.loading .spinner { display: inline-block; }
+.btn-sync.loading .btn-icon { display: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+/* ============ INPUT SLOTS ============ */
+.input-slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; margin-bottom: 25px; }
+.input-slot {
+background: rgba(15, 23, 42, 0.6); padding: 18px; border-radius: 14px;
+border: 2px dashed rgba(100, 116, 139, 0.4); transition: all 0.3s ease; position: relative;
+}
+.input-slot:hover { border-color: var(--accent); background: rgba(30, 41, 59, 0.6); }
+.input-slot.filled { border-style: solid; border-color: var(--accent); background: rgba(6, 182, 212, 0.1); }
+.input-slot.saving { border-color: var(--gold); }
+.input-slot.saving::after { content: '⏳ Menyimpan...'; position: absolute; top: 8px; right: 12px; font-size: 0.7rem; color: var(--gold); font-weight: 600; }
+.input-slot.saved::after { content: '✓ Tersimpan'; position: absolute; top: 8px; right: 12px; font-size: 0.7rem; color: var(--accent); font-weight: 600; }
+.slot-label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 0.9rem; font-weight: 600; color: #BAE6FD; }
+.slot-badge { background: linear-gradient(135deg, var(--accent) 0%, var(--electric) 100%); color: var(--white); padding: 3px 12px; border-radius: 10px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.5px; }
+.input-slot input {
+width: 100%; padding: 11px 14px; border: 1.5px solid rgba(100, 116, 139, 0.4);
+border-radius: 10px; font-family: 'Poppins', sans-serif;
+font-size: 0.85rem; margin-bottom: 10px;
+transition: all 0.3s ease; background: rgba(15, 23, 42, 0.8); color: #E2E8F0;
+}
+.input-slot input::placeholder { color: #64748B; }
+.input-slot input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.2); }
+.slot-actions { display: flex; gap: 8px; }
+.btn-embed, .btn-clear, .btn-open-viewer {
+flex: 1; padding: 10px 10px; border: none; border-radius: 10px;
+font-family: 'Poppins', sans-serif; font-size: 0.78rem;
+font-weight: 600; cursor: pointer; transition: all 0.3s ease;
+display: flex; align-items: center; justify-content: center; gap: 4px;
+}
+.btn-embed { background: linear-gradient(135deg, var(--accent) 0%, var(--electric) 100%); color: var(--white); }
+.btn-embed:hover { background: linear-gradient(135deg, var(--electric) 0%, var(--accent) 100%); transform: translateY(-2px); box-shadow: 0 6px 15px rgba(6, 182, 212, 0.4); }
+.btn-clear { background: rgba(220, 38, 38, 0.2); color: #FCA5A5; }
+.btn-clear:hover { background: var(--pdf); color: var(--white); }
+.btn-open-viewer { background: linear-gradient(135deg, var(--pribadi) 0%, var(--pribadi-dark) 100%); color: var(--white); }
+.btn-open-viewer:hover { background: linear-gradient(135deg, var(--pribadi-dark) 0%, var(--pribadi) 100%); transform: translateY(-2px); box-shadow: 0 6px 15px rgba(99,102,241,0.4); }
+/* ============ EMBEDDED FILES ============ */
+.embedded-files { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; margin-top: 25px; }
+.embedded-item {
+background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(30, 41, 59, 0.9) 100%);
+border-radius: 14px; overflow: hidden;
+box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+border: 1px solid rgba(6, 182, 212, 0.2);
+animation: slideUp 0.4s ease; transition: all 0.3s ease;
+}
+.embedded-item:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(6, 182, 212, 0.3); border-color: var(--accent); }
+@keyframes slideUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+.embedded-item-header {
+padding: 12px 16px; background: linear-gradient(135deg, rgba(6, 182, 212, 0.2) 0%, rgba(30, 58, 138, 0.2) 100%);
+display: flex; justify-content: space-between; align-items: center;
+font-size: 0.85rem; font-weight: 600; color: #BAE6FD;
+border-bottom: 1px solid rgba(6, 182, 212, 0.2);
+}
+.embedded-item-header .header-actions { display: flex; gap: 6px; }
+.embedded-item-header .btn-viewer {
+background: linear-gradient(135deg, var(--pribadi) 0%, var(--pribadi-dark) 100%);
+color: var(--white); border: none;
+padding: 5px 12px; border-radius: 8px; cursor: pointer;
+font-size: 0.75rem; font-weight: 600;
+display: flex; align-items: center; gap: 4px;
+transition: all 0.3s ease; font-family: 'Poppins', sans-serif;
+}
+.embedded-item-header .btn-viewer:hover { background: linear-gradient(135deg, var(--pribadi-dark) 0%, var(--pribadi) 100%); transform: scale(1.05); }
+.embedded-item-header .close-embed {
+background: var(--pdf); color: var(--white); border: none;
+width: 28px; height: 28px; border-radius: 50%;
+cursor: pointer; font-size: 0.9rem;
+display: flex; align-items: center; justify-content: center;
+transition: all 0.3s ease;
+}
+.embedded-item-header .close-embed:hover { background: #991B1B; transform: rotate(90deg) scale(1.1); }
+.embedded-item .preview-area {
+width: 100%; height: 200px;
+background: linear-gradient(135deg, rgba(15, 23, 42, 0.8) 0%, rgba(30, 41, 59, 0.8) 100%);
+display: flex; flex-direction: column; align-items: center; justify-content: center;
+cursor: pointer; transition: all 0.3s ease;
+position: relative; overflow: hidden;
+}
+.embedded-item .preview-area:hover { background: linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.8) 100%); }
+.embedded-item .preview-area .preview-icon { font-size: 3rem; margin-bottom: 8px; }
+.embedded-item .preview-area .preview-text { font-size: 0.85rem; color: #BAE6FD; font-weight: 500; }
+.embedded-item .preview-area .preview-sub { font-size: 0.72rem; color: #94A3B8; margin-top: 4px; opacity: 0.7; }
+.embedded-item .preview-area .play-overlay {
+position: absolute; top: 50%; left: 50%;
+transform: translate(-50%, -50%);
+width: 60px; height: 60px;
+background: rgba(6, 182, 212, 0.9);
+border-radius: 50%;
+display: flex; align-items: center; justify-content: center;
+font-size: 1.5rem; color: var(--white);
+transition: all 0.3s ease;
+}
+.embedded-item .preview-area:hover .play-overlay {
+transform: translate(-50%, -50%) scale(1.1);
+background: rgba(6, 182, 212, 1);
+}
+.embedded-item iframe, .embedded-item video {
+width: 100%; height: 380px; border: none;
+background: rgba(15, 23, 42, 0.8); display: block;
+}
+.embedded-item video { background: #000; }
+.empty-state {
+text-align: center; padding: 40px 20px; color: #94A3B8;
+background: rgba(15, 23, 42, 0.5); border-radius: 14px;
+border: 2px dashed rgba(100, 116, 139, 0.4); grid-column: 1 / -1;
+}
+.empty-state .icon { font-size: 3rem; margin-bottom: 10px; opacity: 0.5; }
+/* ============ PAGE NAVIGATION FOOTER ============ */
+.page-nav-footer {
+display: flex; justify-content: space-between; align-items: center;
+margin-top: 30px; padding: 20px;
+background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+border-radius: 14px;
+box-shadow: var(--shadow);
+border: 1px solid rgba(6, 182, 212, 0.15);
+}
+.page-nav-footer button {
+padding: 10px 20px; border: none; border-radius: 10px;
+background: linear-gradient(135deg, var(--accent) 0%, var(--electric) 100%);
+color: var(--white);
+font-family: 'Poppins', sans-serif; font-weight: 600;
+cursor: pointer; transition: all 0.3s ease;
+display: flex; align-items: center; gap: 8px;
+font-size: 0.9rem;
+}
+.page-nav-footer button:hover { background: linear-gradient(135deg, var(--electric) 0%, var(--accent) 100%); transform: translateY(-2px); box-shadow: 0 6px 15px rgba(6, 182, 212, 0.4); }
+.page-nav-footer button:disabled { background: #334155; color: #64748B; cursor: not-allowed; transform: none; box-shadow: none; }
+.page-indicator { font-size: 0.85rem; color: #94A3B8; font-weight: 500; }
+/* ============ TOAST ============ */
+.toast {
+position: fixed; bottom: 30px; right: 30px;
+background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+color: var(--white);
+padding: 14px 22px; border-radius: 12px;
+box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+display: flex; align-items: center; gap: 10px;
+font-weight: 500; z-index: 1000;
+transform: translateY(100px); opacity: 0;
+transition: all 0.4s ease; max-width: 400px;
+border: 1px solid rgba(6, 182, 212, 0.3);
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast.success { background: linear-gradient(135deg, var(--accent) 0%, var(--electric-dark) 100%); border-color: var(--accent); }
+.toast.error { background: linear-gradient(135deg, #DC2626 0%, #991B1B 100%); border-color: #DC2626; }
+.toast.warning { background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%); border-color: var(--gold); }
+.toast.info { background: linear-gradient(135deg, var(--pribadi) 0%, var(--pribadi-dark) 100%); border-color: var(--pribadi); }
+/* ============ BACK TO TOP ============ */
+.back-top {
+position: fixed; bottom: 30px; left: 30px;
+background: linear-gradient(135deg, var(--accent) 0%, var(--electric) 100%);
+color: var(--white);
+width: 50px; height: 50px; border-radius: 50%;
+display: flex; align-items: center; justify-content: center;
+cursor: pointer; box-shadow: 0 8px 20px rgba(6, 182, 212, 0.5);
+font-size: 1.3rem; opacity: 0; transform: translateY(20px);
+transition: all 0.3s ease; z-index: 100; border: none;
+}
+.back-top.show { opacity: 1; transform: translateY(0); }
+.back-top:hover { background: linear-gradient(135deg, var(--electric) 0%, var(--accent) 100%); transform: translateY(-3px); }
+/* ============ FOOTER ============ */
+footer {
+background: linear-gradient(135deg, #0F172A 0%, #020617 100%);
+color: var(--white);
+text-align: center; padding: 40px 20px; margin-top: 60px;
+border-top: 2px solid var(--accent);
+}
+footer p { opacity: 0.8; font-size: 0.9rem; margin-bottom: 8px; color: #CBD5E1; }
+footer .heart { color: #F472B6; }
+footer .school-name { font-weight: 600; color: #67E8F9; opacity: 1; font-size: 1rem; margin-top: 10px; }
+/* ============ FLOATING HOME ============ */
+.floating-home-wrapper {
+position: fixed; right: 20px; bottom: 20px; z-index: 998;
+display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+font-family: 'Poppins', sans-serif;
+}
+.floating-home-btn {
+background: linear-gradient(135deg, var(--accent) 0%, var(--electric) 100%);
+color: var(--white); padding: 9px 14px; border-radius: 50px;
+border: none; font-size: 0.78rem; font-weight: 600;
+cursor: pointer; box-shadow: 0 6px 18px rgba(6, 182, 212, 0.5);
+display: inline-flex; align-items: center; gap: 7px;
+transition: all 0.3s ease; text-decoration: none; position: relative;
+}
+.floating-home-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(6, 182, 212, 0.6); }
+.floating-home-btn .icon-home { font-size: 0.95rem; }
+.floating-home-btn .settings-btn {
+background: rgba(255,255,255,0.22); border: none; color: var(--white);
+width: 22px; height: 22px; border-radius: 50%; cursor: pointer;
+display: inline-flex; align-items: center; justify-content: center;
+font-size: 0.72rem; transition: all 0.3s ease; margin-left: 2px;
+}
+.floating-home-btn .settings-btn:hover { background: rgba(255,255,255,0.4); transform: rotate(90deg); }
+.floating-home-panel {
+background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+border-radius: 14px; padding: 14px;
+box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+width: 280px; max-width: calc(100vw - 40px);
+display: none; animation: slideUpPanel 0.3s ease;
+border: 2px solid var(--accent);
+color: #E2E8F0;
+}
+.floating-home-panel.show { display: block; }
+@keyframes slideUpPanel { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.floating-home-panel h4 { color: #67E8F9; margin-bottom: 6px; font-size: 0.88rem; display: flex; align-items: center; gap: 6px; }
+.floating-home-panel p { color: #94A3B8; font-size: 0.72rem; margin-bottom: 10px; line-height: 1.45; }
+.floating-home-panel input {
+width: 100%; padding: 8px 11px; border: 1.5px solid rgba(100, 116, 139, 0.4);
+border-radius: 8px; font-family: 'Poppins', sans-serif;
+font-size: 0.78rem; margin-bottom: 10px;
+transition: all 0.3s ease; background: rgba(15, 23, 42, 0.8); color: #E2E8F0;
+}
+.floating-home-panel input::placeholder { color: #64748B; }
+.floating-home-panel input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.2); }
+.floating-home-panel .link-info {
+background: rgba(6, 182, 212, 0.15); color: #BAE6FD;
+padding: 8px 10px; border-radius: 8px; font-size: 0.7rem;
+margin-bottom: 10px; word-break: break-all;
+border-left: 3px solid var(--accent); line-height: 1.4;
+}
+.floating-home-panel .link-info strong { display: block; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 3px; opacity: 0.8; }
+.floating-home-panel .link-info.default { background: rgba(245, 158, 11, 0.15); color: #FCD34D; border-left-color: var(--gold); }
+.floating-home-panel .panel-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.floating-home-panel .btn-save, .floating-home-panel .btn-reset-link {
+flex: 1; min-width: 100px; padding: 7px 10px;
+border: none; border-radius: 8px;
+font-family: 'Poppins', sans-serif; font-size: 0.75rem;
+font-weight: 600; cursor: pointer; transition: all 0.3s ease;
+display: flex; align-items: center; justify-content: center; gap: 5px;
+}
+.floating-home-panel .btn-save { background: linear-gradient(135deg, var(--accent) 0%, var(--electric) 100%); color: var(--white); }
+.floating-home-panel .btn-save:hover { background: linear-gradient(135deg, var(--electric) 0%, var(--accent) 100%); transform: translateY(-2px); box-shadow: 0 4px 10px rgba(6,182,212,0.4); }
+.floating-home-panel .btn-reset-link { background: rgba(245, 158, 11, 0.2); color: #FCD34D; }
+.floating-home-panel .btn-reset-link:hover { background: var(--gold); color: var(--white); }
+/* ============ RESPONSIVE ============ */
+@media (max-width: 768px) {
+.hero { padding: 40px 20px 60px; }
+.page-nav { padding: 10px 15px; gap: 6px; }
+.page-nav-btn { padding: 7px 10px; font-size: 0.7rem; }
+.page-header { flex-direction: column; text-align: center; padding: 25px 20px; }
+.page-header .page-icon { width: 60px; height: 60px; font-size: 2rem; }
+.page-header h2 { font-size: 1.3rem; }
+.overview-card, .file-section { padding: 20px; }
+.dosdonts-section { grid-template-columns: 1fr; }
+.input-slots { grid-template-columns: 1fr; }
+.embedded-files { grid-template-columns: 1fr; }
+.embedded-item iframe, .embedded-item video { height: 280px; }
+.toast { left: 20px; right: 20px; bottom: 20px; }
+.back-top { left: 20px; bottom: 20px; }
+.scenario-list { grid-template-columns: 1fr; }
+.checklist-grid { grid-template-columns: 1fr; }
+.page-nav-footer { flex-direction: column; gap: 10px; }
+.page-nav-footer button { width: 100%; justify-content: center; }
+.floating-home-wrapper { right: 14px; bottom: 14px; }
+.floating-home-btn { padding: 8px 12px; font-size: 0.72rem; gap: 6px; }
+.floating-home-btn .icon-home { font-size: 0.88rem; }
+.floating-home-btn .settings-btn { width: 20px; height: 20px; font-size: 0.68rem; }
+.floating-home-panel { width: calc(100vw - 28px); padding: 12px; }
+.slot-actions { flex-wrap: wrap; }
+.btn-embed, .btn-clear, .btn-open-viewer { font-size: 0.72rem; padding: 8px 6px; }
+}
+</style>
+</head>
+<body>
+<!-- ============ HERO ============ -->
+<header class="hero">
+<div class="hero-content">
+<span class="breadcrumb">📚 Kelas VII → Bidang Pribadi → Topik 5</span>
+<span class="badge">💬 Topik 5 dari 6 • Bidang Pribadi</span>
+<h1>Komunikasi Asertif</h1>
+<p>Seni menyampaikan pikiran, perasaan, dan kebutuhan dengan tegas, hormat, dan efektif — tanpa menyakiti diri sendiri maupun orang lain.</p>
+<div class="topic-meta">
+<span class="meta-item">🎯 1 Pertemuan</span>
+<span class="meta-item">⏱️ 2 × 40 Menit</span>
+<span class="meta-item">💬 Deep Learning</span>
+</div>
+<div class="school-badge">🏫 Tim BK SMPN 56 Jakarta</div>
+</div>
+</header>
+<!-- ============ NAVIGASI AKRONIM ============ -->
+<nav class="page-nav-wrapper">
+<div class="page-nav" id="pageNav">
+<button class="page-nav-btn active" data-page="TTI" onclick="showPage('TTI', this)"><span>TTI</span><span class="btn-label">Tentang Topik</span></button>
+<button class="page-nav-btn" data-page="KOM" onclick="showPage('KOM', this)"><span>KOM</span><span class="btn-label">Komunikasi</span></button>
+<button class="page-nav-btn" data-page="GAY" onclick="showPage('GAY', this)"><span>GAY</span><span class="btn-label">4 Gaya</span></button>
+<button class="page-nav-btn" data-page="HAK" onclick="showPage('HAK', this)"><span>HAK</span><span class="btn-label">Hak Asertif</span></button>
+<button class="page-nav-btn" data-page="TEK" onclick="showPage('TEK', this)"><span>TEK</span><span class="btn-label">Teknik</span></button>
+<button class="page-nav-btn" data-page="IMS" onclick="showPage('IMS', this)"><span>IMS</span><span class="btn-label">I-Message</span></button>
+<button class="page-nav-btn" data-page="CON" onclick="showPage('CON', this)"><span>CON</span><span class="btn-label">Konflik</span></button>
+<button class="page-nav-btn" data-page="ACT" onclick="showPage('ACT', this)"><span>ACT</span><span class="btn-label">Action Plan</span></button>
+<button class="page-nav-btn" data-page="DND" onclick="showPage('DND', this)"><span>DND</span><span class="btn-label">Do's & Don'ts</span></button>
+<button class="page-nav-btn" data-page="MFP" onclick="showPage('MFP', this)"><span>MFP</span><span class="btn-label">File Pendukung</span></button>
+</div>
+</nav>
+<!-- ============ MAIN CONTENT ============ -->
+<main class="container">
+<!-- ========== PAGE 1: TTI ========== -->
+<section class="page active" id="page-TTI">
+<div class="page-header"><div class="page-icon">💬</div><div><h2>Tentang Topik Ini</h2><p class="page-subtitle">Fondasi komunikasi sehat untuk remaja kelas VII</p></div></div>
+<div class="overview-card">
+<p>Topik <strong>"Komunikasi Asertif"</strong> membekali siswa kelas VII dengan keterampilan paling penting dalam kehidupan sosial: <em>menyampaikan pikiran, perasaan, dan kebutuhan secara tegas namun tetap menghormati orang lain</em>. Di usia remaja awal, banyak siswa terjebak antara <strong>bersikap pasif</strong> (diam, mengalah) atau <strong>agresif</strong> (marah, memaksa) — keduanya merusak hubungan.</p>
+<p>Melalui pendekatan <em>Deep Learning</em>, siswa tidak hanya memahami teori, tetapi juga mempraktikkan langsung <strong>4 gaya komunikasi</strong> (pasif, agresif, pasif-agresif, asertif), mengenali <strong>10 hak asertif</strong> setiap individu, menguasai teknik <strong>I-Message</strong>, <strong>broken record</strong>, <strong>fogging</strong>, dan <strong>assertive refusal</strong>, serta merancang <strong>"Assertive Action Plan"</strong> — rencana konkret untuk menerapkan komunikasi asertif dalam kehidupan sehari-hari.</p>
+<div class="learning-objectives">
+<h3>🎯 Tujuan Pembelajaran</h3>
+<ul>
+<li>Siswa mampu membedakan <strong>4 gaya komunikasi</strong>: pasif, agresif, pasif-agresif, dan asertif.</li>
+<li>Siswa mampu menyebutkan minimal <strong>5 hak asertif</strong> yang dimiliki setiap individu.</li>
+<li>Siswa mampu menerapkan teknik <strong>I-Message</strong> dalam menyampaikan perasaan tanpa menyalahkan.</li>
+<li>Siswa mampu mempraktikkan <strong>assertive refusal</strong> untuk menolak tekanan teman sebaya.</li>
+<li>Siswa mampu menyusun <strong>"Assertive Action Plan"</strong> untuk kehidupan sehari-hari.</li>
+</ul>
+</div>
+<div class="key-concepts">
+<div class="concept-card"><span class="emoji">💬</span><h4>Asertivitas</h4><p>Tegas menghormati diri sendiri & orang lain</p></div>
+<div class="concept-card"><span class="emoji">🎭</span><h4>4 Gaya Komunikasi</h4><p>Pasif, agresif, pasif-agresif, asertif</p></div>
+<div class="concept-card"><span class="emoji">🛡️</span><h4>Hak Asertif</h4><p>Hak dasar setiap individu untuk dihormati</p></div>
+<div class="concept-card"><span class="emoji">🔑</span><h4>I-Message</h4><p>Teknik menyampaikan perasaan tanpa menyalahkan</p></div>
+</div>
+<div class="highlight">💡 <strong>Kaitan Profil Pelajar Pancasila:</strong> Beriman & Bertakwa (berbicara jujur & santun), Mandiri (berani menyampaikan pendapat), Bernalar Kritis (memilih respons terbaik), Bergotong Royong (komunikasi yang membangun hubungan), Berkebinekaan Global (menghargai perbedaan pendapat).</div>
+</div>
+<div class="page-nav-footer">
+<button disabled>← Sebelumnya</button>
+<span class="page-indicator">Halaman 1 dari 10</span>
+<button onclick="showPage('KOM', document.querySelector('[data-page=KOM]'))">Selanjutnya: KOM →</button>
+</div>
+</section>
+<!-- ========== PAGE 2: KOM ========== -->
+<section class="page" id="page-KOM">
+<div class="page-header"><div class="page-icon">🗣️</div><div><h2>Apa Itu Komunikasi Asertif?</h2><p class="page-subtitle">Menyampaikan diri dengan tegas, hormat, & efektif</p></div></div>
+<div class="overview-card">
+<p><strong>Komunikasi Asertif</strong> adalah kemampuan untuk menyampaikan pikiran, perasaan, kebutuhan, dan hak-hak kita secara <em>langsung, jujur, tegas, namun tetap menghormati orang lain</em>. Ini bukan tentang "menang" atau "mengalahkan" — ini tentang <strong>membangun komunikasi yang sehat, jujur, dan saling menghargai</strong>.</p>
+<p>Orang yang asertif mampu berkata <strong>"tidak"</strong> tanpa rasa bersalah, menyampaikan <strong>kekecewaan</strong> tanpa marah meledak, dan <strong>meminta bantuan</strong> tanpa merasa lemah. Mereka menghargai diri sendiri <em>sekaligus</em> menghargai orang lain — sebuah keseimbangan yang menjadi fondasi hubungan sehat.</p>
+<div class="key-concepts">
+<div class="concept-card"><span class="emoji">🎯</span><h4>Jujur & Langsung</h4><p>Menyampaikan apa yang dirasakan tanpa manipulasi</p></div>
+<div class="concept-card"><span class="emoji">🤝</span><h4>Hormat pada Diri</h4><p>Menghargai hak, perasaan, & kebutuhan sendiri</p></div>
+<div class="concept-card"><span class="emoji">🌍</span><h4>Hormat pada Orang Lain</h4><p>Menghargai hak & perasaan lawan bicara</p></div>
+<div class="concept-card"><span class="emoji">⚖️</span><h4>Win-Win Solution</h4><p>Mencari solusi yang menguntungkan semua pihak</p></div>
+</div>
+<div class="highlight">💬 <strong>Prinsip Dasar Asertivitas:</strong> "Aku berhak menyampaikan perasaanku, dan kamu berhak memiliki perasaan yang berbeda. Mari kita cari jalan tengah yang menghormati kita berdua."</div>
+</div>
+<div class="page-nav-footer">
+<button onclick="showPage('TTI', document.querySelector('[data-page=TTI]'))">← TTI</button>
+<span class="page-indicator">Halaman 2 dari 10</span>
+<button onclick="showPage('GAY', document.querySelector('[data-page=GAY]'))">GAY →</button>
+</div>
+</section>
+<!-- ========== PAGE 3: GAY ========== -->
+<section class="page" id="page-GAY">
+<div class="page-header"><div class="page-icon">🎭</div><div><h2>4 Gaya Komunikasi</h2><p class="page-subtitle">Kenali gaya komunikasimu — dan pilih yang paling sehat</p></div></div>
+<div class="style-section">
+<h3>🎭 4 Gaya Komunikasi</h3>
+<p class="subtitle">Setiap orang memiliki kecenderungan gaya komunikasi — kenali milikmu</p>
+<div class="style-grid">
+<div class="style-item passive"><span class="emoji">🐭</span><div class="name">Pasif</div><div class="desc">Diam, mengalah, tidak berani menyampaikan pendapat. "Terserah kamu saja..."</div></div>
+<div class="style-item assertive"><span class="emoji">🦁</span><div class="name">Asertif</div><div class="desc">Tegas, jujur, menghormati diri & orang lain. "Aku merasa... aku ingin..."</div></div>
+<div class="style-item aggressive"><span class="emoji">🐺</span><div class="name">Agresif</div><div class="desc">Memaksa, marah, menyalahkan. "Kamu selalu salah! Harusnya kamu..."</div></div>
+<div class="style-item passive-aggressive"><span class="emoji">🦊</span><div class="name">Pasif-Agresif</div><div class="desc">Tampak setuju tapi menyimpan dendam, sindiran halus. "Ya sudah, terserah..."</div></div>
+</div>
+</div>
+<div class="overview-card" style="margin-top: 20px;">
+<h3 style="color: #67E8F9; margin-bottom: 15px; font-size: 1.1rem; text-align: center;">📊 Perbandingan 4 Gaya</h3>
+<div class="scenario-list">
+<div class="scenario-item"><strong>🐭 Gaya Pasif</strong><p><strong>Situasi:</strong> Teman meminjam buku tanpa izin.<br><strong>Respons:</strong> Diam saja, tidak menegur, tapi kesal dalam hati.<br><strong>Akibat:</strong> Terus terjadi, rasa kesal menumpuk, hubungan tidak sehat.</p><div class="challenge">💬 Ciri khas: "Tidak apa-apa..." (padahal tidak okay)</div></div>
+<div class="scenario-item"><strong>🦁 Gaya Asertif</strong><p><strong>Situasi:</strong> Teman meminjam buku tanpa izin.<br><strong>Respons:</strong> "Aku tidak nyaman kamu pinjam bukuku tanpa tanya dulu. Lain kali tolong minta izin ya."<br><strong>Akibat:</strong> Batas jelas, hubungan tetap baik, masalah selesai.</p><div class="challenge">💬 Ciri khas: "Aku merasa... aku ingin..."</div></div>
+<div class="scenario-item"><strong>🐺 Gaya Agresif</strong><p><strong>Situasi:</strong> Teman meminjam buku tanpa izin.<br><strong>Respons:</strong> "Kamu mencuri ya?! Dasar tidak punya sopan santun! Pulang sana!"<br><strong>Akibat:</strong> Teman terluka, hubungan rusak, konflik membesar.</p><div class="challenge">💬 Ciri khas: "Kamu SELALU... kamu TIDAK PERNAH..."</div></div>
+<div class="scenario-item"><strong>🦊 Gaya Pasif-Agresif</strong><p><strong>Situasi:</strong> Teman meminjam buku tanpa izin.<br><strong>Respons:</strong> "Ya sudah, ambil saja. Toh aku juga tidak penting."<br><strong>Akibat:</strong> Sindiran tajam, teman bingung, hubungan jadi canggung.</p><div class="challenge">💬 Ciri khas: Sindiran halus, "terserah", silent treatment</div></div>
+</div>
+</div>
+<div class="page-nav-footer">
+<button onclick="showPage('KOM', document.querySelector('[data-page=KOM]'))">← KOM</button>
+<span class="page-indicator">Halaman 3 dari 10</span>
+<button onclick="showPage('HAK', document.querySelector('[data-page=HAK]'))">HAK →</button>
+</div>
+</section>
+<!-- ========== PAGE 4: HAK ========== -->
+<section class="page" id="page-HAK">
+<div class="page-header"><div class="page-icon">🛡️</div><div><h2>10 Hak Asertif Setiap Individu</h2><p class="page-subtitle">Kamu memiliki hak-hak ini — dan orang lain juga</p></div></div>
+<div class="rights-section">
+<h3>🛡️ 10 Hak Asertif</h3>
+<p class="subtitle">Ingat: kamu berhak atas hal-hal ini, dan orang lain juga berhak atas hal yang sama</p>
+<div class="rights-grid">
+<div class="rights-item"><span class="num">1</span><div class="text">Hak untuk <strong>dimintai pendapat</strong> & didengar</div></div>
+<div class="rights-item"><span class="num">2</span><div class="text">Hak untuk <strong>mengatakan "TIDAK"</strong> tanpa merasa bersalah</div></div>
+<div class="rights-item"><span class="num">3</span><div class="text">Hak untuk <strong>memiliki perasaan</strong> sendiri & menyampaikannya</div></div>
+<div class="rights-item"><span class="num">4</span><div class="text">Hak untuk <strong>membuat kesalahan</strong> & bertanggung jawab</div></div>
+<div class="rights-item"><span class="num">5</span><div class="text">Hak untuk <strong>mengubah pikiran</strong> atau keputusan</div></div>
+<div class="rights-item"><span class="num">6</span><div class="text">Hak untuk <strong>bilang "aku tidak tahu"</strong></div></div>
+<div class="rights-item"><span class="num">7</span><div class="text">Hak untuk <strong>tidak sempurna</strong> & tetap berharga</div></div>
+<div class="rights-item"><span class="num">8</span><div class="text">Hak untuk <strong>meminta bantuan</strong> atau dukungan</div></div>
+<div class="rights-item"><span class="num">9</span><div class="text">Hak untuk <strong>diperlakukan dengan hormat</strong> & adil</div></div>
+<div class="rights-item"><span class="num">10</span><div class="text">Hak untuk <strong>menentukan prioritas</strong> hidup sendiri</div></div>
+</div>
+</div>
+<div class="overview-card" style="margin-top: 20px;">
+<h3 style="color: #67E8F9; margin-bottom: 15px; font-size: 1.1rem; text-align: center;">💎 Prinsip Penting Hak Asertif</h3>
+<div class="scenario-list">
+<div class="scenario-item"><strong>⚖️ Hakmu = Hak Orang Lain</strong><p>Setiap hak yang kamu miliki, juga dimiliki orang lain. Jika kamu berhak berkata "tidak", orang lain juga berhak. Komunikasi asertif menghormati kedua sisi.</p><div class="challenge">💬 Ingat: Asertivitas = keseimbangan hak</div></div>
+<div class="scenario-item"><strong>🌱 Hak Perlu Dilatih</strong><p>Banyak dari kita tidak terbiasa menggunakan hak-hak ini. Butuh latihan & keberanian untuk mulai menyuarakannya — dan itu wajar.</p><div class="challenge">💬 Latihan: Mulai dari situasi kecil, tingkatkan bertahap</div></div>
+<div class="scenario-item"><strong>🚫 Bukan untuk Menyakiti</strong><p>Hak asertif bukan alasan untuk bersikap agresif atau egois. Gunakan dengan kesadaran & empati pada orang lain.</p><div class="challenge">💬 Prinsip: Tegas ≠ keras. Hormat ≠ lemah.</div></div>
+<div class="scenario-item"><strong>💪 Berani Melanggar Zona Nyaman</strong><p>Menggunakan hak asertif seringkali tidak nyaman di awal. Tapi semakin sering dilatih, semakin mudah & alami.</p><div class="challenge">💬 Tantangan: Coba 1 hak asertif minggu ini</div></div>
+</div>
+</div>
+<div class="page-nav-footer">
+<button onclick="showPage('GAY', document.querySelector('[data-page=GAY]'))">← GAY</button>
+<span class="page-indicator">Halaman 4 dari 10</span>
+<button onclick="showPage('TEK', document.querySelector('[data-page=TEK]'))">TEK →</button>
+</div>
+</section>
+<!-- ========== PAGE 5: TEK ========== -->
+<section class="page" id="page-TEK">
+<div class="page-header"><div class="page-icon">🔑</div><div><h2>Teknik Komunikasi Asertif</h2><p class="page-subtitle">Kuasai 5 teknik ampuh untuk berbagai situasi</p></div></div>
+<div class="tech-section">
+<h3>🔑 5 Teknik Komunikasi Asertif</h3>
+<p class="subtitle">Alat praktis untuk situasi berbeda</p>
+<div class="tech-grid">
+<div class="tech-item"><span class="emoji">💬</span><div class="name">1. I-Message</div><div class="desc">Sampaikan perasaan dengan fokus pada "aku", bukan menyalahkan "kamu"</div><div class="example">💬 "Aku merasa kecewa ketika kamu terlambat, karena aku sudah menunggu."</div></div>
+<div class="tech-item"><span class="emoji">🔁</span><div class="name">2. Broken Record</div><div class="desc">Ulangi pesanmu dengan tenang, tanpa terpancing argumen</div><div class="example">💬 "Aku tidak bisa. Aku tidak bisa. Aku tidak bisa." (tegas, tenang)</div></div>
+<div class="tech-item"><span class="emoji">🌫️</span><div class="name">3. Fogging</div><div class="desc">Setujui kemungkinan kebenaran kritik tanpa tersinggung</div><div class="example">💬 "Mungkin kamu benar, aku memang perlu belajar lebih rajin."</div></div>
+<div class="tech-item"><span class="emoji">🤝</span><div class="name">4. Assertive Refusal</div><div class="desc">Menolak dengan tegas tapi sopan, tanpa alasan berlebihan</div><div class="example">💬 "Terima kasih tawarannya, tapi aku tidak bisa ikut."</div></div>
+<div class="tech-item"><span class="emoji">⚖️</span><div class="name">5. Compromise</div><div class="desc">Cari solusi win-win yang menghormati kedua belah pihak</div><div class="example">💬 "Bagaimana kalau kita ganti hari? Aku tidak bisa hari ini, tapi besok bisa."</div></div>
+</div>
+</div>
+<div class="page-nav-footer">
+<button onclick="showPage('HAK', document.querySelector('[data-page=HAK]'))">← HAK</button>
+<span class="page-indicator">Halaman 5 dari 10</span>
+<button onclick="showPage('IMS', document.querySelector('[data-page=IMS]'))">IMS →</button>
+</div>
+</section>
+<!-- ========== PAGE 6: IMS ========== -->
+<section class="page" id="page-IMS">
+<div class="page-header"><div class="page-icon">💬</div><div><h2>Teknik I-Message</h2><p class="page-subtitle">Menyampaikan perasaan tanpa menyalahkan</p></div></div>
+<div class="tech-section">
+<h3>💬 Formula I-Message</h3>
+<p class="subtitle">Rumus 3 bagian untuk komunikasi asertif yang efektif</p>
+<div class="style-grid">
+<div class="style-item assertive"><span class="emoji">1️⃣</span><div class="name">Aku merasa...</div><div class="desc">Sebutkan perasaanmu secara spesifik (sedih, kecewa, marah, cemas)</div></div>
+<div class="style-item assertive"><span class="emoji">2️⃣</span><div class="name">Ketika...</div><div class="desc">Jelaskan situasi/perilaku spesifik yang memicu perasaan itu</div></div>
+<div class="style-item assertive"><span class="emoji">3️⃣</span><div class="name">Karena... / Aku ingin...</div><div class="desc">Jelaskan dampaknya & sampaikan harapan/kebutuhanmu</div></div>
+</div>
+</div>
+<div class="overview-card" style="margin-top: 20px;">
+<h3 style="color: #67E8F9; margin-bottom: 15px; font-size: 1.1rem; text-align: center;">🔄 You-Message vs I-Message</h3>
+<div class="scenario-list">
+<div class="scenario-item"><strong>❌ You-Message (Menyalahkan)</strong><p>"Kamu selalu telal! Kamu tidak pernah menghargai waktuku!"<br><strong>Akibat:</strong> Lawan bicara defensif, konflik membesar, hubungan rusak.</p><div class="challenge">💬 Ciri: "Kamu SELALU... kamu TIDAK PERNAH..."</div></div>
+<div class="scenario-item"><strong>✅ I-Message (Asertif)</strong><p>"Aku merasa kecewa ketika kamu terlambat, karena aku sudah menunggu 30 menit. Aku ingin kita sepakat waktu yang lebih jelas."<br><strong>Akibat:</strong> Lawan bicara mendengar, solusi ditemukan, hubungan terjaga.</p><div class="challenge">💬 Ciri: "Aku merasa... ketika... karena..."</div></div>
+<div class="scenario-item"><strong>📝 Contoh Lain: Tugas Kelompok</strong><p><strong>You:</strong> "Kamu malas sekali! Aku yang kerja semua!"<br><strong>I:</strong> "Aku merasa kewalahan karena aku mengerjakan 80% tugas kelompok. Aku ingin kita bagi tugas lebih adil."</p><div class="challenge">💬 Latihan: Ubah 3 you-message jadi i-message</div></div>
+<div class="scenario-item"><strong>📝 Contoh Lain: Teman Membatalkan Janji</strong><p><strong>You:</strong> "Kamu tidak bisa dipercaya!"<br><strong>I:</strong> "Aku merasa sedih ketika kamu membatalkan janji mendadak, karena aku sudah menyiapkan waktu. Aku ingin kamu kabari lebih awal jika berhalangan."</p><div class="challenge">💬 Ingat: Fokus pada perasaanmu, bukan menyerang karakternya</div></div>
+</div>
+</div>
+<div class="page-nav-footer">
+<button onclick="showPage('TEK', document.querySelector('[data-page=TEK]'))">← TEK</button>
+<span class="page-indicator">Halaman 6 dari 10</span>
+<button onclick="showPage('CON', document.querySelector('[data-page=CON]'))">CON →</button>
+</div>
+</section>
+<!-- ========== PAGE 7: CON ========== -->
+<section class="page" id="page-CON">
+<div class="page-header"><div class="page-icon">⚡</div><div><h2>Konflik Sehari-hari & Respons Asertif</h2><p class="page-subtitle">Latihan praktis untuk situasi nyata</p></div></div>
+<div class="scenarios-section">
+<h3>⚡ Skenario Konflik & Respons Asertif</h3>
+<div class="scenario-list">
+<div class="scenario-item"><strong>📚 Teman Mencontek</strong><p>Teman memaksa melihat jawaban ulanganmu. Bagaimana menolak dengan asertif?</p><div class="challenge">💬 "Aku mengerti kamu ingin nilai bagus, tapi aku tidak bisa membiarkanmu mencontek. Aku bisa bantu belajar setelah kelas."</div></div>
+<div class="scenario-item"><strong>🎉 Diajak Bolos</strong><p>Teman mengajak bolos sekolah untuk nongkrong. Bagaimana menolak tanpa dimusuhi?</p><div class="challenge">💬 "Terima kasih ajakannya, tapi aku tidak bisa bolos. Aku akan ikut lain kali di jam yang tidak bentrok dengan sekolah."</div></div>
+<div class="scenario-item"><strong>💬 Diejek di Depan Kelas</strong><p>Teman menjatuhkanmu di depan banyak orang. Bagaimana merespons?</p><div class="challenge">💬 "Aku tidak suka ketika kamu bercanda seperti itu di depan teman-teman. Aku merasa dipermalukan. Tolong hentikan."</div></div>
+<div class="scenario-item"><strong>📱 Orang Tua Terlalu Kontrol</strong><p>Orang tua melarang main HP sama sekali. Bagaimana bicara asertif?</p><div class="challenge">💬 "Aku mengerti Mama/Papa khawatir. Aku merasa frustrasi karena tidak bisa santai. Boleh kita diskusi aturan yang adil?"</div></div>
+<div class="scenario-item"><strong>👥 Kelompok Tidak Adil</strong><p>Teman kelompok tidak mengerjakan bagian mereka. Bagaimana menegur?</p><div class="challenge">💬 "Aku merasa khawatir karena deadline besok, tapi bagian kamu belum selesai. Aku butuh kepastian kapan bisa selesai."</div></div>
+<div class="scenario-item"><strong>🎁 Dipinjam Tanpa Izin</strong><p>Barangmu dipakai teman tanpa izin berulang kali. Bagaimana menegur?</p><div class="challenge">💬 "Aku merasa tidak nyaman ketika barangku dipakai tanpa tanya. Lain kali tolong minta izin dulu ya."</div></div>
+</div>
+</div>
+<div class="page-nav-footer">
+<button onclick="showPage('IMS', document.querySelector('[data-page=IMS]'))">← IMS</button>
+<span class="page-indicator">Halaman 7 dari 10</span>
+<button onclick="showPage('ACT', document.querySelector('[data-page=ACT]'))">ACT →</button>
+</div>
+</section>
+<!-- ========== PAGE 8: ACT ========== -->
+<section class="page" id="page-ACT">
+<div class="page-header"><div class="page-icon">🚀</div><div><h2>Assertive Action Plan</h2><p class="page-subtitle">Rencana konkret melatih komunikasi asertif setiap hari</p></div></div>
+<div class="timeline-section">
+<h3>🚀 Weekly Assertive Action Plan</h3>
+<p class="subtitle">Rencana 7 hari melatih komunikasi asertif</p>
+<div class="timeline">
+<div class="timeline-item"><span class="time">Hari 1</span><div class="focus">🪞 Sadari Gaya</div><div class="activity">Amati gaya komunikasimu hari ini — pasif, agresif, atau asertif?</div></div>
+<div class="timeline-item"><span class="time">Hari 2</span><div class="focus">💬 Latihan I-Message</div><div class="activity">Gunakan I-Message 1x pada situasi kecil (dengan teman/keluarga)</div></div>
+<div class="timeline-item"><span class="time">Hari 3</span><div class="focus">🛡️ Hak Asertif</div><div class="activity">Pilih 1 hak asertif & gunakan hari ini (misal: hak bilang "tidak")</div></div>
+<div class="timeline-item"><span class="time">Hari 4</span><div class="focus">🔁 Broken Record</div><div class="activity">Latih broken record saat seseorang memaksamu</div></div>
+<div class="timeline-item"><span class="time">Hari 5</span><div class="focus">🤝 Assertive Refusal</div><div class="activity">Tolak 1 ajakan yang tidak kamu inginkan dengan tegas & sopan</div></div>
+<div class="timeline-item"><span class="time">Hari 6</span><div class="focus">⚖️ Kompromi</div><div class="activity">Cari win-win solution dalam 1 konflik kecil</div></div>
+<div class="timeline-item"><span class="time">Hari 7</span><div class="focus">📓 Refleksi</div><div class="activity">Tulis jurnal: apa yang berhasil, apa yang perlu ditingkatkan</div></div>
+</div>
+</div>
+<div class="checklist-section" style="margin-top: 20px;">
+<h3>✅ Checklist Latihan Asertivitas</h3>
+<p class="subtitle">Tandai yang sudah kamu latih minggu ini</p>
+<div class="checklist-grid">
+<div class="checklist-category">
+<h4>💬 Teknik yang Dilatih</h4>
+<ul>
+<li>Menggunakan I-Message</li>
+<li>Broken Record (mengulang dengan tenang)</li>
+<li>Fogging (menerima kritik tanpa tersinggung)</li>
+<li>Assertive Refusal (menolak dengan tegas)</li>
+<li>Compromise (mencari win-win)</li>
+</ul>
+</div>
+<div class="checklist-category">
+<h4>🎯 Situasi yang Diapresiasi</h4>
+<ul>
+<li>Menyampaikan pendapat di kelas</li>
+<li>Menolak ajakan yang tidak diinginkan</li>
+<li>Menegur teman yang melanggar batas</li>
+<li>Meminta bantuan saat butuh</li>
+<li>Berkomunikasi dengan orang tua/guru</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="page-nav-footer">
+<button onclick="showPage('CON', document.querySelector('[data-page=CON]'))">← CON</button>
+<span class="page-indicator">Halaman 8 dari 10</span>
+<button onclick="showPage('DND', document.querySelector('[data-page=DND]'))">DND →</button>
+</div>
+</section>
+<!-- ========== PAGE 9: DND ========== -->
+<section class="page" id="page-DND">
+<div class="page-header"><div class="page-icon">⚖️</div><div><h2>Do's & Don'ts Komunikasi Asertif</h2><p class="page-subtitle">Yang harus dilakukan & dihindari</p></div></div>
+<div class="overview-card">
+<h3 style="color: #67E8F9; margin-bottom: 15px; font-size: 1.1rem; text-align: center;">⚖️ Do's & Don'ts Komunikasi Asertif</h3>
+<div class="dosdonts-section">
+<div class="dosdonts-box dos">
+<h4>✅ DO — Yang Harus Dilakukan</h4>
+<ul>
+<li>Gunakan "aku merasa..." bukan "kamu selalu..."</li>
+<li>Jaga kontak mata saat berbicara</li>
+<li>Gunakan suara tegas tapi tenang</li>
+<li>Dengarkan lawan bicara dengan empati</li>
+<li>Berani bilang "tidak" tanpa alasan berlebihan</li>
+<li>Minta waktu berpikir: "Boleh aku pikirkan dulu?"</li>
+<li>Akui kesalahan dengan rendah hati</li>
+<li>Hargai perbedaan pendapat</li>
+<li>Latih asertivitas dari situasi kecil</li>
+<li>Rayakan setiap kemajuan kecil</li>
+</ul>
+</div>
+<div class="dosdonts-box donts">
+<h4>❌ DON'T — Yang Harus Dihindari</h4>
+<ul>
+<li>Menyalahkan dengan "kamu selalu/tidak pernah"</li>
+<li>Membentak atau meninggikan suara</li>
+<li>Sindiran halus & silent treatment</li>
+<li>Meminta maaf berlebihan (tidak perlu minta maaf untuk punya perasaan)</li>
+<li>Menyebut karakter ("kamu pemalas!")</li>
+<li>Mengungkit kesalahan masa lalu</li>
+<li>Memotong pembicaraan lawan</li>
+<li>Berpasif-agresif ("terserah" tapi kesal)</li>
+<li>Menyerah pada tekanan teman sebaya</li>
+<li>Menyalahkan diri karena punya kebutuhan</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="page-nav-footer">
+<button onclick="showPage('ACT', document.querySelector('[data-page=ACT]'))">← ACT</button>
+<span class="page-indicator">Halaman 9 dari 10</span>
+<button onclick="showPage('MFP', document.querySelector('[data-page=MFP]'))">MFP →</button>
+</div>
+</section>
+<!-- ========== PAGE 10: MFP ========== -->
+<section class="page" id="page-MFP">
+<div class="page-header"><div class="page-icon">📂</div><div><h2>Materi & File Pendukung</h2><p class="page-subtitle">Sematkan hingga 4 file untuk setiap jenis (PPT, Doc, PDF, Video MP4). Total 16 slot tersedia. Data tersimpan otomatis di Spreadsheet & tersinkronisasi antar perangkat.</p></div></div>
+<section class="file-section" id="universalFileSection" data-universal-file-section="true">
+<!-- SYNC STATUS BAR -->
+<div class="sync-status-bar" id="syncStatusBar">
+<div class="sync-info">
+<span class="sync-dot" id="syncDot"></span>
+<span id="syncText">Memeriksa koneksi...</span>
+</div>
+<button class="btn-sync" id="btnSync" onclick="manualSync()" title="Sinkronisasi data dari Spreadsheet">
+<span class="spinner"></span>
+<span class="btn-icon">🔄</span>
+<span>Sync dari Server</span>
+</button>
+</div>
+<!-- FILE TABS -->
+<div class="file-tabs">
+<div class="file-tab active" data-type="ppt" onclick="switchTab('ppt', this)"><span class="icon">📊</span><span>PPT</span><span class="count">4 Slot</span></div>
+<div class="file-tab" data-type="doc" onclick="switchTab('doc', this)"><span class="icon">📄</span><span>Doc</span><span class="count">4 Slot</span></div>
+<div class="file-tab" data-type="pdf" onclick="switchTab('pdf', this)"><span class="icon">📕</span><span>PDF</span><span class="count">4 Slot</span></div>
+<div class="file-tab" data-type="mp4" onclick="switchTab('mp4', this)"><span class="icon">🎬</span><span>Video MP4</span><span class="count">4 Slot</span></div>
+</div>
+<!-- PPT PANEL -->
+<div class="file-panel show" id="panel-ppt">
+<div class="file-panel-header ppt"><span>📊 Penyematan File PPT (PowerPoint)</span><span class="info">Maks. 4 file</span></div>
+<div class="input-slots" id="inputs-ppt"></div>
+<div class="embedded-files" id="embed-ppt"></div>
+</div>
+<!-- DOC PANEL -->
+<div class="file-panel" id="panel-doc">
+<div class="file-panel-header doc"><span>📄 Penyematan File Doc (Word)</span><span class="info">Maks. 4 file</span></div>
+<div class="input-slots" id="inputs-doc"></div>
+<div class="embedded-files" id="embed-doc"></div>
+</div>
+<!-- PDF PANEL -->
+<div class="file-panel" id="panel-pdf">
+<div class="file-panel-header pdf"><span>📕 Penyematan File PDF</span><span class="info">Maks. 4 file</span></div>
+<div class="input-slots" id="inputs-pdf"></div>
+<div class="embedded-files" id="embed-pdf"></div>
+</div>
+<!-- MP4 PANEL -->
+<div class="file-panel" id="panel-mp4">
+<div class="file-panel-header mp4"><span>🎬 Penyematan Video MP4</span><span class="info">Maks. 4 file</span></div>
+<div class="input-slots" id="inputs-mp4"></div>
+<div class="embedded-files" id="embed-mp4"></div>
+</div>
+</section>
+<div class="page-nav-footer">
+<button onclick="showPage('DND', document.querySelector('[data-page=DND]'))">← DND</button>
+<span class="page-indicator">Halaman 10 dari 10</span>
+<button disabled>Akhir →</button>
+</div>
+</section>
+</main>
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+<!-- BACK TO TOP -->
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0, behavior:'instant'})" title="Kembali ke atas">↑</button>
+<!-- FOOTER -->
+<footer>
+<p>© 2026 Materi Bimbingan Konseling Kelas VII — Komunikasi Asertif</p>
+<p>Dibuat dengan <span class="heart">❤</span> untuk Pendidikan Indonesia</p>
+<p class="school-name">🏫 Tim BK SMPN 56 Jakarta</p>
+<p style="margin-top: 10px; font-size: 0.85rem;">Kurikulum Deep Learning • Profil Pelajar Pancasila</p>
+</footer>
+<!-- ============ FLOATING HOME BUTTON ============ -->
+<div class="floating-home-wrapper" id="floatingHomeWrapper">
+<div class="floating-home-panel" id="floatingHomePanel">
+<h4>🔗 Pengaturan Tombol Kembali</h4>
+<p>Anda dapat mengubah link tujuan sementara untuk browser ini, atau kembalikan ke link default yang tersemat permanen di HTML.</p>
+<div class="link-info default" id="defaultLinkDisplay">
+<strong>🔒 Link Default (Permanen di HTML)</strong>
+<span id="defaultLinkText">—</span>
+</div>
+<div class="link-info" id="currentLinkDisplay" style="display:none;">
+<strong>🔗 Link Aktif Saat Ini (Override)</strong>
+<span id="currentLinkText">—</span>
+</div>
+<input type="text" id="homeLinkInput" placeholder="Tempel link baru untuk override...">
+<div class="panel-actions">
+<button class="btn-save" onclick="saveHomeLink()">💾 Simpan Override</button>
+<button class="btn-reset-link" onclick="resetHomeLink()">🔄 Reset ke Default</button>
+</div>
+</div>
+<a href="#"
+class="floating-home-btn"
+id="floatingHomeBtn"
+data-default-link="https://appseet11-cmd.github.io/New-BK56/tujuh/tujuh.html"
+onclick="navigateHome(event)"
+title="Back">
+<span class="icon-home">🏠</span>
+<span>Back</span>
+<button class="settings-btn" onclick="toggleHomePanel(event)" title="Atur link tujuan">⚙</button>
+</a>
+</div>
+<!-- ============ JAVASCRIPT ============ -->
+<script>
+// ============ PAGE NAVIGATION ============
+function showPage(pageId, btnElement) {
+document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+const targetPage = document.getElementById('page-' + pageId);
+if (targetPage) targetPage.classList.add('active');
+document.querySelectorAll('.page-nav-btn').forEach(b => b.classList.remove('active'));
+if (btnElement) btnElement.classList.add('active');
+history.replaceState(null, '', '#' + pageId);
+window.scrollTo({top: 0, behavior: 'instant'});
+console.log('[PageNav] Halaman aktif:', pageId);
+}
+window.addEventListener('DOMContentLoaded', function() {
+const hash = window.location.hash.replace('#', '');
+if (hash && document.getElementById('page-' + hash)) {
+const btn = document.querySelector('[data-page="' + hash + '"]');
+showPage(hash, btn);
+}
+});
+// ============================================================
+// 🔧 KONFIGURASI BACKEND
+// ============================================================
+const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbyqIp4C8weFTtOn22YnNP_o4Yq27ffHerJPfHud2FCZJ_Xwx-y35nXvPucSALiE3is7fQ/exec';
+const VIEWER_BASE_URL = window.location.origin + window.location.pathname.replace(/[^/]*$/, '');
+const VIEWER_URLS = {
+ppt: VIEWER_BASE_URL + 'viewer-ppt.html',
+doc: VIEWER_BASE_URL + 'viewer-doc.html',
+pdf: VIEWER_BASE_URL + 'viewer-pdf.html',
+mp4: VIEWER_BASE_URL + 'viewer-video.html'
+};
+const PAGE_ID = 'kelas7_topik5_komunikasi_asertif';
+const PAGE_TITLE = 'Komunikasi Asertif - Kelas VII';
+function getDeviceId() {
+let deviceId = localStorage.getItem('deviceId');
+if (!deviceId) {
+deviceId = 'dev_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+localStorage.setItem('deviceId', deviceId);
+}
+return deviceId;
+}
+const DEVICE_ID = getDeviceId();
+let lastSyncTimestamp = localStorage.getItem('lastSyncTimestamp') || '0';
+const types = ['ppt', 'doc', 'pdf', 'mp4'];
+const typeLabels = { ppt: 'PPT', doc: 'DOC', pdf: 'PDF', mp4: 'MP4' };
+const typePlaceholders = { ppt: 'PPT (PowerPoint)', doc: 'Doc (Word)', pdf: 'PDF', mp4: 'Video MP4' };
+const typeIcons = { ppt: '📊', doc: '📄', pdf: '📕', mp4: '🎬' };
+types.forEach(type => {
+const container = document.getElementById(`inputs-${type}`);
+if (!container) return;
+let html = '';
+for (let i = 1; i <= 4; i++) {
+html += `
+<div class="input-slot" id="slot-${type}-${i}" data-type="${type}" data-slot="${i}">
+<div class="slot-label">
+<span>${typeIcons[type]} Slot ${i}</span>
+<span class="slot-badge">${typeLabels[type]}</span>
+</div>
+<input type="text" id="input-${type}-${i}" placeholder="Tempel link Google Drive ${typePlaceholders[type]} di sini..."
+onkeypress="if(event.key==='Enter') embedFile('${type}', ${i})">
+<div class="slot-actions">
+<button class="btn-embed" onclick="embedFile('${type}', ${i})">📥 Sematkan</button>
+<button class="btn-open-viewer" onclick="openViewer('${type}', ${i})" title="Buka di Viewer">👁 Viewer</button>
+<button class="btn-clear" onclick="clearFile('${type}', ${i})">🗑 Hapus</button>
+</div>
+</div>
+`;
+}
+container.innerHTML = html;
+});
+function switchTab(type, element) {
+document.querySelectorAll('.file-tab').forEach(t => t.classList.remove('active'));
+document.querySelectorAll('.file-panel').forEach(p => p.classList.remove('show'));
+element.classList.add('active');
+document.getElementById(`panel-${type}`).classList.add('show');
+}
+function extractFileId(url) {
+if (!url) return null;
+url = url.trim();
+let match = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+if (match) return match[1];
+match = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+if (match) return match[1];
+match = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+if (match) return match[1];
+if (/^[a-zA-Z0-9_-]{20,}$/.test(url)) return url;
+return null;
+}
+function showToast(message, type = 'success') {
+const toast = document.getElementById('toast');
+const icons = { success: '✓', error: '✕', warning: '⚠', info: 'ℹ' };
+toast.className = `toast ${type}`;
+toast.innerHTML = `<span style="font-size:1.2rem;">${icons[type]}</span> ${message}`;
+toast.classList.add('show');
+setTimeout(() => toast.classList.remove('show'), 3500);
+}
+async function callBackend(action, data = {}) {
+if (!BACKEND_URL || BACKEND_URL.includes('xxxxx')) {
+console.warn('⚠️ BACKEND_URL belum dikonfigurasi!');
+showToast('⚠️ Backend belum dikonfigurasi. Hubungi admin.', 'warning');
+return { success: false, error: 'Backend belum dikonfigurasi' };
+}
+try {
+const payload = { action: action, pageId: PAGE_ID, pageTitle: PAGE_TITLE, deviceId: DEVICE_ID, timestamp: new Date().toISOString(), data: data };
+const formData = new FormData();
+formData.append('payload', JSON.stringify(payload));
+const response = await fetch(BACKEND_URL, { method: 'POST', body: formData });
+const result = await response.json();
+if (result.success) return { success: true, data: result.data };
+else throw new Error(result.error || 'Unknown error');
+} catch (error) {
+console.error('❌ Backend error:', error);
+showToast('❌ Gagal menyimpan ke server: ' + error.message, 'error');
+return { success: false, error: error.message };
+}
+}
+async function saveFileToBackend(type, slotNum, fileId, originalUrl) {
+const slot = document.getElementById(`slot-${type}-${slotNum}`);
+slot.classList.add('saving');
+slot.classList.remove('saved');
+const result = await callBackend('saveFile', { type: type, slotNum: slotNum, fileId: fileId, originalUrl: originalUrl, fileType: typeLabels[type] });
+slot.classList.remove('saving');
+if (result.success) {
+slot.classList.add('saved');
+setTimeout(() => slot.classList.remove('saved'), 3000);
+showToast(`✓ File tersimpan di Spreadsheet!`, 'success');
+}
+return result;
+}
+async function deleteFileFromBackend(type, slotNum) {
+return await callBackend('deleteFile', { type: type, slotNum: slotNum });
+}
+async function syncFromServer() {
+const syncDot = document.getElementById('syncDot');
+const syncText = document.getElementById('syncText');
+const btnSync = document.getElementById('btnSync');
+syncDot.className = 'sync-dot syncing';
+syncText.textContent = 'Menyinkronkan data...';
+btnSync.classList.add('loading');
+btnSync.disabled = true;
+try {
+if (!BACKEND_URL || BACKEND_URL.includes('xxxxx')) throw new Error('Backend belum dikonfigurasi');
+const url = `${BACKEND_URL}?action=getAllFiles&pageId=${PAGE_ID}`;
+const response = await fetch(url, { method: 'GET' });
+const result = await response.json();
+if (result.success && result.files) {
+loadFilesToUI(result.files);
+syncDot.className = 'sync-dot online';
+syncText.textContent = `✓ Tersinkron — ${result.files.length} file — ${new Date().toLocaleTimeString('id-ID')}`;
+lastSyncTimestamp = Date.now().toString();
+localStorage.setItem('lastSyncTimestamp', lastSyncTimestamp);
+showToast(`✓ ${result.files.length} file berhasil disinkronkan!`, 'success');
+} else throw new Error('Response tidak valid');
+} catch (error) {
+syncDot.className = 'sync-dot offline';
+syncText.textContent = '⚠ Gagal sync';
+showToast('⚠ Gagal sinkronisasi: ' + error.message, 'error');
+} finally {
+btnSync.classList.remove('loading');
+btnSync.disabled = false;
+}
+}
+function loadFilesToUI(files) {
+files.forEach(file => {
+const type = file.type;
+const slotNum = file.slot;
+const fileId = file.fileId;
+const originalUrl = file.originalUrl;
+const input = document.getElementById(`input-${type}-${slotNum}`);
+if (input) input.value = originalUrl;
+const slot = document.getElementById(`slot-${type}-${slotNum}`);
+if (slot) slot.classList.add('filled');
+const container = document.getElementById(`embed-${type}`);
+if (!container) return;
+const existingItem = container.querySelector(`[data-slot="${slotNum}"]`);
+if (existingItem) existingItem.remove();
+const emptyState = container.querySelector('.empty-state');
+if (emptyState) emptyState.remove();
+const item = document.createElement('div');
+item.className = 'embedded-item';
+item.dataset.slot = slotNum;
+item.dataset.fileId = fileId;
+item.dataset.type = type;
+let previewContent = '';
+if (type === 'mp4') {
+previewContent = `
+<div class="preview-area" onclick="openVideoPlayer('${fileId}')">
+<div class="play-overlay">▶</div>
+<span class="preview-icon">🎬</span>
+<span class="preview-text">Video MP4 Siap Diputar</span>
+<span class="preview-sub">Klik untuk membuka Video Player</span>
+</div>
+`;
+} else {
+previewContent = `
+<div class="preview-area" onclick="openViewer('${type}', ${slotNum})">
+<span class="preview-icon">${typeIcons[type]}</span>
+<span class="preview-text">${typeLabels[type]} File Tersimpan</span>
+<span class="preview-sub">Klik untuk membuka di Viewer</span>
+</div>
+`;
+}
+item.innerHTML = `
+<div class="embedded-item-header">
+<span>${typeIcons[type]} ${typeLabels[type]} #${slotNum}</span>
+<div class="header-actions">
+<button class="btn-viewer" onclick="openViewer('${type}', ${slotNum})" title="Buka di Viewer">👁 Buka Viewer</button>
+<button class="close-embed" onclick="removeEmbedded('${type}', ${slotNum})" title="Hapus">✕</button>
+</div>
+</div>
+${previewContent}
+`;
+container.appendChild(item);
+});
+}
+function manualSync() { syncFromServer(); }
+function checkDeviceChange() {
+const savedDeviceId = localStorage.getItem('lastActiveDeviceId');
+if (savedDeviceId && savedDeviceId !== DEVICE_ID) {
+console.log('🔄 Perangkat berubah, melakukan sync otomatis...');
+showToast('🔄 Perangkat terdeteksi berubah. Menyinkronkan data...', 'info');
+setTimeout(() => syncFromServer(), 1000);
+}
+localStorage.setItem('lastActiveDeviceId', DEVICE_ID);
+}
+async function embedFile(type, slotNum) {
+const slot = document.getElementById(`slot-${type}-${slotNum}`);
+const input = document.getElementById(`input-${type}-${slotNum}`);
+const url = input.value.trim();
+if (!url) { showToast('Silakan tempelkan link Google Drive terlebih dahulu!', 'warning'); input.focus(); return; }
+const fileId = extractFileId(url);
+if (!fileId) { showToast('Link tidak valid! Pastikan link dari Google Drive.', 'error'); return; }
+const saveResult = await saveFileToBackend(type, slotNum, fileId, url);
+const container = document.getElementById(`embed-${type}`);
+const existingItem = container.querySelector(`[data-slot="${slotNum}"]`);
+if (existingItem) existingItem.remove();
+const emptyState = container.querySelector('.empty-state');
+if (emptyState) emptyState.remove();
+const item = document.createElement('div');
+item.className = 'embedded-item';
+item.dataset.slot = slotNum;
+item.dataset.fileId = fileId;
+item.dataset.type = type;
+let previewContent = '';
+if (type === 'mp4') {
+previewContent = `
+<div class="preview-area" onclick="openVideoPlayer('${fileId}')">
+<div class="play-overlay">▶</div>
+<span class="preview-icon">🎬</span>
+<span class="preview-text">Video MP4 Siap Diputar</span>
+<span class="preview-sub">Klik untuk membuka Video Player</span>
+</div>
+`;
+} else {
+previewContent = `
+<div class="preview-area" onclick="openViewer('${type}', ${slotNum})">
+<span class="preview-icon">${typeIcons[type]}</span>
+<span class="preview-text">${typeLabels[type]} File Tersimpan</span>
+<span class="preview-sub">Klik untuk membuka di Viewer</span>
+</div>
+`;
+}
+item.innerHTML = `
+<div class="embedded-item-header">
+<span>${typeIcons[type]} ${typeLabels[type]} #${slotNum}</span>
+<div class="header-actions">
+<button class="btn-viewer" onclick="openViewer('${type}', ${slotNum})" title="Buka di Viewer">👁 Buka Viewer</button>
+<button class="close-embed" onclick="removeEmbedded('${type}', ${slotNum})" title="Hapus">✕</button>
+</div>
+</div>
+${previewContent}
+`;
+container.appendChild(item);
+slot.classList.add('filled');
+if (saveResult.success) showToast(`✓ File ${typeLabels[type]} #${slotNum} berhasil disematkan & disimpan!`, 'success');
+else showToast(`⚠ File ditampilkan, tapi gagal disimpan ke server`, 'warning');
+}
+function openViewer(type, slotNum) {
+const input = document.getElementById(`input-${type}-${slotNum}`);
+const url = input ? input.value.trim() : '';
+const fileId = extractFileId(url);
+if (!fileId) {
+const container = document.getElementById(`embed-${type}`);
+const item = container.querySelector(`[data-slot="${slotNum}"]`);
+if (item && item.dataset.fileId) { openViewerWithFileId(type, item.dataset.fileId); return; }
+showToast('Tidak ada file yang bisa dibuka!', 'warning');
+return;
+}
+openViewerWithFileId(type, fileId);
+}
+function openViewerWithFileId(type, fileId) {
+let viewerUrl = '';
+const baseUrl = VIEWER_URLS[type] || VIEWER_URLS.pdf;
+switch(type) {
+case 'ppt': viewerUrl = `${baseUrl}?fileId=${fileId}&title=PPT Viewer`; break;
+case 'doc': viewerUrl = `${baseUrl}?fileId=${fileId}&title=DOC Viewer`; break;
+case 'pdf': viewerUrl = `${baseUrl}?fileId=${fileId}&title=PDF Viewer`; break;
+case 'mp4': viewerUrl = `${baseUrl}?fileId=${fileId}&title=Video Player`; break;
+default: viewerUrl = `${baseUrl}?fileId=${fileId}`;
+}
+window.open(viewerUrl, '_blank', 'noopener,noreferrer');
+}
+function openVideoPlayer(fileId) {
+const viewerUrl = `${VIEWER_URLS.mp4}?fileId=${fileId}&title=Video Player`;
+window.open(viewerUrl, '_blank', 'noopener,noreferrer');
+}
+async function clearFile(type, slotNum) {
+const slot = document.getElementById(`slot-${type}-${slotNum}`);
+const input = document.getElementById(`input-${type}-${slotNum}`);
+input.value = '';
+slot.classList.remove('filled', 'saving', 'saved');
+await deleteFileFromBackend(type, slotNum);
+removeEmbedded(type, slotNum);
+showToast(`Slot ${typeLabels[type]} #${slotNum} telah direset.`, 'warning');
+}
+function removeEmbedded(type, slotNum) {
+const container = document.getElementById(`embed-${type}`);
+const item = container.querySelector(`[data-slot="${slotNum}"]`);
+if (item) {
+item.style.animation = 'fadeIn 0.3s ease reverse';
+setTimeout(() => item.remove(), 250);
+}
+const slot = document.getElementById(`slot-${type}-${slotNum}`);
+if (slot) slot.classList.remove('filled', 'saving', 'saved');
+setTimeout(() => {
+const container = document.getElementById(`embed-${type}`);
+if (container && container.querySelectorAll('.embedded-item').length === 0) {
+container.innerHTML = `
+<div class="empty-state">
+<div class="icon">${typeIcons[type]}</div>
+<p><strong>Belum ada file ${typeLabels[type]} yang disematkan</strong></p>
+<p style="font-size:0.85rem; margin-top:5px;">Tempelkan link Google Drive di slot di atas, lalu klik "Sematkan"</p>
+</div>
+`;
+}
+}, 300);
+}
+types.forEach(type => {
+const container = document.getElementById(`embed-${type}`);
+if (container && container.children.length === 0) {
+container.innerHTML = `
+<div class="empty-state">
+<div class="icon">${typeIcons[type]}</div>
+<p><strong>Belum ada file ${typeLabels[type]} yang disematkan</strong></p>
+<p style="font-size:0.85rem; margin-top:5px;">Tempelkan link Google Drive di slot di atas, lalu klik "Sematkan"</p>
+</div>
+`;
+}
+});
+window.addEventListener('DOMContentLoaded', function() {
+checkDeviceChange();
+const syncDot = document.getElementById('syncDot');
+const syncText = document.getElementById('syncText');
+if (navigator.onLine) {
+syncDot.className = 'sync-dot online';
+syncText.textContent = '✓ Online — Klik "Sync" untuk memuat data';
+setTimeout(() => syncFromServer(), 2000);
+} else {
+syncDot.className = 'sync-dot offline';
+syncText.textContent = '⚠ Offline — Mode lokal aktif';
+}
+document.addEventListener('visibilitychange', function() {
+if (!document.hidden && navigator.onLine) checkDeviceChange();
+});
+});
+window.addEventListener('online', function() {
+const syncDot = document.getElementById('syncDot');
+const syncText = document.getElementById('syncText');
+syncDot.className = 'sync-dot online';
+syncText.textContent = '✓ Online — Menyinkronkan...';
+showToast('✓ Koneksi kembali! Menyinkronkan data...', 'info');
+syncFromServer();
+});
+window.addEventListener('offline', function() {
+const syncDot = document.getElementById('syncDot');
+const syncText = document.getElementById('syncText');
+syncDot.className = 'sync-dot offline';
+syncText.textContent = '⚠ Offline — Mode lokal aktif';
+showToast('⚠ Koneksi terputus.', 'warning');
+});
+window.addEventListener('scroll', function() {
+const backTop = document.getElementById('backTop');
+if (window.scrollY > 400) backTop.classList.add('show');
+else backTop.classList.remove('show');
+});
+const HOME_LINK_KEY = 'floatingHomeLink_pribadi7_topik5';
+function loadHomeLink() {
+const btn = document.getElementById('floatingHomeBtn');
+const input = document.getElementById('homeLinkInput');
+const currentDisplay = document.getElementById('currentLinkDisplay');
+const currentText = document.getElementById('currentLinkText');
+const defaultText = document.getElementById('defaultLinkText');
+if (!btn) return;
+const defaultLink = btn.getAttribute('data-default-link') || '';
+if (defaultText) defaultText.textContent = defaultLink || '(belum diatur di HTML)';
+const overrideLink = localStorage.getItem(HOME_LINK_KEY);
+if (overrideLink) {
+btn.dataset.activeLink = overrideLink;
+if (input) input.value = overrideLink;
+if (currentDisplay && currentText) {
+currentText.textContent = overrideLink;
+currentDisplay.style.display = 'block';
+}
+} else {
+btn.dataset.activeLink = defaultLink;
+if (input) input.value = defaultLink;
+if (currentDisplay) currentDisplay.style.display = 'none';
+}
+}
+function saveHomeLink() {
+const input = document.getElementById('homeLinkInput');
+const url = input.value.trim();
+const btn = document.getElementById('floatingHomeBtn');
+const defaultLink = btn.getAttribute('data-default-link') || '';
+if (!url) { showToast('Silakan masukkan URL terlebih dahulu!', 'warning'); return; }
+if (url === defaultLink) { resetHomeLink(); return; }
+if (!/^https?:\/\/.+/i.test(url) && !url.startsWith('/') && !url.startsWith('#')) {
+showToast('Format URL tidak valid. Gunakan http:// atau https://', 'error'); return;
+}
+localStorage.setItem(HOME_LINK_KEY, url);
+btn.dataset.activeLink = url;
+const currentDisplay = document.getElementById('currentLinkDisplay');
+const currentText = document.getElementById('currentLinkText');
+if (currentDisplay && currentText) {
+currentText.textContent = url;
+currentDisplay.style.display = 'block';
+}
+showToast('Link override berhasil disimpan!', 'success');
+toggleHomePanel(null, true);
+}
+function resetHomeLink() {
+localStorage.removeItem(HOME_LINK_KEY);
+const btn = document.getElementById('floatingHomeBtn');
+const input = document.getElementById('homeLinkInput');
+const currentDisplay = document.getElementById('currentLinkDisplay');
+const defaultLink = btn.getAttribute('data-default-link') || '';
+if (input) input.value = defaultLink;
+if (btn) btn.dataset.activeLink = defaultLink;
+if (currentDisplay) currentDisplay.style.display = 'none';
+showToast('Link dikembalikan ke default (permanen di HTML).', 'success');
+toggleHomePanel(null, true);
+}
+function toggleHomePanel(event, forceClose) {
+if (event) { event.preventDefault(); event.stopPropagation(); }
+const panel = document.getElementById('floatingHomePanel');
+if (!panel) return;
+if (forceClose) { panel.classList.remove('show'); return; }
+panel.classList.toggle('show');
+}
+function navigateHome(event) {
+if (event && event.target.closest('.settings-btn')) return;
+if (event) event.preventDefault();
+const btn = document.getElementById('floatingHomeBtn');
+const activeLink = btn ? btn.dataset.activeLink : '';
+const defaultLink = btn ? btn.getAttribute('data-default-link') : '';
+const finalLink = activeLink || defaultLink;
+if (!finalLink) {
+showToast('Link belum diatur. Edit data-default-link di HTML.', 'warning');
+toggleHomePanel(null); return;
+}
+window.location.href = finalLink;
+}
+document.addEventListener('click', function(e) {
+const wrapper = document.getElementById('floatingHomeWrapper');
+const panel = document.getElementById('floatingHomePanel');
+if (wrapper && panel && panel.classList.contains('show')) {
+if (!wrapper.contains(e.target)) panel.classList.remove('show');
+}
+});
+loadHomeLink();
+</script>
+</body>
+</html>
