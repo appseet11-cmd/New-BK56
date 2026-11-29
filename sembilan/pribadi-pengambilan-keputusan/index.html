@@ -1110,7 +1110,7 @@ toast.classList.add('show');
 setTimeout(() => toast.classList.remove('show'), 3500);
 }
 // ============================================================
-// 🔌 BACKEND COMMUNICATION - VERSI FIX CORS
+// 🔌 BACKEND COMMUNICATION - VERSI FINAL FIX
 // ============================================================
 async function callBackend(action, data = {}) {
   if (!BACKEND_URL || BACKEND_URL.includes('xxxxx')) {
@@ -1119,34 +1119,35 @@ async function callBackend(action, data = {}) {
     return { success: false, error: 'Backend belum dikonfigurasi' };
   }
   
+  const payload = {
+    action: action,
+    pageId: PAGE_ID,
+    pageTitle: PAGE_TITLE,
+    deviceId: DEVICE_ID,
+    timestamp: new Date().toISOString(),
+    data: data
+  };
+  
+  console.log('📤 Mengirim data ke backend:', { action, pageId: PAGE_ID, data });
+  
   try {
-    const payload = {
-      action: action,
-      pageId: PAGE_ID,
-      pageTitle: PAGE_TITLE,
-      deviceId: DEVICE_ID,
-      timestamp: new Date().toISOString(),
-      data: data
-    };
-    
-    console.log('📤 Sending payload:', payload);
-    
-    // 🔑 PENTING: Gunakan text/plain untuk hindari CORS preflight
+    // 🔑 PENTING: Gunakan text/plain, BUKAN FormData!
     const response = await fetch(BACKEND_URL, {
       method: 'POST',
       mode: 'cors',
       cache: 'no-cache',
-      redirect: 'follow',
+      redirect: 'follow',  // ← Google Apps Script redirect
       headers: {
-        'Content-Type': 'text/plain;charset=utf-8',  // ← KUNCI FIX CORS!
+        'Content-Type': 'text/plain;charset=utf-8',  // ← KUNCI FIX!
       },
       body: JSON.stringify(payload)
     });
     
-    console.log('📥 Response status:', response.status);
+    console.log('📥 Status response:', response.status);
     
+    // Parse response
     const result = await response.json();
-    console.log('📥 Response data:', result);
+    console.log('📥 Response dari backend:', result);
     
     if (result.success) {
       return { success: true, data: result };
@@ -1155,80 +1156,52 @@ async function callBackend(action, data = {}) {
     }
     
   } catch (error) {
-    console.error('❌ Backend error:', error);
-    
-    // 🔑 FALLBACK: Jika fetch gagal, coba dengan form submission
-    try {
-      console.log('🔄 Mencoba fallback dengan form submission...');
-      const fallbackResult = await fallbackPost(action, data);
-      return fallbackResult;
-    } catch (fallbackError) {
-      console.error('❌ Fallback juga gagal:', fallbackError);
-      showToast('❌ Gagal menyimpan ke server: ' + error.message, 'error');
-      return { success: false, error: error.message };
-    }
+    console.error('❌ Error callBackend:', error);
+    showToast('❌ Gagal menyimpan ke server: ' + error.message, 'error');
+    return { success: false, error: error.message };
   }
 }
 
 // ============================================================
-// 🔄 FALLBACK: Form Submission via Hidden iframe
+// 💾 SIMPAN FILE KE BACKEND
 // ============================================================
-function fallbackPost(action, data) {
-  return new Promise((resolve, reject) => {
-    const payload = {
-      action: action,
-      pageId: PAGE_ID,
-      pageTitle: PAGE_TITLE,
-      deviceId: DEVICE_ID,
-      timestamp: new Date().toISOString(),
-      data: data
-    };
-    
-    // Buat hidden form
-    const form = document.createElement('form');
-    form.method = 'POST';
-    form.action = BACKEND_URL;
-    form.target = 'hidden_iframe_' + Date.now();
-    form.style.display = 'none';
-    
-    const input = document.createElement('input');
-    input.type = 'hidden';
-    input.name = 'payload';
-    input.value = JSON.stringify(payload);
-    form.appendChild(input);
-    
-    // Buat hidden iframe untuk terima response
-    const iframe = document.createElement('iframe');
-    iframe.name = form.target;
-    iframe.style.display = 'none';
-    document.body.appendChild(iframe);
-    document.body.appendChild(form);
-    
-    // Timeout handler
-    const timeout = setTimeout(() => {
-      document.body.removeChild(form);
-      document.body.removeChild(iframe);
-      reject(new Error('Request timeout'));
-    }, 10000);
-    
-    // Listen untuk response
-    iframe.onload = function() {
-      clearTimeout(timeout);
-      try {
-        const responseText = iframe.contentDocument.body.innerText;
-        const result = JSON.parse(responseText);
-        document.body.removeChild(form);
-        document.body.removeChild(iframe);
-        resolve({ success: true, data: result });
-      } catch (e) {
-        document.body.removeChild(form);
-        document.body.removeChild(iframe);
-        // Jika tidak bisa parse, anggap sukses (karena data sudah terkirim)
-        resolve({ success: true, data: { message: 'Data terkirim (response tidak bisa dibaca)' } });
-      }
-    };
-    
-    form.submit();
+async function saveFileToBackend(type, slotNum, fileId, originalUrl) {
+  const slot = document.getElementById(`slot-${type}-${slotNum}`);
+  slot.classList.add('saving');
+  slot.classList.remove('saved');
+  
+  console.log(`💾 Menyimpan file: type=${type}, slot=${slotNum}, fileId=${fileId}`);
+  
+  const result = await callBackend('saveFile', {
+    type: type,
+    slot: slotNum,
+    fileId: fileId,
+    originalUrl: originalUrl,
+    fileType: typeLabels[type]
+  });
+  
+  slot.classList.remove('saving');
+  
+  if (result.success) {
+    slot.classList.add('saved');
+    setTimeout(() => slot.classList.remove('saved'), 3000);
+    showToast(`✓ File tersimpan di Spreadsheet!`, 'success');
+    console.log('✅ File berhasil disimpan');
+  } else {
+    console.error('❌ Gagal menyimpan:', result.error);
+  }
+  
+  return result;
+}
+
+// ============================================================
+// 🗑️ HAPUS FILE DARI BACKEND
+// ============================================================
+async function deleteFileFromBackend(type, slotNum) {
+  console.log(`🗑️ Menghapus file: type=${type}, slot=${slotNum}`);
+  return await callBackend('deleteFile', {
+    type: type,
+    slot: slotNum
   });
 }
 // ============================================================
