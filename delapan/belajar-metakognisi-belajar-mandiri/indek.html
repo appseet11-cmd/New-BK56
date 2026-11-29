@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Materi Bimbingan Konseling Kelas VIII SMPN 56 Jakarta - Topik Metakognisi & Belajar Mandiri.">
+<meta name="keywords" content="materi BK kelas VIII, metakognisi, belajar mandiri, self regulated learning, strategi belajar, monitoring, refleksi, goal setting, SQ3R, pomodoro, active recall, SMPN 56 Jakarta">
+<meta name="author" content="Tim BK SMPN 56 Jakarta">
+<title>Metakognisi & Belajar Mandiri | Materi BK Kelas VIII - SMPN 56 Jakarta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+--primary: #4338CA; --primary-dark: #3730A3; --secondary: #0D9488; --accent: #F59E0B;
+--belajar: #4338CA; --belajar-light: #E0E7FF; --belajar-dark: #312E81;
+--pribadi: #0D9488; --pribadi-light: #CCFBF1; --pribadi-dark: #115E59;
+--dark: #1F2937; --gray: #6B7280; --light: #EEF2FF; --white: #FFFFFF;
+--shadow: 0 10px 30px rgba(0,0,0,0.08);
+--ppt: #D97706; --doc: #2563EB; --pdf: #DC2626; --mp4: #059669;
+--ready: #4338CA; --ready-light: #E0E7FF; --ready-dark: #312E81;
+--warning: #F59E0B;
+--exam: #7C3AED; --exam-light: #EDE9FE; --exam-dark: #5B21B6;
+--meta: #4338CA; --meta-light: #E0E7FF; --meta-dark: #312E81;
+--strategi: #2563EB; --strategi-light: #DBEAFE; --strategi-dark: #1E40AF;
+--monitor: #0891B2; --monitor-light: #CFFAFE; --monitor-dark: #155E75;
+--refleksi: #059669; --refleksi-light: #D1FAE5; --refleksi-dark: #065F46;
+--mandiri: #7C3AED; --mandiri-light: #EDE9FE; --mandiri-dark: #5B21B6;
+--goal: #E11D48; --goal-light: #FFE4E6; --goal-dark: #9F1239;
+--kesadaran: #F59E0B; --kesadaran-light: #FEF3C7; --kesadaran-dark: #92400E;
+--habit: #10B981; --habit-light: #D1FAE5; --habit-dark: #065F46;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+font-family: 'Poppins', sans-serif;
+background: linear-gradient(135deg, #E0E7FF 0%, #CCFBF1 50%, #EDE9FE 100%);
+color: var(--dark); line-height: 1.7; min-height: 100vh;
+}
+.hero {
+background: linear-gradient(135deg, var(--belajar) 0%, var(--exam) 40%, var(--pribadi) 80%, var(--warning) 100%);
+color: var(--white); padding: 50px 20px 70px; text-align: center;
+position: relative; overflow: hidden;
+}
+.hero::before {
+content: ''; position: absolute; top: -50%; left: -50%;
+width: 200%; height: 200%;
+background: radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px);
+background-size: 30px 30px; animation: float 20s linear infinite;
+}
+@keyframes float { 0% { transform: translate(0, 0); } 100% { transform: translate(30px, 30px); } }
+.hero-content { position: relative; z-index: 2; max-width: 900px; margin: 0 auto; }
+.hero .breadcrumb {
+display: inline-block; background: rgba(255,255,255,0.15);
+padding: 6px 16px; border-radius: 50px; font-size: 0.8rem;
+font-weight: 500; margin-bottom: 15px; backdrop-filter: blur(10px);
+border: 1px solid rgba(255,255,255,0.25);
+}
+.hero .badge {
+display: inline-block; background: rgba(255,255,255,0.2);
+padding: 8px 20px; border-radius: 50px; font-size: 0.85rem;
+font-weight: 500; margin-bottom: 20px; backdrop-filter: blur(10px);
+border: 1px solid rgba(255,255,255,0.3);
+}
+.hero h1 {
+font-family: 'Playfair Display', serif;
+font-size: clamp(1.8rem, 5vw, 3rem); font-weight: 800;
+margin-bottom: 15px; line-height: 1.2;
+text-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+.hero p { font-size: 1.05rem; opacity: 0.95; max-width: 700px; margin: 0 auto; }
+.hero .topic-meta { display: flex; gap: 15px; justify-content: center; margin-top: 25px; flex-wrap: wrap; }
+.hero .meta-item {
+background: rgba(255,255,255,0.15); padding: 8px 18px; border-radius: 50px;
+font-size: 0.85rem; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.25);
+}
+.hero .school-badge {
+display: inline-block; background: rgba(255,255,255,0.25);
+padding: 10px 24px; border-radius: 50px; font-size: 0.9rem;
+font-weight: 600; margin-top: 20px; backdrop-filter: blur(10px);
+border: 2px solid rgba(255,255,255,0.4);
+}
+.page-nav-wrapper {
+position: sticky; top: 0; z-index: 50;
+background: var(--white);
+box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+border-bottom: 3px solid var(--belajar);
+}
+.page-nav {
+max-width: 1200px; margin: 0 auto;
+padding: 12px 20px;
+display: flex; gap: 8px; flex-wrap: wrap;
+justify-content: center; align-items: center;
+}
+.page-nav-btn {
+padding: 8px 14px;
+border: 2px solid var(--belajar-light);
+background: var(--white);
+color: var(--belajar-dark);
+border-radius: 50px;
+font-family: 'Poppins', sans-serif;
+font-size: 0.78rem;
+font-weight: 700;
+cursor: pointer;
+transition: all 0.3s ease;
+display: inline-flex; align-items: center; gap: 6px;
+letter-spacing: 0.5px;
+text-transform: uppercase;
+position: relative;
+}
+.page-nav-btn .btn-label {
+font-size: 0.7rem; font-weight: 500;
+color: var(--gray); text-transform: none;
+letter-spacing: 0; display: none;
+}
+.page-nav-btn:hover {
+background: var(--belajar-light);
+border-color: var(--belajar);
+transform: translateY(-2px);
+box-shadow: 0 6px 15px rgba(67, 56, 202, 0.25);
+}
+.page-nav-btn:hover .btn-label { display: inline; }
+.page-nav-btn.active {
+background: linear-gradient(135deg, var(--belajar) 0%, var(--belajar-dark) 100%);
+color: var(--white);
+border-color: var(--belajar-dark);
+box-shadow: 0 6px 18px rgba(67, 56, 202, 0.4);
+transform: translateY(-2px);
+}
+.page-nav-btn.active .btn-label { display: inline; color: rgba(255,255,255,0.9); }
+.page-nav-btn[data-page="MFP"].active {
+background: linear-gradient(135deg, var(--habit) 0%, var(--habit-dark) 100%);
+border-color: var(--habit-dark);
+box-shadow: 0 6px 18px rgba(16, 185, 129, 0.4);
+}
+.page { display: none; }
+.page.active { display: block; animation: pageFadeIn 0.4s ease; }
+@keyframes pageFadeIn {
+from { opacity: 0; transform: translateY(10px); }
+to { opacity: 1; transform: translateY(0); }
+}
+.container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+.page-header {
+background: var(--white); border-radius: 20px;
+padding: 30px; box-shadow: var(--shadow);
+margin-bottom: 25px;
+border-left: 6px solid var(--belajar);
+display: flex; align-items: center; gap: 15px;
+}
+.page-header .page-icon {
+font-size: 2.5rem;
+background: var(--belajar-light);
+width: 70px; height: 70px;
+border-radius: 18px;
+display: flex; align-items: center; justify-content: center;
+flex-shrink: 0;
+}
+.page-header h2 {
+font-family: 'Playfair Display', serif;
+color: var(--belajar-dark);
+font-size: 1.6rem; margin-bottom: 4px;
+}
+.page-header .page-subtitle { color: var(--gray); font-size: 0.9rem; }
+.overview-card {
+background: var(--white); border-radius: 20px;
+padding: 30px; box-shadow: var(--shadow);
+margin-bottom: 20px;
+}
+.overview-card p { color: var(--gray); margin-bottom: 12px; text-align: justify; }
+.overview-card .highlight {
+background: linear-gradient(120deg, #E0E7FF 0%, #CCFBF1 50%, #EDE9FE 100%);
+padding: 18px 22px; border-radius: 12px;
+border-left: 5px solid var(--belajar);
+margin-top: 20px; font-weight: 500; color: var(--dark);
+}
+.learning-objectives {
+background: var(--light); border-radius: 12px;
+padding: 20px; margin-top: 20px;
+}
+.learning-objectives h3 { color: var(--belajar-dark); margin-bottom: 12px; font-size: 1.05rem; }
+.learning-objectives ul { list-style: none; padding: 0; }
+.learning-objectives li {
+padding: 8px 0 8px 30px; position: relative; color: var(--dark);
+}
+.learning-objectives li::before {
+content: '✓'; position: absolute; left: 0; top: 8px;
+background: var(--belajar); color: var(--white);
+width: 20px; height: 20px; border-radius: 50%;
+display: flex; align-items: center; justify-content: center;
+font-size: 0.75rem; font-weight: bold;
+}
+.key-concepts {
+display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+gap: 15px; margin-top: 25px;
+}
+.concept-card {
+background: linear-gradient(135deg, var(--belajar-light) 0%, #C7D2FE 100%);
+padding: 20px; border-radius: 14px; text-align: center;
+border: 2px solid rgba(67, 56, 202, 0.15);
+transition: all 0.3s ease;
+}
+.concept-card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(67, 56, 202, 0.15); }
+.concept-card .emoji { font-size: 2.5rem; margin-bottom: 10px; display: block; }
+.concept-card h4 { color: var(--belajar-dark); margin-bottom: 6px; font-size: 1rem; }
+.concept-card p { color: var(--gray); font-size: 0.85rem; text-align: center; }
+.meta-section {
+padding: 25px;
+background: linear-gradient(135deg, #E0E7FF 0%, #C7D2FE 100%);
+border-radius: 16px; border: 2px solid rgba(67, 56, 202, 0.15);
+}
+.meta-section h3 { color: var(--meta-dark); margin-bottom: 8px; font-size: 1.15rem; text-align: center; }
+.meta-section .subtitle { text-align: center; font-size: 0.9rem; color: var(--gray); margin-bottom: 20px; }
+.meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; }
+.meta-item {
+background: var(--white); padding: 20px 15px; border-radius: 14px;
+text-align: center; border-top: 4px solid var(--meta);
+box-shadow: 0 4px 10px rgba(0,0,0,0.05); transition: all 0.3s ease;
+}
+.meta-item:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(67, 56, 202, 0.2); }
+.meta-item .emoji { font-size: 2.2rem; display: block; margin-bottom: 8px; }
+.meta-item .name { font-weight: 700; font-size: 0.95rem; color: var(--meta-dark); margin-bottom: 6px; }
+.meta-item .desc { font-size: 0.8rem; color: var(--gray); line-height: 1.5; }
+.strategi-section {
+padding: 25px;
+background: linear-gradient(135deg, #DBEAFE 0%, #BFDBFE 100%);
+border-radius: 16px; border: 2px solid rgba(37, 99, 235, 0.15);
+}
+.strategi-section h3 { color: var(--strategi-dark); margin-bottom: 8px; font-size: 1.15rem; text-align: center; }
+.strategi-section .subtitle { text-align: center; font-size: 0.9rem; color: var(--gray); margin-bottom: 20px; }
+.strategi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; }
+.strategi-item {
+background: var(--white); padding: 20px 15px; border-radius: 14px;
+text-align: center; border-top: 4px solid var(--strategi);
+box-shadow: 0 4px 10px rgba(0,0,0,0.05); transition: all 0.3s ease;
+}
+.strategi-item:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2); }
+.strategi-item .emoji { font-size: 2.2rem; display: block; margin-bottom: 8px; }
+.strategi-item .name { font-weight: 700; font-size: 0.95rem; color: var(--strategi-dark); margin-bottom: 6px; }
+.strategi-item .desc { font-size: 0.8rem; color: var(--gray); line-height: 1.5; }
+.monitor-section {
+padding: 25px;
+background: linear-gradient(135deg, #CFFAFE 0%, #A5F3FC 100%);
+border-radius: 16px; border: 2px solid rgba(8, 145, 178, 0.15);
+}
+.monitor-section h3 { color: var(--monitor-dark); margin-bottom: 8px; font-size: 1.15rem; text-align: center; }
+.monitor-section .subtitle { text-align: center; font-size: 0.9rem; color: var(--gray); margin-bottom: 20px; }
+.monitor-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; }
+.monitor-item {
+background: var(--white); padding: 20px 15px; border-radius: 14px;
+text-align: center; border-top: 4px solid var(--monitor);
+box-shadow: 0 4px 10px rgba(0,0,0,0.05); transition: all 0.3s ease;
+}
+.monitor-item:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(8, 145, 178, 0.2); }
+.monitor-item .emoji { font-size: 2.2rem; display: block; margin-bottom: 8px; }
+.monitor-item .name { font-weight: 700; font-size: 0.95rem; color: var(--monitor-dark); margin-bottom: 6px; }
+.monitor-item .desc { font-size: 0.8rem; color: var(--gray); line-height: 1.5; }
+.refleksi-section {
+padding: 25px;
+background: linear-gradient(135deg, #D1FAE5 0%, #A7F3D0 100%);
+border-radius: 16px; border: 2px solid var(--refleksi);
+}
+.refleksi-section h3 { color: var(--refleksi-dark); margin-bottom: 8px; font-size: 1.15rem; text-align: center; }
+.refleksi-section .subtitle { text-align: center; font-size: 0.9rem; color: var(--gray); margin-bottom: 20px; }
+.refleksi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; }
+.refleksi-item {
+background: var(--white); padding: 20px 15px; border-radius: 14px;
+text-align: center; border-top: 4px solid var(--refleksi);
+box-shadow: 0 4px 10px rgba(0,0,0,0.05); transition: all 0.3s ease;
+}
+.refleksi-item:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(5, 150, 105, 0.2); }
+.refleksi-item .emoji { font-size: 2.2rem; display: block; margin-bottom: 8px; }
+.refleksi-item .name { font-weight: 700; font-size: 0.95rem; color: var(--refleksi-dark); margin-bottom: 6px; }
+.refleksi-item .desc { font-size: 0.8rem; color: var(--gray); line-height: 1.5; }
+.mandiri-section {
+padding: 25px;
+background: linear-gradient(135deg, #EDE9FE 0%, #DDD6FE 100%);
+border-radius: 16px; border: 2px solid rgba(124, 58, 237, 0.15);
+}
+.mandiri-section h3 { color: var(--mandiri-dark); margin-bottom: 8px; font-size: 1.15rem; text-align: center; }
+.mandiri-section .subtitle { text-align: center; font-size: 0.9rem; color: var(--gray); margin-bottom: 20px; }
+.mandiri-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; }
+.mandiri-item {
+background: var(--white); padding: 20px 15px; border-radius: 14px;
+text-align: center; border-top: 4px solid var(--mandiri);
+box-shadow: 0 4px 10px rgba(0,0,0,0.05); transition: all 0.3s ease;
+}
+.mandiri-item:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(124, 58, 237, 0.2); }
+.mandiri-item .emoji { font-size: 2.2rem; display: block; margin-bottom: 8px; }
+.mandiri-item .name { font-weight: 700; font-size: 0.95rem; color: var(--mandiri-dark); margin-bottom: 6px; }
+.mandiri-item .desc { font-size: 0.8rem; color: var(--gray); line-height: 1.5; }
+.goal-section {
+padding: 25px;
+background: linear-gradient(135deg, #FFE4E6 0%, #FECDD3 100%);
+border-radius: 16px; border: 2px solid rgba(225, 29, 72, 0.15);
+}
+.goal-section h3 { color: var(--goal-dark); margin-bottom: 8px; font-size: 1.15rem; text-align: center; }
+.goal-section .subtitle { text-align: center; font-size: 0.9rem; color: var(--gray); margin-bottom: 20px; }
+.goal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; }
+.goal-item {
+background: var(--white); padding: 20px 15px; border-radius: 14px;
+text-align: center; border-top: 4px solid var(--goal);
+box-shadow: 0 4px 10px rgba(0,0,0,0.05); transition: all 0.3s ease;
+}
+.goal-item:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(225, 29, 72, 0.2); }
+.goal-item .emoji { font-size: 2.2rem; display: block; margin-bottom: 8px; }
+.goal-item .name { font-weight: 700; font-size: 0.95rem; color: var(--goal-dark); margin-bottom: 6px; }
+.goal-item .desc { font-size: 0.8rem; color: var(--gray); line-height: 1.5; }
+.kesadaran-section {
+padding: 25px;
+background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+border-radius: 16px; border: 2px solid rgba(245, 158, 11, 0.15);
+}
+.kesadaran-section h3 { color: var(--kesadaran-dark); margin-bottom: 8px; font-size: 1.15rem; text-align: center; }
+.kesadaran-section .subtitle { text-align: center; font-size: 0.9rem; color: var(--gray); margin-bottom: 20px; }
+.kesadaran-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; }
+.kesadaran-item {
+background: var(--white); padding: 20px 15px; border-radius: 14px;
+text-align: center; border-top: 4px solid var(--kesadaran);
+box-shadow: 0 4px 10px rgba(0,0,0,0.05); transition: all 0.3s ease;
+}
+.kesadaran-item:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(245, 158, 11, 0.2); }
+.kesadaran-item .emoji { font-size: 2.2rem; display: block; margin-bottom: 8px; }
+.kesadaran-item .name { font-weight: 700; font-size: 0.95rem; color: var(--kesadaran-dark); margin-bottom: 6px; }
+.kesadaran-item .desc { font-size: 0.8rem; color: var(--gray); line-height: 1.5; }
+.habit-section {
+padding: 25px;
+background: linear-gradient(135deg, #D1FAE5 0%, #6EE7B7 100%);
+border-radius: 16px; border: 2px solid var(--habit);
+}
+.habit-section h3 { color: var(--habit-dark); margin-bottom: 8px; font-size: 1.15rem; text-align: center; }
+.habit-section .subtitle { text-align: center; font-size: 0.9rem; color: var(--gray); margin-bottom: 20px; }
+.habit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; }
+.habit-item {
+background: var(--white); padding: 20px 15px; border-radius: 14px;
+text-align: center; border-top: 4px solid var(--habit);
+box-shadow: 0 4px 10px rgba(0,0,0,0.05); transition: all 0.3s ease;
+}
+.habit-item:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(16, 185, 129, 0.2); }
+.habit-item .emoji { font-size: 2.2rem; display: block; margin-bottom: 8px; }
+.habit-item .name { font-weight: 700; font-size: 0.95rem; color: var(--habit-dark); margin-bottom: 6px; }
+.habit-item .desc { font-size: 0.8rem; color: var(--gray); line-height: 1.5; }
+.checklist-section {
+padding: 25px;
+background: linear-gradient(135deg, #E0E7FF 0%, #C7D2FE 100%);
+border-radius: 16px; border: 2px solid var(--ready);
+}
+.checklist-section h3 { color: var(--ready-dark); margin-bottom: 8px; font-size: 1.15rem; text-align: center; }
+.checklist-section .subtitle { text-align: center; font-size: 0.9rem; color: var(--gray); margin-bottom: 20px; }
+.checklist-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; }
+.checklist-category {
+background: var(--white); padding: 20px; border-radius: 14px;
+border-left: 5px solid var(--ready); box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+.checklist-category h4 {
+color: var(--ready-dark); margin-bottom: 12px; font-size: 1rem;
+display: flex; align-items: center; gap: 8px;
+}
+.checklist-category ul { list-style: none; padding: 0; }
+.checklist-category li {
+padding: 6px 0 6px 28px; position: relative;
+font-size: 0.85rem; color: var(--dark);
+border-bottom: 1px dashed #E5E7EB;
+}
+.checklist-category li:last-child { border-bottom: none; }
+.checklist-category li::before {
+content: '☐'; position: absolute; left: 0; top: 6px;
+color: var(--ready); font-size: 1.1rem; font-weight: bold;
+}
+.scenario-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+.scenario-item {
+background: var(--white); padding: 18px; border-radius: 12px;
+border-left: 4px solid var(--belajar);
+box-shadow: 0 4px 10px rgba(0,0,0,0.05); transition: all 0.3s ease;
+}
+.scenario-item:hover { transform: translateX(5px); box-shadow: 0 8px 20px rgba(67, 56, 202, 0.15); }
+.scenario-item strong { color: var(--belajar-dark); display: block; margin-bottom: 6px; font-size: 0.95rem; }
+.scenario-item p { font-size: 0.85rem; color: var(--dark); margin-bottom: 8px; }
+.scenario-item .challenge {
+font-size: 0.8rem; color: var(--meta-dark); font-style: italic;
+background: var(--meta-light); padding: 6px 10px; border-radius: 8px;
+}
+.dosdonts-section { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.dosdonts-box { padding: 22px; border-radius: 14px; border: 2px solid; }
+.dosdonts-box.dos { background: linear-gradient(135deg, #D1FAE5 0%, #A7F3D0 100%); border-color: var(--habit); }
+.dosdonts-box.donts { background: linear-gradient(135deg, #FFE4E6 0%, #FECDD3 100%); border-color: var(--goal); }
+.dosdonts-box h4 { font-size: 1.05rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+.dosdonts-box.dos h4 { color: var(--habit-dark); }
+.dosdonts-box.donts h4 { color: var(--goal-dark); }
+.dosdonts-box ul { list-style: none; padding: 0; }
+.dosdonts-box li { padding: 6px 0 6px 25px; position: relative; font-size: 0.9rem; }
+.dosdonts-box.dos li::before { content: '✓'; position: absolute; left: 0; color: var(--habit); font-weight: bold; }
+.dosdonts-box.donts li::before { content: '✕'; position: absolute; left: 0; color: var(--goal); font-weight: bold; }
+.comparison-section {
+padding: 25px;
+background: linear-gradient(135deg, #FFE4E6 0%, #E0E7FF 100%);
+border-radius: 16px; border-left: 5px solid var(--belajar);
+}
+.comparison-section h3 { color: var(--belajar-dark); margin-bottom: 8px; font-size: 1.15rem; display: flex; align-items: center; gap: 10px; }
+.comparison-section .subtitle { font-size: 0.9rem; color: var(--gray); margin-bottom: 20px; }
+.comparison-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+.comparison-card {
+background: var(--white); padding: 20px; border-radius: 14px;
+box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+.comparison-card.non { border-top: 4px solid var(--goal); }
+.comparison-card.asertif { border-top: 4px solid var(--habit); }
+.comparison-card h4 {
+font-size: 1rem; margin-bottom: 12px;
+display: flex; align-items: center; gap: 8px;
+}
+.comparison-card.non h4 { color: var(--goal-dark); }
+.comparison-card.asertif h4 { color: var(--habit-dark); }
+.comparison-card ul { list-style: none; padding: 0; }
+.comparison-card li {
+padding: 6px 0 6px 25px; position: relative; font-size: 0.85rem;
+border-bottom: 1px dashed #E5E7EB;
+}
+.comparison-card li:last-child { border-bottom: none; }
+.comparison-card.non li::before { content: '✕'; position: absolute; left: 0; color: var(--goal); font-weight: bold; }
+.comparison-card.asertif li::before { content: '✓'; position: absolute; left: 0; color: var(--habit); font-weight: bold; }
+.timeline-section {
+padding: 25px;
+background: linear-gradient(135deg, #EDE9FE 0%, #DDD6FE 100%);
+border-radius: 16px; border: 2px solid rgba(124, 58, 237, 0.15);
+}
+.timeline-section h3 { color: var(--mandiri-dark); margin-bottom: 8px; font-size: 1.15rem; text-align: center; }
+.timeline-section .subtitle { text-align: center; font-size: 0.9rem; color: var(--gray); margin-bottom: 20px; }
+.timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.timeline-item {
+background: var(--white); padding: 18px 12px; border-radius: 12px;
+text-align: center; border-top: 4px solid var(--mandiri);
+box-shadow: 0 4px 10px rgba(0,0,0,0.05); transition: all 0.3s ease;
+}
+.timeline-item:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(124, 58, 237, 0.15); }
+.timeline-item .time {
+display: inline-block; background: var(--mandiri); color: var(--white);
+padding: 4px 12px; border-radius: 20px; font-size: 0.75rem;
+font-weight: 700; margin-bottom: 10px;
+}
+.timeline-item .focus { font-weight: 700; font-size: 0.9rem; color: var(--dark); margin-bottom: 6px; }
+.timeline-item .activity { font-size: 0.75rem; color: var(--gray); line-height: 1.4; }
+.file-section {
+background: var(--white); border-radius: 20px;
+padding: 30px; box-shadow: var(--shadow);
+}
+.file-tabs {
+display: flex; gap: 10px; margin-bottom: 25px; flex-wrap: wrap;
+background: var(--light); padding: 10px; border-radius: 14px;
+}
+.file-tab {
+padding: 12px 22px; border-radius: 10px; cursor: pointer;
+font-weight: 600; font-size: 0.9rem; transition: all 0.3s ease;
+background: var(--white); color: var(--gray);
+border: 2px solid transparent;
+display: flex; align-items: center; gap: 8px;
+flex: 1; justify-content: center; min-width: 140px;
+}
+.file-tab:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+.file-tab.active[data-type="ppt"] { background: var(--ppt); color: var(--white); box-shadow: 0 8px 20px rgba(217, 119, 6, 0.3); }
+.file-tab.active[data-type="doc"] { background: var(--doc); color: var(--white); box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3); }
+.file-tab.active[data-type="pdf"] { background: var(--pdf); color: var(--white); box-shadow: 0 8px 20px rgba(220, 38, 38, 0.3); }
+.file-tab.active[data-type="mp4"] { background: var(--mp4); color: var(--white); box-shadow: 0 8px 20px rgba(5, 150, 105, 0.3); }
+.file-tab .icon { font-size: 1.2rem; }
+.file-tab .count { background: rgba(255,255,255,0.25); padding: 2px 8px; border-radius: 10px; font-size: 0.75rem; }
+.file-tab.active .count { background: rgba(255,255,255,0.3); }
+.file-panel { display: none; animation: fadeIn 0.4s ease; }
+.file-panel.show { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.file-panel-header {
+display: flex; justify-content: space-between; align-items: center;
+margin-bottom: 20px; padding: 15px 20px; border-radius: 12px;
+color: var(--white); font-weight: 600; font-size: 1rem;
+}
+.file-panel-header.ppt { background: linear-gradient(135deg, var(--ppt) 0%, #B45309 100%); }
+.file-panel-header.doc { background: linear-gradient(135deg, var(--doc) 0%, #1E40AF 100%); }
+.file-panel-header.pdf { background: linear-gradient(135deg, var(--pdf) 0%, #991B1B 100%); }
+.file-panel-header.mp4 { background: linear-gradient(135deg, var(--mp4) 0%, #065F46 100%); }
+.file-panel-header .info { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; opacity: 0.9; }
+.sync-status-bar {
+display: flex; align-items: center; justify-content: space-between;
+flex-wrap: wrap; gap: 10px;
+background: linear-gradient(135deg, #E0E7FF 0%, #CCFBF1 50%, #EDE9FE 100%);
+padding: 12px 18px; border-radius: 12px;
+margin-bottom: 20px;
+border: 1px solid rgba(67, 56, 202, 0.2);
+font-size: 0.82rem;
+}
+.sync-status-bar .sync-info { display: flex; align-items: center; gap: 8px; color: var(--pribadi-dark); font-weight: 500; }
+.sync-status-bar .sync-dot {
+width: 10px; height: 10px; border-radius: 50%;
+background: var(--gray); transition: all 0.3s ease;
+}
+.sync-status-bar .sync-dot.online { background: var(--belajar); box-shadow: 0 0 8px rgba(67,56,202,0.5); }
+.sync-status-bar .sync-dot.syncing { background: var(--warning); animation: pulse 1s infinite; }
+.sync-status-bar .sync-dot.offline { background: var(--pdf); }
+@keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.4; } }
+.btn-sync {
+background: var(--habit); color: var(--white); border: none;
+padding: 8px 16px; border-radius: 8px;
+font-family: 'Poppins', sans-serif; font-size: 0.8rem; font-weight: 600;
+cursor: pointer; display: flex; align-items: center; gap: 6px;
+transition: all 0.3s ease;
+}
+.btn-sync:hover { background: var(--habit-dark); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(16,185,129,0.3); }
+.btn-sync:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+.btn-sync .spinner {
+width: 14px; height: 14px;
+border: 2px solid rgba(255,255,255,0.3);
+border-top-color: var(--white);
+border-radius: 50%;
+animation: spin 0.8s linear infinite;
+display: none;
+}
+.btn-sync.loading .spinner { display: inline-block; }
+.btn-sync.loading .btn-icon { display: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.input-slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; margin-bottom: 25px; }
+.input-slot {
+background: var(--light); padding: 18px; border-radius: 14px;
+border: 2px dashed #D1D5DB; transition: all 0.3s ease; position: relative;
+}
+.input-slot:hover { border-color: var(--belajar); background: var(--white); }
+.input-slot.filled { border-style: solid; border-color: var(--belajar); background: var(--belajar-light); }
+.input-slot.saving { border-color: var(--warning); }
+.input-slot.saving::after { content: '⏳ Menyimpan...'; position: absolute; top: 8px; right: 12px; font-size: 0.7rem; color: var(--warning); font-weight: 600; }
+.input-slot.saved::after { content: '✓ Tersimpan'; position: absolute; top: 8px; right: 12px; font-size: 0.7rem; color: var(--belajar); font-weight: 600; }
+.slot-label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 0.9rem; font-weight: 600; color: var(--dark); }
+.slot-badge { background: var(--belajar); color: var(--white); padding: 3px 12px; border-radius: 10px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.5px; }
+.input-slot input {
+width: 100%; padding: 11px 14px; border: 1.5px solid #D1D5DB;
+border-radius: 10px; font-family: 'Poppins', sans-serif;
+font-size: 0.85rem; margin-bottom: 10px;
+transition: all 0.3s ease; background: var(--white);
+}
+.input-slot input:focus { outline: none; border-color: var(--belajar); box-shadow: 0 0 0 3px rgba(67, 56, 202, 0.15); }
+.slot-actions { display: flex; gap: 8px; }
+.btn-embed, .btn-clear, .btn-open-viewer {
+flex: 1; padding: 10px 10px; border: none; border-radius: 10px;
+font-family: 'Poppins', sans-serif; font-size: 0.78rem;
+font-weight: 600; cursor: pointer; transition: all 0.3s ease;
+display: flex; align-items: center; justify-content: center; gap: 4px;
+}
+.btn-embed { background: var(--belajar); color: var(--white); }
+.btn-embed:hover { background: var(--belajar-dark); transform: translateY(-2px); box-shadow: 0 6px 15px rgba(67, 56, 202, 0.3); }
+.btn-clear { background: #FEE2E2; color: var(--pdf); }
+.btn-clear:hover { background: var(--pdf); color: var(--white); }
+.btn-open-viewer { background: var(--habit); color: var(--white); }
+.btn-open-viewer:hover { background: var(--habit-dark); transform: translateY(-2px); box-shadow: 0 6px 15px rgba(16,185,129,0.3); }
+.embedded-files { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; margin-top: 25px; }
+.embedded-item {
+background: var(--white); border-radius: 14px; overflow: hidden;
+box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+border: 2px solid var(--belajar-light);
+animation: slideUp 0.4s ease; transition: all 0.3s ease;
+}
+.embedded-item:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,0.15); }
+@keyframes slideUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+.embedded-item-header {
+padding: 12px 16px; background: var(--belajar-light);
+display: flex; justify-content: space-between; align-items: center;
+font-size: 0.85rem; font-weight: 600; color: var(--belajar-dark);
+border-bottom: 2px solid rgba(67, 56, 202, 0.15);
+}
+.embedded-item-header .header-actions { display: flex; gap: 6px; }
+.embedded-item-header .btn-viewer {
+background: var(--habit); color: var(--white); border: none;
+padding: 5px 12px; border-radius: 8px; cursor: pointer;
+font-size: 0.75rem; font-weight: 600;
+display: flex; align-items: center; gap: 4px;
+transition: all 0.3s ease; font-family: 'Poppins', sans-serif;
+}
+.embedded-item-header .btn-viewer:hover { background: var(--habit-dark); transform: scale(1.05); }
+.embedded-item-header .close-embed {
+background: var(--pdf); color: var(--white); border: none;
+width: 28px; height: 28px; border-radius: 50%;
+cursor: pointer; font-size: 0.9rem;
+display: flex; align-items: center; justify-content: center;
+transition: all 0.3s ease;
+}
+.embedded-item-header .close-embed:hover { background: #991B1B; transform: rotate(90deg) scale(1.1); }
+.embedded-item .preview-area {
+width: 100%; height: 200px;
+background: linear-gradient(135deg, #F3F4F6 0%, #E5E7EB 100%);
+display: flex; flex-direction: column; align-items: center; justify-content: center;
+cursor: pointer; transition: all 0.3s ease;
+position: relative; overflow: hidden;
+}
+.embedded-item .preview-area:hover { background: linear-gradient(135deg, #E5E7EB 0%, #D1D5DB 100%); }
+.embedded-item .preview-area .preview-icon { font-size: 3rem; margin-bottom: 8px; }
+.embedded-item .preview-area .preview-text { font-size: 0.85rem; color: var(--gray); font-weight: 500; }
+.embedded-item .preview-area .preview-sub { font-size: 0.72rem; color: var(--gray); margin-top: 4px; opacity: 0.7; }
+.embedded-item .preview-area .play-overlay {
+position: absolute; top: 50%; left: 50%;
+transform: translate(-50%, -50%);
+width: 60px; height: 60px;
+background: rgba(5, 150, 105, 0.9);
+border-radius: 50%;
+display: flex; align-items: center; justify-content: center;
+font-size: 1.5rem; color: var(--white);
+transition: all 0.3s ease;
+}
+.embedded-item .preview-area:hover .play-overlay {
+transform: translate(-50%, -50%) scale(1.1);
+background: rgba(5, 150, 105, 1);
+}
+.embedded-item iframe, .embedded-item video {
+width: 100%; height: 380px; border: none;
+background: #F3F4F6; display: block;
+}
+.embedded-item video { background: #000; }
+.empty-state {
+text-align: center; padding: 40px 20px; color: var(--gray);
+background: var(--light); border-radius: 14px;
+border: 2px dashed #D1D5DB; grid-column: 1 / -1;
+}
+.empty-state .icon { font-size: 3rem; margin-bottom: 10px; opacity: 0.5; }
+.page-nav-footer {
+display: flex; justify-content: space-between; align-items: center;
+margin-top: 30px; padding: 20px;
+background: var(--white); border-radius: 14px;
+box-shadow: var(--shadow);
+}
+.page-nav-footer button {
+padding: 10px 20px; border: none; border-radius: 10px;
+background: var(--belajar); color: var(--white);
+font-family: 'Poppins', sans-serif; font-weight: 600;
+cursor: pointer; transition: all 0.3s ease;
+display: flex; align-items: center; gap: 8px;
+font-size: 0.9rem;
+}
+.page-nav-footer button:hover { background: var(--belajar-dark); transform: translateY(-2px); box-shadow: 0 6px 15px rgba(67, 56, 202, 0.3); }
+.page-nav-footer button:disabled { background: #D1D5DB; cursor: not-allowed; transform: none; box-shadow: none; }
+.page-indicator { font-size: 0.85rem; color: var(--gray); font-weight: 500; }
+.toast {
+position: fixed; bottom: 30px; right: 30px;
+background: var(--dark); color: var(--white);
+padding: 14px 22px; border-radius: 12px;
+box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+display: flex; align-items: center; gap: 10px;
+font-weight: 500; z-index: 1000;
+transform: translateY(100px); opacity: 0;
+transition: all 0.4s ease; max-width: 400px;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast.success { background: linear-gradient(135deg, #4338CA 0%, #312E81 100%); }
+.toast.error { background: linear-gradient(135deg, #DC2626 0%, #991B1B 100%); }
+.toast.warning { background: linear-gradient(135deg, #F59E0B 0%, #B45309 100%); }
+.toast.info { background: linear-gradient(135deg, #0D9488 0%, #115E59 100%); }
+.back-top {
+position: fixed; bottom: 30px; left: 30px;
+background: var(--belajar); color: var(--white);
+width: 50px; height: 50px; border-radius: 50%;
+display: flex; align-items: center; justify-content: center;
+cursor: pointer; box-shadow: 0 8px 20px rgba(67, 56, 202, 0.4);
+font-size: 1.3rem; opacity: 0; transform: translateY(20px);
+transition: all 0.3s ease; z-index: 100; border: none;
+}
+.back-top.show { opacity: 1; transform: translateY(0); }
+.back-top:hover { background: var(--belajar-dark); transform: translateY(-3px); }
+footer {
+background: var(--dark); color: var(--white);
+text-align: center; padding: 40px 20px; margin-top: 60px;
+}
+footer p { opacity: 0.8; font-size: 0.9rem; margin-bottom: 8px; }
+footer .heart { color: #EC4899; }
+footer .school-name { font-weight: 600; color: var(--white); opacity: 1; font-size: 1rem; margin-top: 10px; }
+.floating-home-wrapper {
+position: fixed; right: 20px; bottom: 20px; z-index: 998;
+display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+font-family: 'Poppins', sans-serif;
+}
+.floating-home-btn {
+background: linear-gradient(135deg, var(--habit) 0%, var(--habit-dark) 100%);
+color: var(--white); padding: 9px 14px; border-radius: 50px;
+border: none; font-size: 0.78rem; font-weight: 600;
+cursor: pointer; box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35);
+display: inline-flex; align-items: center; gap: 7px;
+transition: all 0.3s ease; text-decoration: none; position: relative;
+}
+.floating-home-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(16, 185, 129, 0.45); }
+.floating-home-btn .icon-home { font-size: 0.95rem; }
+.floating-home-btn .settings-btn {
+background: rgba(255,255,255,0.22); border: none; color: var(--white);
+width: 22px; height: 22px; border-radius: 50%; cursor: pointer;
+display: inline-flex; align-items: center; justify-content: center;
+font-size: 0.72rem; transition: all 0.3s ease; margin-left: 2px;
+}
+.floating-home-btn .settings-btn:hover { background: rgba(255,255,255,0.4); transform: rotate(90deg); }
+.floating-home-panel {
+background: var(--white); border-radius: 14px; padding: 14px;
+box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+width: 280px; max-width: calc(100vw - 40px);
+display: none; animation: slideUpPanel 0.3s ease;
+border: 2px solid var(--habit);
+}
+.floating-home-panel.show { display: block; }
+@keyframes slideUpPanel { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.floating-home-panel h4 { color: var(--habit-dark); margin-bottom: 6px; font-size: 0.88rem; display: flex; align-items: center; gap: 6px; }
+.floating-home-panel p { color: var(--gray); font-size: 0.72rem; margin-bottom: 10px; line-height: 1.45; }
+.floating-home-panel input {
+width: 100%; padding: 8px 11px; border: 1.5px solid #D1D5DB;
+border-radius: 8px; font-family: 'Poppins', sans-serif;
+font-size: 0.78rem; margin-bottom: 10px;
+transition: all 0.3s ease; background: var(--white);
+}
+.floating-home-panel input:focus { outline: none; border-color: var(--habit); box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15); }
+.floating-home-panel .link-info {
+background: var(--habit-light); color: var(--habit-dark);
+padding: 8px 10px; border-radius: 8px; font-size: 0.7rem;
+margin-bottom: 10px; word-break: break-all;
+border-left: 3px solid var(--habit); line-height: 1.4;
+}
+.floating-home-panel .link-info strong { display: block; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 3px; opacity: 0.8; }
+.floating-home-panel .link-info.default { background: #FEF3C7; color: #92400E; border-left-color: var(--warning); }
+.floating-home-panel .panel-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.floating-home-panel .btn-save, .floating-home-panel .btn-reset-link {
+flex: 1; min-width: 100px; padding: 7px 10px;
+border: none; border-radius: 8px;
+font-family: 'Poppins', sans-serif; font-size: 0.75rem;
+font-weight: 600; cursor: pointer; transition: all 0.3s ease;
+display: flex; align-items: center; justify-content: center; gap: 5px;
+}
+.floating-home-panel .btn-save { background: var(--habit); color: var(--white); }
+.floating-home-panel .btn-save:hover { background: var(--habit-dark); transform: translateY(-2px); box-shadow: 0 4px 10px rgba(16,185,129,0.3); }
+.floating-home-panel .btn-reset-link { background: #FEF3C7; color: #92400E; }
+.floating-home-panel .btn-reset-link:hover { background: var(--warning); color: var(--white); }
+@media (max-width: 768px) {
+.hero { padding: 40px 20px 60px; }
+.page-nav { padding: 10px 15px; gap: 6px; }
+.page-nav-btn { padding: 7px 10px; font-size: 0.7rem; }
+.page-header { flex-direction: column; text-align: center; padding: 25px 20px; }
+.page-header .page-icon { width: 60px; height: 60px; font-size: 2rem; }
+.page-header h2 { font-size: 1.3rem; }
+.overview-card, .file-section { padding: 20px; }
+.dosdonts-section { grid-template-columns: 1fr; }
+.comparison-grid { grid-template-columns: 1fr; }
+.input-slots { grid-template-columns: 1fr; }
+.embedded-files { grid-template-columns: 1fr; }
+.embedded-item iframe, .embedded-item video { height: 280px; }
+.toast { left: 20px; right: 20px; bottom: 20px; }
+.back-top { left: 20px; bottom: 20px; }
+.scenario-list { grid-template-columns: 1fr; }
+.checklist-grid { grid-template-columns: 1fr; }
+.page-nav-footer { flex-direction: column; gap: 10px; }
+.page-nav-footer button { width: 100%; justify-content: center; }
+.floating-home-wrapper { right: 14px; bottom: 14px; }
+.floating-home-btn { padding: 8px 12px; font-size: 0.72rem; gap: 6px; }
+.floating-home-btn .icon-home { font-size: 0.88rem; }
+.floating-home-btn .settings-btn { width: 20px; height: 20px; font-size: 0.68rem; }
+.floating-home-panel { width: calc(100vw - 28px); padding: 12px; }
+.slot-actions { flex-wrap: wrap; }
+.btn-embed, .btn-clear, .btn-open-viewer { font-size: 0.72rem; padding: 8px 6px; }
+}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="hero-content">
+<span class="breadcrumb">📚 Kelas VIII → Bidang Belajar → Topik Metakognisi</span>
+<span class="badge">🧠 Topik Belajar Mandiri • Bidang Belajar</span>
+<h1>Metakognisi & Belajar Mandiri</h1>
+<p>Menjadi pelajar yang sadar akan cara belajarnya sendiri — merencanakan, memonitor, dan mengevaluasi proses belajar secara mandiri.</p>
+<div class="topic-meta">
+<span class="meta-item">🎯 1 Pertemuan</span>
+<span class="meta-item">⏱️ 2 × 40 Menit</span>
+<span class="meta-item">🧠 Deep Learning</span>
+</div>
+<div class="school-badge">🏫 Tim BK SMPN 56 Jakarta</div>
+</div>
+</header>
+<nav class="page-nav-wrapper">
+<div class="page-nav" id="pageNav">
+<button class="page-nav-btn active" data-page="TTI" onclick="showPage('TTI', this)"><span>TTI</span><span class="btn-label">Tentang Topik</span></button>
+<button class="page-nav-btn" data-page="MET" onclick="showPage('MET', this)"><span>MET</span><span class="btn-label">Metakognisi</span></button>
+<button class="page-nav-btn" data-page="KOM" onclick="showPage('KOM', this)"><span>KOM</span><span class="btn-label">Komponen Meta</span></button>
+<button class="page-nav-btn" data-page="STR" onclick="showPage('STR', this)"><span>STR</span><span class="btn-label">Strategi Belajar</span></button>
+<button class="page-nav-btn" data-page="MON" onclick="showPage('MON', this)"><span>MON</span><span class="btn-label">Monitoring Diri</span></button>
+<button class="page-nav-btn" data-page="REF" onclick="showPage('REF', this)"><span>REF</span><span class="btn-label">Refleksi Belajar</span></button>
+<button class="page-nav-btn" data-page="MAN" onclick="showPage('MAN', this)"><span>MAN</span><span class="btn-label">Belajar Mandiri</span></button>
+<button class="page-nav-btn" data-page="GOA" onclick="showPage('GOA', this)"><span>GOA</span><span class="btn-label">Goal & Habit</span></button>
+<button class="page-nav-btn" data-page="AKS" onclick="showPage('AKS', this)"><span>AKS</span><span class="btn-label">Action Plan</span></button>
+<button class="page-nav-btn" data-page="MFP" onclick="showPage('MFP', this)"><span>MFP</span><span class="btn-label">File Pendukung</span></button>
+</div>
+</nav>
+<main class="container">
+<section class="page active" id="page-TTI">
+<div class="page-header"><div class="page-icon">🧠</div><div><h2>Tentang Topik Ini</h2><p class="page-subtitle">Mengenal metakognisi — seni "berpikir tentang berpikir" untuk belajar lebih efektif</p></div></div>
+<div class="overview-card">
+<p>Topik <strong>"Metakognisi & Belajar Mandiri"</strong> merupakan layanan Bimbingan Konseling bidang belajar yang <em>sangat strategis</em> di kelas VIII. Di fase ini, tuntutan akademik meningkat — materi lebih kompleks, tugas lebih banyak, dan ujian lebih menantang. Siswa yang hanya "rajin belajar" belum tentu berhasil; yang dibutuhkan adalah kemampuan <strong>belajar cerdas</strong> — yaitu memahami cara kerja otak sendiri, memilih strategi yang tepat, memonitor kemajuan, dan mengevaluasi hasil belajar secara mandiri.</p>
+<p>Melalui pendekatan <em>Deep Learning</em>, siswa diajak memahami <strong>konsep metakognisi</strong> (berpikir tentang berpikir), mengenali <strong>3 komponen metakognisi</strong> (pengetahuan, regulasi, pengalaman), menguasai <strong>strategi belajar terbukti</strong> (SQ3R, Pomodoro, Feynman, Active Recall, Spaced Repetition), melatih <strong>monitoring diri</strong> saat belajar, membangun <strong>keterampilan refleksi</strong>, mengembangkan <strong>belajar mandiri</strong> (self-regulated learning), merumuskan <strong>goal belajar</strong>, serta menyusun <strong>action plan harian</strong> yang realistis dan berkelanjutan.</p>
+<div class="learning-objectives">
+<h3>🎯 Tujuan Pembelajaran</h3>
+<ul>
+<li>Siswa mampu <strong>menjelaskan konsep metakognisi</strong> dan mengapa ia penting untuk belajar efektif.</li>
+<li>Siswa mampu <strong>mengidentifikasi 3 komponen metakognisi</strong> dalam diri sendiri.</li>
+<li>Siswa mampu <strong>menerapkan minimal 3 strategi belajar</strong> yang sesuai dengan gaya belajarnya.</li>
+<li>Siswa mampu <strong>memonitor & mengevaluasi</strong> proses belajarnya sendiri secara rutin.</li>
+<li>Siswa mampu <strong>menyusun action plan belajar mandiri</strong> berbasis goal SMART.</li>
+</ul>
+</div>
+<div class="key-concepts">
+<div class="concept-card"><span class="emoji">🧠</span><h4>Metakognisi</h4><p>Berpikir tentang cara berpikir — kesadaran proses belajar</p></div>
+<div class="concept-card"><span class="emoji">🎯</span><h4>Regulasi Diri</h4><p>Kemampuan merencanakan, memonitor, & mengevaluasi belajar</p></div>
+<div class="concept-card"><span class="emoji">🔄</span><h4>Refleksi</h4><p>Muhasabah diri untuk perbaikan berkelanjutan</p></div>
+<div class="concept-card"><span class="emoji">🚀</span><h4>Belajar Mandiri</h4><p>Self-regulated learning — kendali penuh di tanganmu</p></div>
+</div>
+<div class="highlight">💡 <strong>Kaitan Profil Pelajar Pancasila:</strong> Beriman & Bertakwa (belajar sebagai ibadah), Mandiri (tanggung jawab atas proses belajar), Bernalar Kritis (metakognisi = berpikir tingkat tinggi), Kreatif (menemukan strategi belajar unik), serta Berkebinekaan Global (menghargai perbedaan gaya belajar).</div>
+</div>
+<div class="page-nav-footer">
+<button disabled>← Sebelumnya</button>
+<span class="page-indicator">Halaman 1 dari 10</span>
+<button onclick="showPage('MET', document.querySelector('[data-page=MET]'))">Selanjutnya: MET →</button>
+</div>
+</section>
+<section class="page" id="page-MET">
+<div class="page-header"><div class="page-icon">🧠</div><div><h2>Apa Itu Metakognisi?</h2><p class="page-subtitle">"Berpikir tentang berpikir" — kunci belajar efektif sepanjang hayat</p></div></div>
+<div class="meta-section">
+<h3>🧠 Metakognisi = Superpower Pelajar</h3>
+<p class="subtitle">Bukan sekadar "belajar keras", tapi "belajar cerdas"</p>
+<div class="scenario-list">
+<div class="scenario-item"><strong>📖 Definisi Metakognisi</strong><p><strong>Metakognisi</strong> (dari bahasa Yunani: <em>meta</em> = melampaui, <em>cognisi</em> = pengetahuan) adalah <strong>kesadaran & pengendalian atas proses berpikir sendiri</strong>. Diperkenalkan oleh John Flavell (1979). Singkatnya: kemampuan untuk "mengamati" cara otakmu bekerja saat belajar.</p><div class="challenge">💬 "Aku tahu bagaimana aku belajar paling baik" — itulah metakognisi</div></div>
+<div class="scenario-item"><strong>🎯 Mengapa Penting?</strong><p>Penelitian menunjukkan: siswa dengan metakognisi tinggi <strong>lebih sukses akademik</strong>, lebih mandiri, lebih cepat menguasai skill baru, dan lebih tahan terhadap kegagalan. Mereka bukan hanya "rajin", tapi "strategis".</p><div class="challenge">💬 Otakmu = alat paling canggih. Metakognisi = manual penggunaannya</div></div>
+<div class="scenario-item"><strong>🔄 Kognisi vs Metakognisi</strong><p><strong>Kognisi:</strong> proses berpikir langsung — membaca, menghafal, menghitung. <strong>Metakognisi:</strong> berpikir <em>tentang</em> proses tersebut — "Apakah cara belajarku efektif?", "Bagian mana yang belum kupahami?", "Strategi apa yang perlu kuubah?"</p><div class="challenge">💬 Kognisi = mengemudi. Metakognisi = melihat peta & memilih rute terbaik</div></div>
+<div class="scenario-item"><strong>💡 Contoh Nyata</strong><p>Saat membaca buku, kamu sadar: "Aku sudah baca 2 halaman tapi tidak ingat apa-apa." Metakognisi-mu bekerja! Lalu kamu putuskan: "Aku harus baca ulang dengan teknik berbeda." Itulah <strong>regulasi diri</strong> — bagian dari metakognisi.</p><div class="challenge">💬 Setiap kali kamu "berhenti & berpikir tentang belajarmu", metakognisi aktif</div></div>
+</div>
+</div>
+<div class="overview-card" style="margin-top: 20px;">
+<h3 style="color: var(--meta-dark); margin-bottom: 15px; font-size: 1.1rem; text-align: center;">✨ 5 Manfaat Metakognisi untuk Pelajar</h3>
+<div class="meta-grid">
+<div class="meta-item"><span class="emoji">📈</span><div class="name">Prestasi Meningkat</div><div class="desc">Siswa metakognitif rata-rata nilai 20-30% lebih tinggi dari yang tidak</div></div>
+<div class="meta-item"><span class="emoji">⏱️</span><div class="name">Waktu Lebih Efisien</div><div class="desc">Belajar lebih sedikit tapi hasil lebih banyak — karena strategi tepat</div></div>
+<div class="meta-item"><span class="emoji">🎯</span><div class="name">Fokus Lebih Tajam</div><div class="desc">Sadar saat pikiran mengembara, cepat kembali ke tugas</div></div>
+<div class="meta-item"><span class="emoji">💪</span><div class="name">Percaya Diri Naik</div><div class="desc">Tahu kekuatan & kelemahan diri = tidak mudah cemas</div></div>
+<div class="meta-item"><span class="emoji">🌱</span><div class="name">Tumbuh Sepanjang Hayat</div><div class="desc">Skill ini berguna tidak hanya di sekolah, tapi di kerja & hidup</div></div>
+</div>
+<div class="highlight" style="margin-top: 20px;">💡 <strong>Mantra Metakognisi:</strong> "Aku bukan hanya belajar materi — aku juga belajar <em>cara belajar</em>." Ketika kamu menguasai cara belajar, kamu bisa menguasai apa saja di dunia ini. 🧠✨</div>
+</div>
+<div class="page-nav-footer">
+<button onclick="showPage('TTI', document.querySelector('[data-page=TTI]'))">← TTI</button>
+<span class="page-indicator">Halaman 2 dari 10</span>
+<button onclick="showPage('KOM', document.querySelector('[data-page=KOM]'))">KOM →</button>
+</div>
+</section>
+<section class="page" id="page-KOM">
+<div class="page-header"><div class="page-icon">🔧</div><div><h2>3 Komponen Metakognisi</h2><p class="page-subtitle">Kenali tiga pilar yang membuat metakognisi bekerja</p></div></div>
+<div class="strategi-section">
+<h3>🔧 Metakognisi = 3 Komponen yang Bekerja Bersama</h3>
+<p class="subtitle">Pengetahuan + Regulasi + Pengalaman = Pelajar yang Sadar</p>
+<div class="strategi-grid">
+<div class="strategi-item"><span class="emoji">📚</span><div class="name">1. Metacognitive Knowledge</div><div class="desc">Pengetahuan tentang diri sebagai pelajar: gaya belajar, kekuatan, kelemahan, strategi yang cocok</div><div class="tip">💡 "Aku tahu aku lebih fokus belajar pagi hari"</div></div>
+<div class="strategi-item"><span class="emoji">🎛️</span><div class="name">2. Metacognitive Regulation</div><div class="desc">Kemampuan merencanakan, memonitor, & mengevaluasi proses belajar secara aktif</div><div class="tip">💡 "Aku akan coba teknik baru minggu ini"</div></div>
+<div class="strategi-item"><span class="emoji">💭</span><div class="name">3. Metacognitive Experiences</div><div class="desc">Pengalaman sadar saat belajar: merasa bingung, paham, bosan, atau tertantang</div><div class="tip">💡 "Aku merasa bingung di bab ini, berarti perlu strategi lain"</div></div>
+</div>
+</div>
+<div class="overview-card" style="margin-top: 20px;">
+<h3 style="color: var(--strategi-dark); margin-bottom: 15px; font-size: 1.1rem; text-align: center;">🎯 Siklus Metakognisi (PLAN-MONITOR-EVALUATE)</h3>
+<div class="comparison-grid">
+<div class="comparison-card non">
+<h4>🚫 PELAJAR TANPA METAKOGNISI</h4>
+<ul>
+<li>Belajar tanpa rencana</li>
+<li>Tidak sadar saat tidak paham</li>
+<li>Pakai strategi yang sama terus</li>
+<li>Menyalahkan materi/guru saat gagal</li>
+<li>Pasif & menunggu disuapi</li>
+<li>Mudah menyerah</li>
+<li>→ <strong>Hasil tidak maksimal</strong></li>
+</ul>
+</div>
+<div class="comparison-card asertif">
+<h4>✅ PELAJAR METAKOGNITIF</h4>
+<ul>
+<li>Merencanakan cara belajar sebelum mulai</li>
+<li>Sadar kapan paham & kapan bingung</li>
+<li>Mencoba berbagai strategi & memilih yang cocok</li>
+<li>Evaluasi diri: "Apa yang bisa kuperbaiki?"</li>
+<li>Aktif mencari cara belajar terbaik</li>
+<li>Tangguh & terus berkembang</li>
+<li>→ <strong>Hasil optimal & berkelanjutan</strong></li>
+</ul>
+</div>
+</div>
+<div class="highlight" style="margin-top: 20px;">💡 <strong>3 Tahap Regulasi Metakognitif:</strong><br>
+(1) <strong>PLANNING</strong> — Sebelum belajar: "Apa tujuanku? Strategi apa yang cocok?"<br>
+(2) <strong>MONITORING</strong> — Saat belajar: "Apakah aku paham? Fokusku masih baik?"<br>
+(3) <strong>EVALUATING</strong> — Setelah belajar: "Apa yang berhasil? Apa yang perlu diperbaiki?"</div>
+</div>
+<div class="page-nav-footer">
+<button onclick="showPage('MET', document.querySelector('[data-page=MET]'))">← MET</button>
+<span class="page-indicator">Halaman 3 dari 10</span>
+<button onclick="showPage('STR', document.querySelector('[data-page=STR]'))">STR →</button>
+</div>
+</section>
+<section class="page" id="page-STR">
+<div class="page-header"><div class="page-icon">🛠️</div><div><h2>Strategi Belajar Terbukti</h2><p class="page-subtitle">Alat-alat ampuh yang didukung riset ilmu saraf & psikologi</p></div></div>
+<div class="monitor-section">
+<h3>🛠️ 7 Strategi Belajar Berbasis Riset</h3>
+<p class="subtitle">Bukan sekadar tips — ini didukung sains!</p>
+<div class="monitor-grid">
+<div class="monitor-item"><span class="emoji">🍅</span><div class="name">1. Pomodoro Technique</div><div class="desc">25 menit fokus + 5 menit istirahat. Ulangi 4x, istirahat panjang 15-30 menit</div></div>
+<div class="monitor-item"><span class="emoji">🔁</span><div class="name">2. Active Recall</div><div class="desc">Tutup buku, coba ingat apa yang baru dipelajari. Otak menguatkan ingatan saat "dipaksa" mengingat</div></div>
+<div class="monitor-item"><span class="emoji">📅</span><div class="name">3. Spaced Repetition</div><div class="desc">Ulangi materi dalam interval: 1 hari, 3 hari, 7 hari, 14 hari. Lawan "forgetting curve"</div></div>
+<div class="monitor-item"><span class="emoji">📖</span><div class="name">4. SQ3R</div><div class="desc">Survey-Question-Read-Recite-Review. Cara membaca buku pelajaran secara aktif & mendalam</div></div>
+<div class="monitor-item"><span class="emoji">🎓</span><div class="name">5. Feynman Technique</div><div class="desc">Jelaskan konsep dengan bahasa sederhana seolah mengajarkannya pada anak 10 tahun</div></div>
+<div class="monitor-item"><span class="emoji">🗺️</span><div class="name">6. Mind Mapping</div><div class="desc">Visualisasikan hubungan antar konsep dalam bentuk peta. Otak kanan & kiri bekerja bersama</div></div>
+<div class="monitor-item"><span class="emoji">📝</span><div class="name">7. Cornell Notes</div><div class="desc">Sistem mencatat 3 kolom: catatan, kata kunci, ringkasan. Efektif untuk review</div></div>
+</div>
+</div>
+<div class="overview-card" style="margin-top: 20px;">
+<h3 style="color: var(--monitor-dark); margin-bottom: 15px; font-size: 1.1rem; text-align: center;">📖 Detail: SQ3R — Cara Membaca Buku Pelajaran</h3>
+<div class="timeline-section" style="margin-top: 0;">
+<div class="timeline">
+<div class="timeline-item"><span class="time">S</span><div class="focus">👁️ Survey</div><div class="activity">Lihat judul, sub-judul, gambar, ringkasan. Dapatkan gambaran umum 5 menit</div></div>
+<div class="timeline-item"><span class="time">Q</span><div class="focus">❓ Question</div><div class="activity">Ubah sub-judul jadi pertanyaan. "Apa itu X?", "Mengapa Y terjadi?"</div></div>
+<div class="timeline-item"><span class="time">R1</span><div class="focus">📖 Read</div><div class="activity">Baca aktif untuk menjawab pertanyaan. Tandai poin penting</div></div>
+<div class="timeline-item"><span class="time">R2</span><div class="focus">🗣️ Recite</div><div class="activity">Tutup buku, ucapkan jawaban dengan kata-katamu sendiri</div></div>
+<div class="timeline-item"><span class="time">R3</span><div class="focus">🔄 Review</div><div class="activity">Baca ulang catatan, hubungkan dengan pengetahuan sebelumnya</div></div>
+</div>
+</div>
+<div class="highlight" style="margin-top: 20px;">💡 <strong>Mengapa Strategi Ini Efektif?</strong> Riset menunjukkan bahwa <em>membaca ulang</em> dan <em>menggarisbawahi</em> adalah strategi PALING TIDAK EFEKTIF. Sedangkan <strong>active recall</strong> dan <strong>spaced repetition</strong> adalah yang PALING KUAT — meningkatkan retensi hingga 200%! 🧠📈</div>
+</div>
+<div class="page-nav-footer">
+<button onclick="showPage('KOM', document.querySelector('[data-page=KOM]'))">← KOM</button>
+<span class="page-indicator">Halaman 4 dari 10</span>
+<button onclick="showPage('MON', document.querySelector('[data-page=MON]'))">MON →</button>
+</div>
+</section>
+<section class="page" id="page-MON">
+<div class="page-header"><div class="page-icon">👁️</div><div><h2>Monitoring Diri Saat Belajar</h2><p class="page-subtitle">Jadilah "pengawas" untuk proses belajarmu sendiri</p></div></div>
+<div class="kesadaran-section">
+<h3>👁️ Self-Monitoring — Sadar Saat Belajar</h3>
+<p class="subtitle">Belajar tanpa monitoring = menyetir tanpa melihat spion</p>
+<div class="kesadaran-grid">
+<div class="kesadaran-item"><span class="emoji">🎯</span><div class="name">1. Fokus</div><div class="desc">"Apakah pikiranku masih pada materi, atau melambung ke mana-mana?" Sadari & kembalikan</div></div>
+<div class="kesadaran-item"><span class="emoji">💡</span><div class="name">2. Pemahaman</div><div class="desc">"Apakah aku benar-benar paham, atau hanya 'merasa' paham?" Uji dengan menjelaskan ulang</div></div>
+<div class="kesadaran-item"><span class="emoji">⚡</span><div class="name">3. Energi</div><div class="desc">"Apakah aku masih fokus atau sudah lelah?" Istirahat sebelum kualitas turun drastis</div></div>
+<div class="kesadaran-item"><span class="emoji">📊</span><div class="name">4. Kemajuan</div><div class="desc">"Sudah sejauh mana aku hari ini?" Cek progress vs target yang direncanakan</div></div>
+<div class="kesadaran-item"><span class="emoji">🎭</span><div class="name">5. Emosi</div><div class="desc">"Apakah aku cemas, bosan, atau termotivasi?" Emosi memengaruhi kualitas belajar</div></div>
+<div class="kesadaran-item"><span class="emoji">🔧</span><div class="name">6. Strategi</div><div class="desc">"Apakah cara belajarku efektif?" Jika tidak, ganti strategi — jangan keras kepala</div></div>
+</div>
+</div>
+<div class="overview-card" style="margin-top: 20px;">
+<h3 style="color: var(--kesadaran-dark); margin-bottom: 15px; font-size: 1.1rem; text-align: center;">🛠️ Teknik Monitoring Praktis</h3>
+<div class="scenario-list">
+<div class="scenario-item"><strong>📊 1. Learning Log Harian</strong><p>Sediakan buku catatan kecil. Setiap selesai belajar, tulis: (1) Apa yang kupelajari? (2) Seberapa paham (1-10)? (3) Apa yang masih bingung? (4) Rencana selanjutnya?</p><div class="challenge">💬 5 menit journaling = peningkatan 30% retensi materi</div></div>
+<div class="scenario-item"><strong>⏱️ 2. Time Tracking</strong><p>Gunakan stopwatch atau app. Catat berapa menit kamu benar-benar fokus vs terdistraksi. Data ini membuka mata! Rata-rata remaja hanya fokus 15-20 menit dari 60 menit "belajar".</p><div class="challenge">💬 "Apa yang tidak diukur, tidak bisa diperbaiki"</div></div>
+<div class="scenario-item"><strong>🎯 3. Checkpoint Quiz</strong><p>Setiap 30 menit, berhenti & beri diri sendiri quiz singkat: "Apa 3 poin utama yang baru kubaca?" Jika tidak bisa jawab, berarti belajar pasif — ulang dengan strategi aktif!</p><div class="challenge">💬 Active recall = ujian mini yang memperkuat memori</div></div>
+<div class="scenario-item"><strong>🚦 4. Traffic Light System</strong><p>Tandai materi dengan warna: 🟢 Hijau = paham, 🟡 Kuning = agak bingung, 🔴 Merah = belum paham sama sekali. Fokuskan energimu di kuning & merah!</p><div class="challenge">💬 Visualisasi sederhana = peta jalan belajar yang jelas</div></div>
+</div>
+</div>
+<div class="page-nav-footer">
+<button onclick="showPage('STR', document.querySelector('[data-page=STR]'))">← STR</button>
+<span class="page-indicator">Halaman 5 dari 10</span>
+<button onclick="showPage('REF', document.querySelector('[data-page=REF]'))">REF →</button>
+</div>
+</section>
+<section class="page" id="page-REF">
+<div class="page-header"><div class="page-icon">🪞</div><div><h2>Refleksi Belajar</h2><p class="page-subtitle">Muhasabah diri — kunci pertumbuhan berkelanjutan</p></div></div>
+<div class="refleksi-section">
+<h3>🪞 4 Level Refleksi Belajar</h3>
+<p class="subtitle">Dari permukaan hingga mendalam — pilih yang cocok</p>
+<div class="refleksi-grid">
+<div class="refleksi-item"><span class="emoji">1️⃣</span><div class="name">Level 1: Apa yang Terjadi?</div><div class="desc">Deskripsi fakta: "Hari ini aku belajar matematika 2 jam, bab aljabar"</div></div>
+<div class="refleksi-item"><span class="emoji">2️⃣</span><div class="name">Level 2: Apa yang Kurasakan?</div><div class="desc">Emosi: "Aku frustrasi karena tidak paham, tapi senang saat akhirnya mengerti"</div></div>
+<div class="refleksi-item"><span class="emoji">3️⃣</span><div class="name">Level 3: Apa yang Kupelajari?</div><div class="desc">Insight: "Ternyata aku lebih paham kalau nonton video dulu baru baca buku"</div></div>
+<div class="refleksi-item"><span class="emoji">4️⃣</span><div class="name">Level 4: Apa yang Akan Kulakukan?</div><div class="desc">Action: "Besok aku akan coba teknik Feynman untuk materi yang sulit"</div></div>
+</div>
+</div>
+<div class="overview-card" style="margin-top: 20px;">
+<h3 style="color: var(--refleksi-dark); margin-bottom: 15px; font-size: 1.1rem; text-align: center;">📝 Template Refleksi Harian (5 Menit)</h3>
+<div class="dosdonts-section">
+<div class="dosdonts-box dos">
+<h4>✅ PERTANYAAN REFLEKTIF</h4>
+<ul>
+<li>Apa 1 hal terbaik yang kupelajari hari ini?</li>
+<li>Di mana aku masih bingung?</li>
+<li>Strategi apa yang bekerja baik?</li>
+<li>Strategi apa yang perlu kuubah?</li>
+<li>Apa 1 goal kecil untuk besok?</li>
+<li>Siapa yang bisa kubantu dengan ilmute?</li>
+<li>Apa yang aku syukuri dari proses belajar hari ini?</li>
+</ul>
+</div>
+<div class="dosdonts-box donts">
+<h4>❌ JEBAKAN REFLEKSI</h4>
+<ul>
+<li>Menyalahkan diri berlebihan ("Aku bodoh")</li>
+<li>Hanya fokus pada nilai/hasil akhir</li>
+<li>Membandingkan diri dengan orang lain</li>
+<li>Menyimpulkan "aku tidak bakat"</li>
+<li>Melewatkan refleksi karena "sibuk"</li>
+<li>Menulis asal-asalan tanpa kejujuran</li>
+<li>Tidak menindaklanjuti insight yang didapat</li>
+</ul>
+</div>
+</div>
+<div class="highlight" style="margin-top: 20px;">💚 <strong>Mantra Refleksi:</strong> "Pengalaman tanpa refleksi = pelajaran yang terlewat." Setiap hari adalah guru — tapi hanya jika kamu mau mendengarkan. Luangkan 5 menit sebelum tidur untuk refleksi. Ini akan mengubah cara kamu belajar selamanya. 🪞✨</div>
+</div>
+<div class="page-nav-footer">
+<button onclick="showPage('MON', document.querySelector('[data-page=MON]'))">← MON</button>
+<span class="page-indicator">Halaman 6 dari 10</span>
+<button onclick="showPage('MAN', document.querySelector('[data-page=MAN]'))">MAN →</button>
+</div>
+</section>
+<section class="page" id="page-MAN">
+<div class="page-header"><div class="page-icon">🚀</div><div><h2>Belajar Mandiri (Self-Regulated Learning)</h2><p class="page-subtitle">Menjadi nahkoda atas kapal belajarmu sendiri</p></div></div>
+<div class="mandiri-section">
+<h3>🚀 3 Fase Self-Regulated Learning (Zimmerman)</h3>
+<p class="subtitle">Siklus belajar mandiri yang membuatmu berkembang terus</p>
+<div class="mandiri-grid">
+<div class="mandiri-item"><span class="emoji">📋</span><div class="name">FASE 1: Forethought</div><div class="desc">SEBELUM belajar: tetapkan goal, pilih strategi, yakini kemampuan diri. "Aku bisa menyelesaikan bab ini hari ini"</div></div>
+<div class="mandiri-item"><span class="emoji">⚡</span><div class="name">FASE 2: Performance</div><div class="desc">SAAT belajar: fokus, monitoring diri, pakai strategi, atur lingkungan. "Aku akan pakai Pomodoro 25 menit"</div></div>
+<div class="mandiri-item"><span class="emoji">🔍</span><div class="name">FASE 3: Self-Reflection</div><div class="desc">SETELAH belajar: evaluasi hasil, identifikasi penyebab sukses/gagal, rencanakan perbaikan. "Besok aku coba teknik lain"</div></div>
+</div>
+</div>
+<div class="overview-card" style="margin-top: 20px;">
+<h3 style="color: var(--mandiri-dark); margin-bottom: 15px; font-size: 1.1rem; text-align: center;">🎯 8 Ciri Pelajar Mandiri</h3>
+<div class="scenario-list">
+<div class="scenario-item"><strong>1️⃣ Punya Goal Jelas</strong><p>Tahu apa yang ingin dicapai setiap sesi belajar. Bukan "belajar IPA" tapi "memahami 5 konsep fotosintesis"</p><div class="challenge">💬 Goal spesifik = peta yang jelas</div></div>
+<div class="scenario-item"><strong>2️⃣ Proaktif, Bukan Reaktif</strong><p>Mulai belajar tanpa disuruh. Mencari sumber sendiri. Tidak menunggu "mood" datang</p><div class="challenge">💬 Disiplin > motivasi. Motivasi datang SETELAH kamu mulai</div></div>
+<div class="scenario-item"><strong>3️⃣ Tahu Gaya Belajarnya</strong><p>Visual, auditori, kinestetik, atau membaca-menulis? Pelajar mandiri tahu & memilih strategi sesuai</p><div class="challenge">💬 Kenali dirimu — tidak ada cara belajar yang "paling benar" untuk semua orang</div></div>
+<div class="scenario-item"><strong>4️⃣ Bisa Mengatur Waktu</strong><p>Punya jadwal belajar realistis. Tahu kapan waktu terbaik untuk fokus. Tidak menunda-nunda</p><div class="challenge">💬 Time blocking > to-do list panjang yang tidak pernah selesai</div></div>
+<div class="scenario-item"><strong>5️⃣ Mampu Monitoring Diri</strong><p>Sadar saat tidak fokus, saat tidak paham, saat strategi tidak bekerja. Cepat menyesuaikan</p><div class="challenge">💬 Self-awareness = superpower pelajar mandiri</div></div>
+<div class="scenario-item"><strong>6️⃣ Berani Mencoba Strategi Baru</strong><p>Tidak terpaku pada 1 cara. Eksperimen: mind map, flashcard, teaching others, dll</p><div class="challenge">💬 Growth mindset = "Aku bisa belajar cara belajar yang lebih baik"</div></div>
+<div class="scenario-item"><strong>7️⃣ Reflektif & Evaluatif</strong><p>Rutin mengevaluasi: "Apa yang berhasil? Apa yang perlu diperbaiki?" Belajar dari kesalahan</p><div class="challenge">💬 Refleksi = cermin yang menunjukkan jalan perbaikan</div></div>
+<div class="scenario-item"><strong>8️⃣ Tangguh Menghadapi Kesulitan</strong><p>Tidak mudah menyerah saat materi sulit. Mencari bantuan, ganti strategi, coba lagi</p><div class="challenge">💬 Resilience = otot yang menguat setiap kali kamu tidak menyerah</div></div>
+</div>
+</div>
+<div class="page-nav-footer">
+<button onclick="showPage('REF', document.querySelector('[data-page=REF]'))">← REF</button>
+<span class="page-indicator">Halaman 7 dari 10</span>
+<button onclick="showPage('GOA', document.querySelector('[data-page=GOA]'))">GOA →</button>
+</div>
+</section>
+<section class="page" id="page-GOA">
+<div class="page-header"><div class="page-icon">🎯</div><div><h2>Goal Setting & Habit Building</h2><p class="page-subtitle">Merancang masa depan belajar yang jelas & berkelanjutan</p></div></div>
+<div class="goal-section">
+<h3>🎯 Goal Belajar SMART+H</h3>
+<p class="subtitle">Tujuan yang jelas + kebiasaan yang konsisten = kesuksesan</p>
+<div class="goal-grid">
+<div class="goal-item"><span class="emoji">🎯</span><div class="name">S — Specific</div><div class="desc">Jelas: "Nilai matematikaku naik" ❌ → "Aku akan kuasai bab persamaan linear" ✅</div></div>
+<div class="goal-item"><span class="emoji">📊</span><div class="name">M — Measurable</div><div class="desc">Terukur: "Belajar lebih rajin" ❌ → "Kerjakan 10 soal/hari" ✅</div></div>
+<div class="goal-item"><span class="emoji">💪</span><div class="name">A — Achievable</div><div class="desc">Realistis: "Jadi juara 1 bulan depan" ❌ → "Naik 10 peringkat semester ini" ✅</div></div>
+<div class="goal-item"><span class="emoji">🔗</span><div class="name">R — Relevant</div><div class="desc">Relevan dengan cita-cita: "Aku belajar ini karena ingin jadi dokter"</div></div>
+<div class="goal-item"><span class="emoji">⏰</span><div class="name">T — Time-bound</div><div class="desc">Ada tenggat: "Suatu hari" ❌ → "Dalam 2 minggu" ✅</div></div>
+<div class="goal-item"><span class="emoji">✨</span><div class="name">+ H — Habitual</div><div class="desc">Menjadi kebiasaan: "Belajar 30 menit setiap hari jam 7 malam"</div></div>
+</div>
+</div>
+<div class="overview-card" style="margin-top: 20px;">
+<h3 style="color: var(--goal-dark); margin-bottom: 15px; font-size: 1.1rem; text-align: center;">🔁 Habit Loop — Membangun Kebiasaan Belajar</h3>
+<div class="habit-grid">
+<div class="habit-item"><span class="emoji">🚦</span><div class="name">1. Cue (Pemicu)</div><div class="desc">Sinyal untuk mulai: "Setelah makan malam" atau "Jam 7 malam"</div></div>
+<div class="habit-item"><span class="emoji">🎬</span><div class="name">2. Routine (Rutinitas)</div><div class="desc">Aksi belajar: "Buka buku, baca 20 menit, kerjakan 5 soal"</div></div>
+<div class="habit-item"><span class="emoji">🎁</span><div class="name">3. Reward (Hadiah)</div><div class="desc">Kepuasan: "Rasa paham", "Centang di tracker", atau hadiah kecil</div></div>
+</div>
+<div class="highlight" style="margin-top: 20px;">💡 <strong>Aturan 2 Menit:</strong> Jika kamu ingin membangun kebiasaan belajar, mulailah dengan versi yang sangat kecil — cukup 2 menit. "Baca 1 halaman", "Kerjakan 1 soal". Setelah konsisten, tingkatkan durasinya. <strong>Konsistensi > intensitas.</strong> 🔁</div>
+</div>
+<div class="page-nav-footer">
+<button onclick="showPage('MAN', document.querySelector('[data-page=MAN]'))">← MAN</button>
+<span class="page-indicator">Halaman 8 dari 10</span>
+<button onclick="showPage('AKS', document.querySelector('[data-page=AKS]'))">AKS →</button>
+</div>
+</section>
+<section class="page" id="page-AKS">
+<div class="page-header"><div class="page-icon">📝</div><div><h2>Action Plan Belajar Mandiri</h2><p class="page-subtitle">Dari teori ke aksi — saatnya kamu mengambil kendali</p></div></div>
+<div class="habit-section">
+<h3>📝 Template Action Plan Mingguan</h3>
+<p class="subtitle">Rencanakan minggu belajarmu setiap Minggu malam</p>
+<div class="habit-grid">
+<div class="habit-item"><span class="emoji">🎯</span><div class="name">1. Goal Minggu Ini</div><div class="desc">Tulis 3 goal belajar spesifik untuk minggu ini. Tempel di tempat terlihat!</div></div>
+<div class="habit-item"><span class="emoji">📅</span><div class="name">2. Time Blocking</div><div class="desc">Jadwalkan waktu belajar di kalender: hari apa, jam berapa, materi apa</div></div>
+<div class="habit-item"><span class="emoji">🛠️</span><div class="name">3. Pilih Strategi</div><div class="desc">Untuk setiap materi, pilih strategi: Pomodoro? SQ3R? Mind map? Active recall?</div></div>
+<div class="habit-item"><span class="emoji">🚧</span><div class="name">4. Antisipasi Gangguan</div><div class="desc">Tuliskan: apa yang biasanya mengganggumu? Bagaimana caramu mengatasinya?</div></div>
+<div class="habit-item"><span class="emoji">📊</span><div class="name">5. Tracking Progress</div><div class="desc">Centang setiap tugas yang selesai. Lihat progresmu — ini motivasi terbesar!</div></div>
+<div class="habit-item"><span class="emoji">🔄</span><div class="name">6. Evaluasi & Adjust</div><div class="desc">Setiap akhir minggu: apa yang berhasil? Apa yang perlu diubah minggu depan?</div></div>
+</div>
+</div>
+<div class="overview-card" style="margin-top: 20px;">
+<h3 style="color: var(--habit-dark); margin-bottom: 15px; font-size: 1.1rem; text-align: center;">✅ Checklist Pelajar Metakognitif</h3>
+<div class="checklist-section" style="margin-top: 0;">
+<div class="checklist-grid">
+<div class="checklist-category">
+<h4>🧠 Kesadaran Metakognitif</h4>
+<ul>
+<li>Aku tahu gaya belajarku</li>
+<li>Aku tahu kapan aku paling fokus</li>
+<li>Aku sadar saat tidak paham</li>
+<li>Aku bisa memilih strategi yang tepat</li>
+<li>Aku merefleksi proses belajarku</li>
+</ul>
+</div>
+<div class="checklist-category">
+<h4>🎯 Perencanaan Belajar</h4>
+<ul>
+<li>Aku punya goal belajar jelas</li>
+<li>Aku buat jadwal belajar realistis</li>
+<li>Aku siapkan materi & alat sebelum mulai</li>
+<li>Aku antisipasi gangguan</li>
+<li>Aku pilih strategi sesuai materi</li>
+</ul>
+</div>
+<div class="checklist-category">
+<h4>👁️ Monitoring & Regulasi</h4>
+<ul>
+<li>Aku cek fokusku setiap 25 menit</li>
+<li>Aku beri diri checkpoint quiz</li>
+<li>Aku ganti strategi jika tidak efektif</li>
+<li>Aku istirahat saat energi habis</li>
+<li>Aku catat progress belajar harian</li>
+</ul>
+</div>
+<div class="checklist-category">
+<h4>🔄 Refleksi & Evaluasi</h4>
+<ul>
+<li>Aku refleksi setiap akhir hari (5 menit)</li>
+<li>Aku evaluasi setiap akhir minggu</li>
+<li>Aku rayakan kemajuan sekecil apapun</li>
+<li>Aku belajar dari kesalahan tanpa menyalahkan diri</li>
+<li>Aku adjust plan berdasarkan insight</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="highlight" style="margin-top: 20px;">🌟 <strong>Pesan Penutup:</strong> Metakognisi bukan bakat — ia <strong>keterampilan yang bisa dilatih</strong>. Setiap kali kamu berhenti sejenak untuk berpikir tentang cara belajarmu, kamu sedang melatih "otak metakognitif". Lama-kelamaan, ia akan jadi otomatis. <strong>"Pelajar terbaik bukan yang paling pintar — tapi yang paling sadar akan cara belajarnya sendiri."</strong> 🧠💙</div>
+</div>
+<div class="page-nav-footer">
+<button onclick="showPage('GOA', document.querySelector('[data-page=GOA]'))">← GOA</button>
+<span class="page-indicator">Halaman 9 dari 10</span>
+<button onclick="showPage('MFP', document.querySelector('[data-page=MFP]'))">MFP →</button>
+</div>
+</section>
+<section class="page" id="page-MFP">
+<div class="page-header"><div class="page-icon">📂</div><div><h2>Materi & File Pendukung</h2><p class="page-subtitle">Sematkan hingga 4 file untuk setiap jenis (PPT, Doc, PDF, Video MP4). Total 16 slot tersedia. Data tersimpan otomatis di Spreadsheet & tersinkronisasi antar perangkat.</p></div></div>
+<section class="file-section" id="universalFileSection" data-universal-file-section="true">
+<div class="sync-status-bar" id="syncStatusBar">
+<div class="sync-info">
+<span class="sync-dot" id="syncDot"></span>
+<span id="syncText">Memeriksa koneksi...</span>
+</div>
+<button class="btn-sync" id="btnSync" onclick="manualSync()" title="Sinkronisasi data dari Spreadsheet">
+<span class="spinner"></span>
+<span class="btn-icon">🔄</span>
+<span>Sync dari Server</span>
+</button>
+</div>
+<div class="file-tabs">
+<div class="file-tab active" data-type="ppt" onclick="switchTab('ppt', this)"><span class="icon">📊</span><span>PPT</span><span class="count">4 Slot</span></div>
+<div class="file-tab" data-type="doc" onclick="switchTab('doc', this)"><span class="icon">📄</span><span>Doc</span><span class="count">4 Slot</span></div>
+<div class="file-tab" data-type="pdf" onclick="switchTab('pdf', this)"><span class="icon">📕</span><span>PDF</span><span class="count">4 Slot</span></div>
+<div class="file-tab" data-type="mp4" onclick="switchTab('mp4', this)"><span class="icon">🎬</span><span>Video MP4</span><span class="count">4 Slot</span></div>
+</div>
+<div class="file-panel show" id="panel-ppt">
+<div class="file-panel-header ppt"><span>📊 Penyematan File PPT (PowerPoint)</span><span class="info">Maks. 4 file</span></div>
+<div class="input-slots" id="inputs-ppt"></div>
+<div class="embedded-files" id="embed-ppt"></div>
+</div>
+<div class="file-panel" id="panel-doc">
+<div class="file-panel-header doc"><span>📄 Penyematan File Doc (Word)</span><span class="info">Maks. 4 file</span></div>
+<div class="input-slots" id="inputs-doc"></div>
+<div class="embedded-files" id="embed-doc"></div>
+</div>
+<div class="file-panel" id="panel-pdf">
+<div class="file-panel-header pdf"><span>📕 Penyematan File PDF</span><span class="info">Maks. 4 file</span></div>
+<div class="input-slots" id="inputs-pdf"></div>
+<div class="embedded-files" id="embed-pdf"></div>
+</div>
+<div class="file-panel" id="panel-mp4">
+<div class="file-panel-header mp4"><span>🎬 Penyematan Video MP4</span><span class="info">Maks. 4 file</span></div>
+<div class="input-slots" id="inputs-mp4"></div>
+<div class="embedded-files" id="embed-mp4"></div>
+</div>
+</section>
+<div class="page-nav-footer">
+<button onclick="showPage('AKS', document.querySelector('[data-page=AKS]'))">← AKS</button>
+<span class="page-indicator">Halaman 10 dari 10</span>
+<button disabled>Akhir →</button>
+</div>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0, behavior:'instant'})" title="Kembali ke atas">↑</button>
+<footer>
+<p>© 2026 Materi Bimbingan Konseling Kelas VIII — Metakognisi & Belajar Mandiri</p>
+<p>Dibuat dengan <span class="heart">❤</span> untuk Pendidikan Indonesia</p>
+<p class="school-name">🏫 Tim BK SMPN 56 Jakarta</p>
+<p style="margin-top: 10px; font-size: 0.85rem;">Kurikulum Deep Learning • Profil Pelajar Pancasila • Berpikir tentang Berpikir</p>
+</footer>
+<div class="floating-home-wrapper" id="floatingHomeWrapper">
+<div class="floating-home-panel" id="floatingHomePanel">
+<h4>🔗 Pengaturan Tombol Kembali</h4>
+<p>Anda dapat mengubah link tujuan sementara untuk browser ini, atau kembalikan ke link default yang tersemat permanen di HTML.</p>
+<div class="link-info default" id="defaultLinkDisplay">
+<strong>🔒 Link Default (Permanen di HTML)</strong>
+<span id="defaultLinkText">—</span>
+</div>
+<div class="link-info" id="currentLinkDisplay" style="display:none;">
+<strong>🔗 Link Aktif Saat Ini (Override)</strong>
+<span id="currentLinkText">—</span>
+</div>
+<input type="text" id="homeLinkInput" placeholder="Tempel link baru untuk override...">
+<div class="panel-actions">
+<button class="btn-save" onclick="saveHomeLink()">💾 Simpan Override</button>
+<button class="btn-reset-link" onclick="resetHomeLink()">🔄 Reset ke Default</button>
+</div>
+</div>
+<a href="#"
+class="floating-home-btn"
+id="floatingHomeBtn"
+data-default-link="https://appseet11-cmd.github.io/New-BK56/delapan/delapan.html"
+onclick="navigateHome(event)"
+title="Back">
+<span class="icon-home">🏠</span>
+<span>Back</span>
+<button class="settings-btn" onclick="toggleHomePanel(event)" title="Atur link tujuan">⚙</button>
+</a>
+</div>
+<script>
+function showPage(pageId, btnElement) {
+document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+const targetPage = document.getElementById('page-' + pageId);
+if (targetPage) targetPage.classList.add('active');
+document.querySelectorAll('.page-nav-btn').forEach(b => b.classList.remove('active'));
+if (btnElement) btnElement.classList.add('active');
+history.replaceState(null, '', '#' + pageId);
+window.scrollTo({top: 0, behavior: 'instant'});
+console.log('[PageNav] Halaman aktif:', pageId);
+}
+window.addEventListener('DOMContentLoaded', function() {
+const hash = window.location.hash.replace('#', '');
+if (hash && document.getElementById('page-' + hash)) {
+const btn = document.querySelector('[data-page="' + hash + '"]');
+showPage(hash, btn);
+}
+});
+const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbyqIp4C8weFTtOn22YnNP_o4Yq27ffHerJPfHud2FCZJ_Xwx-y35nXvPucSALiE3is7fQ/exec';
+const VIEWER_BASE_URL = window.location.origin + window.location.pathname.replace(/[^/]*$/, '');
+const VIEWER_URLS = {
+ppt: VIEWER_BASE_URL + 'viewer-ppt.html',
+doc: VIEWER_BASE_URL + 'viewer-doc.html',
+pdf: VIEWER_BASE_URL + 'viewer-pdf.html',
+mp4: VIEWER_BASE_URL + 'viewer-video.html'
+};
+const PAGE_ID = 'kelas8_topik_metakognisi_belajar_mandiri';
+const PAGE_TITLE = 'Metakognisi & Belajar Mandiri - Kelas VIII';
+function getDeviceId() {
+let deviceId = localStorage.getItem('deviceId');
+if (!deviceId) {
+deviceId = 'dev_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+localStorage.setItem('deviceId', deviceId);
+}
+return deviceId;
+}
+const DEVICE_ID = getDeviceId();
+let lastSyncTimestamp = localStorage.getItem('lastSyncTimestamp') || '0';
+const types = ['ppt', 'doc', 'pdf', 'mp4'];
+const typeLabels = { ppt: 'PPT', doc: 'DOC', pdf: 'PDF', mp4: 'MP4' };
+const typePlaceholders = { ppt: 'PPT (PowerPoint)', doc: 'Doc (Word)', pdf: 'PDF', mp4: 'Video MP4' };
+const typeIcons = { ppt: '📊', doc: '📄', pdf: '📕', mp4: '🎬' };
+types.forEach(type => {
+const container = document.getElementById(`inputs-${type}`);
+if (!container) return;
+let html = '';
+for (let i = 1; i <= 4; i++) {
+html += `
+<div class="input-slot" id="slot-${type}-${i}" data-type="${type}" data-slot="${i}">
+<div class="slot-label">
+<span>${typeIcons[type]} Slot ${i}</span>
+<span class="slot-badge">${typeLabels[type]}</span>
+</div>
+<input type="text" id="input-${type}-${i}" placeholder="Tempel link Google Drive ${typePlaceholders[type]} di sini..."
+onkeypress="if(event.key==='Enter') embedFile('${type}', ${i})">
+<div class="slot-actions">
+<button class="btn-embed" onclick="embedFile('${type}', ${i})">📥 Sematkan</button>
+<button class="btn-open-viewer" onclick="openViewer('${type}', ${i})" title="Buka di Viewer">👁 Viewer</button>
+<button class="btn-clear" onclick="clearFile('${type}', ${i})">🗑 Hapus</button>
+</div>
+</div>
+`;
+}
+container.innerHTML = html;
+});
+function switchTab(type, element) {
+document.querySelectorAll('.file-tab').forEach(t => t.classList.remove('active'));
+document.querySelectorAll('.file-panel').forEach(p => p.classList.remove('show'));
+element.classList.add('active');
+document.getElementById(`panel-${type}`).classList.add('show');
+}
+function extractFileId(url) {
+if (!url) return null;
+url = url.trim();
+let match = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+if (match) return match[1];
+match = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+if (match) return match[1];
+match = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+if (match) return match[1];
+if (/^[a-zA-Z0-9_-]{20,}$/.test(url)) return url;
+return null;
+}
+function showToast(message, type = 'success') {
+const toast = document.getElementById('toast');
+const icons = { success: '✓', error: '✕', warning: '⚠', info: 'ℹ' };
+toast.className = `toast ${type}`;
+toast.innerHTML = `<span style="font-size:1.2rem;">${icons[type]}</span> ${message}`;
+toast.classList.add('show');
+setTimeout(() => toast.classList.remove('show'), 3500);
+}
+async function callBackend(action, data = {}) {
+if (!BACKEND_URL || BACKEND_URL.includes('xxxxx')) {
+console.warn('⚠️ BACKEND_URL belum dikonfigurasi!');
+showToast('⚠️ Backend belum dikonfigurasi. Hubungi admin.', 'warning');
+return { success: false, error: 'Backend belum dikonfigurasi' };
+}
+try {
+const payload = { action: action, pageId: PAGE_ID, pageTitle: PAGE_TITLE, deviceId: DEVICE_ID, timestamp: new Date().toISOString(), data: data };
+const formData = new FormData();
+formData.append('payload', JSON.stringify(payload));
+const response = await fetch(BACKEND_URL, { method: 'POST', body: formData });
+const result = await response.json();
+if (result.success) return { success: true, data: result.data };
+else throw new Error(result.error || 'Unknown error');
+} catch (error) {
+console.error('❌ Backend error:', error);
+showToast('❌ Gagal menyimpan ke server: ' + error.message, 'error');
+return { success: false, error: error.message };
+}
+}
+async function saveFileToBackend(type, slotNum, fileId, originalUrl) {
+const slot = document.getElementById(`slot-${type}-${slotNum}`);
+slot.classList.add('saving');
+slot.classList.remove('saved');
+const result = await callBackend('saveFile', { type: type, slotNum: slotNum, fileId: fileId, originalUrl: originalUrl, fileType: typeLabels[type] });
+slot.classList.remove('saving');
+if (result.success) {
+slot.classList.add('saved');
+setTimeout(() => slot.classList.remove('saved'), 3000);
+showToast(`✓ File tersimpan di Spreadsheet!`, 'success');
+}
+return result;
+}
+async function deleteFileFromBackend(type, slotNum) {
+return await callBackend('deleteFile', { type: type, slotNum: slotNum });
+}
+async function syncFromServer() {
+const syncDot = document.getElementById('syncDot');
+const syncText = document.getElementById('syncText');
+const btnSync = document.getElementById('btnSync');
+syncDot.className = 'sync-dot syncing';
+syncText.textContent = 'Menyinkronkan data...';
+btnSync.classList.add('loading');
+btnSync.disabled = true;
+try {
+if (!BACKEND_URL || BACKEND_URL.includes('xxxxx')) throw new Error('Backend belum dikonfigurasi');
+const url = `${BACKEND_URL}?action=getAllFiles&pageId=${PAGE_ID}`;
+const response = await fetch(url, { method: 'GET' });
+const result = await response.json();
+if (result.success && result.files) {
+loadFilesToUI(result.files);
+syncDot.className = 'sync-dot online';
+syncText.textContent = `✓ Tersinkron — ${result.files.length} file — ${new Date().toLocaleTimeString('id-ID')}`;
+lastSyncTimestamp = Date.now().toString();
+localStorage.setItem('lastSyncTimestamp', lastSyncTimestamp);
+showToast(`✓ ${result.files.length} file berhasil disinkronkan!`, 'success');
+} else throw new Error('Response tidak valid');
+} catch (error) {
+syncDot.className = 'sync-dot offline';
+syncText.textContent = '⚠ Gagal sync';
+showToast('⚠ Gagal sinkronisasi: ' + error.message, 'error');
+} finally {
+btnSync.classList.remove('loading');
+btnSync.disabled = false;
+}
+}
+function loadFilesToUI(files) {
+files.forEach(file => {
+const type = file.type;
+const slotNum = file.slot;
+const fileId = file.fileId;
+const originalUrl = file.originalUrl;
+const input = document.getElementById(`input-${type}-${slotNum}`);
+if (input) input.value = originalUrl;
+const slot = document.getElementById(`slot-${type}-${slotNum}`);
+if (slot) slot.classList.add('filled');
+const container = document.getElementById(`embed-${type}`);
+if (!container) return;
+const existingItem = container.querySelector(`[data-slot="${slotNum}"]`);
+if (existingItem) existingItem.remove();
+const emptyState = container.querySelector('.empty-state');
+if (emptyState) emptyState.remove();
+const item = document.createElement('div');
+item.className = 'embedded-item';
+item.dataset.slot = slotNum;
+item.dataset.fileId = fileId;
+item.dataset.type = type;
+let previewContent = '';
+if (type === 'mp4') {
+previewContent = `
+<div class="preview-area" onclick="openVideoPlayer('${fileId}')">
+<div class="play-overlay">▶</div>
+<span class="preview-icon">🎬</span>
+<span class="preview-text">Video MP4 Siap Diputar</span>
+<span class="preview-sub">Klik untuk membuka Video Player</span>
+</div>
+`;
+} else {
+previewContent = `
+<div class="preview-area" onclick="openViewer('${type}', ${slotNum})">
+<span class="preview-icon">${typeIcons[type]}</span>
+<span class="preview-text">${typeLabels[type]} File Tersimpan</span>
+<span class="preview-sub">Klik untuk membuka di Viewer</span>
+</div>
+`;
+}
+item.innerHTML = `
+<div class="embedded-item-header">
+<span>${typeIcons[type]} ${typeLabels[type]} #${slotNum}</span>
+<div class="header-actions">
+<button class="btn-viewer" onclick="openViewer('${type}', ${slotNum})" title="Buka di Viewer">👁 Buka Viewer</button>
+<button class="close-embed" onclick="removeEmbedded('${type}', ${slotNum})" title="Hapus">✕</button>
+</div>
+</div>
+${previewContent}
+`;
+container.appendChild(item);
+});
+}
+function manualSync() { syncFromServer(); }
+function checkDeviceChange() {
+const savedDeviceId = localStorage.getItem('lastActiveDeviceId');
+if (savedDeviceId && savedDeviceId !== DEVICE_ID) {
+console.log('🔄 Perangkat berubah, melakukan sync otomatis...');
+showToast('🔄 Perangkat terdeteksi berubah. Menyinkronkan data...', 'info');
+setTimeout(() => syncFromServer(), 1000);
+}
+localStorage.setItem('lastActiveDeviceId', DEVICE_ID);
+}
+async function embedFile(type, slotNum) {
+const slot = document.getElementById(`slot-${type}-${slotNum}`);
+const input = document.getElementById(`input-${type}-${slotNum}`);
+const url = input.value.trim();
+if (!url) { showToast('Silakan tempelkan link Google Drive terlebih dahulu!', 'warning'); input.focus(); return; }
+const fileId = extractFileId(url);
+if (!fileId) { showToast('Link tidak valid! Pastikan link dari Google Drive.', 'error'); return; }
+const saveResult = await saveFileToBackend(type, slotNum, fileId, url);
+const container = document.getElementById(`embed-${type}`);
+const existingItem = container.querySelector(`[data-slot="${slotNum}"]`);
+if (existingItem) existingItem.remove();
+const emptyState = container.querySelector('.empty-state');
+if (emptyState) emptyState.remove();
+const item = document.createElement('div');
+item.className = 'embedded-item';
+item.dataset.slot = slotNum;
+item.dataset.fileId = fileId;
+item.dataset.type = type;
+let previewContent = '';
+if (type === 'mp4') {
+previewContent = `
+<div class="preview-area" onclick="openVideoPlayer('${fileId}')">
+<div class="play-overlay">▶</div>
+<span class="preview-icon">🎬</span>
+<span class="preview-text">Video MP4 Siap Diputar</span>
+<span class="preview-sub">Klik untuk membuka Video Player</span>
+</div>
+`;
+} else {
+previewContent = `
+<div class="preview-area" onclick="openViewer('${type}', ${slotNum})">
+<span class="preview-icon">${typeIcons[type]}</span>
+<span class="preview-text">${typeLabels[type]} File Tersimpan</span>
+<span class="preview-sub">Klik untuk membuka di Viewer</span>
+</div>
+`;
+}
+item.innerHTML = `
+<div class="embedded-item-header">
+<span>${typeIcons[type]} ${typeLabels[type]} #${slotNum}</span>
+<div class="header-actions">
+<button class="btn-viewer" onclick="openViewer('${type}', ${slotNum})" title="Buka di Viewer">👁 Buka Viewer</button>
+<button class="close-embed" onclick="removeEmbedded('${type}', ${slotNum})" title="Hapus">✕</button>
+</div>
+</div>
+${previewContent}
+`;
+container.appendChild(item);
+slot.classList.add('filled');
+if (saveResult.success) showToast(`✓ File ${typeLabels[type]} #${slotNum} berhasil disematkan & disimpan!`, 'success');
+else showToast(`⚠ File ditampilkan, tapi gagal disimpan ke server`, 'warning');
+}
+function openViewer(type, slotNum) {
+const input = document.getElementById(`input-${type}-${slotNum}`);
+const url = input ? input.value.trim() : '';
+const fileId = extractFileId(url);
+if (!fileId) {
+const container = document.getElementById(`embed-${type}`);
+const item = container.querySelector(`[data-slot="${slotNum}"]`);
+if (item && item.dataset.fileId) { openViewerWithFileId(type, item.dataset.fileId); return; }
+showToast('Tidak ada file yang bisa dibuka!', 'warning');
+return;
+}
+openViewerWithFileId(type, fileId);
+}
+function openViewerWithFileId(type, fileId) {
+let viewerUrl = '';
+const baseUrl = VIEWER_URLS[type] || VIEWER_URLS.pdf;
+switch(type) {
+case 'ppt': viewerUrl = `${baseUrl}?fileId=${fileId}&title=PPT Viewer`; break;
+case 'doc': viewerUrl = `${baseUrl}?fileId=${fileId}&title=DOC Viewer`; break;
+case 'pdf': viewerUrl = `${baseUrl}?fileId=${fileId}&title=PDF Viewer`; break;
+case 'mp4': viewerUrl = `${baseUrl}?fileId=${fileId}&title=Video Player`; break;
+default: viewerUrl = `${baseUrl}?fileId=${fileId}`;
+}
+window.open(viewerUrl, '_blank', 'noopener,noreferrer');
+}
+function openVideoPlayer(fileId) {
+const viewerUrl = `${VIEWER_URLS.mp4}?fileId=${fileId}&title=Video Player`;
+window.open(viewerUrl, '_blank', 'noopener,noreferrer');
+}
+async function clearFile(type, slotNum) {
+const slot = document.getElementById(`slot-${type}-${slotNum}`);
+const input = document.getElementById(`input-${type}-${slotNum}`);
+input.value = '';
+slot.classList.remove('filled', 'saving', 'saved');
+await deleteFileFromBackend(type, slotNum);
+removeEmbedded(type, slotNum);
+showToast(`Slot ${typeLabels[type]} #${slotNum} telah direset.`, 'warning');
+}
+function removeEmbedded(type, slotNum) {
+const container = document.getElementById(`embed-${type}`);
+const item = container.querySelector(`[data-slot="${slotNum}"]`);
+if (item) {
+item.style.animation = 'fadeIn 0.3s ease reverse';
+setTimeout(() => item.remove(), 250);
+}
+const slot = document.getElementById(`slot-${type}-${slotNum}`);
+if (slot) slot.classList.remove('filled', 'saving', 'saved');
+setTimeout(() => {
+const container = document.getElementById(`embed-${type}`);
+if (container && container.querySelectorAll('.embedded-item').length === 0) {
+container.innerHTML = `
+<div class="empty-state">
+<div class="icon">${typeIcons[type]}</div>
+<p><strong>Belum ada file ${typeLabels[type]} yang disematkan</strong></p>
+<p style="font-size:0.85rem; margin-top:5px;">Tempelkan link Google Drive di slot di atas, lalu klik "Sematkan"</p>
+</div>
+`;
+}
+}, 300);
+}
+types.forEach(type => {
+const container = document.getElementById(`embed-${type}`);
+if (container && container.children.length === 0) {
+container.innerHTML = `
+<div class="empty-state">
+<div class="icon">${typeIcons[type]}</div>
+<p><strong>Belum ada file ${typeLabels[type]} yang disematkan</strong></p>
+<p style="font-size:0.85rem; margin-top:5px;">Tempelkan link Google Drive di slot di atas, lalu klik "Sematkan"</p>
+</div>
+`;
+}
+});
+window.addEventListener('DOMContentLoaded', function() {
+checkDeviceChange();
+const syncDot = document.getElementById('syncDot');
+const syncText = document.getElementById('syncText');
+if (navigator.onLine) {
+syncDot.className = 'sync-dot online';
+syncText.textContent = '✓ Online — Klik "Sync" untuk memuat data';
+setTimeout(() => syncFromServer(), 2000);
+} else {
+syncDot.className = 'sync-dot offline';
+syncText.textContent = '⚠ Offline — Mode lokal aktif';
+}
+document.addEventListener('visibilitychange', function() {
+if (!document.hidden && navigator.onLine) checkDeviceChange();
+});
+});
+window.addEventListener('online', function() {
+const syncDot = document.getElementById('syncDot');
+const syncText = document.getElementById('syncText');
+syncDot.className = 'sync-dot online';
+syncText.textContent = '✓ Online — Menyinkronkan...';
+showToast('✓ Koneksi kembali! Menyinkronkan data...', 'info');
+syncFromServer();
+});
+window.addEventListener('offline', function() {
+const syncDot = document.getElementById('syncDot');
+const syncText = document.getElementById('syncText');
+syncDot.className = 'sync-dot offline';
+syncText.textContent = '⚠ Offline — Mode lokal aktif';
+showToast('⚠ Koneksi terputus.', 'warning');
+});
+window.addEventListener('scroll', function() {
+const backTop = document.getElementById('backTop');
+if (window.scrollY > 400) backTop.classList.add('show');
+else backTop.classList.remove('show');
+});
+const HOME_LINK_KEY = 'floatingHomeLink_belajar8_metakognisi';
+function loadHomeLink() {
+const btn = document.getElementById('floatingHomeBtn');
+const input = document.getElementById('homeLinkInput');
+const currentDisplay = document.getElementById('currentLinkDisplay');
+const currentText = document.getElementById('currentLinkText');
+const defaultText = document.getElementById('defaultLinkText');
+if (!btn) return;
+const defaultLink = btn.getAttribute('data-default-link') || '';
+if (defaultText) defaultText.textContent = defaultLink || '(belum diatur di HTML)';
+const overrideLink = localStorage.getItem(HOME_LINK_KEY);
+if (overrideLink) {
+btn.dataset.activeLink = overrideLink;
+if (input) input.value = overrideLink;
+if (currentDisplay && currentText) {
+currentText.textContent = overrideLink;
+currentDisplay.style.display = 'block';
+}
+} else {
+btn.dataset.activeLink = defaultLink;
+if (input) input.value = defaultLink;
+if (currentDisplay) currentDisplay.style.display = 'none';
+}
+}
+function saveHomeLink() {
+const input = document.getElementById('homeLinkInput');
+const url = input.value.trim();
+const btn = document.getElementById('floatingHomeBtn');
+const defaultLink = btn.getAttribute('data-default-link') || '';
+if (!url) { showToast('Silakan masukkan URL terlebih dahulu!', 'warning'); return; }
+if (url === defaultLink) { resetHomeLink(); return; }
+if (!/^https?:\/\/.+/i.test(url) && !url.startsWith('/') && !url.startsWith('#')) {
+showToast('Format URL tidak valid. Gunakan http:// atau https://', 'error'); return;
+}
+localStorage.setItem(HOME_LINK_KEY, url);
+btn.dataset.activeLink = url;
+const currentDisplay = document.getElementById('currentLinkDisplay');
+const currentText = document.getElementById('currentLinkText');
+if (currentDisplay && currentText) {
+currentText.textContent = url;
+currentDisplay.style.display = 'block';
+}
+showToast('Link override berhasil disimpan!', 'success');
+toggleHomePanel(null, true);
+}
+function resetHomeLink() {
+localStorage.removeItem(HOME_LINK_KEY);
+const btn = document.getElementById('floatingHomeBtn');
+const input = document.getElementById('homeLinkInput');
+const currentDisplay = document.getElementById('currentLinkDisplay');
+const defaultLink = btn.getAttribute('data-default-link') || '';
+if (input) input.value = defaultLink;
+if (btn) btn.dataset.activeLink = defaultLink;
+if (currentDisplay) currentDisplay.style.display = 'none';
+showToast('Link dikembalikan ke default (permanen di HTML).', 'success');
+toggleHomePanel(null, true);
+}
+function toggleHomePanel(event, forceClose) {
+if (event) { event.preventDefault(); event.stopPropagation(); }
+const panel = document.getElementById('floatingHomePanel');
+if (!panel) return;
+if (forceClose) { panel.classList.remove('show'); return; }
+panel.classList.toggle('show');
+}
+function navigateHome(event) {
+if (event && event.target.closest('.settings-btn')) return;
+if (event) event.preventDefault();
+const btn = document.getElementById('floatingHomeBtn');
+const activeLink = btn ? btn.dataset.activeLink : '';
+const defaultLink = btn ? btn.getAttribute('data-default-link') : '';
+const finalLink = activeLink || defaultLink;
+if (!finalLink) {
+showToast('Link belum diatur. Edit data-default-link di HTML.', 'warning');
+toggleHomePanel(null); return;
+}
+window.location.href = finalLink;
+}
+document.addEventListener('click', function(e) {
+const wrapper = document.getElementById('floatingHomeWrapper');
+const panel = document.getElementById('floatingHomePanel');
+if (wrapper && panel && panel.classList.contains('show')) {
+if (!wrapper.contains(e.target)) panel.classList.remove('show');
+}
+});
+loadHomeLink();
+</script>
+</body>
+</html>
