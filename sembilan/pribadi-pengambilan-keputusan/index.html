@@ -1204,6 +1204,49 @@ async function deleteFileFromBackend(type, slotNum) {
     slot: slotNum
   });
 }
+
+// ============================================================
+// 💾 SIMPAN FILE KE BACKEND
+// ============================================================
+async function saveFileToBackend(type, slotNum, fileId, originalUrl) {
+  const slot = document.getElementById(`slot-${type}-${slotNum}`);
+  slot.classList.add('saving');
+  slot.classList.remove('saved');
+  
+  console.log(`💾 Menyimpan file: type=${type}, slot=${slotNum}, fileId=${fileId}`);
+  
+  const result = await callBackend('saveFile', {
+    type: type,
+    slot: slotNum,
+    fileId: fileId,
+    originalUrl: originalUrl,
+    fileType: typeLabels[type]
+  });
+  
+  slot.classList.remove('saving');
+  
+  if (result.success) {
+    slot.classList.add('saved');
+    setTimeout(() => slot.classList.remove('saved'), 3000);
+    showToast(`✓ File tersimpan di Spreadsheet!`, 'success');
+    console.log('✅ File berhasil disimpan');
+  } else {
+    console.error('❌ Gagal menyimpan:', result.error);
+  }
+  
+  return result;
+}
+
+// ============================================================
+// 🗑️ HAPUS FILE DARI BACKEND
+// ============================================================
+async function deleteFileFromBackend(type, slotNum) {
+  console.log(`🗑️ Menghapus file: type=${type}, slot=${slotNum}`);
+  return await callBackend('deleteFile', {
+    type: type,
+    slot: slotNum
+  });
+}
 // ============================================================
 // 🔄 SYNC FROM SERVER
 // ============================================================
