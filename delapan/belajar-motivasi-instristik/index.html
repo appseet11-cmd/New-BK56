@@ -1299,41 +1299,100 @@ toast.innerHTML = `<span style="font-size:1.2rem;">${icons[type]}</span> ${messa
 toast.classList.add('show');
 setTimeout(() => toast.classList.remove('show'), 3500);
 }
+// ============================================================
+// 🔌 BACKEND COMMUNICATION - VERSI FINAL FIX
+// ============================================================
 async function callBackend(action, data = {}) {
-if (!BACKEND_URL || BACKEND_URL.includes('xxxxx')) {
-console.warn('⚠️ BACKEND_URL belum dikonfigurasi!');
-showToast('⚠️ Backend belum dikonfigurasi. Hubungi admin.', 'warning');
-return { success: false, error: 'Backend belum dikonfigurasi' };
+  if (!BACKEND_URL || BACKEND_URL.includes('xxxxx')) {
+    console.warn('⚠️ BACKEND_URL belum dikonfigurasi!');
+    showToast('⚠️ Backend belum dikonfigurasi. Hubungi admin.', 'warning');
+    return { success: false, error: 'Backend belum dikonfigurasi' };
+  }
+  
+  const payload = {
+    action: action,
+    pageId: PAGE_ID,
+    pageTitle: PAGE_TITLE,
+    deviceId: DEVICE_ID,
+    timestamp: new Date().toISOString(),
+    data: data
+  };
+  
+  console.log('📤 Mengirim data ke backend:', { action, pageId: PAGE_ID, data });
+  
+  try {
+    // 🔑 PENTING: Gunakan text/plain, BUKAN FormData!
+    const response = await fetch(BACKEND_URL, {
+      method: 'POST',
+      mode: 'cors',
+      cache: 'no-cache',
+      redirect: 'follow',  // ← Google Apps Script redirect
+      headers: {
+        'Content-Type': 'text/plain;charset=utf-8',  // ← KUNCI FIX!
+      },
+      body: JSON.stringify(payload)
+    });
+    
+    console.log('📥 Status response:', response.status);
+    
+    // Parse response
+    const result = await response.json();
+    console.log('📥 Response dari backend:', result);
+    
+    if (result.success) {
+      return { success: true, data: result };
+    } else {
+      throw new Error(result.error || 'Unknown error dari backend');
+    }
+    
+  } catch (error) {
+    console.error('❌ Error callBackend:', error);
+    showToast('❌ Gagal menyimpan ke server: ' + error.message, 'error');
+    return { success: false, error: error.message };
+  }
 }
-try {
-const payload = { action: action, pageId: PAGE_ID, pageTitle: PAGE_TITLE, deviceId: DEVICE_ID, timestamp: new Date().toISOString(), data: data };
-const formData = new FormData();
-formData.append('payload', JSON.stringify(payload));
-const response = await fetch(BACKEND_URL, { method: 'POST', body: formData });
-const result = await response.json();
-if (result.success) return { success: true, data: result.data };
-else throw new Error(result.error || 'Unknown error');
-} catch (error) {
-console.error('❌ Backend error:', error);
-showToast('❌ Gagal menyimpan ke server: ' + error.message, 'error');
-return { success: false, error: error.message };
-}
-}
+
+// ============================================================
+// 💾 SIMPAN FILE KE BACKEND
+// ============================================================
 async function saveFileToBackend(type, slotNum, fileId, originalUrl) {
-const slot = document.getElementById(`slot-${type}-${slotNum}`);
-slot.classList.add('saving');
-slot.classList.remove('saved');
-const result = await callBackend('saveFile', { type: type, slotNum: slotNum, fileId: fileId, originalUrl: originalUrl, fileType: typeLabels[type] });
-slot.classList.remove('saving');
-if (result.success) {
-slot.classList.add('saved');
-setTimeout(() => slot.classList.remove('saved'), 3000);
-showToast(`✓ File tersimpan di Spreadsheet!`, 'success');
+  const slot = document.getElementById(`slot-${type}-${slotNum}`);
+  slot.classList.add('saving');
+  slot.classList.remove('saved');
+  
+  console.log(`💾 Menyimpan file: type=${type}, slot=${slotNum}, fileId=${fileId}`);
+  
+  const result = await callBackend('saveFile', {
+    type: type,
+    slot: slotNum,
+    fileId: fileId,
+    originalUrl: originalUrl,
+    fileType: typeLabels[type]
+  });
+  
+  slot.classList.remove('saving');
+  
+  if (result.success) {
+    slot.classList.add('saved');
+    setTimeout(() => slot.classList.remove('saved'), 3000);
+    showToast(`✓ File tersimpan di Spreadsheet!`, 'success');
+    console.log('✅ File berhasil disimpan');
+  } else {
+    console.error('❌ Gagal menyimpan:', result.error);
+  }
+  
+  return result;
 }
-return result;
-}
+
+// ============================================================
+// 🗑️ HAPUS FILE DARI BACKEND
+// ============================================================
 async function deleteFileFromBackend(type, slotNum) {
-return await callBackend('deleteFile', { type: type, slotNum: slotNum });
+  console.log(`🗑️ Menghapus file: type=${type}, slot=${slotNum}`);
+  return await callBackend('deleteFile', {
+    type: type,
+    slot: slotNum
+  });
 }
 async function syncFromServer() {
 const syncDot = document.getElementById('syncDot');
