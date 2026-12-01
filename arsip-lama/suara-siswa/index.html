@@ -372,6 +372,72 @@ a{text-decoration:none;color:inherit}
 .auth-input.auto-filled{background:#d1fae5!important;border-color:#10b981!important}
 .auth-input.invalid{background:#fee2e2!important;border-color:#dc2626!important}
 #auth-kelas-grid.disabled-grid{opacity:.5;pointer-events:none}
+/* ===== TOMBOL BERANDA DI AUTH HEADER - PUTIH BOLD ===== */
+.auth-beranda-btn {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 6px 14px;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    
+    /* ✨ TEKS PUTIH BOLD */
+    color: #ffffff !important;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 800;           /* ← Extra bold */
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s ease;
+
+    /* ✨ EFEK EMBOSS — cocok untuk teks putih di bg gelap */
+    text-shadow:
+        1px 1px 2px rgba(0, 0, 0, 0.5),     /* shadow gelap di kanan-bawah */
+       -1px -1px 1px rgba(255, 255, 255, 0.25), /* highlight halus di kiri-atas */
+        0 2px 6px rgba(0, 0, 0, 0.3);        /* depth halus */
+}
+
+.auth-beranda-btn::before {
+    content: '🏠';
+    margin-right: 6px;
+    font-size: 0.95rem;
+    filter: drop-shadow(1px 1px 2px rgba(0,0,0,0.4));
+    transition: transform 0.3s ease;
+    display: inline-block;
+}
+
+.auth-beranda-btn:hover {
+    color: #fde68a !important;   /* ← kuning emas saat hover */
+    transform: translateY(-2px) scale(1.05);
+    text-shadow:
+        1px 1px 3px rgba(0, 0, 0, 0.7),
+       -1px -1px 1px rgba(255, 255, 255, 0.4),
+        0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+.auth-beranda-btn:hover::before {
+    transform: translateX(-3px) scale(1.2);
+}
+
+.auth-beranda-btn:active {
+    transform: translateY(0) scale(0.98);
+    text-shadow:
+       -1px -1px 1px rgba(0, 0, 0, 0.4),
+        1px 1px 1px rgba(255, 255, 255, 0.2);
+}
+
+/* Garis pemisah halus di atas tombol */
+.auth-beranda-btn::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+    margin: 10px auto 0;
+}
 </style>
 </head>
 <body>
@@ -379,9 +445,10 @@ a{text-decoration:none;color:inherit}
 <div id="auth-overlay">
 <div class="auth-container">
 <div class="auth-header">
-<div class="auth-logo">💜</div>
-<h2>Suara Siswa</h2>
-<p>Platform Aspirasi & Refleksi</p>
+    <div class="auth-logo">💜</div>
+    <h2>Suara Siswa</h2>
+    <p>Platform Aspirasi & Refleksi</p>
+    <a href="https://appseet11-cmd.github.io/New-BK56/" class="auth-beranda-btn" title="Kembali ke Beranda Materi BK">Beranda</a>
 </div>
 <div class="auth-tabs">
 <button class="auth-tab active" onclick="switchAuthTab('signin')">🔐 Siswa</button>
