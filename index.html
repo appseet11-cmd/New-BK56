@@ -1221,6 +1221,104 @@ grid-template-columns: 1fr;
 gap: 20px;
 }
 }
+<!-- ═══════════════════════════════════════════════════
+     🎨 MODUL BK KONSELING ONLINE — CSS TAMBAHAN
+     Inject tepat sebelum </style> penutup
+═══════════════════════════════════════════════════ -->
+<style id="bk-module-extra-css">
+/* === PIN INPUT (inject ke form existing) === */
+.bk-pin-group { margin-bottom:18px; }
+.bk-pin-group label { display:block; margin-bottom:6px; font-weight:600; color:var(--dark); font-size:0.92rem; }
+.bk-pin-input {
+  width:100%; padding:11px 14px; border:2px solid var(--border); border-radius:8px;
+  font-size:1.1rem; font-family:inherit; letter-spacing:8px; text-align:center;
+  font-weight:700; transition:all 0.3s;
+}
+.bk-pin-input:focus { outline:none; border-color:var(--secondary); box-shadow:0 0 0 3px rgba(41,128,185,0.15); }
+
+/* === TAB KONSELING + LOGIN === */
+.bk-tabs { display:flex; gap:8px; margin-bottom:20px; border-bottom:2px solid var(--border); }
+.bk-tab {
+  flex:1; padding:12px 16px; border:none; background:transparent; cursor:pointer;
+  font-weight:600; color:#666; font-size:0.9rem; font-family:inherit;
+  border-bottom:3px solid transparent; margin-bottom:-2px; transition:all 0.3s;
+}
+.bk-tab:hover { color:var(--primary); }
+.bk-tab.active { color:var(--primary); border-bottom-color:var(--accent); background:rgba(41,128,185,0.06); }
+.bk-tab-panel { display:none; animation:bkFade 0.4s ease; }
+.bk-tab-panel.active { display:block; }
+@keyframes bkFade { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+/* === ROLE CARDS === */
+.bk-role-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:12px; margin:15px 0; }
+.bk-role-card {
+  padding:18px 12px; border:3px solid var(--border); background:#fff; border-radius:12px;
+  cursor:pointer; text-align:center; transition:all 0.3s;
+}
+.bk-role-card:hover { border-color:var(--secondary); transform:translateY(-3px); box-shadow:0 8px 20px rgba(41,128,185,0.15); }
+.bk-role-card.active { border-color:var(--primary); background:linear-gradient(135deg,#ebf5fb,#d6eaf8); }
+.bk-role-card .bk-role-icon { font-size:2rem; margin-bottom:6px; }
+.bk-role-card h4 { color:var(--primary); font-size:0.92rem; margin-bottom:3px; }
+.bk-role-card p { font-size:0.75rem; color:#777; margin:0; }
+.bk-role-card.bk-guru { border-top:4px solid var(--secondary); }
+.bk-role-card.bk-kepsek { border-top:4px solid var(--accent); }
+
+/* === ALERT === */
+.bk-alert { padding:12px 16px; border-radius:8px; margin:12px 0; font-size:0.88rem; }
+.bk-alert-success { background:#d4edda; color:#155724; border-left:4px solid var(--success); }
+.bk-alert-error { background:#f8d7da; color:#721c24; border-left:4px solid #e74c3c; }
+.bk-alert-info { background:#d1ecf1; color:#0c5460; border-left:4px solid #17a2b8; }
+
+/* === USER BADGE & LOGOUT === */
+.bk-user-badge {
+  display:inline-block; padding:5px 12px; background:var(--primary); color:#fff;
+  border-radius:20px; font-size:0.8rem; font-weight:600; margin-bottom:10px;
+}
+.bk-logout-btn {
+  float:right; background:#e74c3c; color:#fff; padding:6px 14px;
+  border-radius:20px; border:none; cursor:pointer; font-size:0.82rem; font-family:inherit;
+}
+
+/* === REPORT LIST === */
+.bk-report-list { display:grid; gap:10px; margin-top:15px; }
+.bk-report-item {
+  display:flex; justify-content:space-between; align-items:center; padding:14px 16px;
+  background:#f8f9fa; border-radius:10px; border-left:4px solid var(--secondary);
+  flex-wrap:wrap; gap:10px; transition:all 0.3s;
+}
+.bk-report-item:hover { background:#eef5fb; transform:translateX(3px); }
+.bk-report-item .bk-info { flex:1; min-width:200px; }
+.bk-report-item .bk-info h4 { color:var(--primary); font-size:0.92rem; margin-bottom:3px; }
+.bk-report-item .bk-info p { font-size:0.78rem; color:#666; margin:2px 0; }
+.bk-report-item .bk-actions { display:flex; gap:8px; }
+.bk-btn-sm {
+  padding:8px 14px; border:none; border-radius:20px; font-size:0.82rem; font-weight:600;
+  cursor:pointer; text-decoration:none; display:inline-block;
+  background:linear-gradient(135deg,var(--success),#229954); color:#fff;
+}
+
+/* === LOADER === */
+.bk-loader {
+  display:inline-block; width:16px; height:16px; border:3px solid rgba(255,255,255,0.3);
+  border-radius:50%; border-top-color:#fff; animation:bkSpin 0.8s linear infinite;
+  vertical-align:middle; margin-right:8px;
+}
+@keyframes bkSpin { to { transform:rotate(360deg); } }
+.bk-hidden { display:none !important; }
+
+/* === LOGIN CARD === */
+.bk-login-card {
+  background:var(--white); border-radius:12px; padding:25px;
+  box-shadow:0 3px 12px rgba(0,0,0,0.06); max-width:450px; margin:0 auto;
+}
+.bk-login-card h3 { color:var(--primary); margin-bottom:15px; text-align:center; font-size:1.1rem; }
+
+/* === RESPONSIVE === */
+@media (max-width:600px) {
+  .bk-role-grid { grid-template-columns:1fr 1fr; }
+  .bk-report-item { flex-direction:column; align-items:flex-start; }
+}
+</style>
 </style>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#000000">
@@ -2443,62 +2541,482 @@ Mendampingi perkembangan peserta didik secara holistik — Pribadi, Sosial, Bela
     });
 })();
 </script>
+<!-- ═══════════════════════════════════════════════════
+     ⚡ MODUL KONSELING ONLINE + LOGIN + LAPORAN PDF
+     + Sub-Navigation Scroll Spy (digabung, anti-konflik)
+     
+     PENTING: Letakkan SETELAH </footer>, SEBELUM </body>
+     JANGAN gunakan attribute 'defer' agar eksekusi 
+     langsung setelah DOM section tersedia.
+═══════════════════════════════════════════════════ -->
+<script id="bk-full-module">
+(function() {
+  'use strict';
 
-<script defer>
-document.getElementById('konselingForm').addEventListener('submit', function(e) {
-e.preventDefault();
-alert('✅ Pengajuan konseling berhasil dikirim!\nTim BK SMPN 56 Jakarta akan menghubungi Anda dalam 1x24 jam.\nTerima kasih — semua informasi bersifat RAHASIA.');
-this.reset();
-});
-document.querySelectorAll('.sub-nav ul li a').forEach(function(link) {
-link.addEventListener('click', function(e) {
-var targetId = this.getAttribute('href');
-if (targetId && targetId.startsWith('#')) {
-var targetElement = document.querySelector(targetId);
-if (targetElement) {
-e.preventDefault();
-var stickyHeight = 94 + 20;
-var targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - stickyHeight;
-window.scrollTo({
-top: targetPosition,
-behavior: 'instant'
-});
-document.querySelectorAll('.sub-nav ul li a').forEach(function(a) {
-a.classList.remove('active');
-});
-this.classList.add('active');
-}
-}
-});
-});
-var subNavLinks = document.querySelectorAll('.sub-nav ul li a');
-var sections = document.querySelectorAll('section[id], article[id], footer[id]');
-function updateActiveMenu() {
-var scrollPos = window.scrollY + 120;
-var currentSection = 'beranda';
-sections.forEach(function(section) {
-if (section.offsetTop <= scrollPos) {
-currentSection = section.id;
-}
-});
-subNavLinks.forEach(function(link) {
-link.classList.remove('active');
-if (link.getAttribute('href') === '#' + currentSection) {
-link.classList.add('active');
-}
-});
-}
-window.addEventListener('scroll', updateActiveMenu, { passive: true });
-updateActiveMenu();
-</script>
-<script>
-if ('serviceWorker' in navigator) {
-window.addEventListener('load', () => {
-navigator.serviceWorker.register('./service-worker.js')
-.then(reg => console.log('PWA siap:', reg))
-.catch(err => console.log('PWA gagal:', err));
-});
-}
+  // ══════════════════════════════════════════════════
+  // KONFIGURASI
+  // ══════════════════════════════════════════════════
+  const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby-iiwzHhYqJTxqQLyH_CCYFN3lO2Quvb2_YC_mnsnj4IhQ7K67RAUzz3thzu_iLV6s/exec";
+
+  // ══════════════════════════════════════════════════
+  // STATE
+  // ══════════════════════════════════════════════════
+  let bkSelectedRole = null;
+  let bkCurrentUser  = null;
+
+  // ══════════════════════════════════════════════════
+  // UTILITIES
+  // ══════════════════════════════════════════════════
+  function bkShowAlert(containerId, msg, type) {
+    type = type || 'info';
+    const el = document.getElementById(containerId);
+    if (!el) return;
+    el.innerHTML = '<div class="bk-alert bk-alert-' + type + '">' + msg + '</div>';
+  }
+
+  function bkEscapeHtml(str) {
+    if (str == null) return '';
+    return String(str)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+
+  // ══════════════════════════════════════════════════
+  // 1. INJEK FIELD PIN KE FORM EXISTING
+  //    Dipanggil SEKALI, sebelum override submit
+  // ══════════════════════════════════════════════════
+  function bkInjectPinField() {
+    const form = document.getElementById('konselingForm');
+    if (!form) return false;
+    if (document.getElementById('bk-pin')) return true;
+
+    const pinGroup = document.createElement('div');
+    pinGroup.className = 'bk-pin-group';
+    pinGroup.innerHTML =
+      '<label for="bk-pin">🔑 Kode Pin Akses *</label>' +
+      '<input type="text" id="bk-pin" name="pin" class="bk-pin-input" maxlength="8" placeholder="••••••" required autocomplete="off">' +
+      '<small style="color:#888;font-size:0.78rem;margin-top:4px;display:block;">💡 Pin diberikan oleh guru BK / wali kelas</small>';
+
+    const infoBox = form.querySelector('.info-box');
+    const submitBtn = form.querySelector('button[type="submit"]');
+    if (infoBox && infoBox.parentNode === form) {
+      form.insertBefore(pinGroup, infoBox);
+    } else if (submitBtn) {
+      form.insertBefore(pinGroup, submitBtn);
+    } else {
+      form.appendChild(pinGroup);
+    }
+    return true;
+  }
+
+  // ══════════════════════════════════════════════════
+  // 2. INJEK TAB NAVIGATION + AREA LOGIN + LAPORAN
+  // ══════════════════════════════════════════════════
+  function bkInjectLoginArea() {
+    const section = document.getElementById('konseling-online');
+    if (!section) return;
+    if (document.getElementById('bk-module-wrapper')) return;
+
+    const wrapper = document.createElement('div');
+    wrapper.id = 'bk-module-wrapper';
+    wrapper.style.marginTop = '30px';
+    wrapper.innerHTML =
+      '<div class="bk-tabs" role="tablist">' +
+        '<button class="bk-tab active" data-bk-tab="info" role="tab">ℹ️ Info Layanan</button>' +
+        '<button class="bk-tab" data-bk-tab="login" role="tab">🔐 Login Guru BK / Kepsek</button>' +
+      '</div>' +
+      '<div class="bk-tab-panel active" id="bk-panel-info">' +
+        '<div class="info-box"><h4>📋 Status Pengajuan</h4>' +
+        '<p>Setelah mengirim formulir, laporan PDF otomatis dibuat. ' +
+        'Guru BK & Kepala Sekolah dapat melihat laporan melalui tab <strong>"Login"</strong> di atas.</p></div>' +
+      '</div>' +
+      '<div class="bk-tab-panel" id="bk-panel-login">' +
+        '<div id="bk-roleSelect">' +
+          '<div class="bk-login-card">' +
+            '<h3>🔐 Area Login Petugas</h3>' +
+            '<p style="color:#666;text-align:center;margin-bottom:15px;font-size:0.88rem;">Pilih role untuk mengakses laporan PDF:</p>' +
+            '<h4 style="color:var(--primary);margin:15px 0 10px;font-size:0.9rem;text-align:center;">👨‍🏫 Guru BK (4 Konselor)</h4>' +
+            '<div class="bk-role-grid">' +
+              '<div class="bk-role-card bk-guru" data-bk-role="guru" data-bk-username="bk1"><div class="bk-role-icon">👩‍🏫</div><h4>Sotya Palupi</h4><p>Koordinator BK</p></div>' +
+              '<div class="bk-role-card bk-guru" data-bk-role="guru" data-bk-username="bk2"><div class="bk-role-icon">👩‍🏫</div><h4>Halaliah</h4><p>Konselor</p></div>' +
+              '<div class="bk-role-card bk-guru" data-bk-role="guru" data-bk-username="bk3"><div class="bk-role-icon">👩‍🏫</div><h4>Siti Wahyuni</h4><p>Konselor</p></div>' +
+              '<div class="bk-role-card bk-guru" data-bk-role="guru" data-bk-username="bk4"><div class="bk-role-icon">👩‍🏫</div><h4>Rizqi Putri</h4><p>Konselor</p></div>' +
+            '</div>' +
+            '<h4 style="color:var(--primary);margin:20px 0 10px;font-size:0.9rem;text-align:center;">🏫 Kepala Sekolah</h4>' +
+            '<div class="bk-role-grid" style="grid-template-columns:1fr;max-width:260px;margin:0 auto;">' +
+              '<div class="bk-role-card bk-kepsek" data-bk-role="kepsek" data-bk-username="kepsek"><div class="bk-role-icon">🏫</div><h4>Kepala Sekolah</h4><p>Monitoring Laporan</p></div>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div id="bk-loginArea" class="bk-hidden">' +
+          '<div class="bk-login-card">' +
+            '<h3 id="bk-loginTitle">🔓 Login</h3>' +
+            '<div id="bk-loginAlert"></div>' +
+            '<div class="form-group"><label for="bk-loginUser">Username</label><input type="text" id="bk-loginUser" autocomplete="username"></div>' +
+            '<div class="form-group"><label for="bk-loginPass">Password</label><input type="password" id="bk-loginPass" autocomplete="current-password"></div>' +
+            '<button class="btn btn-primary" id="bk-doLoginBtn" style="width:100%;padding:12px;margin-top:8px;">🔓 Masuk</button>' +
+            '<button class="btn btn-outline" id="bk-backToRoleBtn" style="width:100%;padding:12px;margin-top:8px;color:var(--primary);border-color:var(--primary);">← Kembali Pilih Role</button>' +
+          '</div>' +
+        '</div>' +
+        '<div id="bk-reportArea" class="bk-hidden">' +
+          '<div class="bk-login-card" style="max-width:100%;">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:15px;">' +
+              '<div><span class="bk-user-badge" id="bk-userBadge"></span>' +
+              '<h3 style="margin:0;color:var(--primary);font-size:1.05rem;">📑 Laporan PDF Konseling</h3></div>' +
+              '<button class="bk-logout-btn" id="bk-doLogoutBtn">🚪 Logout</button>' +
+            '</div>' +
+            '<div id="bk-reportList" class="bk-report-list"><p style="text-align:center;color:#888;padding:20px;">Memuat data...</p></div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    section.appendChild(wrapper);
+  }
+
+  // ══════════════════════════════════════════════════
+  // 3. TAB SWITCHER
+  // ══════════════════════════════════════════════════
+  function bkInitTabs() {
+    document.querySelectorAll('.bk-tab').forEach(function(tab) {
+      tab.addEventListener('click', function() {
+        var target = this.getAttribute('data-bk-tab');
+        document.querySelectorAll('.bk-tab').forEach(function(t){ t.classList.remove('active'); });
+        this.classList.add('active');
+        document.querySelectorAll('.bk-tab-panel').forEach(function(p){ p.classList.remove('active'); });
+        var panel = document.getElementById('bk-panel-' + target);
+        if (panel) panel.classList.add('active');
+      });
+    });
+  }
+
+  // ══════════════════════════════════════════════════
+  // 4. BIND SUBMIT FORM — TANPA CLONE!
+  //    Gunakan removeEventListener pattern aman
+  // ══════════════════════════════════════════════════
+  function bkBindFormSubmit() {
+    var form = document.getElementById('konselingForm');
+    if (!form) return;
+
+    // Pastikan PIN sudah di-inject
+    if (!document.getElementById('bk-pin')) {
+      bkInjectPinField();
+    }
+
+    // Tambah alert container jika belum ada
+    if (!document.getElementById('bk-formAlert')) {
+      var alertBox = document.createElement('div');
+      alertBox.id = 'bk-formAlert';
+      form.insertBefore(alertBox, form.firstChild);
+    }
+
+    // Hapus action lama agar tidak redirect
+    form.removeAttribute('action');
+
+    // Simpan referensi handler lama jika ada, lalu lepas
+    var oldHandler = form._bkOldSubmitHandler;
+    if (oldHandler) {
+      form.removeEventListener('submit', oldHandler);
+    }
+
+    // Handler baru
+    var newHandler = async function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+
+      var btn = form.querySelector('button[type="submit"]');
+      var originalHtml = btn ? btn.innerHTML : '📨 Kirim Pengajuan Konseling';
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<span class="bk-loader"></span> Mengirim...';
+      }
+      bkShowAlert('bk-formAlert', '', 'info');
+
+      var data = {
+        nama:         (document.getElementById('nama') ? document.getElementById('nama').value : '').trim(),
+        nis:          (document.getElementById('nis') ? document.getElementById('nis').value : '').trim(),
+        kelas:        (document.getElementById('kelas') ? document.getElementById('kelas').value : '').trim(),
+        nohp:         (document.getElementById('nohp') ? document.getElementById('nohp').value : '').trim(),
+        jenisLayanan: (document.getElementById('jenis-layanan-pilih') ? document.getElementById('jenis-layanan-pilih').value : '').trim(),
+        bidang:       (document.getElementById('bidang') ? document.getElementById('bidang').value : '').trim(),
+        keluhan:      (document.getElementById('keluhan') ? document.getElementById('keluhan').value : '').trim(),
+        pin:          (document.getElementById('bk-pin') ? document.getElementById('bk-pin').value : '').trim(),
+        timestamp:    new Date().toISOString()
+      };
+
+      if (!data.nama || !data.kelas || !data.jenisLayanan || !data.bidang || !data.keluhan || !data.pin) {
+        bkShowAlert('bk-formAlert', '❌ Semua field bertanda * wajib diisi, termasuk Kode Pin.', 'error');
+        if (btn) { btn.disabled = false; btn.innerHTML = originalHtml; }
+        return;
+      }
+
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'submitForm', data: data })
+        });
+        bkShowAlert('bk-formAlert',
+          '✅ <strong>Pengajuan berhasil dikirim!</strong> Tim BK akan menghubungi Anda dalam 1x24 jam. Laporan PDF telah dibuat otomatis.',
+          'success');
+        form.reset();
+        var alertEl = document.getElementById('bk-formAlert');
+        if (alertEl) alertEl.scrollIntoView({ behavior:'smooth', block:'center' });
+      } catch (err) {
+        bkShowAlert('bk-formAlert', '❌ Gagal mengirim: ' + err.message + '. Silakan coba lagi.', 'error');
+      } finally {
+        if (btn) { btn.disabled = false; btn.innerHTML = originalHtml; }
+      }
+    };
+
+    form.addEventListener('submit', newHandler);
+    form._bkOldSubmitHandler = newHandler; // simpan ref untuk unbind nanti
+  }
+
+  // ══════════════════════════════════════════════════
+  // 5. PILIH ROLE
+  // ══════════════════════════════════════════════════
+  function bkInitRoleCards() {
+    document.querySelectorAll('.bk-role-card').forEach(function(card) {
+      card.addEventListener('click', function() {
+        document.querySelectorAll('.bk-role-card').forEach(function(c){ c.classList.remove('active'); });
+        this.classList.add('active');
+
+        bkSelectedRole = this.getAttribute('data-bk-role');
+        var username = this.getAttribute('data-bk-username');
+        var nama = this.querySelector('h4').textContent;
+
+        document.getElementById('bk-roleSelect').classList.add('bk-hidden');
+        document.getElementById('bk-loginArea').classList.remove('bk-hidden');
+        document.getElementById('bk-loginTitle').textContent =
+          (bkSelectedRole === 'guru' ? '👨‍🏫 Login Guru BK — ' : '🏫 Login Kepala Sekolah — ') + nama;
+        document.getElementById('bk-loginUser').value = username;
+        document.getElementById('bk-loginPass').value = '';
+        document.getElementById('bk-loginPass').focus();
+        var alertBox = document.getElementById('bk-loginAlert');
+        if (alertBox) alertBox.innerHTML = '';
+      });
+    });
+
+    var backBtn = document.getElementById('bk-backToRoleBtn');
+    if (backBtn) {
+      backBtn.addEventListener('click', function() {
+        document.getElementById('bk-loginArea').classList.add('bk-hidden');
+        document.getElementById('bk-roleSelect').classList.remove('bk-hidden');
+        document.querySelectorAll('.bk-role-card').forEach(function(c){ c.classList.remove('active'); });
+      });
+    }
+  }
+
+  // ══════════════════════════════════════════════════
+  // 6. LOGIN
+  // ══════════════════════════════════════════════════
+  async function bkDoLogin() {
+    var user = document.getElementById('bk-loginUser').value.trim();
+    var pass = document.getElementById('bk-loginPass').value;
+    var loginBtn = document.getElementById('bk-doLoginBtn');
+
+    if (!user || !pass) {
+      bkShowAlert('bk-loginAlert', '❌ Username & password wajib diisi', 'error');
+      return;
+    }
+    if (!bkSelectedRole) {
+      bkShowAlert('bk-loginAlert', '❌ Pilih role terlebih dahulu', 'error');
+      return;
+    }
+
+    loginBtn.disabled = true;
+    loginBtn.innerHTML = '<span class="bk-loader"></span> Memverifikasi...';
+
+    try {
+      var verifyUrl = APPS_SCRIPT_URL +
+        '?action=verifyLogin&role=' + bkSelectedRole +
+        '&user=' + encodeURIComponent(user) +
+        '&pass=' + encodeURIComponent(pass);
+      var vRes  = await fetch(verifyUrl);
+      var vData = await vRes.json();
+
+      if (vData.success) {
+        bkCurrentUser = { role: bkSelectedRole, name: vData.name, token: vData.token };
+        sessionStorage.setItem('bk_session', JSON.stringify(bkCurrentUser));
+
+        document.getElementById('bk-loginArea').classList.add('bk-hidden');
+        document.getElementById('bk-reportArea').classList.remove('bk-hidden');
+        document.getElementById('bk-userBadge').textContent =
+          (bkSelectedRole === 'guru' ? '👨‍🏫 Guru BK: ' : '🏫 Kepala Sekolah: ') + vData.name;
+
+        bkLoadReports();
+      } else {
+        bkShowAlert('bk-loginAlert', '❌ ' + (vData.message || 'Login gagal'), 'error');
+      }
+    } catch (err) {
+      bkShowAlert('bk-loginAlert', '❌ Error koneksi: ' + err.message, 'error');
+    } finally {
+      loginBtn.disabled = false;
+      loginBtn.innerHTML = '🔓 Masuk';
+    }
+  }
+
+  function bkInitLogin() {
+    var loginBtn = document.getElementById('bk-doLoginBtn');
+    if (loginBtn) loginBtn.addEventListener('click', bkDoLogin);
+    var passInput = document.getElementById('bk-loginPass');
+    if (passInput) {
+      passInput.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') { e.preventDefault(); bkDoLogin(); }
+      });
+    }
+  }
+
+  // ══════════════════════════════════════════════════
+  // 7. LOGOUT
+  // ══════════════════════════════════════════════════
+  function bkInitLogout() {
+    var logoutBtn = document.getElementById('bk-doLogoutBtn');
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', function() {
+        sessionStorage.removeItem('bk_session');
+        bkCurrentUser = null;
+        bkSelectedRole = null;
+        document.getElementById('bk-reportArea').classList.add('bk-hidden');
+        document.getElementById('bk-roleSelect').classList.remove('bk-hidden');
+        document.querySelectorAll('.bk-role-card').forEach(function(c){ c.classList.remove('active'); });
+        var passInput = document.getElementById('bk-loginPass');
+        if (passInput) passInput.value = '';
+      });
+    }
+  }
+
+  // ══════════════════════════════════════════════════
+  // 8. LOAD LAPORAN PDF
+  // ══════════════════════════════════════════════════
+  async function bkLoadReports() {
+    var list = document.getElementById('bk-reportList');
+    if (!list) return;
+    list.innerHTML = '<p style="text-align:center;color:#888;padding:20px;">Memuat data...</p>';
+
+    try {
+      var url = APPS_SCRIPT_URL +
+        '?action=getReports&token=' + encodeURIComponent(bkCurrentUser.token) +
+        '&role=' + bkCurrentUser.role;
+      var res  = await fetch(url);
+      var data = await res.json();
+
+      if (!data.success) {
+        list.innerHTML = '<div class="bk-alert bk-alert-error">' + data.message + '</div>';
+        return;
+      }
+      if (!data.reports || data.reports.length === 0) {
+        list.innerHTML = '<p style="text-align:center;color:#888;padding:20px;">📭 Belum ada laporan pengajuan konseling.</p>';
+        return;
+      }
+
+      list.innerHTML = data.reports.map(function(r) {
+        return '<div class="bk-report-item">' +
+          '<div class="bk-info">' +
+            '<h4>' + bkEscapeHtml(r.nama) + ' <small style="color:#888;">(NIS: ' + bkEscapeHtml(r.nis) + ')</small></h4>' +
+            '<p>📚 Kelas ' + bkEscapeHtml(r.kelas) + ' | 📋 ' + bkEscapeHtml(r.jenisLayanan) + ' | 🗂️ ' + bkEscapeHtml(r.bidang) + '</p>' +
+            '<p style="font-size:0.75rem;color:#999;">📅 ' + bkEscapeHtml(r.tanggal) + '</p>' +
+          '</div>' +
+          '<div class="bk-actions">' +
+            '<a href="' + r.pdfUrl + '" target="_blank" rel="noopener" class="bk-btn-sm">📄 Lihat PDF</a>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    } catch (err) {
+      list.innerHTML = '<div class="bk-alert bk-alert-error">❌ Gagal memuat laporan: ' + err.message + '</div>';
+    }
+  }
+
+  // ══════════════════════════════════════════════════
+  // 9. AUTO-LOGIN (restore session)
+  // ══════════════════════════════════════════════════
+  function bkRestoreSession() {
+    var s = sessionStorage.getItem('bk_session');
+    if (!s) return;
+    try {
+      bkCurrentUser = JSON.parse(s);
+      var loginTab = document.querySelector('.bk-tab[data-bk-tab="login"]');
+      if (loginTab) loginTab.click();
+      document.getElementById('bk-reportArea').classList.remove('bk-hidden');
+      document.getElementById('bk-roleSelect').classList.add('bk-hidden');
+      document.getElementById('bk-userBadge').textContent =
+        (bkCurrentUser.role === 'guru' ? '👨‍🏫 Guru BK: ' : '🏫 Kepala Sekolah: ') + bkCurrentUser.name;
+      bkLoadReports();
+    } catch (e) {
+      sessionStorage.removeItem('bk_session');
+    }
+  }
+
+  // ══════════════════════════════════════════════════
+  // 10. SUB-NAV SCROLL SPY (dipertahankan dari asli)
+  // ══════════════════════════════════════════════════
+  function bkInitSubNav() {
+    var subNavLinks = document.querySelectorAll('.sub-nav ul li a');
+    var sections = document.querySelectorAll('section[id], article[id], footer[id]');
+
+    subNavLinks.forEach(function(link) {
+      link.addEventListener('click', function(e) {
+        var targetId = this.getAttribute('href');
+        if (targetId && targetId.startsWith('#')) {
+          var targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            e.preventDefault();
+            var stickyHeight = 94 + 20;
+            var targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - stickyHeight;
+            window.scrollTo({ top: targetPosition, behavior: 'instant' });
+            subNavLinks.forEach(function(a){ a.classList.remove('active'); });
+            this.classList.add('active');
+          }
+        }
+      });
+    });
+
+    function updateActiveMenu() {
+      var scrollPos = window.scrollY + 120;
+      var currentSection = 'beranda';
+      sections.forEach(function(section) {
+        if (section.offsetTop <= scrollPos) {
+          currentSection = section.id;
+        }
+      });
+      subNavLinks.forEach(function(link) {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + currentSection) {
+          link.classList.add('active');
+        }
+      });
+    }
+    window.addEventListener('scroll', updateActiveMenu, { passive: true });
+    updateActiveMenu();
+  }
+
+  // ══════════════════════════════════════════════════
+  // 🚀 INIT — Urutan EKSEKUSI KRITIS
+  // ══════════════════════════════════════════════════
+  function bkFullInit() {
+    // 1. Inject UI dulu (PIN + Login area)
+    bkInjectPinField();
+    bkInjectLoginArea();
+
+    // 2. Baru bind event setelah DOM lengkap
+    bkInitTabs();
+    bkBindFormSubmit();   // ← Tidak pakai cloneNode!
+    bkInitRoleCards();
+    bkInitLogin();
+    bkInitLogout();
+    bkInitSubNav();       // ← Sub-nav tetap jalan
+    bkRestoreSession();
+  }
+
+  // Jalankan segera karena script diletakkan setelah </footer>
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bkFullInit);
+  } else {
+    bkFullInit();
+  }
+
+})();
 </script>
 </body>
 </html>
