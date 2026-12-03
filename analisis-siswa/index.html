@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analisis Siswa - Platform BK SMP Negeri 56 Jakarta</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; }
+:root {
+--primary: #0b1e54; --primary-light: #1a369c; --accent: #ffd54f; --accent-2: #ff9800;
+--success: #10b981; --danger: #ef4444; --info: #3b82f6;
+--bg: #f8fafc; --surface: #ffffff; --text: #0f172a; --text-muted: #64748b; --border: #e2e8f0;
+--shadow-sm: 0 1px 2px rgba(15,23,42,0.04); --shadow-md: 0 4px 16px rgba(15,23,42,0.08);
+--shadow-lg: 0 12px 32px rgba(15,23,42,0.12);
+--radius-sm: 8px; --radius-md: 14px; --radius-lg: 20px;
+--gradient-hero: linear-gradient(135deg, #0b1e54 0%, #1a369c 50%, #3b82f6 100%);
+--gradient-accent: linear-gradient(135deg, #ffd54f 0%, #ff9800 100%);
+}
+body { 
+font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif; 
+background: var(--bg); color: var(--text); line-height: 1.6; font-size: 16px; 
+-webkit-font-smoothing: antialiased; min-height: 100vh;
+}
+
+/* Header */
+.header { 
+background: var(--gradient-hero); color: white; padding: 32px 24px; 
+position: relative; overflow: hidden;
+}
+.header::before { 
+content: ''; position: absolute; inset: 0; 
+background: radial-gradient(circle at 20% 30%, rgba(255,213,79,0.15) 0%, transparent 40%),
+radial-gradient(circle at 80% 70%, rgba(59,130,246,0.2) 0%, transparent 40%);
+pointer-events: none;
+}
+.header-inner { 
+max-width: 1280px; margin: 0 auto; display: flex; align-items: center; 
+justify-content: center; gap: 28px; flex-wrap: wrap; position: relative; z-index: 2;
+}
+.header-text { text-align: center; flex: 1; min-width: 280px; }
+.header-text h1 { 
+font-family: 'Space Grotesk', sans-serif; 
+font-size: clamp(24px, 4vw, 36px); font-weight: 700; 
+background: linear-gradient(135deg, #ffffff 0%, #ffd54f 100%); 
+-webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.header-text h2 { 
+font-size: clamp(14px, 2.5vw, 18px); font-weight: 500; 
+opacity: 0.9; margin-top: 6px; letter-spacing: 1.5px;
+}
+.tagline { 
+display: inline-flex; align-items: center; gap: 8px; font-size: 13px; 
+background: rgba(255,255,255,0.12); backdrop-filter: blur(10px); 
+border: 1px solid rgba(255,255,255,0.2); padding: 8px 18px; 
+border-radius: 100px; margin-top: 12px; font-weight: 500;
+}
+
+/* Main Content */
+.main-content { max-width: 1100px; margin: 0 auto; padding: 32px 24px; }
+
+/* Back Button */
+.back-btn { 
+background: var(--surface); color: var(--primary-light); 
+border: 1px solid var(--border); padding: 10px 18px; 
+border-radius: 100px; font-size: 14px; cursor: pointer; 
+margin-bottom: 24px; font-weight: 600; display: inline-flex; 
+align-items: center; gap: 8px; transition: all 0.2s ease; 
+font-family: inherit; box-shadow: var(--shadow-sm); text-decoration: none;
+}
+.back-btn:hover { 
+background: var(--primary-light); color: white; 
+transform: translateX(-3px); box-shadow: var(--shadow-md);
+}
+
+/* Page Title */
+.page-title { 
+font-family: 'Space Grotesk', sans-serif; 
+font-size: clamp(24px, 4vw, 32px); color: var(--primary); 
+margin-bottom: 12px; padding-bottom: 16px; 
+border-bottom: 3px solid var(--border); letter-spacing: -0.5px;
+}
+.page-desc { color: var(--text-muted); margin-bottom: 28px; font-size: 15px; }
+
+/* Filter Tag */
+.filter-tag-container {
+display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem;
+padding: 1rem; background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 100%);
+border: 2px solid #99f6e4; border-radius: 14px; 
+box-shadow: 0 4px 12px rgba(13, 148, 136, 0.08);
+}
+.filter-tag-label {
+width: 100%; font-size: 0.82rem; font-weight: 700; color: #0f766e;
+letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 0.3rem;
+display: flex; align-items: center; gap: 0.5rem;
+}
+.filter-tag-btn {
+background: #ffffff; border: 2px solid #99f6e4; color: #0f766e;
+padding: 0.5rem 1rem; border-radius: 100px; font-size: 0.85rem;
+font-weight: 600; cursor: pointer; transition: all 0.25s ease;
+display: inline-flex; align-items: center; gap: 0.4rem;
+font-family: inherit; white-space: nowrap;
+}
+.filter-tag-btn:hover {
+background: #f0fdfa; border-color: #2dd4bf; transform: translateY(-2px);
+box-shadow: 0 4px 10px rgba(13, 148, 136, 0.18);
+}
+.filter-tag-btn.active {
+background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);
+color: #fff; border-color: #0d9488; box-shadow: 0 4px 12px rgba(13, 148, 136, 0.35);
+transform: translateY(-1px);
+}
+.filter-tag-btn .tag-count {
+background: rgba(13, 148, 136, 0.15); color: #0f766e;
+padding: 0.15rem 0.55rem; border-radius: 100px; font-size: 0.72rem; font-weight: 700;
+}
+.filter-tag-btn.active .tag-count { background: rgba(255, 255, 255, 0.25); color: #fff; }
+
+/* Link Grid */
+.link-grid { 
+display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+gap: 14px;
+}
+.link-box { transition: all 0.3s ease; }
+.link-box.hidden-by-tag { display: none !important; }
+.link-box a { 
+display: flex; align-items: center; gap: 14px; padding: 16px; 
+background: var(--surface); border-radius: var(--radius-md); 
+box-shadow: var(--shadow-sm); transition: all 0.3s ease; 
+border: 1px solid var(--border); cursor: pointer; 
+position: relative; overflow: hidden; text-decoration: none; color: inherit;
+}
+.link-box a::before { 
+content: ''; position: absolute; left: 0; top: 0; bottom: 0; 
+width: 0; background: var(--gradient-accent); transition: width 0.3s ease;
+}
+.link-box a:hover { 
+transform: translateY(-3px); box-shadow: var(--shadow-lg); 
+border-color: var(--primary-light);
+}
+.link-box a:hover::before { width: 4px; }
+
+.link-num { 
+background: linear-gradient(135deg, #14b8a6, #0d9488); 
+color: white; width: 36px; height: 36px; border-radius: 10px; 
+display: flex; align-items: center; justify-content: center; 
+font-weight: 700; font-size: 14px; flex-shrink: 0; 
+box-shadow: 0 2px 8px rgba(13,148,136,0.25);
+}
+.link-text { flex: 1; min-width: 0; }
+.link-text h5 { 
+font-size: 15px; color: var(--text); margin-bottom: 3px; 
+font-weight: 700; font-family: 'Space Grotesk', sans-serif;
+}
+.link-text span { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+.arrow-icon { 
+margin-left: auto; color: var(--primary-light); font-size: 18px; 
+transition: transform 0.3s ease;
+}
+.link-box a:hover .arrow-icon { transform: translateX(4px); }
+
+/* Empty State */
+.empty-state {
+text-align: center; padding: 60px 20px; 
+background: #f9fafb; border-radius: 16px; 
+border: 2px dashed #d1d5db; grid-column: 1 / -1;
+}
+.empty-state .empty-icon { font-size: 3rem; margin-bottom: 12px; opacity: 0.5; }
+.empty-state h3 { font-size: 1.1rem; color: #4b5563; margin-bottom: 8px; }
+.empty-state p { color: #6b7280; font-size: 0.9rem; }
+
+/* Toast Notification */
+.toast { 
+position: fixed; bottom: 30px; left: 50%; 
+transform: translateX(-50%) translateY(100px); 
+background: var(--primary); color: white; padding: 14px 24px; 
+border-radius: 100px; font-size: 14px; font-weight: 600; 
+box-shadow: var(--shadow-lg); z-index: 10003; opacity: 0; 
+transition: all 0.4s ease; pointer-events: none; 
+display: flex; align-items: center; gap: 10px;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast.success { background: var(--success); }
+.toast.info { background: var(--info); }
+
+/* External Viewer */
+.ext-viewer { 
+background: var(--surface); border-radius: var(--radius-lg); 
+box-shadow: var(--shadow-md); overflow: hidden; 
+min-height: 75vh; border: 1px solid var(--border);
+}
+.ext-frame { width: 100%; min-height: 75vh; border: none; display: block; }
+
+/* Footer */
+.footer { 
+background: linear-gradient(135deg, #0b1e54 0%, #1a369c 100%); 
+color: rgba(255,255,255,0.85); text-align: center; 
+padding: 40px 24px 24px; margin-top: 60px; position: relative; overflow: hidden;
+}
+.footer::before { 
+content: ''; position: absolute; inset: 0; 
+background-image: radial-gradient(circle at 20% 50%, rgba(255,213,79,0.1) 0%, transparent 40%),
+radial-gradient(circle at 80% 50%, rgba(59,130,246,0.1) 0%, transparent 40%);
+pointer-events: none;
+}
+.footer-content { max-width: 1100px; margin: 0 auto; position: relative; z-index: 2; }
+.footer-brand { 
+font-family: 'Space Grotesk', sans-serif; font-size: 18px; 
+font-weight: 700; color: white; margin-bottom: 8px;
+}
+.footer-tagline { font-size: 13px; opacity: 0.85; margin-bottom: 20px; }
+.footer-divider { width: 60px; height: 3px; background: var(--gradient-accent); margin: 0 auto 20px; border-radius: 3px; }
+.footer-info { 
+font-size: 12px; opacity: 0.75; display: flex; flex-wrap: wrap; 
+justify-content: center; gap: 20px; margin-top: 12px;
+}
+.footer-copyright { 
+font-size: 11px; opacity: 0.6; margin-top: 20px; 
+padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+.header-inner { padding: 20px 16px; gap: 16px; }
+.main-content { padding: 20px 16px; }
+.link-grid { grid-template-columns: 1fr; }
+.filter-tag-container { padding: 0.8rem; gap: 0.4rem; }
+.filter-tag-btn { font-size: 0.78rem; padding: 0.45rem 0.85rem; }
+.footer-info { flex-direction: column; gap: 8px; }
+}
+</style>
+</head>
+<body>
+
+<header class="header" role="banner">
+<div class="header-inner">
+<div class="header-text">
+<h1>📊 Analisis Siswa</h1>
+<h2>SMP NEGERI 56 JAKARTA</h2>
+<span class="tagline">🎓 Bimbingan Konseling Digital</span>
+</div>
+</div>
+</header>
+
+<main class="main-content">
+<a href="index.html" class="back-btn">← Kembali ke Beranda</a>
+
+<h2 class="page-title">📊 Analisis Siswa</h2>
+<p class="page-desc">Data & evaluasi perkembangan siswa secara komprehensif dan terukur. Gunakan filter kelas untuk menampilkan analisis sesuai tingkatan.</p>
+
+<!-- Filter Kelas -->
+<div class="filter-tag-container">
+<div class="filter-tag-label">🏷️ Filter Berdasarkan Kelas:</div>
+<button class="filter-tag-btn active" data-filter="all" onclick="filterAnalisis('all', this)">
+📋 Semua Kelas <span class="tag-count" id="count-all">25</span>
+</button>
+<button class="filter-tag-btn" data-filter="vii" onclick="filterAnalisis('vii', this)">
+📘 Kelas VII <span class="tag-count" id="count-vii">9</span>
+</button>
+<button class="filter-tag-btn" data-filter="viii" onclick="filterAnalisis('viii', this)">
+📗 Kelas VIII <span class="tag-count" id="count-viii">8</span>
+</button>
+<button class="filter-tag-btn" data-filter="ix" onclick="filterAnalisis('ix', this)">
+📕 Kelas IX <span class="tag-count" id="count-ix">8</span>
+</button>
+</div>
+
+<!-- Daftar Link Analisis -->
+<div class="link-grid" id="analisisGrid">
+
+<!-- ===== KELAS VII (9 item) ===== -->
+<div class="link-box" data-category="vii">
+<a onclick="loadExt('https://appseet11-cmd.github.io/PENELUSURAN-MINAT-DAN-BAKAT/')">
+<span class="link-num">1</span>
+<div class="link-text">
+<h5>Analisis Minat & Bakat</h5>
+<span>Pemetaan minat dan bakat siswa</span>
+</div>
+<span class="arrow-icon">→</span>
+</a>
+</div>
+
+<div class="link-box" data-category="vii">
+<a onclick="loadExt('https://appseet11-cmd.github.io/ANALISIS-KARAKTER/')">
+<span class="link-num">2</span>
+<div class="link-text">
+<h5>Analisis Karakter & Kepribadian</h5>
+<span>Profil karakter dan kepribadian siswa</span>
+</div>
+<span class="arrow-icon">→</span>
+</a>
+</div>
+
+<div class="link-box" data-category="vii">
+<a onclick="loadExt('https://appseet11-cmd.github.io/TES-GAYA-BELAJAR/')">
+<span class="link-num">3</span>
+<div class="link-text">
+<h5>Analisis Gaya Belajar Siswa</h5>
+<span>Identifikasi gaya belajar optimal</span>
+</div>
+<span class="arrow-icon">→</span>
+</a>
+</div>
+
+<div class="link-box" data-category="vii">
+<a onclick="loadExt('analisis/kesiapan-belajar.html')">
+<span class="link-num">4</span>
+<div class="link-text">
+<h5>Analisis Kesiapan Belajar</h5>
+<span>Evaluasi kesiapan belajar siswa</span>
+</div>
+<span class="arrow-icon">→</span>
+</a>
+</div>
+
+<div class="link-box" data-category="vii">
+<a onclick="loadExt('analisis/hubungan-sosial.html')">
+<span class="link-num">5</span>
+<div class="link-text">
+<h5>Analisis Hubungan Sosial</h5>
+<span>Dinamika hubungan sosial siswa</span>
+</div>
+<span class="arrow-icon">→</span>
+</a>
+</div>
+
+<div class="link-box" data-category="vii">
+<a onclick="loadExt('analisis/kesehatan-mental.html')">
+<span class="link-num">6</span>
+<div class="link-text">
+<h5>Analisis Kesehatan Mental</h5>
+<span>Monitoring kesehatan mental siswa</span>
+</div>
+<span class="arrow-icon">→</span>
+</a>
+</div>
+
+<div class="link-box" data-category="vii">
+<a onclick="loadExt('analisis/pola-asuh.html')">
+<span class="link-num">7</span>
+<div class="link-text">
+<h5>Analisis Pola Asuh Orang Tua</h5>
+<span>Dampak pola asuh terhadap siswa</span>
+</div>
+<span class="arrow-icon">→</span>
+</a>
+</div>
+
+<div class="link-box" data-category="vii">
+<a onclick="loadExt('analisis/motivasi.html')">
+<span class="link-num">8</span>
+<div class="link-text">
+<h5>Analisis Motivasi Berprestasi</h5>
+<span>Tingkat motivasi belajar siswa</span>
+</div>
+<span class="arrow-icon">→</span>
+</a>
+</div>
+
+<div class="link-box" data-category="vii">
+<a onclick="loadExt('analisis/perilaku-disiplin.html')">
+<span class="link-num">9</span>
+<div class="link-text">
+<h5>Analisis Perilaku & Disiplin</h5>
+<span>Evaluasi perilaku dan kedisiplinan</span>
+</div>
+<span class="arrow-icon">→</span>
+</a>
+</div>
+
+<!-- ===== KELAS VIII (8 item) ===== -->
+<div class="link-box" data-category="viii">
+<a onclick="loadExt('analisis/pilihan-karir.html')">
+<span class="link-num">10</span>
+<div class="link-text">
+<h5>Analisis Pilihan Karir</h5>
+<span>Pemetaan minat karir siswa</span>
+</div>
+<span class="arrow-icon">→</span>
+</a>
+</div>
+
+<div class="link-box" data-category="viii">
+<a onclick="loadExt('analisis/kesenjangan-belajar.html')">
+<span class="link-num">11</span>
+<div class="link-text">
+<h5>Analisis Kesenjangan Hasil Belajar</h5>
+<span>Identifikasi kesenjangan akademik</span>
+</div>
+<span class="arrow-icon">→</span>
+</a>
+</div>
+
+<div class="link-box" data-category="viii">
+<a onclick="loadExt('analisis/tindak-lanjut.html')">
+<span class="link-num">12</span>
+<div class="link-text">
+<h5>Analisis Tindak Lanjut BK</h5>
+<span>Program tindak lanjut bimbingan</span>
+</div>
+<span class="arrow-icon">→</span>
+</a>
+</div>
+
+<div class="link-box" data-category="viii">
+<a onclick="loadExt('analisis/kemandirian.html')">
+<span class="link-num">13</span>
+<div class="link-text">
+<h5>Analisis Kemandirian Siswa</h5>
+<span>Tingkat kemandirian belajar</span>
+</div>
+<span class="arrow-icon">→</span>
+</a>
+</div>
+
+<div class="link-box" data-category="viii">
+<a onclick="loadExt('analisis/gadget-digital.html')">
+<span class="link-num">14</span>
+<div class="link-text">
+<h5>Analisis Penggunaan Gadget</h5>
+<span>Pola penggunaan gadget siswa</span>
+</div>
+<span class="arrow-icon">→</span>
+</a>
+</div>
+
+<div class="link-box" data-category="viii">
+<a onclick="loadExt('analisis/literasi-numerasi.html')">
+<span class="link-num">15</span>
+<div class="link-text">
+<h5>Analisis Literasi & Numerasi</h5>
+<span>Kemampuan literasi dan numerasi</span>
+</div>
+<span class="arrow-icon">→</span>
+</a>
+</div>
+
+<div class="link-box" data-category="viii">
+<a onclick="loadExt('analisis/ekstrakurikuler.html')">
+<span class="link-num">16</span>
+<div class="link-text">
+<h5>Analisis Ekstrakurikuler</h5>
+<span>Partisipasi kegiatan ekstrakurikuler</span>
+</div>
+<span class="arrow-icon">→</span>
+</a>
+</div>
+
+<div class="link-box" data-category="viii">
+<a onclick="loadExt('analisis/lingkungan-keluarga.html')">
+<span class="link-num">17</span>
+<div class="link-text">
+<h5>Analisis Lingkungan Keluarga</h5>
+<span>Dampak lingkungan keluarga</span>
+</div>
+<span class="arrow-icon">→</span>
+</a>
+</div>
+
+<!-- ===== KELAS IX (8 item) ===== -->
+<div class="link-box" data-category="ix">
+<a onclick="loadExt('analisis/transisi-jenjang.html')">
+<span class="link-num">18</span>
+<div class="link-text">
+<h5>Analisis Transisi Jenjang</h5>
+<span>Kesiapan menuju jenjang berikutnya</span>
+</div>
+<span class="arrow-icon">→</span>
+</a>
+</div>
+
+<div class="link-box" data-category="ix">
+<a onclick="loadExt('analisis/dukungan-teman.html')">
+<span class="link-num">19</span>
+<div class="link-text">
+<h5>Analisis Dukungan Teman Sebaya</h5>
+<span>Dinamika dukungan sosial teman</span>
+</div>
+<span class="arrow-icon">→</span>
+</a>
+</div>
+
+<div class="link-box" data-category="ix">
+<a onclick="loadExt('analisis/tujuan-pribadi.html')">
+<span class="link-num">20</span>
+<div class="link-text">
+<h5>Analisis Capaian Tujuan Pribadi</h5>
+<span>Evaluasi pencapaian tujuan pribadi</span>
+</div>
+<span class="arrow-icon">→</span>
+</a>
+</div>
+
+<div class="link-box" data-category="ix">
+<a onclick="loadExt('analisis/partisipasi-kelas.html')">
+<span class="link-num">21</span>
+<div class="link-text">
+<h5>Analisis Partisipasi Kelas</h5>
+<span>Keaktifan siswa di kelas</span>
+</div>
+<span class="arrow-icon">→</span>
+</a>
+</div>
+
+<div class="link-box" data-category="ix">
+<a onclick="loadExt('analisis/dampak-medsos.html')">
+<span class="link-num">22</span>
+<div class="link-text">
+<h5>Analisis Dampak Media Sosial</h5>
+<span>Pengaruh media sosial terhadap siswa</span>
+</div>
+<span class="arrow-icon">→</span>
+</a>
+</div>
+
+<div class="link-box" data-category="ix">
+<a onclick="loadExt('analisis/konseling-mendalam.html')">
+<span class="link-num">23</span>
+<div class="link-text">
+<h5>Analisis Konseling Mendalam</h5>
+<span>Hasil konseling individual mendalam</span>
+</div>
+<span class="arrow-icon">→</span>
+</a>
+</div>
+
+<div class="link-box" data-category="ix">
+<a onclick="loadExt('analisis/resiliensi.html')">
+<span class="link-num">24</span>
+<div class="link-text">
+<h5>Analisis Resiliensi Mental</h5>
+<span>Tingkat ketahanan mental siswa</span>
+</div>
+<span class="arrow-icon">→</span>
+</a>
+</div>
+
+<div class="link-box" data-category="ix">
+<a onclick="loadExt('https://appseet11-cmd.github.io/TEST-PERKEMB-AKADEMIK/')">
+<span class="link-num">25</span>
+<div class="link-text">
+<h5>Perkembangan Akademik</h5>
+<span>Monitoring perkembangan akademik</span>
+</div>
+<span class="arrow-icon">→</span>
+</a>
+</div>
+
+</div>
+
+<!-- External Viewer (hidden by default) -->
+<div id="ext-container" style="display: none;">
+<a href="#" class="back-btn" onclick="closeExt(); return false;">← Kembali ke Daftar Analisis</a>
+<div class="ext-viewer">
+<iframe id="ext-frame" class="ext-frame" src="about:blank" title="Konten Analisis" loading="lazy"></iframe>
+</div>
+</div>
+</main>
+
+<footer class="footer" role="contentinfo">
+<div class="footer-content">
+<div class="footer-brand">🎓 Platform BK SMP Negeri 56 Jakarta</div>
+<div class="footer-tagline">Pembelajaran Bimbingan Konseling Digital Terintegrasi</div>
+<div class="footer-divider"></div>
+<div class="footer-info">
+<span>📍 Jakarta, Indonesia</span>
+<span>🎓 Melayani Kelas VII, VIII, IX</span>
+<span>📧 Platform BK Terintegrasi</span>
+</div>
+<div class="footer-copyright">© 2026 SMP Negeri 56 Jakarta. All rights reserved.</div>
+</div>
+</footer>
+
+<div class="toast" id="toast">✅ Berhasil</div>
+
+<script>
+// Filter Analisis berdasarkan Kelas
+function filterAnalisis(category, clickedBtn) {
+const grid = document.getElementById('analisisGrid');
+const cards = grid.querySelectorAll('.link-box');
+const filterContainer = document.querySelector('.filter-tag-container');
+const allBtns = filterContainer.querySelectorAll('.filter-tag-btn');
+
+// Update active button
+allBtns.forEach(function(btn) { btn.classList.remove('active'); });
+if (clickedBtn) clickedBtn.classList.add('active');
+
+let visibleCount = 0;
+cards.forEach(function(card) {
+const cardCategory = card.getAttribute('data-category');
+if (category === 'all' || cardCategory === category) {
+card.classList.remove('hidden-by-tag');
+visibleCount++;
+} else {
+card.classList.add('hidden-by-tag');
+}
+});
+
+// Show toast
+if (category === 'all') {
+showToast('📋 Menampilkan semua analisis (' + visibleCount + ' topik)', 'info');
+} else {
+const labelMap = { 'vii': 'VII', 'viii': 'VIII', 'ix': 'IX' };
+showToast('🏷️ Filter: Kelas ' + labelMap[category] + ' (' + visibleCount + ' topik)', 'info');
+}
+
+// Show empty state if no results
+const existingEmpty = grid.querySelector('.empty-state');
+if (existingEmpty) existingEmpty.remove();
+
+if (visibleCount === 0) {
+const emptyDiv = document.createElement('div');
+emptyDiv.className = 'empty-state';
+emptyDiv.innerHTML = `
+<div class="empty-icon">🔍</div>
+<h3>Tidak ada analisis</h3>
+<p>Silakan pilih filter kelas lain</p>
+`;
+grid.appendChild(emptyDiv);
+}
+}
+
+// Load External Content
+function loadExt(url) {
+const grid = document.getElementById('analisisGrid');
+const filterContainer = document.querySelector('.filter-tag-container');
+const extContainer = document.getElementById('ext-container');
+const frame = document.getElementById('ext-frame');
+const pageTitle = document.querySelector('.page-title');
+const pageDesc = document.querySelector('.page-desc');
+
+// Hide grid and filter
+grid.style.display = 'none';
+filterContainer.style.display = 'none';
+if (pageTitle) pageTitle.style.display = 'none';
+if (pageDesc) pageDesc.style.display = 'none';
+
+// Show external viewer
+extContainer.style.display = 'block';
+frame.src = url;
+
+// Scroll to top
+window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Close External Viewer
+function closeExt() {
+const grid = document.getElementById('analisisGrid');
+const filterContainer = document.querySelector('.filter-tag-container');
+const extContainer = document.getElementById('ext-container');
+const frame = document.getElementById('ext-frame');
+const pageTitle = document.querySelector('.page-title');
+const pageDesc = document.querySelector('.page-desc');
+
+// Show grid and filter
+grid.style.display = 'grid';
+filterContainer.style.display = 'flex';
+if (pageTitle) pageTitle.style.display = 'block';
+if (pageDesc) pageDesc.style.display = 'block';
+
+// Hide external viewer
+extContainer.style.display = 'none';
+frame.src = 'about:blank';
+
+// Scroll to top
+window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Toast Notification
+let toastTimer;
+function showToast(message, type) {
+type = type || 'info';
+const toast = document.getElementById('toast');
+toast.textContent = message;
+toast.className = 'toast ' + type;
+clearTimeout(toastTimer);
+setTimeout(function() { toast.classList.add('show'); }, 10);
+toastTimer = setTimeout(function() { toast.classList.remove('show'); }, 3500);
+}
+
+// Update counts on load
+document.addEventListener('DOMContentLoaded', function() {
+const cards = document.querySelectorAll('.link-box');
+let countAll = 0, countVii = 0, countViii = 0, countIx = 0;
+
+cards.forEach(function(card) {
+const cat = card.getAttribute('data-category');
+countAll++;
+if (cat === 'vii') countVii++;
+else if (cat === 'viii') countViii++;
+else if (cat === 'ix') countIx++;
+});
+
+document.getElementById('count-all').textContent = countAll;
+document.getElementById('count-vii').textContent = countVii;
+document.getElementById('count-viii').textContent = countViii;
+document.getElementById('count-ix').textContent = countIx;
+});
+</script>
+
+</body>
+</html>
