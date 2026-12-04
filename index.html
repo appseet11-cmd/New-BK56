@@ -3035,7 +3035,7 @@ Mendampingi perkembangan peserta didik secara holistik — Pribadi, Sosial, Bela
 })();
 </script>
 <!-- ============================================================
-     🩹 PATCH WEB56 — Handle hash #platform & override scroll spy
+     🩹 PATCH WEB56 — Handle hash #platform saat halaman dimuat
      Tempel SEBELUM </body> di web56.txt
      ============================================================ -->
 <script id="patch-web56-platform">
@@ -3047,7 +3047,6 @@ Mendampingi perkembangan peserta didik secara holistik — Pribadi, Sosial, Bela
   
   var STICKY_HEIGHT = 94 + 20;
   var PLATFORM_LINK = '.sub-nav ul li a[href="#platform"]';
-  var BERANDA_LINK = '.sub-nav ul li a[href="#beranda"]';
   
   function activatePlatform() {
     var target = document.querySelector('#platform');
@@ -3057,7 +3056,7 @@ Mendampingi perkembangan peserta didik secara holistik — Pribadi, Sosial, Bela
     var pos = target.getBoundingClientRect().top + window.pageYOffset - STICKY_HEIGHT;
     window.scrollTo({ top: pos, behavior: 'smooth' });
     
-    // 2. Paksa "Platform BK" aktif, "Beranda BK" non-aktif
+    // 2. Paksa "Platform BK" aktif
     var allLinks = document.querySelectorAll('.sub-nav ul li a');
     allLinks.forEach(function(l) { l.classList.remove('active'); });
     var platformLink = document.querySelector(PLATFORM_LINK);
