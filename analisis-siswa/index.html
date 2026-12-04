@@ -700,124 +700,106 @@ document.getElementById('count-ix').textContent = countIx;
 });
 </script>
 <!-- ============================================================
-     🩹 UNIVERSAL PATCH v3 — "Kembali ke Beranda" → Platform BK
-     Dengan DEBUG MODE + FORCE SCROLL + OVERRIDE SCROLL SPY
-     Tempel blok ini SEBELUM </body> pada SEMUA file HTML platform.
+     🩹 UNIVERSAL PATCH — Tombol Back/Kembali ke Halaman yang Sesuai
+     Tempel SEBELUM </body> di SEMUA file HTML platform
+     Patch ini OTOMATIS mendeteksi konteks (iframe/standalone)
      ============================================================ -->
-<script id="patch-back-to-platform-v3">
-(function () {
+<script id="universal-back-patch">
+(function() {
   'use strict';
-
-  /* ========== KONFIGURASI ========== */
-  var PLATFORM_URL = "https://smpn56jkt.sch.id/bimbingan-konseling";
-  var TARGET_HASH  = "#platform";
-  var DEBUG        = true;  // Ubah ke false setelah berhasil
-  var BACK_BTN_REGEX = /kembali\s+ke\s+(beranda|home|depan)/i;
-  /* =================================== */
-
-  var FULL_TARGET = PLATFORM_URL + TARGET_HASH;
-
-  function log(msg) {
-    if (DEBUG) console.log('[Patch v3]', msg);
+  
+  // ========== KONFIGURASI ==========
+  var WEB56_URL = 'https://smpn56jkt.sch.id/bimbingan-konseling';
+  var BACK_REGEX = /kembali\s+ke\s+(beranda|home|depan|daftar|sebelumnya)|back|←/i;
+  // =================================
+  
+  var isInIframe = (window !== window.top);
+  
+  // Deteksi tombol back/kembali
+  function isBackButton(el) {
+    if (!el) return false;
+    var text = (el.textContent || '').trim();
+    var href = el.getAttribute('href') || '';
+    var className = el.className || '';
+    
+    // Cek teks
+    if (BACK_REGEX.test(text)) return true;
+    
+    // Cek class
+    if (className.indexOf('back-btn') !== -1 || className.indexOf('back') !== -1) return true;
+    
+    // Cek href yang mengarah ke index.html atau #
+    if (href === 'index.html' || href === '#' || href === '') {
+      if (text.indexOf('Kembali') !== -1 || text.indexOf('Back') !== -1) return true;
+    }
+    
+    return false;
   }
-
-  log('Patch v3 dimuat. Target: ' + FULL_TARGET);
-
-  /* ========== NAVIGASI KE PLATFORM ========== */
-  function goToPlatform() {
-    log('Navigasi ke Platform BK...');
-    try {
-      if (window.top && window.top !== window.self) {
-        log('Di dalam iframe → navigasikan window.top');
-        window.top.location.href = FULL_TARGET;
-      } else {
-        log('Halaman utama → navigasi langsung');
-        window.location.href = FULL_TARGET;
+  
+  // Handle klik tombol back
+  function handleBackClick(e, el) {
+    e.preventDefault();
+    e.stopPropagation();
+    
+    if (isInIframe) {
+      // Di dalam iframe → coba panggil parent.closeExt()
+      try {
+        if (window.parent && typeof window.parent.closeExt === 'function') {
+          window.parent.closeExt();
+          return;
+        }
+      } catch (err) {
+        // Cross-origin, tidak bisa akses parent
       }
-    } catch (e) {
-      log('Error navigasi: ' + e.message);
-      window.location.href = FULL_TARGET;
+      
+      // Fallback: navigasi ke web56#platform
+      if (window.top) {
+        window.top.location.href = WEB56_URL + '#platform';
+      } else {
+        window.location.href = WEB56_URL + '#platform';
+      }
+    } else {
+      // Standalone (tidak di iframe) → navigasi ke web56#platform
+      window.location.href = WEB56_URL + '#platform';
     }
   }
-
-  /* ========== PATCH TOMBOL ========== */
+  
+  // Patch semua tombol back
   function patchButtons() {
-    var buttons = document.querySelectorAll('a');
-    var patched = 0;
-    buttons.forEach(function (a) {
-      var text = (a.textContent || '').trim();
-      if (BACK_BTN_REGEX.test(text) && !a.dataset.patched) {
-        a.dataset.patched = '1';
-        a.setAttribute('href', FULL_TARGET);
-        a.title = 'Kembali ke Platform BK';
-        patched++;
-        log('Patch tombol: "' + text + '" → ' + FULL_TARGET);
+    var buttons = document.querySelectorAll('a, button');
+    buttons.forEach(function(btn) {
+      if (isBackButton(btn) && !btn.dataset.backPatched) {
+        btn.dataset.backPatched = '1';
+        
+        // Tambah event listener
+        btn.addEventListener('click', function(e) {
+          handleBackClick(e, btn);
+        }, true);
+        
+        // Update href untuk accessibility
+        if (btn.tagName === 'A') {
+          btn.setAttribute('href', WEB56_URL + '#platform');
+        }
       }
     });
-    log('Total tombol dipatch: ' + patched);
   }
-
-  /* ========== EVENT DELEGATION (CAPTURE) ========== */
-  document.addEventListener('click', function (e) {
-    var el = e.target && e.target.closest ? e.target.closest('a') : null;
-    if (el && BACK_BTN_REGEX.test((el.textContent || '').trim())) {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
-      e.preventDefault();
-      e.stopPropagation();
-      log('Klik terdeteksi → navigasi ke Platform BK');
-      goToPlatform();
-    }
-  }, true);
-
-  /* ========== MUTATION OBSERVER ========== */
-  if (window.MutationObserver) {
-    new MutationObserver(function () {
-      patchButtons();
-    }).observe(document.documentElement, { childList: true, subtree: true });
-  }
-
-  /* ========== INIT ========== */
+  
+  // Jalankan patch
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', patchButtons);
   } else {
     patchButtons();
   }
-
-  /* ========== FORCE SCROLL + OVERRIDE SCROLL SPY (jika di halaman Platform BK) ========== */
-  if (window.location.href.indexOf(PLATFORM_URL) !== -1 && window.location.hash === TARGET_HASH) {
-    log('Halaman Platform BK terdeteksi dengan hash #platform → force scroll');
-
-    function forceScrollToPlatform() {
-      var target = document.querySelector(TARGET_HASH);
-      if (target) {
-        log('Section #platform ditemukan → scroll');
-        var stickyHeight = 94 + 20;
-        var targetPosition = target.getBoundingClientRect().top + window.pageYOffset - stickyHeight;
-        window.scrollTo({ top: targetPosition, behavior: 'smooth' });
-
-        // Override scroll spy: set "Platform BK" sebagai active
-        var subNavLinks = document.querySelectorAll('.sub-nav ul li a');
-        subNavLinks.forEach(function (link) {
-          link.classList.remove('active');
-          if (link.getAttribute('href') === TARGET_HASH || link.getAttribute('data-section') === 'platform') {
-            link.classList.add('active');
-            log('Sub-nav "Platform BK" di-set active');
-          }
-        });
-      } else {
-        log('Section #platform tidak ditemukan');
-      }
-    }
-
-    // Multiple attempts untuk memastikan scroll berhasil
-    setTimeout(forceScrollToPlatform, 300);
-    setTimeout(forceScrollToPlatform, 800);
-    setTimeout(forceScrollToPlatform, 1500);
+  
+  // Monitor DOM changes
+  if (window.MutationObserver) {
+    new MutationObserver(patchButtons).observe(document.documentElement, {
+      childList: true,
+      subtree: true
+    });
   }
-
-  log('Patch v3 selesai dimuat');
 })();
 </script>
-<!-- ================= AKHIR PATCH v3 ================= -->
+<!-- ================= AKHIR UNIVERSAL PATCH ================= -->
 </body>
 </html>
