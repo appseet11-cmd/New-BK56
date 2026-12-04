@@ -628,6 +628,92 @@ document.getElementById('count-viii').textContent = totalViii;
 document.getElementById('count-ix').textContent = totalIx;
 });
 </script>
+<!-- ============================================================
+     🩹 UNIVERSAL PATCH v2 — "Kembali ke Beranda" → Platform BK
+     Tempel blok ini SEBELUM </body> pada SEMUA file HTML platform.
+     ============================================================ -->
+<script id="patch-back-to-platform-v2">
+(function () {
+  'use strict';
 
+  /* ========== KONFIGURASI (GANTI URL INI SESUAI DOMAIN ANDA) ========== */
+  var PLATFORM_URL = "https://smpn56jkt.sch.id/bimbingan-konseling";
+  var TARGET_HASH  = "#platform";
+  var BACK_BTN_REGEX = /kembali\s+ke\s+(beranda|home|depan)/i;
+  /* ====================================================================== */
+
+  var FULL_TARGET = PLATFORM_URL + TARGET_HASH;
+
+  /* Navigasi ke Platform BK + scroll ke #platform */
+  function goToPlatform() {
+    try {
+      if (window.top && window.top !== window.self) {
+        // Di dalam iframe → navigasikan window utama
+        window.top.location.href = FULL_TARGET;
+      } else {
+        // Sudah di halaman utama → scroll ke #platform
+        if (window.location.href.indexOf(PLATFORM_URL) !== -1) {
+          window.location.hash = TARGET_HASH;
+          setTimeout(function () {
+            var target = document.querySelector(TARGET_HASH);
+            if (target) {
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          }, 200);
+        } else {
+          window.location.href = FULL_TARGET;
+        }
+      }
+    } catch (e) {
+      window.location.href = FULL_TARGET;
+    }
+  }
+
+  /* Patch tombol "Kembali ke Beranda" */
+  function patchButtons() {
+    document.querySelectorAll('a').forEach(function (a) {
+      var text = (a.textContent || '').trim();
+      if (BACK_BTN_REGEX.test(text) && !a.dataset.patched) {
+        a.dataset.patched = '1';
+        a.href = FULL_TARGET;
+        a.title = 'Kembali ke Platform BK';
+
+        // Override click handler
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          goToPlatform();
+        }, true);
+      }
+    });
+  }
+
+  // Jalankan patch
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', patchButtons);
+  } else {
+    patchButtons();
+  }
+
+  // Monitor DOM changes untuk tombol dinamis
+  if (window.MutationObserver) {
+    new MutationObserver(patchButtons).observe(document.documentElement, {
+      childList: true,
+      subtree: true
+    });
+  }
+
+  // Jika halaman ini adalah Platform BK dan hash = #platform, scroll otomatis
+  if (window.location.hash === TARGET_HASH) {
+    setTimeout(function () {
+      var target = document.querySelector(TARGET_HASH);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 500);
+  }
+})();
+</script>
+<!-- ================= AKHIR PATCH v2 ================= -->
 </body>
 </html>
