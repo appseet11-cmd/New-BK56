@@ -700,116 +700,124 @@ document.getElementById('count-ix').textContent = countIx;
 });
 </script>
 <!-- ============================================================
-     🩹 UNIVERSAL PATCH — "Kembali ke Beranda" → Platform BK (web56)
+     🩹 UNIVERSAL PATCH v3 — "Kembali ke Beranda" → Platform BK
+     Dengan DEBUG MODE + FORCE SCROLL + OVERRIDE SCROLL SPY
      Tempel blok ini SEBELUM </body> pada SEMUA file HTML platform.
-     Isi bloknya SAMA persis untuk semua file.
      ============================================================ -->
-<script id="patch-back-to-platform">
+<script id="patch-back-to-platform-v3">
 (function () {
   'use strict';
 
-  /* ---------- 1. KONFIGURASI (opsional, cukup sekali) ---------- */
-  var MAIN_PAGE = "";            // Kosongkan = deteksi otomatis.
-                                 // Contoh manual: "https://smpn56jkt.sch.id/bimbingan-konseling"
-  var ANCHOR    = "#platform";   // Tujuan: section "Platform BK" di halaman utama
-  var LABEL     = /kembali\s+ke\s+(beranda|home|depan)/i;  // teks tombol yang diganti
-  var HREF_OLD  = /(^|\/)index\.html?$/i;                 // href lama = beranda platform
+  /* ========== KONFIGURASI ========== */
+  var PLATFORM_URL = "https://smpn56jkt.sch.id/bimbingan-konseling";
+  var TARGET_HASH  = "#platform";
+  var DEBUG        = true;  // Ubah ke false setelah berhasil
+  var BACK_BTN_REGEX = /kembali\s+ke\s+(beranda|home|depan)/i;
+  /* =================================== */
 
-  /* ---------- 2. HITUNG URL TUJUAN OTOMATIS ---------- */
-  function withHash(u) {
-    try {
-      var url = new URL(u, location.href);
-      if (!url.hash) url.hash = ANCHOR;
-      return url.href;
-    } catch (e) { return u + ANCHOR; }
+  var FULL_TARGET = PLATFORM_URL + TARGET_HASH;
+
+  function log(msg) {
+    if (DEBUG) console.log('[Patch v3]', msg);
   }
 
-  function resolveTarget() {
-    // (a) Jika diisi manual → pakai itu
-    if (MAIN_PAGE) return withHash(MAIN_PAGE);
+  log('Patch v3 dimuat. Target: ' + FULL_TARGET);
 
-    // (b) Jika pengunjung datang dari halaman utama → pakai referrer
-    try {
-      if (document.referrer) {
-        var r = new URL(document.referrer);
-        var looksMain = /bimbingan|konseling|index\.html?$/i.test(r.pathname) &&
-                        !/arsip-lama|platform|analisis|materi|asesmen/i.test(r.pathname);
-        if (r.origin === location.origin && looksMain)
-          return withHash(r.href.split('#')[0]);
-      }
-    } catch (e) {}
-
-    // (c) Naik keluar dari folder platform "arsip-lama"
-    try {
-      var m = location.href.match(/^(.*\/)arsip-lama\/.*$/i);
-      if (m) return withHash(m[1] + "index.html");
-    } catch (e) {}
-
-    // (d) Fallback: satu level di atas folder file ini
-    return withHash(new URL("../index.html", location.href).href);
-  }
-
-  var TARGET = resolveTarget();
-
-  /* ---------- 3. KENALI TOMBOL "KEMBALI KE BERANDA" ---------- */
-  function isBackBtn(el) {
-    if (!el || !el.closest) return false;
-    var a = el.closest('a, button');
-    if (!a) return false;
-    var text = (a.textContent || '');
-    var href = a.getAttribute('href') || '';
-    if (LABEL.test(text)) return true;
-    if (a.classList.contains('back-btn') && HREF_OLD.test(href)) return true;
-    return false;
-  }
-
-  /* ---------- 4. NAVIGASI (aman walau halaman ada di dalam iframe) ---------- */
-  function goTarget(url) {
+  /* ========== NAVIGASI KE PLATFORM ========== */
+  function goToPlatform() {
+    log('Navigasi ke Platform BK...');
     try {
       if (window.top && window.top !== window.self) {
-        window.top.location.href = url;   // navigasikan jendela utama, bukan iframe
-        return;
+        log('Di dalam iframe → navigasikan window.top');
+        window.top.location.href = FULL_TARGET;
+      } else {
+        log('Halaman utama → navigasi langsung');
+        window.location.href = FULL_TARGET;
       }
-    } catch (e) {}
-    location.href = url;
+    } catch (e) {
+      log('Error navigasi: ' + e.message);
+      window.location.href = FULL_TARGET;
+    }
   }
 
-  /* ---------- 5. TULIS ULAH href + PENGAMAN KLIK ---------- */
-  function patchAnchors() {
-    document.querySelectorAll('a').forEach(function (a) {
-      if (isBackBtn(a) && !a.dataset.patched) {
+  /* ========== PATCH TOMBOL ========== */
+  function patchButtons() {
+    var buttons = document.querySelectorAll('a');
+    var patched = 0;
+    buttons.forEach(function (a) {
+      var text = (a.textContent || '').trim();
+      if (BACK_BTN_REGEX.test(text) && !a.dataset.patched) {
         a.dataset.patched = '1';
-        a.setAttribute('href', TARGET);
-        a.removeAttribute('onclick');
-        a.title = 'Kembali ke halaman Platform BK';
+        a.setAttribute('href', FULL_TARGET);
+        a.title = 'Kembali ke Platform BK';
+        patched++;
+        log('Patch tombol: "' + text + '" → ' + FULL_TARGET);
       }
     });
+    log('Total tombol dipatch: ' + patched);
   }
 
-  // Tangkap klik (termasuk tombol yang dibuat dinamis oleh JS)
+  /* ========== EVENT DELEGATION (CAPTURE) ========== */
   document.addEventListener('click', function (e) {
-    var el = e.target && e.target.closest ? e.target.closest('a, button') : null;
-    if (el && isBackBtn(el)) {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; // "buka di tab baru" tetap normal
+    var el = e.target && e.target.closest ? e.target.closest('a') : null;
+    if (el && BACK_BTN_REGEX.test((el.textContent || '').trim())) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
       e.preventDefault();
       e.stopPropagation();
-      goTarget(TARGET);
+      log('Klik terdeteksi → navigasi ke Platform BK');
+      goToPlatform();
     }
   }, true);
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', patchAnchors);
-  } else {
-    patchAnchors();
+  /* ========== MUTATION OBSERVER ========== */
+  if (window.MutationObserver) {
+    new MutationObserver(function () {
+      patchButtons();
+    }).observe(document.documentElement, { childList: true, subtree: true });
   }
 
-  // Deteksi elemen yang muncul belakangan (mis. viewer iframe / konten dinamis)
-  if (window.MutationObserver) {
-    new MutationObserver(patchAnchors)
-      .observe(document.documentElement, { childList: true, subtree: true });
+  /* ========== INIT ========== */
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', patchButtons);
+  } else {
+    patchButtons();
   }
+
+  /* ========== FORCE SCROLL + OVERRIDE SCROLL SPY (jika di halaman Platform BK) ========== */
+  if (window.location.href.indexOf(PLATFORM_URL) !== -1 && window.location.hash === TARGET_HASH) {
+    log('Halaman Platform BK terdeteksi dengan hash #platform → force scroll');
+
+    function forceScrollToPlatform() {
+      var target = document.querySelector(TARGET_HASH);
+      if (target) {
+        log('Section #platform ditemukan → scroll');
+        var stickyHeight = 94 + 20;
+        var targetPosition = target.getBoundingClientRect().top + window.pageYOffset - stickyHeight;
+        window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+
+        // Override scroll spy: set "Platform BK" sebagai active
+        var subNavLinks = document.querySelectorAll('.sub-nav ul li a');
+        subNavLinks.forEach(function (link) {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === TARGET_HASH || link.getAttribute('data-section') === 'platform') {
+            link.classList.add('active');
+            log('Sub-nav "Platform BK" di-set active');
+          }
+        });
+      } else {
+        log('Section #platform tidak ditemukan');
+      }
+    }
+
+    // Multiple attempts untuk memastikan scroll berhasil
+    setTimeout(forceScrollToPlatform, 300);
+    setTimeout(forceScrollToPlatform, 800);
+    setTimeout(forceScrollToPlatform, 1500);
+  }
+
+  log('Patch v3 selesai dimuat');
 })();
 </script>
-<!-- ================= AKHIR PATCH ================= -->
+<!-- ================= AKHIR PATCH v3 ================= -->
 </body>
 </html>
