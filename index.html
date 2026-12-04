@@ -3035,228 +3035,106 @@ Mendampingi perkembangan peserta didik secara holistik — Pribadi, Sosial, Bela
 })();
 </script>
 <!-- ============================================================
-     🩹 PATCH WEB56 v4 — Intercept Link Eksternal + Floating Back
-     + Override Scroll Spy untuk #platform
-     Tempel SEBELUM </body> di web56.txt
+     🩹 UNIVERSAL PATCH — Tombol Back/Kembali ke Halaman yang Sesuai
+     Tempel SEBELUM </body> di SEMUA file HTML platform
+     Patch ini OTOMATIS mendeteksi konteks (iframe/standalone)
      ============================================================ -->
-<style id="patch-web56-styles">
-/* Modal untuk link eksternal */
-.bk-ext-modal {
-  position: fixed; inset: 0; z-index: 99998;
-  background: rgba(26,82,118,0.85); backdrop-filter: blur(8px);
-  display: none; align-items: center; justify-content: center;
-  padding: 20px;
-}
-.bk-ext-modal.active { display: flex; }
-.bk-ext-modal-content {
-  background: #fff; border-radius: 16px; width: 100%; max-width: 1100px;
-  height: 90vh; display: flex; flex-direction: column;
-  box-shadow: 0 25px 60px rgba(0,0,0,0.4); overflow: hidden;
-  animation: bkModalIn 0.3s ease;
-}
-@keyframes bkModalIn { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-.bk-ext-modal-header {
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 12px 18px; background: linear-gradient(135deg, #1a5276, #2980b9);
-  color: #fff; flex-shrink: 0;
-}
-.bk-ext-modal-header h3 { font-size: 0.95rem; margin: 0; font-weight: 600; }
-.bk-ext-modal-close {
-  background: rgba(255,255,255,0.2); border: none; color: #fff;
-  width: 32px; height: 32px; border-radius: 50%; cursor: pointer;
-  font-size: 18px; display: flex; align-items: center; justify-content: center;
-  transition: background 0.2s;
-}
-.bk-ext-modal-close:hover { background: rgba(255,255,255,0.35); }
-.bk-ext-modal-frame { flex: 1; border: none; width: 100%; }
-
-/* Floating Back Button */
-.bk-floating-back {
-  position: fixed; bottom: 24px; right: 24px; z-index: 99997;
-  background: linear-gradient(135deg, #1a5276, #2980b9);
-  color: #fff; padding: 12px 20px; border-radius: 100px;
-  font-size: 0.9rem; font-weight: 600; cursor: pointer;
-  box-shadow: 0 8px 24px rgba(26,82,118,0.4);
-  display: none; align-items: center; gap: 8px;
-  border: none; font-family: inherit;
-  transition: all 0.3s;
-}
-.bk-floating-back:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(26,82,118,0.5); }
-.bk-floating-back.visible { display: flex; }
-</style>
-
-<!-- Modal Container -->
-<div class="bk-ext-modal" id="bkExtModal" role="dialog" aria-modal="true">
-  <div class="bk-ext-modal-content">
-    <div class="bk-ext-modal-header">
-      <h3 id="bkExtModalTitle">📄 Konten Eksternal</h3>
-      <button class="bk-ext-modal-close" id="bkExtModalClose" aria-label="Tutup">✕</button>
-    </div>
-    <iframe class="bk-ext-modal-frame" id="bkExtModalFrame" src="about:blank" title="Konten Eksternal"></iframe>
-  </div>
-</div>
-
-<!-- Floating Back Button -->
-<button class="bk-floating-back" id="bkFloatingBack" aria-label="Kembali ke Platform BK">
-  ← Kembali ke Platform BK
-</button>
-
-<script id="patch-web56-v4">
+<script id="universal-back-patch">
 (function() {
   'use strict';
   
   // ========== KONFIGURASI ==========
-  var PLATFORM_HASH = '#platform';
-  var EXTERNAL_DOMAINS = [
-    'appseet11-cmd.github.io',
-    'smpn56jkt.sch.id'
-  ];
+  var WEB56_URL = 'https://smpn56jkt.sch.id/bimbingan-konseling';
+  var BACK_REGEX = /kembali\s+ke\s+(beranda|home|depan|daftar|sebelumnya)|back|←/i;
   // =================================
   
-  var modal = document.getElementById('bkExtModal');
-  var modalFrame = document.getElementById('bkExtModalFrame');
-  var modalTitle = document.getElementById('bkExtModalTitle');
-  var modalClose = document.getElementById('bkExtModalClose');
-  var floatingBack = document.getElementById('bkFloatingBack');
+  var isInIframe = (window !== window.top);
   
-  // Cek apakah link adalah eksternal (bukan anchor internal)
-  function isExternalLink(href) {
-    if (!href) return false;
-    if (href.startsWith('#')) return false;
-    if (href.startsWith('mailto:') || href.startsWith('tel:')) return false;
-    try {
-      var url = new URL(href, location.href);
-      // Link ke halaman utama BK dengan hash = internal
-      if (url.origin === location.origin && url.pathname === location.pathname) return false;
-      return true;
-    } catch(e) { return false; }
-  }
-  
-  // Buka link eksternal di modal
-  function openExtModal(href, title) {
-    modalTitle.textContent = '📄 ' + (title || 'Konten Eksternal');
-    modalFrame.src = href;
-    modal.classList.add('active');
-    document.body.style.overflow = 'hidden';
+  // Deteksi tombol back/kembali
+  function isBackButton(el) {
+    if (!el) return false;
+    var text = (el.textContent || '').trim();
+    var href = el.getAttribute('href') || '';
+    var className = el.className || '';
     
-    // Tampilkan floating back button
-    floatingBack.classList.add('visible');
+    // Cek teks
+    if (BACK_REGEX.test(text)) return true;
     
-    // Update URL hash tanpa navigasi
-    history.pushState(null, '', PLATFORM_HASH);
-  }
-  
-  // Tutup modal
-  function closeExtModal() {
-    modal.classList.remove('active');
-    modalFrame.src = 'about:blank';
-    document.body.style.overflow = '';
-    floatingBack.classList.remove('visible');
-  }
-  
-  // Intercept SEMUA link eksternal
-  function interceptLinks() {
-    document.querySelectorAll('a[href]').forEach(function(a) {
-      if (a.dataset.intercepted) return;
-      var href = a.getAttribute('href');
-      if (!isExternalLink(href)) return;
-      
-      // Jangan intercept link di breadcrumb, footer, top-bar
-      if (a.closest('.breadcrumb') || a.closest('footer') || a.closest('.top-bar-disdik')) return;
-      // Jangan intercept link di integration-section (tautan sekolah resmi)
-      if (a.closest('.integration-section')) return;
-      // Jangan intercept link di card Platform BK yang sudah punya target khusus
-      // (kita hanya intercept link di dalam card Platform BK yang menuju appseet11)
-      
-      a.dataset.intercepted = '1';
-      a.addEventListener('click', function(e) {
-        // Biarkan Ctrl/Cmd/Shift+click untuk buka tab baru
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
-        e.preventDefault();
-        e.stopPropagation();
-        
-        var title = a.textContent.trim().replace(/→|→/g, '').trim();
-        openExtModal(href, title);
-      }, true);
-    });
-  }
-  
-  // Event listener untuk tombol close modal
-  modalClose.addEventListener('click', closeExtModal);
-  modal.addEventListener('click', function(e) {
-    if (e.target === modal) closeExtModal();
-  });
-  
-  // Floating back button → scroll ke #platform
-  floatingBack.addEventListener('click', function() {
-    closeExtModal();
-    scrollToPlatform();
-  });
-  
-  // Scroll ke section #platform + set active
-  function scrollToPlatform() {
-    var target = document.querySelector(PLATFORM_HASH);
-    if (!target) return;
+    // Cek class
+    if (className.indexOf('back-btn') !== -1 || className.indexOf('back') !== -1) return true;
     
-    var stickyHeight = 94 + 20;
-    var pos = target.getBoundingClientRect().top + window.pageYOffset - stickyHeight;
-    window.scrollTo({ top: pos, behavior: 'smooth' });
-    
-    // Set "Platform BK" sebagai active di sub-nav
-    var allLinks = document.querySelectorAll('.sub-nav ul li a');
-    allLinks.forEach(function(l) { l.classList.remove('active'); });
-    var platformLink = document.querySelector('.sub-nav ul li a[href="#platform"]');
-    if (platformLink) platformLink.classList.add('active');
-    
-    history.replaceState(null, '', PLATFORM_HASH);
-  }
-  
-  // Override scroll spy selama 5 detik setelah load dengan hash #platform
-  if (location.hash === PLATFORM_HASH) {
-    var overrideActive = true;
-    setTimeout(function() { overrideActive = false; }, 5000);
-    
-    window.addEventListener('scroll', function() {
-      if (!overrideActive) return;
-      var platformLink = document.querySelector('.sub-nav ul li a[href="#platform"]');
-      if (platformLink && !platformLink.classList.contains('active')) {
-        var allLinks = document.querySelectorAll('.sub-nav ul li a');
-        allLinks.forEach(function(l) { l.classList.remove('active'); });
-        platformLink.classList.add('active');
-      }
-    }, { passive: true });
-    
-    setTimeout(scrollToPlatform, 300);
-    setTimeout(scrollToPlatform, 1000);
-    setTimeout(scrollToPlatform, 2000);
-  }
-  
-  // Handle tombol browser Back saat modal terbuka
-  window.addEventListener('popstate', function() {
-    if (modal.classList.contains('active')) {
-      closeExtModal();
+    // Cek href yang mengarah ke index.html atau #
+    if (href === 'index.html' || href === '#' || href === '') {
+      if (text.indexOf('Kembali') !== -1 || text.indexOf('Back') !== -1) return true;
     }
-  });
-  
-  // Jalankan intercept
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function() {
-      interceptLinks();
-      setTimeout(interceptLinks, 500);
-    });
-  } else {
-    interceptLinks();
-    setTimeout(interceptLinks, 500);
+    
+    return false;
   }
   
-  // Monitor DOM changes untuk link dinamis
+  // Handle klik tombol back
+  function handleBackClick(e, el) {
+    e.preventDefault();
+    e.stopPropagation();
+    
+    if (isInIframe) {
+      // Di dalam iframe → coba panggil parent.closeExt()
+      try {
+        if (window.parent && typeof window.parent.closeExt === 'function') {
+          window.parent.closeExt();
+          return;
+        }
+      } catch (err) {
+        // Cross-origin, tidak bisa akses parent
+      }
+      
+      // Fallback: navigasi ke web56#platform
+      if (window.top) {
+        window.top.location.href = WEB56_URL + '#platform';
+      } else {
+        window.location.href = WEB56_URL + '#platform';
+      }
+    } else {
+      // Standalone (tidak di iframe) → navigasi ke web56#platform
+      window.location.href = WEB56_URL + '#platform';
+    }
+  }
+  
+  // Patch semua tombol back
+  function patchButtons() {
+    var buttons = document.querySelectorAll('a, button');
+    buttons.forEach(function(btn) {
+      if (isBackButton(btn) && !btn.dataset.backPatched) {
+        btn.dataset.backPatched = '1';
+        
+        // Tambah event listener
+        btn.addEventListener('click', function(e) {
+          handleBackClick(e, btn);
+        }, true);
+        
+        // Update href untuk accessibility
+        if (btn.tagName === 'A') {
+          btn.setAttribute('href', WEB56_URL + '#platform');
+        }
+      }
+    });
+  }
+  
+  // Jalankan patch
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', patchButtons);
+  } else {
+    patchButtons();
+  }
+  
+  // Monitor DOM changes
   if (window.MutationObserver) {
-    new MutationObserver(interceptLinks).observe(document.documentElement, {
-      childList: true, subtree: true
+    new MutationObserver(patchButtons).observe(document.documentElement, {
+      childList: true,
+      subtree: true
     });
   }
 })();
 </script>
-<!-- ================= AKHIR PATCH WEB56 v4 ================= -->
+<!-- ================= AKHIR UNIVERSAL PATCH ================= -->
 </body>
 </html>
