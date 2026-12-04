@@ -699,6 +699,117 @@ document.getElementById('count-viii').textContent = countViii;
 document.getElementById('count-ix').textContent = countIx;
 });
 </script>
+<!-- ============================================================
+     🩹 UNIVERSAL PATCH — "Kembali ke Beranda" → Platform BK (web56)
+     Tempel blok ini SEBELUM </body> pada SEMUA file HTML platform.
+     Isi bloknya SAMA persis untuk semua file.
+     ============================================================ -->
+<script id="patch-back-to-platform">
+(function () {
+  'use strict';
 
+  /* ---------- 1. KONFIGURASI (opsional, cukup sekali) ---------- */
+  var MAIN_PAGE = "";            // Kosongkan = deteksi otomatis.
+                                 // Contoh manual: "https://smpn56jkt.sch.id/bimbingan-konseling"
+  var ANCHOR    = "#platform";   // Tujuan: section "Platform BK" di halaman utama
+  var LABEL     = /kembali\s+ke\s+(beranda|home|depan)/i;  // teks tombol yang diganti
+  var HREF_OLD  = /(^|\/)index\.html?$/i;                 // href lama = beranda platform
+
+  /* ---------- 2. HITUNG URL TUJUAN OTOMATIS ---------- */
+  function withHash(u) {
+    try {
+      var url = new URL(u, location.href);
+      if (!url.hash) url.hash = ANCHOR;
+      return url.href;
+    } catch (e) { return u + ANCHOR; }
+  }
+
+  function resolveTarget() {
+    // (a) Jika diisi manual → pakai itu
+    if (MAIN_PAGE) return withHash(MAIN_PAGE);
+
+    // (b) Jika pengunjung datang dari halaman utama → pakai referrer
+    try {
+      if (document.referrer) {
+        var r = new URL(document.referrer);
+        var looksMain = /bimbingan|konseling|index\.html?$/i.test(r.pathname) &&
+                        !/arsip-lama|platform|analisis|materi|asesmen/i.test(r.pathname);
+        if (r.origin === location.origin && looksMain)
+          return withHash(r.href.split('#')[0]);
+      }
+    } catch (e) {}
+
+    // (c) Naik keluar dari folder platform "arsip-lama"
+    try {
+      var m = location.href.match(/^(.*\/)arsip-lama\/.*$/i);
+      if (m) return withHash(m[1] + "index.html");
+    } catch (e) {}
+
+    // (d) Fallback: satu level di atas folder file ini
+    return withHash(new URL("../index.html", location.href).href);
+  }
+
+  var TARGET = resolveTarget();
+
+  /* ---------- 3. KENALI TOMBOL "KEMBALI KE BERANDA" ---------- */
+  function isBackBtn(el) {
+    if (!el || !el.closest) return false;
+    var a = el.closest('a, button');
+    if (!a) return false;
+    var text = (a.textContent || '');
+    var href = a.getAttribute('href') || '';
+    if (LABEL.test(text)) return true;
+    if (a.classList.contains('back-btn') && HREF_OLD.test(href)) return true;
+    return false;
+  }
+
+  /* ---------- 4. NAVIGASI (aman walau halaman ada di dalam iframe) ---------- */
+  function goTarget(url) {
+    try {
+      if (window.top && window.top !== window.self) {
+        window.top.location.href = url;   // navigasikan jendela utama, bukan iframe
+        return;
+      }
+    } catch (e) {}
+    location.href = url;
+  }
+
+  /* ---------- 5. TULIS ULAH href + PENGAMAN KLIK ---------- */
+  function patchAnchors() {
+    document.querySelectorAll('a').forEach(function (a) {
+      if (isBackBtn(a) && !a.dataset.patched) {
+        a.dataset.patched = '1';
+        a.setAttribute('href', TARGET);
+        a.removeAttribute('onclick');
+        a.title = 'Kembali ke halaman Platform BK';
+      }
+    });
+  }
+
+  // Tangkap klik (termasuk tombol yang dibuat dinamis oleh JS)
+  document.addEventListener('click', function (e) {
+    var el = e.target && e.target.closest ? e.target.closest('a, button') : null;
+    if (el && isBackBtn(el)) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; // "buka di tab baru" tetap normal
+      e.preventDefault();
+      e.stopPropagation();
+      goTarget(TARGET);
+    }
+  }, true);
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', patchAnchors);
+  } else {
+    patchAnchors();
+  }
+
+  // Deteksi elemen yang muncul belakangan (mis. viewer iframe / konten dinamis)
+  if (window.MutationObserver) {
+    new MutationObserver(patchAnchors)
+      .observe(document.documentElement, { childList: true, subtree: true });
+  }
+})();
+</script>
+<!-- ================= AKHIR PATCH ================= -->
 </body>
 </html>
