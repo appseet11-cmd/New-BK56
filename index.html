@@ -3034,5 +3034,68 @@ Mendampingi perkembangan peserta didik secara holistik — Pribadi, Sosial, Bela
 
 })();
 </script>
+<!-- ============================================================
+     🩹 PATCH WEB56 — Handle hash #platform & override scroll spy
+     Tempel SEBELUM </body> di web56.txt
+     ============================================================ -->
+<script id="patch-web56-platform">
+(function() {
+  'use strict';
+  
+  // Hanya jalankan jika hash adalah #platform
+  if (window.location.hash !== '#platform') return;
+  
+  var STICKY_HEIGHT = 94 + 20;
+  var PLATFORM_LINK = '.sub-nav ul li a[href="#platform"]';
+  var BERANDA_LINK = '.sub-nav ul li a[href="#beranda"]';
+  
+  function activatePlatform() {
+    var target = document.querySelector('#platform');
+    if (!target) return;
+    
+    // 1. Scroll ke section #platform
+    var pos = target.getBoundingClientRect().top + window.pageYOffset - STICKY_HEIGHT;
+    window.scrollTo({ top: pos, behavior: 'smooth' });
+    
+    // 2. Paksa "Platform BK" aktif, "Beranda BK" non-aktif
+    var allLinks = document.querySelectorAll('.sub-nav ul li a');
+    allLinks.forEach(function(l) { l.classList.remove('active'); });
+    var platformLink = document.querySelector(PLATFORM_LINK);
+    if (platformLink) platformLink.classList.add('active');
+  }
+  
+  // 3. Override scroll spy selama 5 detik pertama
+  var overrideActive = true;
+  setTimeout(function() { overrideActive = false; }, 5000);
+  
+  window.addEventListener('scroll', function() {
+    if (!overrideActive) return;
+    var platformLink = document.querySelector(PLATFORM_LINK);
+    if (platformLink && !platformLink.classList.contains('active')) {
+      var allLinks = document.querySelectorAll('.sub-nav ul li a');
+      allLinks.forEach(function(l) { l.classList.remove('active'); });
+      platformLink.classList.add('active');
+    }
+  }, { passive: true });
+  
+  // 4. Jalankan multiple times
+  function run() {
+    activatePlatform();
+    setTimeout(activatePlatform, 500);
+    setTimeout(activatePlatform, 1500);
+    setTimeout(activatePlatform, 3000);
+  }
+  
+  if (document.readyState === 'complete') {
+    run();
+  } else {
+    window.addEventListener('load', run);
+    document.addEventListener('DOMContentLoaded', function() {
+      setTimeout(run, 300);
+    });
+  }
+})();
+</script>
+<!-- ================= AKHIR PATCH WEB56 ================= -->
 </body>
 </html>
