@@ -259,6 +259,8 @@ display: flex; align-items: center; gap: 10px;
 </div>
 </header>
 <main class="main-content">
+<a href="index.html" class="back-btn">← Kembali ke Beranda</a>
+<main class="main-content">
 <!-- ========== SECTION 1: PILIH JENJANG KELAS ========== -->
 <div id="section-grade" class="section active">
 <h2 class="page-title">📋 Asesmen Layanan BK Bidang Belajar</h2>
@@ -537,5 +539,107 @@ setTimeout(() => toast.classList.add('show'), 10);
 toastTimer = setTimeout(() => toast.classList.remove('show'), 3500);
 }
 </script>
+<!-- ============================================================
+     🩹 UNIVERSAL PATCH — Tombol Back/Kembali ke Halaman yang Sesuai
+     Tempel SEBELUM </body> di SEMUA file HTML platform
+     Patch ini OTOMATIS mendeteksi konteks (iframe/standalone)
+     ============================================================ -->
+<script id="universal-back-patch">
+(function() {
+  'use strict';
+  
+  // ========== KONFIGURASI ==========
+  var WEB56_URL = ' https://appseet11-cmd.github.io/New-BK56/';
+  var BACK_REGEX = /kembali\s+ke\s+(beranda|home|depan|daftar|sebelumnya)|back|←/i;
+  // =================================
+  
+  var isInIframe = (window !== window.top);
+  
+  // Deteksi tombol back/kembali
+  function isBackButton(el) {
+    if (!el) return false;
+    var text = (el.textContent || '').trim();
+    var href = el.getAttribute('href') || '';
+    var className = el.className || '';
+    
+    // Cek teks
+    if (BACK_REGEX.test(text)) return true;
+    
+    // Cek class
+    if (className.indexOf('back-btn') !== -1 || className.indexOf('back') !== -1) return true;
+    
+    // Cek href yang mengarah ke index.html atau #
+    if (href === 'index.html' || href === '#' || href === '') {
+      if (text.indexOf('Kembali') !== -1 || text.indexOf('Back') !== -1) return true;
+    }
+    
+    return false;
+  }
+  
+  // Handle klik tombol back
+  function handleBackClick(e, el) {
+    e.preventDefault();
+    e.stopPropagation();
+    
+    if (isInIframe) {
+      // Di dalam iframe → coba panggil parent.closeExt()
+      try {
+        if (window.parent && typeof window.parent.closeExt === 'function') {
+          window.parent.closeExt();
+          return;
+        }
+      } catch (err) {
+        // Cross-origin, tidak bisa akses parent
+      }
+      
+      // Fallback: navigasi ke web56#platform
+      if (window.top) {
+        window.top.location.href = WEB56_URL + '#platform';
+      } else {
+        window.location.href = WEB56_URL + '#platform';
+      }
+    } else {
+      // Standalone (tidak di iframe) → navigasi ke web56#platform
+      window.location.href = WEB56_URL + '#platform';
+    }
+  }
+  
+  // Patch semua tombol back
+  function patchButtons() {
+    var buttons = document.querySelectorAll('a, button');
+    buttons.forEach(function(btn) {
+      if (isBackButton(btn) && !btn.dataset.backPatched) {
+        btn.dataset.backPatched = '1';
+        
+        // Tambah event listener
+        btn.addEventListener('click', function(e) {
+          handleBackClick(e, btn);
+        }, true);
+        
+        // Update href untuk accessibility
+        if (btn.tagName === 'A') {
+          btn.setAttribute('href', WEB56_URL + '#platform');
+        }
+      }
+    });
+  }
+  
+  // Jalankan patch
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', patchButtons);
+  } else {
+    patchButtons();
+  }
+  
+  // Monitor DOM changes
+  if (window.MutationObserver) {
+    new MutationObserver(patchButtons).observe(document.documentElement, {
+      childList: true,
+      subtree: true
+    });
+  }
+})();
+</script>
+<!-- ================= AKHIR UNIVERSAL PATCH ================= -->
 </body>
 </html>
