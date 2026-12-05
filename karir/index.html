@@ -259,6 +259,8 @@ display: flex; align-items: center; gap: 10px;
 </div>
 </header>
 <main class="main-content">
+<a href="index.html" class="back-btn">← Kembali ke Beranda</a>
+<main class="main-content">
 <!-- ========== SECTION 1: PILIH JENJANG KELAS ========== -->
 <div id="section-grade" class="section active">
 <h2 class="page-title">📋 Asesmen Layanan BK Bidang Karir</h2>
@@ -537,5 +539,175 @@ setTimeout(() => toast.classList.add('show'), 10);
 toastTimer = setTimeout(() => toast.classList.remove('show'), 3500);
 }
 </script>
+<!-- ============================================================
+🩹 UNIVERSAL PATCH KHUSUS — Tombol "Kembali ke Beranda"
+→ Mengarah ke Halaman Asesmen Layanan BK (#asasemen-layanan-bk)
+Tempel SEBELUM </body> di BELAJAR.txt (dan file sejenis)
+============================================================ -->
+<script id="patch-back-to-asesmen-bk">
+(function() {
+'use strict';
+
+// ========== KONFIGURASI ==========
+// URL tujuan: Halaman Asesmen Layanan BK di web.txt
+// Sesuaikan URL_ROOT jika domain berbeda
+var URL_ROOT = 'https://appseet11-cmd.github.io/New-BK56/';
+var TARGET_HASH = '#asasemen-layanan-bk';
+var TARGET_URL = URL_ROOT + TARGET_HASH;
+
+// Regex untuk mendeteksi tombol "Kembali ke Beranda"
+var BACK_HOME_REGEX = /kembali\s+ke\s+beranda|kembali\s+ke\s+home|←\s*kembali\s+ke\s+beranda|back\s+to\s+home/i;
+
+// Tinggi sticky header web.txt (untuk offset scroll)
+var STICKY_HEIGHT = 94 + 20;
+
+// =================================
+var isInIframe = (window !== window.top);
+
+// Deteksi apakah elemen adalah tombol "Kembali ke Beranda"
+function isBackToHomeButton(el) {
+if (!el) return false;
+var text = (el.textContent || '').trim();
+var href = el.getAttribute('href') || '';
+var className = el.className || '';
+var id = el.id || '';
+
+// Cek teks tombol
+if (BACK_HOME_REGEX.test(text)) return true;
+
+// Cek class/id khusus
+if (className.indexOf('back-btn') !== -1 && /beranda|home/i.test(text)) return true;
+
+// Cek href yang mengarah ke index.html dengan teks "Kembali ke Beranda"
+if ((href === 'index.html' || href === './index.html' || href === '../index.html')
+&& /kembali\s+ke\s+beranda/i.test(text)) {
+return true;
+}
+
+return false;
+}
+
+// Navigasi ke halaman Asesmen Layanan BK
+function navigateToAsesmenBK(e, el) {
+if (e) {
+e.preventDefault();
+e.stopPropagation();
+}
+
+if (isInIframe) {
+// Di dalam iframe → coba panggil parent untuk scroll ke section
+try {
+if (window.parent && window.parent.location) {
+// Cek apakah parent sudah di halaman yang sama
+var parentHref = window.parent.location.href || '';
+if (parentHref.indexOf(URL_ROOT) !== -1 || parentHref.indexOf('bimbingan-konseling') !== -1) {
+// Parent sudah di web.txt → scroll ke section
+var target = window.parent.document.querySelector('#asasemen-layanan-bk');
+if (target) {
+var pos = target.getBoundingClientRect().top + window.parent.pageYOffset - STICKY_HEIGHT;
+window.parent.scrollTo({ top: pos, behavior: 'smooth' });
+
+// Aktifkan sub-nav "Asesmen Layanan BK"
+var subNavLinks = window.parent.document.querySelectorAll('.sub-nav ul li a');
+subNavLinks.forEach(function(l) { l.classList.remove('active'); });
+var asesmenLink = window.parent.document.querySelector('.sub-nav ul li a[href="#asasemen-layanan-bk"]');
+if (asesmenLink) asesmenLink.classList.add('active');
+return;
+}
+}
+// Fallback: navigasi parent ke URL target
+window.parent.location.href = TARGET_URL;
+return;
+}
+} catch (err) {
+// Cross-origin, tidak bisa akses parent
+}
+// Fallback terakhir: top window
+if (window.top) {
+window.top.location.href = TARGET_URL;
+} else {
+window.location.href = TARGET_URL;
+}
+} else {
+// Standalone (tidak di iframe) → navigasi langsung
+// Cek apakah sudah di halaman web.txt
+var currentHref = window.location.href;
+if (currentHref.indexOf('bimbingan-konseling') !== -1 || currentHref.indexOf(URL_ROOT) !== -1) {
+// Sudah di halaman yang sama → scroll ke section
+var target = document.querySelector('#asasemen-layanan-bk');
+if (target) {
+var pos = target.getBoundingClientRect().top + window.pageYOffset - STICKY_HEIGHT;
+window.scrollTo({ top: pos, behavior: 'smooth' });
+
+// Aktifkan sub-nav
+var subNavLinks = document.querySelectorAll('.sub-nav ul li a');
+subNavLinks.forEach(function(l) { l.classList.remove('active'); });
+var asesmenLink = document.querySelector('.sub-nav ul li a[href="#asasemen-layanan-bk"]');
+if (asesmenLink) asesmenLink.classList.add('active');
+return;
+}
+}
+// Navigasi penuh ke URL target
+window.location.href = TARGET_URL;
+}
+}
+
+// Patch semua tombol "Kembali ke Beranda"
+function patchBackToHomeButtons() {
+var buttons = document.querySelectorAll('a, button');
+var patchedCount = 0;
+
+buttons.forEach(function(btn) {
+if (isBackToHomeButton(btn) && !btn.dataset.backToAsesmenPatched) {
+btn.dataset.backToAsesmenPatched = '1';
+btn.dataset.originalHref = btn.getAttribute('href') || '';
+
+// Tambah event listener (capture phase agar didahulukan)
+btn.addEventListener('click', function(e) {
+navigateToAsesmenBK(e, btn);
+}, true);
+
+// Update href untuk accessibility & SEO
+if (btn.tagName === 'A') {
+btn.setAttribute('href', TARGET_URL);
+btn.setAttribute('title', 'Kembali ke Halaman Asesmen Layanan BK');
+}
+
+patchedCount++;
+}
+});
+
+if (patchedCount > 0) {
+console.log('[Patch BK] ✅ ' + patchedCount + ' tombol "Kembali ke Beranda" berhasil dipatch → ' + TARGET_URL);
+}
+}
+
+// Jalankan patch
+if (document.readyState === 'loading') {
+document.addEventListener('DOMContentLoaded', patchBackToHomeButtons);
+} else {
+patchBackToHomeButtons();
+}
+
+// Monitor DOM changes (untuk konten dinamis)
+if (window.MutationObserver) {
+new MutationObserver(function(mutations) {
+var needsPatch = false;
+mutations.forEach(function(m) {
+if (m.addedNodes && m.addedNodes.length > 0) needsPatch = true;
+});
+if (needsPatch) patchBackToHomeButtons();
+}).observe(document.documentElement, {
+childList: true,
+subtree: true
+});
+}
+
+// Expose global function untuk pemanggilan manual jika perlu
+window.navigateToAsesmenBK = navigateToAsesmenBK;
+
+})();
+</script>
+<!-- ================= AKHIR PATCH KHUSUS BACK TO ASESMEN BK ================= -->
 </body>
 </html>
