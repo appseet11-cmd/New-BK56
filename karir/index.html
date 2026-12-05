@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Asesmen Layanan BK Bidang Karir</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; }
+:root {
+--primary: #CC5500; --primary-light: #E67E22; --accent: #FFB347; --accent-2: #FF8C00;
+--success: #10b981; --danger: #ef4444; --info: #D2691E;
+--bg: #FFF5EB; --surface: #ffffff; --text: #5D2E0D; --text-muted: #7C3F15; --border: #FED7AA;
+--shadow-sm: 0 1px 2px rgba(204,85,0,0.06); --shadow-md: 0 4px 16px rgba(204,85,0,0.12);
+--shadow-lg: 0 12px 32px rgba(204,85,0,0.18);
+--radius-sm: 8px; --radius-md: 14px; --radius-lg: 20px;
+--gradient-hero: linear-gradient(135deg, #5D2E0D 0%, #8B3A00 30%, #CC5500 65%, #E67E22 100%);
+--gradient-accent: linear-gradient(135deg, #FFD700 0%, #FF8C00 100%);
+}
+body {
+font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+background: var(--bg); color: var(--text); line-height: 1.6; font-size: 16px;
+-webkit-font-smoothing: antialiased; min-height: 100vh;
+}
+.header {
+background: var(--gradient-hero); color: white; padding: 32px 24px;
+position: relative; overflow: hidden;
+}
+.header::before {
+content: ''; position: absolute; inset: 0;
+background: radial-gradient(circle at 20% 30%, rgba(255,215,0,0.2) 0%, transparent 40%),
+radial-gradient(circle at 80% 70%, rgba(255,140,0,0.25) 0%, transparent 40%);
+pointer-events: none;
+}
+.header-inner {
+max-width: 1280px; margin: 0 auto; display: flex; align-items: center;
+justify-content: center; gap: 28px; flex-wrap: wrap; position: relative; z-index: 2;
+}
+.header-text { text-align: center; flex: 1; min-width: 280px; }
+.header-text h1 {
+font-family: 'Space Grotesk', sans-serif;
+font-size: clamp(24px, 4vw, 36px); font-weight: 700;
+background: linear-gradient(135deg, #ffffff 0%, #FFD700 100%);
+-webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.header-text h2 {
+font-size: clamp(14px, 2.5vw, 18px); font-weight: 500;
+opacity: 0.95; margin-top: 6px; letter-spacing: 1.5px;
+}
+.tagline {
+display: inline-flex; align-items: center; gap: 8px; font-size: 13px;
+background: rgba(255,255,255,0.15); backdrop-filter: blur(10px);
+border: 1px solid rgba(255,255,255,0.25); padding: 8px 18px;
+border-radius: 100px; margin-top: 12px; font-weight: 500;
+}
+.main-content { max-width: 1100px; margin: 0 auto; padding: 32px 24px; }
+.back-btn {
+background: var(--surface); color: var(--primary);
+border: 1px solid var(--border); padding: 10px 18px;
+border-radius: 100px; font-size: 14px; cursor: pointer;
+margin-bottom: 24px; font-weight: 600; display: inline-flex;
+align-items: center; gap: 8px; transition: all 0.2s ease;
+font-family: inherit; box-shadow: var(--shadow-sm); text-decoration: none;
+}
+.back-btn:hover {
+background: var(--primary); color: white;
+transform: translateX(-3px); box-shadow: var(--shadow-md);
+}
+.page-title {
+font-family: 'Space Grotesk', sans-serif;
+font-size: clamp(24px, 4vw, 32px); color: var(--primary);
+margin-bottom: 12px; padding-bottom: 16px;
+border-bottom: 3px solid var(--border); letter-spacing: -0.5px;
+}
+.page-desc { color: var(--text-muted); margin-bottom: 28px; font-size: 15px; }
+.filter-tag-container {
+display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem;
+padding: 1rem; background: linear-gradient(135deg, #ffffff 0%, #FFEDD5 100%);
+border: 2px solid #FDBA74; border-radius: 14px;
+box-shadow: 0 4px 12px rgba(204, 85, 0, 0.08);
+}
+.filter-tag-label {
+width: 100%; font-size: 0.82rem; font-weight: 700; color: #7C2D12;
+letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 0.3rem;
+display: flex; align-items: center; gap: 0.5rem;
+}
+.filter-tag-btn {
+background: #ffffff; border: 2px solid #FDBA74; color: #7C2D12;
+padding: 0.5rem 1rem; border-radius: 100px; font-size: 0.85rem;
+font-weight: 600; cursor: pointer; transition: all 0.25s ease;
+display: inline-flex; align-items: center; gap: 0.4rem;
+font-family: inherit; white-space: nowrap;
+}
+.filter-tag-btn:hover {
+background: #FFEDD5; border-color: var(--primary-light); transform: translateY(-2px);
+box-shadow: 0 4px 10px rgba(204, 85, 0, 0.2);
+}
+.filter-tag-btn.active {
+background: linear-gradient(135deg, #E67E22 0%, #CC5500 100%);
+color: #fff; border-color: #CC5500; box-shadow: 0 4px 12px rgba(204, 85, 0, 0.4);
+transform: translateY(-1px);
+}
+.filter-tag-btn .tag-count {
+background: rgba(204, 85, 0, 0.15); color: #7C2D12;
+padding: 0.15rem 0.55rem; border-radius: 100px; font-size: 0.72rem; font-weight: 700;
+}
+.filter-tag-btn.active .tag-count { background: rgba(255, 255, 255, 0.25); color: #fff; }
+.link-grid {
+display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+gap: 14px;
+}
+.link-box { transition: all 0.3s ease; }
+.link-box.hidden-by-tag { display: none !important; }
+.link-box a {
+display: flex; align-items: center; gap: 14px; padding: 16px;
+background: var(--surface); border-radius: var(--radius-md);
+box-shadow: var(--shadow-sm); transition: all 0.3s ease;
+border: 1px solid var(--border); cursor: pointer;
+position: relative; overflow: hidden; text-decoration: none; color: inherit;
+}
+.link-box a::before {
+content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+width: 0; background: var(--gradient-accent); transition: width 0.3s ease;
+}
+.link-box a:hover {
+transform: translateY(-3px); box-shadow: var(--shadow-lg);
+border-color: var(--primary-light);
+}
+.link-box a:hover::before { width: 4px; }
+.link-num {
+background: linear-gradient(135deg, #E67E22, #CC5500);
+color: white; width: 36px; height: 36px; border-radius: 10px;
+display: flex; align-items: center; justify-content: center;
+font-weight: 700; font-size: 14px; flex-shrink: 0;
+box-shadow: 0 2px 8px rgba(204,85,0,0.35);
+}
+.link-text { flex: 1; min-width: 0; }
+.link-text h5 {
+font-size: 15px; color: var(--text); margin-bottom: 3px;
+font-weight: 700; font-family: 'Space Grotesk', sans-serif;
+}
+.link-text span { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+.arrow-icon {
+margin-left: auto; color: var(--primary); font-size: 18px;
+transition: transform 0.3s ease;
+}
+.link-box a:hover .arrow-icon { transform: translateX(4px); }
+.teacher-grid {
+display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+gap: 18px;
+}
+.teacher-card {
+background: var(--surface); border-radius: var(--radius-lg);
+padding: 24px; text-align: center; cursor: pointer;
+box-shadow: var(--shadow-sm); border: 2px solid var(--border);
+transition: all 0.3s ease; position: relative; overflow: hidden;
+}
+.teacher-card::before {
+content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+background: var(--gradient-accent);
+}
+.teacher-card:hover {
+transform: translateY(-5px); box-shadow: var(--shadow-lg);
+border-color: var(--primary-light);
+}
+.teacher-avatar {
+width: 72px; height: 72px; margin: 0 auto 14px;
+background: linear-gradient(135deg, #E67E22, #CC5500);
+border-radius: 50%; display: flex; align-items: center; justify-content: center;
+font-size: 30px; color: white; font-weight: 700;
+box-shadow: 0 4px 12px rgba(204,85,0,0.4);
+}
+.teacher-name {
+font-family: 'Space Grotesk', sans-serif; font-size: 17px;
+font-weight: 700; color: var(--primary); margin-bottom: 6px;
+}
+.teacher-role {
+font-size: 12px; color: var(--text-muted); margin-bottom: 12px;
+font-weight: 500;
+}
+.teacher-classes {
+display: flex; flex-wrap: wrap; gap: 5px; justify-content: center;
+}
+.class-chip {
+background: #FFEDD5; color: #7C2D12; padding: 3px 9px;
+border-radius: 100px; font-size: 11px; font-weight: 600;
+border: 1px solid #FDBA74;
+}
+.info-box {
+background: linear-gradient(135deg, #FEF3C7 0%, #FFD700 100%);
+border-left: 4px solid var(--accent-2);
+padding: 14px 18px; border-radius: 10px;
+margin-bottom: 20px; font-size: 14px; color: #5D2E0D;
+display: flex; align-items: center; gap: 10px;
+}
+.section { display: none; animation: fadeIn 0.4s ease; }
+.section.active { display: block; }
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(10px); }
+to { opacity: 1; transform: translateY(0); }
+}
+.footer {
+background: linear-gradient(135deg, #5D2E0D 0%, #8B3A00 40%, #CC5500 75%, #E67E22 100%);
+color: rgba(255,255,255,0.9); text-align: center;
+padding: 40px 24px 24px; margin-top: 60px; position: relative; overflow: hidden;
+}
+.footer::before {
+content: ''; position: absolute; inset: 0;
+background-image: radial-gradient(circle at 20% 50%, rgba(255,215,0,0.15) 0%, transparent 40%),
+radial-gradient(circle at 80% 50%, rgba(255,140,0,0.15) 0%, transparent 40%);
+pointer-events: none;
+}
+.footer-content { max-width: 1100px; margin: 0 auto; position: relative; z-index: 2; }
+.footer-brand {
+font-family: 'Space Grotesk', sans-serif; font-size: 18px;
+font-weight: 700; color: white; margin-bottom: 8px;
+}
+.footer-tagline { font-size: 13px; opacity: 0.9; margin-bottom: 20px; }
+.footer-divider { width: 60px; height: 3px; background: var(--gradient-accent); margin: 0 auto 20px; border-radius: 3px; }
+.footer-info {
+font-size: 12px; opacity: 0.8; display: flex; flex-wrap: wrap;
+justify-content: center; gap: 20px; margin-top: 12px;
+}
+.footer-copyright {
+font-size: 11px; opacity: 0.65; margin-top: 20px;
+padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.15);
+}
+.toast {
+position: fixed; bottom: 30px; left: 50%;
+transform: translateX(-50%) translateY(100px);
+background: var(--primary); color: white; padding: 14px 24px;
+border-radius: 100px; font-size: 14px; font-weight: 600;
+box-shadow: var(--shadow-lg); z-index: 10003; opacity: 0;
+transition: all 0.4s ease; pointer-events: none;
+display: flex; align-items: center; gap: 10px;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast.success { background: var(--success); }
+.toast.info { background: var(--info); }
+@media (max-width: 768px) {
+.header-inner { padding: 20px 16px; gap: 16px; }
+.main-content { padding: 20px 16px; }
+.link-grid, .teacher-grid { grid-template-columns: 1fr; }
+.filter-tag-container { padding: 0.8rem; gap: 0.4rem; }
+.filter-tag-btn { font-size: 0.78rem; padding: 0.45rem 0.85rem; }
+.footer-info { flex-direction: column; gap: 8px; }
+}
+</style>
+</head>
+<body>
+<header class="header" role="banner">
+<div class="header-inner">
+<div class="header-text">
+<h1>📋 Asesmen Layanan BK Bidang Karir</h1>
+<h2>SMP NEGERI 56 JAKARTA</h2>
+<span class="tagline">🎓 Bimbingan Konseling Digital - Bidang Karir</span>
+</div>
+</div>
+</header>
+<main class="main-content">
+<!-- ========== SECTION 1: PILIH JENJANG KELAS ========== -->
+<div id="section-grade" class="section active">
+<h2 class="page-title">📋 Asesmen Layanan BK Bidang Karir</h2>
+<p class="page-desc">Pilih jenjang kelas untuk melanjutkan ke pemilihan guru pembimbing. Setiap guru BK memiliki daftar kelas yang menjadi tanggung jawabnya.</p>
+<div class="info-box">
+<span>💡</span>
+<span>Pilih jenjang kelas di bawah ini untuk melihat daftar guru BK yang mengajar di kelas tersebut.</span>
+</div>
+<div class="filter-tag-container">
+<div class="filter-tag-label">🏷️ Pilih Jenjang Kelas:</div>
+<button class="filter-tag-btn" onclick="selectGrade('vii', this)">
+📘 Kelas VII <span class="tag-count">10 kelas</span>
+</button>
+<button class="filter-tag-btn" onclick="selectGrade('viii', this)">
+📗 Kelas VIII <span class="tag-count">9 kelas</span>
+</button>
+<button class="filter-tag-btn" onclick="selectGrade('ix', this)">
+📕 Kelas IX <span class="tag-count">9 kelas</span>
+</button>
+</div>
+</div>
+<!-- ========== SECTION 2: PILIH GURU BK ========== -->
+<div id="section-teacher" class="section">
+<a href="#" class="back-btn" onclick="showSection('section-grade'); return false;">← Kembali ke Pilih Jenjang</a>
+<h2 class="page-title" id="teacherPageTitle">👩‍🏫 Pilih Guru BK</h2>
+<p class="page-desc" id="teacherPageDesc">Pilih nama guru BK untuk melihat daftar asesmen bidang karir pada kelas yang menjadi tanggung jawabnya.</p>
+<div class="teacher-grid" id="teacherGrid"></div>
+</div>
+<!-- ========== SECTION 3: DAFTAR ASESMEN ========== -->
+<div id="section-list" class="section">
+<a href="#" class="back-btn" onclick="showSection('section-teacher'); return false;">← Kembali ke Pilih Guru</a>
+<h2 class="page-title" id="listPageTitle">📋 Daftar Asesmen</h2>
+<p class="page-desc" id="listPageDesc">Template asesmen bidang karir untuk kelas yang dibina oleh guru BK.</p>
+<div class="info-box">
+<span>🔗</span>
+<span>Setiap asesmen terhubung ke <strong>URL Apps Script milik guru BK</strong> yang Anda pilih. Klik asesmen untuk membukanya di halaman ini.</span>
+</div>
+<!-- Filter Kelas -->
+<div class="filter-tag-container" id="listFilterContainer">
+<div class="filter-tag-label">🏷️ Filter Berdasarkan Kelas:</div>
+<button class="filter-tag-btn active" data-filter="all" onclick="filterList('all', this)">
+📋 Semua Kelas <span class="tag-count" id="count-all">0</span>
+</button>
+<div id="classFilterButtons"></div>
+</div>
+<!-- Daftar Link -->
+<div class="link-grid" id="listGrid"></div>
+</div>
+</main>
+<footer class="footer" role="contentinfo">
+<div class="footer-content">
+<div class="footer-brand">🎓 Platform BK SMP Negeri 56 Jakarta</div>
+<div class="footer-tagline">Asesmen Layanan Bimbingan Konseling Bidang Karir Digital Terintegrasi</div>
+<div class="footer-divider"></div>
+<div class="footer-info">
+<span>📍 Jakarta, Indonesia</span>
+<span>🎓 Melayani Kelas VII, VIII, IX</span>
+<span>📧 Platform BK Terintegrasi</span>
+</div>
+<div class="footer-copyright">© 2026 SMP Negeri 56 Jakarta. All rights reserved.</div>
+</div>
+</footer>
+<div class="toast" id="toast">✅ Berhasil</div>
+<script>
+// ================== URL APPS SCRIPT PER GURU BK & PER JUDUL ASESMEN ==================
+// Setiap guru BK memiliki URL deploy Apps Script-nya sendiri untuk setiap judul asesmen
+// Ganti URL di bawah ini dengan URL hasil deploy Anda yang sebenarnya
+const assessmentUrls = {
+// ----- GURU BK: Siti Wahyuni (VII-A,B,C,D,I & VIII-H,I) -----
+'Siti Wahyuni': {
+'aku-dan-lingkungan-sekolah-baruku': 'https://script.google.com/macros/s/AKfycbwDfNXVyQ2OXEUWmOc4zP1o-zURTWTDxI0R2h7niUGTZBDJ6D3ihRMGN3PKf8JY-5pvsQ/exec',
+'mengenal-perubahan-fisik-dan-emosiku': 'https://script.google.com/macros/s/GANTI_URL_SITI_2/exec',
+'membangun-konsep-diri-dan-kepercayaan-diri': 'https://script.google.com/macros/s/GANTI_URL_SITI_3/exec',
+'remaja-tangguh-mengelola-stres-dan-emosi': 'https://script.google.com/macros/s/GANTI_URL_SITI_4/exec',
+'mental-tangguh-menghadapi-ujian-dan-perubahan': 'https://script.google.com/macros/s/GANTI_URL_SITI_5/exec',
+'menerima-diri-secara-utuh-dan-bersyukur': 'https://script.google.com/macros/s/GANTI_URL_SITI_6/exec'
+},
+// ----- GURU BK: Putri Rizqi Sholihatin (VII-E,F,G,H,J) -----
+'Putri Rizqi Sholihatin': {
+'aku-dan-lingkungan-sekolah-baruku': 'https://script.google.com/macros/s/AKfycbwg4QvjDL8BX8AJye9sc4AFZ8odMRHPM9e4VHBBE2p198uXhYYwazxxQa2mfifNc6bn/exec',
+'mengenal-perubahan-fisik-dan-emosiku': 'https://script.google.com/macros/s/GANTI_URL_PUTRI_2/exec',
+'membangun-konsep-diri-dan-kepercayaan-diri': 'https://script.google.com/macros/s/GANTI_URL_PUTRI_3/exec',
+'remaja-tangguh-mengelola-stres-dan-emosi': 'https://script.google.com/macros/s/GANTI_URL_PUTRI_4/exec',
+'mental-tangguh-menghadapi-ujian-dan-perubahan': 'https://script.google.com/macros/s/GANTI_URL_PUTRI_5/exec',
+'menerima-diri-secara-utuh-dan-bersyukur': 'https://script.google.com/macros/s/GANTI_URL_PUTRI_6/exec'
+},
+// ----- GURU BK: Halaliah (VIII-A,B,C,D,E,F,G) -----
+'Halaliah': {
+'aku-dan-lingkungan-sekolah-baruku': 'https://script.google.com/macros/s/GANTI_URL_HALALIAH_1/exec',
+'mengenal-perubahan-fisik-dan-emosiku': 'https://script.google.com/macros/s/GANTI_URL_HALALIAH_2/exec',
+'membangun-konsep-diri-dan-kepercayaan-diri': 'https://script.google.com/macros/s/GANTI_URL_HALALIAH_3/exec',
+'remaja-tangguh-mengelola-stres-dan-emosi': 'https://script.google.com/macros/s/GANTI_URL_HALALIAH_4/exec',
+'mental-tangguh-menghadapi-ujian-dan-perubahan': 'https://script.google.com/macros/s/GANTI_URL_HALALIAH_5/exec',
+'menerima-diri-secara-utuh-dan-bersyukur': 'https://script.google.com/macros/s/GANTI_URL_HALALIAH_6/exec'
+},
+// ----- GURU BK: Sotya Palupi (IX-A s/d IX-I) -----
+'Sotya Palupi': {
+'aku-dan-lingkungan-sekolah-baruku': 'https://script.google.com/macros/s/GANTI_URL_SOTYA_1/exec',
+'mengenal-perubahan-fisik-dan-emosiku': 'https://script.google.com/macros/s/GANTI_URL_SOTYA_2/exec',
+'membangun-konsep-diri-dan-kepercayaan-diri': 'https://script.google.com/macros/s/GANTI_URL_SOTYA_3/exec',
+'remaja-tangguh-mengelola-stres-dan-emosi': 'https://script.google.com/macros/s/GANTI_URL_SOTYA_4/exec',
+'mental-tangguh-menghadapi-ujian-dan-perubahan': 'https://script.google.com/macros/s/GANTI_URL_SOTYA_5/exec',
+'menerima-diri-secara-utuh-dan-bersyukur': 'https://script.google.com/macros/s/GANTI_URL_SOTYA_6/exec'
+}
+};
+// ================== DATA GURU & KELAS ==================
+const teacherData = {
+'Siti Wahyuni': {
+avatar: 'SW',
+classes: {
+'vii': ['VII-A','VII-B','VII-C','VII-D','VII-I'],
+'viii': ['VIII-H','VIII-I']
+}
+},
+'Putri Rizqi Sholihatin': {
+avatar: 'PR',
+classes: {
+'vii': ['VII-E','VII-F','VII-G','VII-H','VII-J']
+}
+},
+'Halaliah': {
+avatar: 'HL',
+classes: {
+'viii': ['VIII-A','VIII-B','VIII-C','VIII-D','VIII-E','VIII-F','VIII-G']
+}
+},
+'Sotya Palupi': {
+avatar: 'SP',
+classes: {
+'ix': ['IX-A','IX-B','IX-C','IX-D','IX-E','IX-F','IX-G','IX-H','IX-I']
+}
+}
+};
+// ================== DATA TEMPLATE ASESMEN ==================
+const assessmentTemplates = {
+'vii': [
+{ title: 'Aku dan Lingkungan Sekolah Baruku', desc: 'Adaptasi siswa terhadap lingkungan sekolah baru', slug: 'aku-dan-lingkungan-sekolah-baruku' },
+{ title: 'Mengenal Perubahan Fisik dan Emosiku', desc: 'Pemahaman perubahan fisik dan emosi masa remaja', slug: 'mengenal-perubahan-fisik-dan-emosiku' }
+],
+'viii': [
+{ title: 'Membangun Konsep Diri dan Kepercayaan Diri yang Positif', desc: 'Penguatan konsep diri dan kepercayaan diri siswa', slug: 'membangun-konsep-diri-dan-kepercayaan-diri' },
+{ title: 'Remaja Tangguh Mengelola Stres dan Emosi', desc: 'Strategi pengelolaan stres dan emosi bagi remaja', slug: 'remaja-tangguh-mengelola-stres-dan-emosi' }
+],
+'ix': [
+{ title: 'Mental Tangguh Menghadapi Ujian dan Perubahan', desc: 'Kesiapan mental menghadapi ujian dan perubahan', slug: 'mental-tangguh-menghadapi-ujian-dan-perubahan' },
+{ title: 'Menerima Diri Secara Utuh dan Bersyukur', desc: 'Penerimaan diri dan rasa syukur sebagai fondasi pribadi', slug: 'menerima-diri-secara-utuh-dan-bersyukur' }
+]
+};
+// ================== STATE ==================
+let currentGrade = '';
+let currentTeacher = '';
+// ================== NAVIGATION ==================
+function showSection(sectionId) {
+document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+document.getElementById(sectionId).classList.add('active');
+window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function selectGrade(grade, btn) {
+currentGrade = grade;
+const gradeLabel = { 'vii': 'VII', 'viii': 'VIII', 'ix': 'IX' };
+document.getElementById('teacherPageTitle').textContent = `👩‍🏫 Guru BK Kelas ${gradeLabel[grade]}`;
+document.getElementById('teacherPageDesc').textContent = `Pilih guru BK yang membina kelas ${gradeLabel[grade]} untuk melihat daftar asesmen bidang karir.`;
+renderTeacherGrid(grade);
+showSection('section-teacher');
+showToast(`📘 Menampilkan guru BK Kelas ${gradeLabel[grade]}`, 'info');
+}
+function renderTeacherGrid(grade) {
+const grid = document.getElementById('teacherGrid');
+grid.innerHTML = '';
+Object.keys(teacherData).forEach(teacherName => {
+const teacher = teacherData[teacherName];
+const classes = teacher.classes[grade];
+if (!classes || classes.length === 0) return;
+const card = document.createElement('div');
+card.className = 'teacher-card';
+card.onclick = () => selectTeacher(teacherName);
+let chipsHTML = classes.map(c => `<span class="class-chip">${c}</span>`).join('');
+card.innerHTML = `
+<div class="teacher-avatar">${teacher.avatar}</div>
+<div class="teacher-name">${teacherName}</div>
+<div class="teacher-role">Guru Bimbingan Konseling</div>
+<div class="teacher-classes">${chipsHTML}</div>
+`;
+grid.appendChild(card);
+});
+}
+function selectTeacher(teacherName) {
+currentTeacher = teacherName;
+const teacher = teacherData[teacherName];
+const classes = teacher.classes[currentGrade];
+document.getElementById('listPageTitle').textContent = `📋 Asesmen - ${teacherName}`;
+document.getElementById('listPageDesc').textContent = `Template asesmen bidang karir untuk kelas yang dibina oleh ${teacherName}. URL otomatis terhubung ke Apps Script milik ${teacherName}.`;
+renderAssessmentList(classes);
+showSection('section-list');
+showToast(`✅ Dibuka: ${teacherName}`, 'success');
+}
+function renderAssessmentList(classes) {
+const grid = document.getElementById('listGrid');
+const filterContainer = document.getElementById('classFilterButtons');
+grid.innerHTML = '';
+filterContainer.innerHTML = '';
+// Build filter buttons per class
+classes.forEach(cls => {
+const btn = document.createElement('button');
+btn.className = 'filter-tag-btn';
+btn.setAttribute('data-filter', cls.toLowerCase());
+btn.onclick = function() { filterList(cls.toLowerCase(), this); };
+btn.innerHTML = `📚 ${cls} <span class="tag-count">2</span>`;
+filterContainer.appendChild(btn);
+});
+// Build link boxes - URL otomatis dipilih berdasarkan currentTeacher
+// TARGET: _self (dibuka di tab/window yang sama)
+let counter = 1;
+let totalAll = 0;
+classes.forEach(cls => {
+const clsLower = cls.toLowerCase();
+assessmentTemplates[currentGrade].forEach(template => {
+// Ambil URL Apps Script milik guru BK yang sedang dipilih
+const teacherUrls = assessmentUrls[currentTeacher] || {};
+const appScriptUrl = teacherUrls[template.slug] || '#';
+// Tambahkan parameter class agar Apps Script tahu kelas mana yang sedang diakses
+const fullUrl = `${appScriptUrl}?class=${clsLower}&teacher=${encodeURIComponent(currentTeacher)}`;
+const box = document.createElement('div');
+box.className = 'link-box';
+box.setAttribute('data-category', clsLower);
+box.innerHTML = `
+<a href="${fullUrl}" target="_self" onclick="showToast('🚀 Membuka asesmen ${template.title.replace(/'/g,"\\'")}...', 'success')">
+<span class="link-num">${counter}</span>
+<div class="link-text">
+<h5>${template.title}</h5>
+<span>📚 ${cls} • ${template.desc}</span>
+</div>
+<span class="arrow-icon">→</span>
+</a>
+`;
+grid.appendChild(box);
+counter++;
+totalAll++;
+});
+});
+// Update counts
+document.getElementById('count-all').textContent = totalAll;
+}
+function filterList(category, clickedBtn) {
+const grid = document.getElementById('listGrid');
+const cards = grid.querySelectorAll('.link-box');
+const filterContainer = document.getElementById('listFilterContainer');
+const allBtns = filterContainer.querySelectorAll('.filter-tag-btn');
+allBtns.forEach(btn => btn.classList.remove('active'));
+if (clickedBtn) clickedBtn.classList.add('active');
+let visibleCount = 0;
+cards.forEach(card => {
+const cat = card.getAttribute('data-category');
+if (category === 'all' || cat === category) {
+card.classList.remove('hidden-by-tag');
+visibleCount++;
+} else {
+card.classList.add('hidden-by-tag');
+}
+});
+if (category === 'all') {
+showToast(`📋 Menampilkan semua asesmen (${visibleCount} template)`, 'info');
+} else {
+showToast(`🏷️ Filter: ${category.toUpperCase()} (${visibleCount} template)`, 'info');
+}
+}
+// Toast
+let toastTimer;
+function showToast(message, type) {
+type = type || 'info';
+const toast = document.getElementById('toast');
+toast.textContent = message;
+toast.className = 'toast ' + type;
+clearTimeout(toastTimer);
+setTimeout(() => toast.classList.add('show'), 10);
+toastTimer = setTimeout(() => toast.classList.remove('show'), 3500);
+}
+</script>
+</body>
+</html>
