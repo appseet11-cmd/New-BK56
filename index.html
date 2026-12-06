@@ -3176,5 +3176,68 @@ Mendampingi perkembangan peserta didik secara holistik — Pribadi, Sosial, Bela
 })();
 </script>
 <!-- ================= AKHIR PATCH WEB56 ================= -->
+<!-- PATCH: Auto-resize iframe Apps Script -->
+<script id="iframe-auto-resize">
+(function() {
+  'use strict';
+  
+  // Cari semua iframe Apps Script
+  function patchIframes() {
+    document.querySelectorAll('iframe').forEach(function(iframe) {
+      var src = iframe.getAttribute('src') || '';
+      if (src.indexOf('script.google.com') !== -1 || src.indexOf('googleusercontent.com') !== -1) {
+        if (iframe.dataset.autoResizePatched) return;
+        iframe.dataset.autoResizePatched = '1';
+        
+        // Hilangkan border, buat seamless
+        iframe.style.border = 'none';
+        iframe.style.width = '100%';
+        iframe.style.minHeight = '100vh';
+        iframe.style.display = 'block';
+        iframe.style.backgroundColor = 'transparent';
+        
+        // Hilangkan wrapper/card effect
+        var parent = iframe.parentElement;
+        if (parent) {
+          parent.style.padding = '0';
+          parent.style.margin = '0';
+          parent.style.border = 'none';
+          parent.style.borderRadius = '0';
+          parent.style.boxShadow = 'none';
+          parent.style.background = 'transparent';
+          parent.style.width = '100%';
+          parent.style.maxWidth = '100%';
+        }
+      }
+    });
+  }
+  
+  // Listen resize message dari iframe
+  window.addEventListener('message', function(event) {
+    if (event.data && event.data.type === 'APPS_SCRIPT_IFRAME_RESIZE') {
+      document.querySelectorAll('iframe').forEach(function(iframe) {
+        var src = iframe.getAttribute('src') || '';
+        if (src.indexOf('script.google.com') !== -1 || src.indexOf('googleusercontent.com') !== -1) {
+          iframe.style.height = event.data.height + 'px';
+        }
+      });
+    }
+  });
+  
+  // Jalankan
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', patchIframes);
+  } else {
+    patchIframes();
+  }
+  
+  // Monitor DOM changes
+  if (window.MutationObserver) {
+    new MutationObserver(patchIframes).observe(document.documentElement, {
+      childList: true, subtree: true
+    });
+  }
+})();
+</script>
 </body>
 </html>
