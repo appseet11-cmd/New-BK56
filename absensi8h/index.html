@@ -898,13 +898,27 @@ input:focus, select:focus { outline: none; border-color: var(--p); }
 </div>
 <script>
 function normalizeKelas(kelas) {
-    if (!kelas) return '';
-    let k = String(kelas).trim().toUpperCase().replace(/\s+/g, '').replace(/-/g, '');
-    const romanMap = { 'VII': '7', 'VIII': '8', 'IX': '9', 'X': '10', 'XI': '11', 'XII': '12' };
-    for (let [roman, arabic] of Object.entries(romanMap)) {
-        if (k.startsWith(roman)) { k = arabic + k.substring(roman.length); break; }
+  if (!kelas) return '';
+  let k = String(kelas).trim().toUpperCase().replace(/\s+/g, '').replace(/-/g, '');
+  
+  // 🆕 PENTING: Urutkan dari yang TERPANJANG dulu!
+  // Agar 'VIII' dicek sebelum 'VII', dan 'XII' sebelum 'XI' sebelum 'X'
+  const romanMap = [
+    ['XII', '12'],
+    ['XI', '11'],
+    ['X', '10'],
+    ['IX', '9'],
+    ['VIII', '8'],   // ← HARUS sebelum 'VII'
+    ['VII', '7']
+  ];
+  
+  for (let [roman, arabic] of romanMap) {
+    if (k.startsWith(roman)) {
+      k = arabic + k.substring(roman.length);
+      break;
     }
-    return k;
+  }
+  return k;
 }
 const ts = (m, e = false) => {
     const t = document.getElementById('ts');
