@@ -1713,64 +1713,31 @@ async function loadDash() {
       document.getElementById('dDate').value = targetDate; 
     }
     
-    // 1. Ambil data absensi hari ini
-    const absHariIni = await run('getAbsensiByTanggal', targetDate) || [];
-    
-    // 2. Ambil data rekap semester (sudah ada di backend dan berjalan)
-    const now = new Date();
-    const currentMonth = now.getMonth() + 1;
-    const currentYear = now.getFullYear();
-    const bulanAwal = currentMonth >= 7 ? 7 : 1;
-    const rekapSemester = await run('getRekapRataRata', bulanAwal, currentYear) || [];
-    
-    // 3. Filter data berdasarkan kelas user (jika bukan Guru BK)
-    let filteredAbsHariIni = absHariIni;
-    let filteredRekap = rekapSemester;
-    let totalSiswaKelas = 0;
-
-    if (currentUser && currentUser.role !== 'Guru BK' && currentUser.kelas !== 'ALL') {
-      const userKelasNorm = normalizeKelas(currentUser.kelas);
-      filteredAbsHariIni = absHariIni.filter(a => normalizeKelas(a.kelas) === userKelasNorm);
-      filteredRekap = rekapSemester.filter(r => normalizeKelas(r.kelas) === userKelasNorm);
-      totalSiswaKelas = filteredRekap.length; 
-    } else {
-      totalSiswaKelas = rekapSemester.length;
+    // Load data siswa jika belum ada
+    if ((!siswaData || siswaData.length === 0) && currentUser &&
+        currentUser.role !== 'Guru BK' && currentUser.kelas !== 'ALL') {
+      await loadSiswa();
     }
-
-    // 4. Hitung Statistik Harian (H, I, S, A, TS)
-    let statsHarian = { h: 0, i: 0, s: 0, a: 0, ts: 0 };
-    filteredAbsHariIni.forEach(d => {
-      if (d.status === 'H') statsHarian.h++;
-      else if (d.status === 'I') statsHarian.i++;
-      else if (d.status === 'S') statsHarian.s++;
-      else if (d.status === 'A') statsHarian.a++;
-      else if (d.status === 'TS') statsHarian.ts++;
-    });
-
-    // 5. Hitung Statistik Semester (Memenuhi, Rata-rata, Hari Absen)
-    const memenuhi = filteredRekap.filter(r => r.rataRata >= 90).length;
-    const rataRataKehadiran = totalSiswaKelas > 0 
-      ? (filteredRekap.reduce((sum, r) => sum + parseFloat(r.rataRata || 0), 0) / totalSiswaKelas).toFixed(1) 
-      : 0;
     
-    // Hitung Hari Absen (ambil dari totalHari siswa pertama di rekap)
-    let hariAbsen = 0;
-    if (filteredRekap.length > 0) {
-      hariAbsen = filteredRekap[0].totalHari || 0;
-    }
-
-    // 6. Update Tampilan HTML Dashboard
-    document.getElementById('d1').textContent = totalSiswaKelas;
-    document.getElementById('d2').textContent = memenuhi;
-    document.getElementById('d3').textContent = rataRataKehadiran + '%';
-    document.getElementById('d4').textContent = hariAbsen;
-
+    // Kirim role dan kelas ke backend agar data difilter
+    const userRole = currentUser ? currentUser.role : '';
+    const userKelas = currentUser ? currentUser.kelas : '';
+    
+    const d = await run('getDashboardStats', targetDate, userRole, userKelas) || 
+              { totalSiswa:0, h:0, i:0, s:0, a:0, ts:0, hariAbsen:0, memenuhi:0, rataRataKehadiran:0 };
+    
+    // Update Tampilan Dashboard
+    document.getElementById('d1').textContent = d.totalSiswa || 0;
+    document.getElementById('d2').textContent = d.memenuhi || 0;
+    document.getElementById('d3').textContent = (d.rataRataKehadiran || 0).toFixed(1) + '%';
+    document.getElementById('d4').textContent = d.hariAbsen || 0;  // ✅ LANGSUNG TAMPILKAN
+    
     document.getElementById('dChart').innerHTML = `
-      <div class="d-stat" style="background:#d1fae5;"><div class="icon">✅</div><div class="count">${statsHarian.h}</div><div class="label">Hadir (H)</div></div>
-      <div class="d-stat" style="background:#e0e7ff;"><div class="icon">📝</div><div class="count">${statsHarian.i}</div><div class="label">Izin (I)</div></div>
-      <div class="d-stat" style="background:#fef3c7;"><div class="icon">🤒</div><div class="count">${statsHarian.s}</div><div class="label">Sakit (S)</div></div>
-      <div class="d-stat" style="background:#ccfbf1;"><div class="icon">📚</div><div class="count">${statsHarian.ts}</div><div class="label">TS (Hadir)</div></div>
-      <div class="d-stat" style="background:#fee2e2;"><div class="icon">❌</div><div class="count">${statsHarian.a}</div><div class="label">Tanpa Ket (A)</div></div>
+      <div class="d-stat" style="background:#d1fae5;"><div class="icon">✅</div><div class="count">${d.h || 0}</div><div class="label">Hadir (H)</div></div>
+      <div class="d-stat" style="background:#e0e7ff;"><div class="icon">📝</div><div class="count">${d.i || 0}</div><div class="label">Izin (I)</div></div>
+      <div class="d-stat" style="background:#fef3c7;"><div class="icon">🤒</div><div class="count">${d.s || 0}</div><div class="label">Sakit (S)</div></div>
+      <div class="d-stat" style="background:#ccfbf1;"><div class="icon">📚</div><div class="count">${d.ts || 0}</div><div class="label">TS (Hadir)</div></div>
+      <div class="d-stat" style="background:#fee2e2;"><div class="icon">❌</div><div class="count">${d.a || 0}</div><div class="label">Tanpa Ket (A)</div></div>
     `;
     
   } catch (e) { 
