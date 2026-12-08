@@ -1600,61 +1600,95 @@ function expRataRataXlsx() {
     ts('✅ Export berhasil');
 }
 async function loadGrafik() {
-    try {
-        const b = document.getElementById('gB').value;
-        const t = document.getElementById('gT').value;
-        ts('⏳ Memuat data grafik...');
-        let d = await run('getRekapSemester', b, t) || [];
-        if (currentUser && String(currentUser.role).trim() !== 'Guru BK' &&
-            String(currentUser.kelas).trim().toUpperCase() !== 'ALL') {
-            const userKelasNorm = normalizeKelas(currentUser.kelas);
-            let filteredD = d.filter(x => normalizeKelas(x.kelas) === userKelasNorm);
-            if (filteredD.length === 0 && d.length > 0) filteredD = d;
-            d = filteredD;
+  try {
+    const b = document.getElementById('gB').value;
+    const t = document.getElementById('gT').value;
+    ts('⏳ Memuat data grafik...');
+    let d = await run('getRekapSemester', b, t) || [];
+    
+    if (currentUser && String(currentUser.role).trim() !== 'Guru BK' &&
+        String(currentUser.kelas).trim().toUpperCase() !== 'ALL') {
+      const userKelasNorm = normalizeKelas(currentUser.kelas);
+      let filteredD = d.filter(x => normalizeKelas(x.kelas) === userKelasNorm);
+      if (filteredD.length === 0 && d.length > 0) filteredD = d;
+      d = filteredD;
+    }
+    
+    // 1. Hitung Total H, I, S, A, TS (dari semua siswa)
+    let totalH=0, totalS=0, totalI=0, totalA=0, totalTS=0;
+    let totalMemenuhi=0, totalTidakMemenuhi=0;
+    d.forEach(x => {
+      totalH += parseInt(x.hadir||0);
+      totalS += parseInt(x.sakit||0);
+      totalI += parseInt(x.izin||0);
+      totalA += parseInt(x.alpha||0);
+      totalTS += parseInt(x.ts||0);
+      if (x.status === 'Memenuhi') totalMemenuhi++; else totalTidakMemenuhi++;
+    });
+    
+    // 2. 🆕 Hitung JUMLAH HARI UNIK (Hari Absen)
+    // Ambil rata-rata total hari dari semua siswa, lalu bulatkan
+    const totalHariPerSiswa = d.length > 0 
+      ? Math.round(d.reduce((sum, x) => sum + parseInt(x.totalHari||0), 0) / d.length)
+      : 0;
+    
+    const ctx = document.getElementById('chartGrafikSemester');
+    if (grafikChartInstance) grafikChartInstance.destroy();
+    
+    // 3. 🆕 Ganti "Total H" dengan "Hari Absen"
+    const labels = ['Hari Absen','Total I','Total S','Total A','Total TS','Memenuhi','Tidak Memenuhi'];
+    const dataValues = [totalHariPerSiswa, totalI, totalS, totalA, totalTS, totalMemenuhi, totalTidakMemenuhi];
+    const backgroundColors = ['#10b981','#3b82f6','#fbbf24','#ef4444','#8b5cf6','#059669','#dc2626'];
+    const borderColors = ['#059669','#2563eb','#d97706','#dc2626','#7c3aed','#047857','#b91c1c'];
+    
+    grafikChartInstance = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: labels,
+        datasets: [{ 
+          label: 'Jumlah', 
+          data: dataValues, 
+          backgroundColor: backgroundColors, 
+          borderColor: borderColors, 
+          borderWidth: 2, 
+          borderRadius: 4 
+        }]
+      },
+      options: {
+        responsive: true, 
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          title: { 
+            display: true, 
+            text: `Rekapitulasi Semester (Bulan ${b} Tahun ${t})`, 
+            font: { size: 18, weight: 'bold' } 
+          },
+          tooltip: { 
+            backgroundColor: 'rgba(0,0,0,0.8)', 
+            callbacks: { label: ctx => `Jumlah: ${ctx.raw}` } 
+          }
+        },
+        scales: {
+          y: { 
+            beginAtZero: true, 
+            title: { display: true, text: 'Jumlah', font: { size: 14, weight: 'bold' } } 
+          },
+          x: { ticks: { font: { size: 13, weight: 'bold' } } }
         }
-        let totalH=0, totalS=0, totalI=0, totalA=0, totalTS=0;
-        let totalMemenuhi=0, totalTidakMemenuhi=0;
-        d.forEach(x => {
-            totalH += parseInt(x.hadir||0);
-            totalS += parseInt(x.sakit||0);
-            totalI += parseInt(x.izin||0);
-            totalA += parseInt(x.alpha||0);
-            totalTS += parseInt(x.ts||0);
-            if (x.status === 'Memenuhi') totalMemenuhi++; else totalTidakMemenuhi++;
-        });
-        const ctx = document.getElementById('chartGrafikSemester');
-        if (grafikChartInstance) grafikChartInstance.destroy();
-        const labels = ['Total H','Total I','Total S','Total A','Total TS','Memenuhi','Tidak Memenuhi'];
-        const dataValues = [totalH, totalI, totalS, totalA, totalTS, totalMemenuhi, totalTidakMemenuhi];
-        const backgroundColors = ['#10b981','#3b82f6','#fbbf24','#ef4444','#8b5cf6','#059669','#dc2626'];
-        const borderColors = ['#059669','#2563eb','#d97706','#dc2626','#7c3aed','#047857','#b91c1c'];
-        grafikChartInstance = new Chart(ctx, {
-            type: 'bar',
-            data: {
-                labels: labels,
-                datasets: [{ label: 'Jumlah', data: dataValues, backgroundColor: backgroundColors, borderColor: borderColors, borderWidth: 2, borderRadius: 4 }]
-            },
-            options: {
-                responsive: true, maintainAspectRatio: false,
-                plugins: {
-                    legend: { display: false },
-                    title: { display: true, text: `Rekapitulasi Semester (Bulan ${b} Tahun ${t})`, font: { size: 18, weight: 'bold' } },
-                    tooltip: { backgroundColor: 'rgba(0,0,0,0.8)', callbacks: { label: ctx => `Jumlah: ${ctx.raw}` } }
-                },
-                scales: {
-                    y: { beginAtZero: true, title: { display: true, text: 'Jumlah', font: { size: 14, weight: 'bold' } } },
-                    x: { ticks: { font: { size: 13, weight: 'bold' } } }
-                }
-            }
-        });
-        const legendHTML = labels.map((label, i) => `
-            <div style="display:flex; align-items:center; gap:8px;">
-                <div style="width:22px; height:22px; background:${backgroundColors[i]}; border-radius:5px; border:2px solid ${borderColors[i]};"></div>
-                <span style="font-size:0.85rem; font-weight:500;">${label}: ${dataValues[i]}</span>
-            </div>`).join('');
-        document.getElementById('grafikLegend').innerHTML = legendHTML;
-        ts('✅ Grafik berhasil dimuat!');
-    } catch (e) { ts('❌ Gagal: ' + e.message, 1); }
+      }
+    });
+    
+    const legendHTML = labels.map((label, i) => `
+      <div style="display:flex; align-items:center; gap:8px;">
+        <div style="width:22px; height:22px; background:${backgroundColors[i]}; border-radius:5px; border:2px solid ${borderColors[i]};"></div>
+        <span style="font-size:0.85rem; font-weight:500;">${label}: ${dataValues[i]}</span>
+      </div>`).join('');
+    document.getElementById('grafikLegend').innerHTML = legendHTML;
+    ts('✅ Grafik berhasil dimuat!');
+  } catch (e) { 
+    ts('❌ Gagal: ' + e.message, 1); 
+  }
 }
 function downloadGrafik() {
     const canvas = document.getElementById('chartGrafikSemester');
