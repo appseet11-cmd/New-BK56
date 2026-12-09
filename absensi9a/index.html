@@ -2391,47 +2391,21 @@ async function loadSiswaTidakMemenuhi() {
 }
 </script>
 <!-- ==========================================
-⚡ PATCH v6 - TAP INSTANT (60s CACHE + SESSION)
+⚡ PATCH v7 - TAP INSTANT (SIMPLE & CORRECT)
 =========================================== -->
 <script>
 (function() {
   'use strict';
 
-  // ===== 1. CACHE MANAGER (60 DETIK + SESSION STORAGE) =====
+  // ===== 1. CACHE IN-MEMORY SAJA (CEPAT, NO BLOCKING) =====
   const FC = {
     data: {},
     ts: {},
-    TTL: 60000, // ⚡ 60 detik - cukup untuk navigasi bolak-balik
-    
-    init() {
-      // Load dari sessionStorage saat startup
-      try {
-        const saved = sessionStorage.getItem('absensi_cache_v6');
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          this.data = parsed.data || {};
-          this.ts = parsed.ts || {};
-          console.log('⚡ Cache dimuat dari sessionStorage');
-        }
-      } catch (e) { console.warn('Cache load error:', e); }
-    },
-    
-    save() {
-      try {
-        sessionStorage.setItem('absensi_cache_v6', JSON.stringify({
-          data: this.data,
-          ts: this.ts
-        }));
-      } catch (e) { console.warn('Cache save error:', e); }
-    },
+    TTL: 300000, // 5 MENIT - cukup untuk navigasi bolak-balik
     
     get(key) {
-      if (this.data.hasOwnProperty(key) && this.ts[key]) {
-        if ((Date.now() - this.ts[key]) < this.TTL) {
-          return this.data[key];
-        }
-        delete this.data[key];
-        delete this.ts[key];
+      if (this.data[key] && (Date.now() - this.ts[key]) < this.TTL) {
+        return this.data[key];
       }
       return null;
     },
@@ -2440,115 +2414,80 @@ async function loadSiswaTidakMemenuhi() {
       if (data === undefined || data === null) return;
       this.data[key] = data;
       this.ts[key] = Date.now();
-      this.save();
     },
     
-    invalidate(prefix) {
-      let count = 0;
-      Object.keys(this.data).forEach(k => {
-        if (!prefix || k.startsWith(prefix)) {
-          delete this.data[k];
-          delete this.ts[k];
-          count++;
-        }
-      });
-      if (count > 0) this.save();
+    invalidate() {
+      this.data = {};
+      this.ts = {};
     },
     
-    getAge(key) {
+    age(key) {
       if (!this.ts[key]) return null;
-      return ((Date.now() - this.ts[key]) / 1000).toFixed(1);
+      return ((Date.now() - this.ts[key]) / 1000).toFixed(0);
     }
   };
-  
-  FC.init();
   window.FastCache = FC;
 
-  // ===== 2. INDIKATOR VISUAL =====
-  function updateIndicator(msg, type = 'info') {
-    let el = document.getElementById('fastIndicator');
+  // ===== 2. INDIKATOR MINI =====
+  function showIndicator(msg, color) {
+    let el = document.getElementById('fastInd');
     if (!el) {
       el = document.createElement('div');
-      el.id = 'fastIndicator';
-      el.style.cssText = 'position:fixed;bottom:20px;left:20px;z-index:999;padding:8px 16px;border-radius:20px;font-size:0.75rem;font-weight:700;display:flex;align-items:center;gap:8px;box-shadow:0 4px 12px rgba(0,0,0,0.15);backdrop-filter:blur(10px);transition:all 0.3s;font-family:Inter,sans-serif;';
+      el.id = 'fastInd';
+      el.style.cssText = 'position:fixed;bottom:15px;left:15px;z-index:999;padding:6px 14px;border-radius:20px;font-size:0.75rem;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,0.15);transition:opacity 0.3s;font-family:Inter,sans-serif;color:#fff;';
       document.body.appendChild(el);
     }
-    
-    const colors = {
-      loading: { bg: 'rgba(59,130,246,0.95)', text: '#fff' },
-      cache: { bg: 'rgba(245,158,11,0.95)', text: '#fff' },
-      fresh: { bg: 'rgba(16,185,129,0.95)', text: '#fff' },
-      preload: { bg: 'rgba(139,92,246,0.95)', text: '#fff' },
-      error: { bg: 'rgba(239,68,68,0.95)', text: '#fff' }
-    };
-    
-    const c = colors[type] || colors.info;
-    el.style.background = c.bg;
-    el.style.color = c.text;
-    el.innerHTML = msg;
+    el.style.background = color;
+    el.textContent = msg;
     el.style.opacity = '1';
-    
-    if (type !== 'loading' && type !== 'preload') {
-      clearTimeout(el._hideTimer);
-      el._hideTimer = setTimeout(() => {
-        el.style.opacity = '0.3';
-      }, 2500);
-    }
+    clearTimeout(el._t);
+    el._t = setTimeout(() => el.style.opacity = '0', 2000);
   }
 
-  // ===== 3. WRAP loadDash - TAP INSTANT =====
+  // ===== 3. WRAP loadDash =====
   if (typeof window.loadDash === 'function') {
     const _orig = window.loadDash;
     window.loadDash = async function() {
-      const targetDate = document.getElementById('dDate')?.value || new Date().toISOString().split('T')[0];
-      const cacheKey = 'dash_' + targetDate;
-      const cached = FC.get(cacheKey);
+      const tgl = document.getElementById('dDate')?.value || new Date().toISOString().split('T')[0];
+      const key = 'dash_' + tgl;
+      const cached = FC.get(key);
       
-      // ⚡ TAP INSTANT: Render dari cache DULU
-      if (cached && cached.totalSiswa !== undefined) {
-        _renderDashData(cached);
-        const age = FC.getAge(cacheKey);
-        updateIndicator(`⚡ Tap Instant (${age}s lalu)`, 'cache');
-      } else {
-        updateIndicator('⏳ Memuat Dashboard...', 'loading');
+      // ⚡ RENDER CACHE DULU (INSTANT!)
+      if (cached) {
+        _renderDash(cached);
+        showIndicator('⚡ Tap Instant (' + FC.age(key) + 's)', '#f59e0b');
       }
       
-      // 🔄 Background refresh (silent)
+      // 🔄 Fetch fresh di background (silent update)
       try {
-        const userRole = currentUser ? currentUser.role : '';
-        const userKelas = currentUser ? currentUser.kelas : '';
-        const freshData = await run('getDashboardStats', targetDate, userRole, userKelas);
-        
-        if (freshData) {
-          FC.set(cacheKey, freshData);
-          _renderDashData(freshData);
-          updateIndicator('✅ Data diperbarui', 'fresh');
+        const fresh = await run('getDashboardStats', tgl, currentUser?.role || '', currentUser?.kelas || '');
+        if (fresh) {
+          FC.set(key, fresh);
+          _renderDash(fresh); // Update dengan data fresh
+          if (!cached) showIndicator('✅ Data dimuat', '#10b981');
         }
       } catch (e) {
-        if (!cached) {
-          ts('❌ Dashboard: ' + e.message, 1);
-          updateIndicator('❌ Error', 'error');
-        }
+        if (!cached) { console.error(e); showIndicator('❌ Error', '#ef4444'); }
       }
     };
   }
 
-  function _renderDashData(d) {
+  function _renderDash(d) {
     if (!d) return;
     document.getElementById('d1').textContent = d.totalSiswa || 0;
     document.getElementById('d2').textContent = d.memenuhi || 0;
     document.getElementById('d3').textContent = (d.rataRataKehadiran || 0).toFixed(1) + '%';
     document.getElementById('d4').textContent = d.hariAbsen || 0;
     
-    let badgeTanggal = '';
+    let badge = '';
     if (d.isFallback && d.dateData) {
       const tglObj = new Date(d.dateData + 'T00:00:00');
       const tglIndo = tglObj.toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' });
-      badgeTanggal = `<div style="background:#fef3c7; border:1px solid #f59e0b; border-radius:8px; padding:8px 14px; margin-bottom:12px; font-size:0.85rem; color:#92400e;">📅 <strong>Hari ini belum diabsen.</strong> Menampilkan data terakhir: <strong>${tglIndo}</strong></div>`;
+      badge = `<div style="background:#fef3c7; border:1px solid #f59e0b; border-radius:8px; padding:8px 14px; margin-bottom:12px; font-size:0.85rem; color:#92400e;">📅 <strong>Hari ini belum diabsen.</strong> Menampilkan data terakhir: <strong>${tglIndo}</strong></div>`;
     }
     
     document.getElementById('dChart').innerHTML = `
-      ${badgeTanggal}
+      ${badge}
       <div style="display:flex; gap:12px; flex-wrap:wrap;">
         <div class="d-stat" style="background:#d1fae5;"><div class="icon">✅</div><div class="count">${d.h||0}</div><div class="label">Hadir (H)</div></div>
         <div class="d-stat" style="background:#e0e7ff;"><div class="icon">📝</div><div class="count">${d.i||0}</div><div class="label">Izin (I)</div></div>
@@ -2567,22 +2506,20 @@ async function loadSiswaTidakMemenuhi() {
     window.loadRH = async function() {
       let t = document.getElementById('rHT')?.value;
       if (!t) { t = new Date().toISOString().split('T')[0]; document.getElementById('rHT').value = t; }
-      const cacheKey = 'rh_' + t;
-      const cached = FC.get(cacheKey);
+      const key = 'rh_' + t;
+      const cached = FC.get(key);
       
-      if (cached && cached.detail) {
-        _renderRHData(cached, t);
-        updateIndicator(`⚡ Tap Instant (${FC.getAge(cacheKey)}s lalu)`, 'cache');
-      } else {
-        updateIndicator('⏳ Memuat Rekap Harian...', 'loading');
+      if (cached) {
+        _renderRH(cached);
+        showIndicator('⚡ Tap Instant (' + FC.age(key) + 's)', '#f59e0b');
       }
       
       try {
-        const freshData = await run('getRekapHarian', t);
-        if (freshData) {
-          FC.set(cacheKey, freshData);
-          _renderRHData(freshData, t);
-          updateIndicator('✅ Data diperbarui', 'fresh');
+        const fresh = await run('getRekapHarian', t);
+        if (fresh) {
+          FC.set(key, fresh);
+          _renderRH(fresh);
+          if (!cached) showIndicator('✅ Data dimuat', '#10b981');
         }
       } catch (e) {
         if (!cached) ts('❌ Rekap Harian: ' + e.message, 1);
@@ -2590,7 +2527,7 @@ async function loadSiswaTidakMemenuhi() {
     };
   }
 
-  function _renderRHData(d, t) {
+  function _renderRH(d) {
     const data = d || { hadir:0, sakit:0, izin:0, alpha:0, ts:0, detail:[] };
     document.getElementById('rHS').innerHTML = `
       <div class="stat-box" style="border-left-color:var(--ok)"><i>✅</i><div><h3>${data.hadir}</h3><p>Hadir</p></div></div>
@@ -2603,10 +2540,10 @@ async function loadSiswaTidakMemenuhi() {
     let det = data.detail || [];
     if (currentUser && String(currentUser.role).trim() !== 'Guru BK' &&
       String(currentUser.kelas).trim().toUpperCase() !== 'ALL') {
-      const userKelasNorm = normalizeKelas(currentUser.kelas);
-      let filteredDet = det.filter(x => normalizeKelas(x.kelas) === userKelasNorm);
-      if (filteredDet.length === 0 && det.length > 0) filteredDet = det;
-      det = filteredDet;
+      const nk = normalizeKelas(currentUser.kelas);
+      let fd = det.filter(x => normalizeKelas(x.kelas) === nk);
+      if (fd.length === 0 && det.length > 0) fd = det;
+      det = fd;
     }
     
     document.getElementById('tRH').innerHTML = det.length
@@ -2621,23 +2558,20 @@ async function loadSiswaTidakMemenuhi() {
       const b = document.getElementById('rB')?.value;
       const t = document.getElementById('rT')?.value;
       if (!b || !t) return;
+      const key = 'rb_' + b + '_' + t;
+      const cached = FC.get(key);
       
-      const cacheKey = 'rb_' + b + '_' + t;
-      const cached = FC.get(cacheKey);
-      
-      if (cached && Array.isArray(cached)) {
-        _renderRekapData('tRB', cached, 'rb');
-        updateIndicator(`⚡ Tap Instant (${FC.getAge(cacheKey)}s lalu)`, 'cache');
-      } else {
-        updateIndicator('⏳ Memuat Rekap Bulanan...', 'loading');
+      if (cached) {
+        _renderRekap('tRB', cached, 'rb');
+        showIndicator('⚡ Tap Instant (' + FC.age(key) + 's)', '#f59e0b');
       }
       
       try {
-        const freshData = await run('getRekapBulanan', b, t);
-        if (freshData) {
-          FC.set(cacheKey, freshData);
-          _renderRekapData('tRB', freshData, 'rb');
-          updateIndicator('✅ Data diperbarui', 'fresh');
+        const fresh = await run('getRekapBulanan', b, t);
+        if (fresh) {
+          FC.set(key, fresh);
+          _renderRekap('tRB', fresh, 'rb');
+          if (!cached) showIndicator('✅ Data dimuat', '#10b981');
         }
       } catch (e) {
         if (!cached) ts('❌ Rekap Bulanan: ' + e.message, 1);
@@ -2650,23 +2584,20 @@ async function loadSiswaTidakMemenuhi() {
       const b = document.getElementById('sB')?.value;
       const t = document.getElementById('sT')?.value;
       if (!b || !t) return;
+      const key = 'rs_' + b + '_' + t;
+      const cached = FC.get(key);
       
-      const cacheKey = 'rs_' + b + '_' + t;
-      const cached = FC.get(cacheKey);
-      
-      if (cached && Array.isArray(cached)) {
-        _renderRekapData('tRS', cached, 'rs');
-        updateIndicator(`⚡ Tap Instant (${FC.getAge(cacheKey)}s lalu)`, 'cache');
-      } else {
-        updateIndicator('⏳ Memuat Rekap Semester...', 'loading');
+      if (cached) {
+        _renderRekap('tRS', cached, 'rs');
+        showIndicator('⚡ Tap Instant (' + FC.age(key) + 's)', '#f59e0b');
       }
       
       try {
-        const freshData = await run('getRekapSemester', b, t);
-        if (freshData) {
-          FC.set(cacheKey, freshData);
-          _renderRekapData('tRS', freshData, 'rs');
-          updateIndicator('✅ Data diperbarui', 'fresh');
+        const fresh = await run('getRekapSemester', b, t);
+        if (fresh) {
+          FC.set(key, fresh);
+          _renderRekap('tRS', fresh, 'rs');
+          if (!cached) showIndicator('✅ Data dimuat', '#10b981');
         }
       } catch (e) {
         if (!cached) ts('❌ Rekap Semester: ' + e.message, 1);
@@ -2674,14 +2605,14 @@ async function loadSiswaTidakMemenuhi() {
     };
   }
 
-  function _renderRekapData(tableId, data, type) {
+  function _renderRekap(tableId, data, type) {
     let d = data || [];
     if (currentUser && String(currentUser.role).trim() !== 'Guru BK' &&
       String(currentUser.kelas).trim().toUpperCase() !== 'ALL') {
-      const userKelasNorm = normalizeKelas(currentUser.kelas);
-      let filteredD = d.filter(x => normalizeKelas(x.kelas) === userKelasNorm);
-      if (filteredD.length === 0 && d.length > 0) filteredD = d;
-      d = filteredD;
+      const nk = normalizeKelas(currentUser.kelas);
+      let fd = d.filter(x => normalizeKelas(x.kelas) === nk);
+      if (fd.length === 0 && d.length > 0) fd = d;
+      d = fd;
     }
     
     if (type === 'rs') {
@@ -2716,22 +2647,20 @@ async function loadSiswaTidakMemenuhi() {
       const cm = now.getMonth() + 1;
       const cy = now.getFullYear();
       const ba = cm >= 7 ? 7 : 1;
-      const cacheKey = 'rr_' + ba + '_' + cy;
-      const cached = FC.get(cacheKey);
+      const key = 'rr_' + ba + '_' + cy;
+      const cached = FC.get(key);
       
-      if (cached && Array.isArray(cached)) {
-        _renderRRData(cached);
-        updateIndicator(`⚡ Tap Instant (${FC.getAge(cacheKey)}s lalu)`, 'cache');
-      } else {
-        updateIndicator('⏳ Memuat Rekap Rata-rata...', 'loading');
+      if (cached) {
+        _renderRR(cached);
+        showIndicator('⚡ Tap Instant (' + FC.age(key) + 's)', '#f59e0b');
       }
       
       try {
-        const freshData = await run('getRekapRataRata', ba, cy);
-        if (freshData) {
-          FC.set(cacheKey, freshData);
-          _renderRRData(freshData);
-          updateIndicator('✅ Data diperbarui', 'fresh');
+        const fresh = await run('getRekapRataRata', ba, cy);
+        if (fresh) {
+          FC.set(key, fresh);
+          _renderRR(fresh);
+          if (!cached) showIndicator('✅ Data dimuat', '#10b981');
         }
       } catch (e) {
         if (!cached) ts('❌ Rekap Rata-rata: ' + e.message, 1);
@@ -2739,23 +2668,22 @@ async function loadSiswaTidakMemenuhi() {
     };
   }
 
-  function _renderRRData(d) {
+  function _renderRR(d) {
     let data = d || [];
     if (currentUser && String(currentUser.role).trim() !== 'Guru BK' &&
       String(currentUser.kelas).trim().toUpperCase() !== 'ALL') {
-      const userKelasNorm = normalizeKelas(currentUser.kelas);
-      data = data.filter(x => normalizeKelas(x.kelas) === userKelasNorm);
+      const nk = normalizeKelas(currentUser.kelas);
+      data = data.filter(x => normalizeKelas(x.kelas) === nk);
     }
     
     const total = data.length;
     const memenuhi = data.filter(x => x.rataRata >= 90).length;
-    const tidakMemenuhi = total - memenuhi;
     const avg = total > 0 ? (data.reduce((a,c) => a + parseFloat(c.rataRata||0), 0) / total).toFixed(2) : 0;
     
     document.getElementById('rrSummary').innerHTML = `
       <div class="stat-box"><i>👥</i><div><h3>${total}</h3><p>Total Siswa</p></div></div>
       <div class="stat-box" style="border-left-color:var(--ok)"><i>✅</i><div><h3>${memenuhi}</h3><p>Memenuhi (≥90%)</p></div></div>
-      <div class="stat-box" style="border-left-color:var(--err)"><i>❌</i><div><h3>${tidakMemenuhi}</h3><p>Tidak Memenuhi</p></div></div>
+      <div class="stat-box" style="border-left-color:var(--err)"><i>❌</i><div><h3>${total-memenuhi}</h3><p>Tidak Memenuhi</p></div></div>
       <div class="stat-box" style="border-left-color:var(--p)"><i>📈</i><div><h3>${avg}%</h3><p>Rata-rata</p></div></div>
     `;
     
@@ -2774,96 +2702,10 @@ async function loadSiswaTidakMemenuhi() {
       : '<tr><td colspan="13" style="text-align:center">Belum ada data</td></tr>';
   }
 
-  // ===== 7. PRELOAD AGRESIF SETELAH LOGIN =====
-  async function preloadAll() {
-    let waitCount = 0;
-    while ((!window.currentUser || !siswaData || siswaData.length === 0) && waitCount < 50) {
-      await new Promise(r => setTimeout(r, 100));
-      waitCount++;
-    }
-    
-    if (!window.currentUser) return;
-    
-    updateIndicator('🔄 Preload data...', 'preload');
-    const t0 = performance.now();
-    
-    const today = new Date().toISOString().split('T')[0];
-    const cm = new Date().getMonth() + 1;
-    const cy = new Date().getFullYear();
-    const ba = cm >= 7 ? 7 : 1;
-    const role = currentUser.role || '';
-    const kelas = currentUser.kelas || '';
-    
-    try {
-      // ⚡ PARALEL: semua data di-fetch sekaligus
-      const [dash, rh, rb, rs, rr] = await Promise.all([
-        run('getDashboardStats', today, role, kelas).catch(() => null),
-        run('getRekapHarian', today).catch(() => null),
-        run('getRekapBulanan', cm, cy).catch(() => null),
-        run('getRekapSemester', ba, cy).catch(() => null),
-        run('getRekapRataRata', ba, cy).catch(() => null)
-      ]);
-      
-      if (dash) FC.set('dash_' + today, dash);
-      if (rh) FC.set('rh_' + today, rh);
-      if (rb) FC.set('rb_' + cm + '_' + cy, rb);
-      if (rs) FC.set('rs_' + ba + '_' + cy, rs);
-      if (rr) FC.set('rr_' + ba + '_' + cy, rr);
-      
-      const dt = ((performance.now() - t0) / 1000).toFixed(1);
-      console.log(`⚡ Preload selesai dalam ${dt}s`);
-      updateIndicator(`✅ Siap! (${dt}s)`, 'fresh');
-    } catch (e) {
-      console.error('Preload error:', e);
-      updateIndicator('⚠️ Preload error', 'error');
-    }
-  }
-
-  // ===== 8. HOOK DOLOGIN =====
-  if (typeof window.doLogin === 'function') {
-    const _origDoLogin = window.doLogin;
-    window.doLogin = async function() {
-      await _origDoLogin.apply(this, arguments);
-      if (window.currentUser) {
-        setTimeout(() => preloadAll(), 300);
-      }
-    };
-  }
-
-  // ===== 9. BACKGROUND REFRESH (60 DETIK) =====
-  setInterval(async () => {
-    if (!window.currentUser) return;
-    
-    const today = new Date().toISOString().split('T')[0];
-    const cm = new Date().getMonth() + 1;
-    const cy = new Date().getFullYear();
-    const ba = cm >= 7 ? 7 : 1;
-    
-    // Refresh silent - tidak ganggu user
-    try {
-      const [dash, rh] = await Promise.all([
-        run('getDashboardStats', today, currentUser.role || '', currentUser.kelas || '').then(d => {
-          if (d) FC.set('dash_' + today, d);
-          // Re-render jika halaman Dashboard aktif
-          if (document.getElementById('dash')?.classList.contains('active')) {
-            _renderDashData(d);
-          }
-        }).catch(() => {}),
-        run('getRekapHarian', today).then(d => {
-          if (d) FC.set('rh_' + today, d);
-          if (document.getElementById('rh')?.classList.contains('active')) {
-            _renderRHData(d, today);
-          }
-        }).catch(() => {})
-      ]);
-    } catch (e) { /* silent */ }
-  }, 60000); // 60 detik
-
-  // ===== 10. INVALIDATE CACHE SAAT USER SIMPAN/HAPUS =====
+  // ===== 7. INVALIDATE CACHE SAAT SIMPAN/HAPUS =====
   document.addEventListener('click', (e) => {
     const btn = e.target.closest('button');
     if (!btn) return;
-    
     const onclick = btn.getAttribute('onclick') || '';
     
     if (onclick.includes('saveBulk') || onclick.includes('saveMan') ||
@@ -2872,27 +2714,12 @@ async function loadSiswaTidakMemenuhi() {
         onclick.includes('impSiswaXlsx')) {
       setTimeout(() => {
         FC.invalidate();
-        updateIndicator('🔄 Cache direset', 'cache');
-        // Trigger reload halaman aktif
-        const activePage = document.querySelector('.page.active');
-        if (activePage) {
-          const id = activePage.id;
-          if (id === 'dash' && typeof loadDash === 'function') loadDash();
-          else if (id === 'rh' && typeof loadRH === 'function') loadRH();
-          else if (id === 'rb' && typeof loadRB === 'function') loadRB();
-          else if (id === 'rs' && typeof loadRS === 'function') loadRS();
-          else if (id === 'rr' && typeof loadRR === 'function') loadRR();
-        }
+        showIndicator('🔄 Cache direset', '#3b82f6');
       }, 800);
     }
   });
 
-  // ===== 11. PRELOAD SAAT INIT (jika sudah login) =====
-  if (window.currentUser) {
-    setTimeout(() => preloadAll(), 500);
-  }
-
-  console.log('⚡ PATCH v6 aktif (TTL: 60s, Tap Instant, Persistent Cache)');
+  console.log('⚡ PATCH v7 aktif (TTL: 5 menit, Tap Instant setelah tap pertama)');
 })();
 </script>
 </body>
