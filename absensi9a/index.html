@@ -1154,8 +1154,8 @@ async function doLogin() {
     btn.innerHTML = '<span class="spinner"></span><span>Memverifikasi...</span>';
     
     // Tunggu minimal 2 detik untuk UX yang lebih baik
-   // await new Promise(resolve => setTimeout(resolve, 2000));
-    // ⚡ HAPUS DELAY - langsung proses login
+   await new Promise(resolve => setTimeout(resolve, 2000));
+
     try {
         const res = await run('checkLogin', u, p);
         if (res.success) {
@@ -1166,9 +1166,9 @@ async function doLogin() {
             document.getElementById('loginScreen').style.display = 'none';
             document.getElementById('userDisplay').textContent =
                 `${res.role} ${res.kelas !== 'ALL' ? '(' + res.kelas + ')' : ''}`;
-            applyPermissions();
-// ⚡ PRELOAD SEMUA DATA SEKALIGUS
-await preloadAllData();
+           applyPermissions();
+await loadSiswa();
+loadDash();
         } else {
             if (res.message && res.message.includes('Buka Ruang Kelas')) {
                 alert('⛔ ' + res.message);
