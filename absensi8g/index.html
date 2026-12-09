@@ -581,6 +581,136 @@ input:focus, select:focus { outline: none; border-color: var(--p); }
         font-size: 1.1rem;
     }
 }
+/* ==========================================
+🎨 PATCH UNIVERSAL - MODAL NOTIFIKASI CANTIK
+========================================== */
+.modal-notif {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px);
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  animation: fadeIn 0.2s ease;
+}
+.modal-notif.show { display: flex; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.modal-notif-box {
+  background: #fff;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 440px;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-notif-header {
+  padding: 20px 24px;
+  text-align: center;
+  color: #fff;
+}
+.modal-notif-header.warn { background: linear-gradient(135deg, #f59e0b, #d97706); }
+.modal-notif-header.danger { background: linear-gradient(135deg, #ef4444, #b91c1c); }
+.modal-notif-header.info { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+.modal-notif-header.success { background: linear-gradient(135deg, #10b981, #047857); }
+.modal-notif-header.libur-nasional { background: linear-gradient(135deg, #dc2626, #991b1b); }
+.modal-notif-header.libur-agama { background: linear-gradient(135deg, #7c3aed, #5b21b6); }
+.modal-notif-header.libur-cutibersama { background: linear-gradient(135deg, #0891b2, #0e7490); }
+.modal-notif-header.minggu { background: linear-gradient(135deg, #b91c1c, #7f1d1d); }
+
+.modal-notif-icon {
+  font-size: 3rem;
+  margin-bottom: 8px;
+  display: block;
+  animation: bounce 0.6s ease;
+}
+@keyframes bounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+.modal-notif-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin: 0;
+}
+.modal-notif-body {
+  padding: 20px 24px;
+  color: #374151;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.modal-notif-body strong { color: #1f2937; }
+.modal-notif-body .info-box {
+  background: #f3f4f6;
+  padding: 12px;
+  border-radius: 8px;
+  margin: 10px 0;
+  border-left: 3px solid var(--p);
+  font-size: 0.85rem;
+}
+.modal-notif-body .info-box.nasional { border-left-color: #dc2626; background: #fef2f2; }
+.modal-notif-body .info-box.agama { border-left-color: #7c3aed; background: #f5f3ff; }
+.modal-notif-body .info-box.cuti { border-left-color: #0891b2; background: #ecfeff; }
+.modal-notif-body .info-box.minggu { border-left-color: #b91c1c; background: #fef2f2; }
+.modal-notif-footer {
+  padding: 14px 24px;
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  background: #f9fafb;
+  border-top: 1px solid #e5e7eb;
+}
+.modal-notif-footer .btn { min-width: 100px; justify-content: center; }
+
+/* ==========================================
+📅 PATCH UNIVERSAL - KARTU HARI LIBUR
+========================================== */
+.hari-libur-card {
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  border: 1px solid #f59e0b;
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.2s ease;
+}
+.hari-libur-card:hover { transform: translateX(4px); box-shadow: 0 4px 12px rgba(245, 158, 11, 0.2); }
+.hari-libur-card.agama {
+  background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+  border-color: #7c3aed;
+}
+.hari-libur-card.cuti {
+  background: linear-gradient(135deg, #ecfeff 0%, #cffafe 100%);
+  border-color: #0891b2;
+}
+.hari-libur-info { flex: 1; }
+.hari-libur-tgl { font-weight: 700; color: #92400e; font-size: 0.9rem; }
+.hari-libur-ket { color: #1f2937; font-size: 0.95rem; margin-top: 2px; }
+.hari-libur-jenis {
+  display: inline-block;
+  padding: 2px 8px;
+  background: rgba(146, 64, 14, 0.15);
+  color: #92400e;
+  border-radius: 12px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  margin-left: 8px;
+}
+.hari-libur-jenis.agama { background: rgba(124, 58, 237, 0.15); color: #5b21b6; }
+.hari-libur-jenis.cuti { background: rgba(8, 145, 178, 0.15); color: #0e7490; }
 </style>
 </head>
 <body>
@@ -698,6 +828,18 @@ input:focus, select:focus { outline: none; border-color: var(--p); }
                 </div>
                 <div id="dChart" style="display:flex; gap:12px; flex-wrap:wrap;"></div>
             </div>
+            <!-- 🆕 SISWA TIDAK MEMENUHI KEHADIRAN -->
+<div class="card" style="margin-top: 20px; border-left: 4px solid #ef4444;">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+    <h3>⚠️ Siswa Tidak Memenuhi Kehadiran (&lt; 90%)</h3>
+    <div id="tidakMemenuhiCount" style="background:#fee2e2; color:#991b1b; padding:6px 12px; border-radius:20px; font-weight:700; font-size:0.9rem;">
+      0 siswa
+    </div>
+  </div>
+  <div id="tidakMemenuhiList" style="max-height: 400px; overflow-y: auto;">
+    <p style="text-align:center; color:#6b7280; padding:20px;">⏳ Memuat data...</p>
+  </div>
+</div>
         </section>
         <section id="siswa" class="page">
             <div class="card">
@@ -853,12 +995,14 @@ input:focus, select:focus { outline: none; border-color: var(--p); }
             </div>
         </section>
         <section id="pengaturan" class="page">
-            <div class="card">
-                <h3 style="margin-bottom:10px;">⚙️ Pengaturan & Manajemen Data</h3>
-                <p style="color:#6b7280; margin-bottom:20px; font-size:0.9rem;">⚠️ <strong>Perhatian:</strong> Sistem akan membuat backup otomatis sebelum menghapus.</p>
-                <h4 style="margin-bottom:14px; color:#f59e0b;">🗓️ Hapus Absensi per Tanggal</h4>
-<div style="background:#fef3c7; padding:14px; border-radius:10px; border-left:3px solid #f59e0b; margin-bottom:20px;">
-  <p style="font-size:0.85rem; color:#92400e; margin-bottom:10px;">
+<div class="card">
+<h3 style="margin-bottom:10px;">⚙️ Pengaturan & Manajemen Data</h3>
+<p style="color:#6b7280; margin-bottom:20px; font-size:0.9rem;">⚠️ <strong>Perhatian:</strong> Sistem akan membuat backup otomatis sebelum menghapus.</p>
+
+<!-- 🆕 HAPUS ABSENSI PER TANGGAL -->
+<h4 style="margin-bottom:14px; color:#f59e0b;">🗓️ Hapus Absensi per Tanggal</h4>
+<div style="background:#fffbeb; padding:16px; border-radius:10px; border-left:4px solid #f59e0b; margin-bottom:24px;">
+  <p style="font-size:0.85rem; color:#92400e; margin-bottom:12px;">
     💡 Gunakan fitur ini untuk menghapus absensi yang tidak sengaja diinput di hari libur/Minggu.
   </p>
   <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
@@ -868,21 +1012,62 @@ input:focus, select:focus { outline: none; border-color: var(--p); }
     </button>
   </div>
 </div>
-                <h4 style="margin-bottom:14px; color:#ef4444;">🧨 Zona Bahaya (Hapus Data)</h4>
-                <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px; margin-bottom:24px;">
-                    <button class="btn err" onclick="konfirmasiHapus('siswa')">Hapus Semua Data Siswa</button>
-                    <button class="btn err" onclick="konfirmasiHapus('harian')">Hapus Rekap Harian & Absensi</button>
-                    <button class="btn err" onclick="konfirmasiHapus('bulanan')">Hapus Semua Rekap Bulanan</button>
-                    <button class="btn err" onclick="konfirmasiHapus('semester')">Hapus Semua Rekap Persemester</button>
-                    <button class="btn err" style="grid-column:1/-1; background:#991b1b; font-weight:700;" onclick="konfirmasiHapus('total')">☢️ HAPUS TOTAL (SEMUA DATA)</button>
-                </div>
-                <h4 style="margin-bottom:14px; color:#10b981;">♻️ Pemulihan Data</h4>
-                <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px;">
-                    <button class="btn ok" style="grid-column:1/-1; font-weight:700; font-size:1rem; padding:14px;" onclick="undoAll()">↩️ UNDO ALL (Kembalikan Semua Data)</button>
-                </div>
-            </div>
-        </section>
+
+<!-- 🆕 KELOLA HARI LIBUR -->
+<h4 style="margin-bottom:14px; color:#3b82f6;">📅 Kelola Hari Libur (Nasional / Agama / Cuti Bersama)</h4>
+<div style="background:#eff6ff; padding:16px; border-radius:10px; border-left:4px solid #3b82f6; margin-bottom:16px;">
+  <p style="font-size:0.85rem; color:#1e40af; margin-bottom:12px;">
+    💡 Sistem akan memberikan peringatan cantik jika Anda input absensi di hari libur.
+  </p>
+  <div style="display:grid; grid-template-columns:1fr 2fr auto auto; gap:8px; margin-bottom:12px;">
+    <input type="date" id="hlTanggal" style="min-width:150px;">
+    <input type="text" id="hlKeterangan" placeholder="Contoh: Tahun Baru Masehi" style="min-width:200px;">
+    <select id="hlJenis" style="min-width:130px;">
+      <option value="Nasional">🇮🇩 Nasional</option>
+      <option value="Agama">🕌 Agama</option>
+      <option value="Cuti Bersama">🏖️ Cuti Bersama</option>
+    </select>
+    <button class="btn p" onclick="tambahHariLibur()">➕ Tambah</button>
+  </div>
+  <div id="daftarHariLibur" style="max-height:350px; overflow-y:auto; margin-top:10px;">
+    <p style="color:#6b7280; text-align:center; padding:20px;">⏳ Memuat daftar hari libur...</p>
+  </div>
+</div>
+
+<!-- ZONA BAHAYA -->
+<h4 style="margin-bottom:14px; color:#ef4444;">🧨 Zona Bahaya (Hapus Data)</h4>
+<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px; margin-bottom:24px;">
+  <button class="btn err" onclick="konfirmasiHapus('siswa')">Hapus Semua Data Siswa</button>
+  <button class="btn err" onclick="konfirmasiHapus('harian')">Hapus Rekap Harian & Absensi</button>
+  <button class="btn err" onclick="konfirmasiHapus('bulanan')">Hapus Semua Rekap Bulanan</button>
+  <button class="btn err" onclick="konfirmasiHapus('semester')">Hapus Semua Rekap Persemester</button>
+  <button class="btn err" style="grid-column:1/-1; background:#991b1b; font-weight:700;" onclick="konfirmasiHapus('total')">☢️ HAPUS TOTAL (SEMUA DATA)</button>
+</div>
+
+<!-- PEMULIHAN -->
+<h4 style="margin-bottom:14px; color:#10b981;">♻️ Pemulihan Data</h4>
+<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px;">
+  <button class="btn ok" style="grid-column:1/-1; font-weight:700; font-size:1rem; padding:14px;" onclick="undoAll()">↩️ UNDO ALL (Kembalikan Semua Data)</button>
+</div>
+</div>
+</section>
     </main>
+</div>
+<!-- 🎨 PATCH UNIVERSAL - MODAL NOTIFIKASI CANTIK -->
+<div class="modal-notif" id="modalNotif">
+  <div class="modal-notif-box">
+    <div class="modal-notif-header" id="mnHeader">
+      <span class="modal-notif-icon" id="mnIcon">⚠️</span>
+      <h3 class="modal-notif-title" id="mnTitle">Peringatan</h3>
+    </div>
+    <div class="modal-notif-body" id="mnBody">
+      Konten notifikasi...
+    </div>
+    <div class="modal-notif-footer">
+      <button class="btn s" id="mnBtnBatal" onclick="closeModalNotif(false)">Batal</button>
+      <button class="btn p" id="mnBtnOk" onclick="closeModalNotif(true)">Ya, Lanjutkan</button>
+    </div>
+  </div>
 </div>
 <div class="modal" id="mod">
     <div class="box">
@@ -910,13 +1095,25 @@ input:focus, select:focus { outline: none; border-color: var(--p); }
 </div>
 <script>
 function normalizeKelas(kelas) {
-    if (!kelas) return '';
-    let k = String(kelas).trim().toUpperCase().replace(/\s+/g, '').replace(/-/g, '');
-    const romanMap = { 'VII': '7', 'VIII': '8', 'IX': '9', 'X': '10', 'XI': '11', 'XII': '12' };
-    for (let [roman, arabic] of Object.entries(romanMap)) {
-        if (k.startsWith(roman)) { k = arabic + k.substring(roman.length); break; }
+  if (!kelas) return '';
+  let k = String(kelas).trim().toUpperCase().replace(/\s+/g, '').replace(/-/g, '');
+  
+  const romanMap = [
+    ['XII', '12'],
+    ['XI', '11'],
+    ['X', '10'],
+    ['IX', '9'],
+    ['VIII', '8'],
+    ['VII', '7']
+  ];
+  
+  for (let [roman, arabic] of romanMap) {
+    if (k.startsWith(roman)) {
+      k = arabic + k.substring(roman.length);
+      break;
     }
-    return k;
+  }
+  return k;
 }
 const ts = (m, e = false) => {
     const t = document.getElementById('ts');
@@ -1022,9 +1219,11 @@ function nav(id, el) {
     document.getElementById('tit').textContent =
         el ? el.textContent.trim().replace(/^[^\w\s]+/, '').trim() : 'Dashboard';
     const map = {
-        dash: loadDash, siswa: loadSiswa, absen: loadA, rh: loadRH,
-        rb: loadRB, rs: loadRS, rr: loadRR, grafik: loadGrafik, pengaturan: () => {}
-    };
+  dash: loadDash, siswa: loadSiswa, absen: loadA, rh: loadRH,
+  rb: loadRB, rs: loadRS, rr: loadRR, grafik: loadGrafik,
+  // 🆕 PATCH UNIVERSAL - Load daftar hari libur saat buka pengaturan
+  pengaturan: () => { loadDaftarHariLibur(); }
+};
     if (map[id]) map[id]();
 }
 function tab(t) {
@@ -1208,11 +1407,16 @@ function applyBulk() {
     ts('✅ Status diterapkan pada siswa yang dicentang');
 }
 async function saveBulk() {
-    const t = document.getElementById('aT').value;
-    if (!t) return ts('Pilih tanggal terlebih dahulu', 1);
-    const checkedRows = document.querySelectorAll('#tAB tr .rChk:checked');
-    if (checkedRows.length === 0) return ts('⚠️ Centang minimal satu siswa!', 1);
-    await processSaveBulk(t, checkedRows);
+  const t = document.getElementById('aT').value;
+  if (!t) return ts('Pilih tanggal terlebih dahulu', 1);
+  const checkedRows = document.querySelectorAll('#tAB tr .rChk:checked');
+  if (checkedRows.length === 0) return ts('⚠️ Centang minimal satu siswa!', 1);
+  
+  // 🆕 PATCH UNIVERSAL - VALIDASI HARI LIBUR
+  const bolehLanjut = await cekDanPeringatkanHariLibur(t);
+  if (!bolehLanjut) return ts('⚠️ Penyimpanan dibatalkan', 1);
+  
+  await processSaveBulk(t, checkedRows);
 }
 async function processSaveBulk(t, checkedRows) {
     const list = [];
@@ -1259,10 +1463,15 @@ function findS() {
     document.getElementById('mK').value = s ? s.kelas : '';
 }
 async function saveMan() {
-    const t = document.getElementById('aT').value;
-    const n = document.getElementById('mN').value;
-    if (!t || !n) return ts('Isi lengkap', 1);
-    await processSaveMan(t, n);
+  const t = document.getElementById('aT').value;
+  const n = document.getElementById('mN').value;
+  if (!t || !n) return ts('Isi lengkap', 1);
+  
+  // 🆕 PATCH UNIVERSAL - VALIDASI HARI LIBUR
+  const bolehLanjut = await cekDanPeringatkanHariLibur(t);
+  if (!bolehLanjut) return ts('⚠️ Penyimpanan dibatalkan', 1);
+  
+  await processSaveMan(t, n);
 }
 async function processSaveMan(t, n) {
     const btn = document.querySelector('#conMan .btn.ok');
@@ -1403,61 +1612,51 @@ function expRataRataXlsx() {
     ts('✅ Export berhasil');
 }
 async function loadGrafik() {
-    try {
-        const b = document.getElementById('gB').value;
-        const t = document.getElementById('gT').value;
-        ts('⏳ Memuat data grafik...');
-        let d = await run('getRekapSemester', b, t) || [];
-        if (currentUser && String(currentUser.role).trim() !== 'Guru BK' &&
-            String(currentUser.kelas).trim().toUpperCase() !== 'ALL') {
-            const userKelasNorm = normalizeKelas(currentUser.kelas);
-            let filteredD = d.filter(x => normalizeKelas(x.kelas) === userKelasNorm);
-            if (filteredD.length === 0 && d.length > 0) filteredD = d;
-            d = filteredD;
-        }
-        let totalH=0, totalS=0, totalI=0, totalA=0, totalTS=0;
-        let totalMemenuhi=0, totalTidakMemenuhi=0;
-        d.forEach(x => {
-            totalH += parseInt(x.hadir||0);
-            totalS += parseInt(x.sakit||0);
-            totalI += parseInt(x.izin||0);
-            totalA += parseInt(x.alpha||0);
-            totalTS += parseInt(x.ts||0);
-            if (x.status === 'Memenuhi') totalMemenuhi++; else totalTidakMemenuhi++;
-        });
-        const ctx = document.getElementById('chartGrafikSemester');
-        if (grafikChartInstance) grafikChartInstance.destroy();
-        const labels = ['Total H','Total I','Total S','Total A','Total TS','Memenuhi','Tidak Memenuhi'];
-        const dataValues = [totalH, totalI, totalS, totalA, totalTS, totalMemenuhi, totalTidakMemenuhi];
-        const backgroundColors = ['#10b981','#3b82f6','#fbbf24','#ef4444','#8b5cf6','#059669','#dc2626'];
-        const borderColors = ['#059669','#2563eb','#d97706','#dc2626','#7c3aed','#047857','#b91c1c'];
-        grafikChartInstance = new Chart(ctx, {
-            type: 'bar',
-            data: {
-                labels: labels,
-                datasets: [{ label: 'Jumlah', data: dataValues, backgroundColor: backgroundColors, borderColor: borderColors, borderWidth: 2, borderRadius: 4 }]
-            },
-            options: {
-                responsive: true, maintainAspectRatio: false,
-                plugins: {
-                    legend: { display: false },
-                    title: { display: true, text: `Rekapitulasi Semester (Bulan ${b} Tahun ${t})`, font: { size: 18, weight: 'bold' } },
-                    tooltip: { backgroundColor: 'rgba(0,0,0,0.8)', callbacks: { label: ctx => `Jumlah: ${ctx.raw}` } }
-                },
-                scales: {
-                    y: { beginAtZero: true, title: { display: true, text: 'Jumlah', font: { size: 14, weight: 'bold' } } },
-                    x: { ticks: { font: { size: 13, weight: 'bold' } } }
-                }
-            }
-        });
-        const legendHTML = labels.map((label, i) => `
-            <div style="display:flex; align-items:center; gap:8px;">
-                <div style="width:22px; height:22px; background:${backgroundColors[i]}; border-radius:5px; border:2px solid ${borderColors[i]};"></div>
-                <span style="font-size:0.85rem; font-weight:500;">${label}: ${dataValues[i]}</span>
-            </div>`).join('');
-        document.getElementById('grafikLegend').innerHTML = legendHTML;
-        ts('✅ Grafik berhasil dimuat!');
-    } catch (e) { ts('❌ Gagal: ' + e.message, 1); }
+  try {
+    const b = document.getElementById('gB').value;
+    const t = document.getElementById('gT').value;
+    let d = await run('getRekapSemester', b, t) || [];
+    if (currentUser && String(currentUser.role).trim() !== 'Guru BK' && String(currentUser.kelas).trim().toUpperCase() !== 'ALL') {
+      const nk = normalizeKelas(currentUser.kelas);
+      let f = d.filter(x => normalizeKelas(x.kelas) === nk);
+      if (f.length > 0) d = f;
+    }
+
+    let totalI=0, totalS=0, totalA=0, totalTS=0, totalMem=0, totalTidak=0;
+    d.forEach(x => {
+      totalI += parseInt(x.izin||0); totalS += parseInt(x.sakit||0);
+      totalA += parseInt(x.alpha||0); totalTS += parseInt(x.ts||0);
+      if (x.status === 'Memenuhi') totalMem++; else totalTidak++;
+    });
+
+    // 🎯 HARI ABSEN = nilai MAKSIMUM kolom "total" (jumlah hari sekolah yang diabsen)
+    const hariAbsen = d.length ? Math.max(...d.map(x => parseInt(x.total || 0))) : 0;
+
+    const ctx = document.getElementById('chartGrafikSemester');
+    if (grafikChartInstance) grafikChartInstance.destroy();
+    const labels = ['Hari Absen','Total I','Total S','Total A','Total TS','Memenuhi','Tidak Memenuhi'];
+    const dataValues = [hariAbsen, totalI, totalS, totalA, totalTS, totalMem, totalTidak];
+    const bg = ['#10b981','#3b82f6','#fbbf24','#ef4444','#8b5cf6','#059669','#dc2626'];
+    const bd = ['#059669','#2563eb','#d97706','#dc2626','#7c3aed','#047857','#b91c1c'];
+
+    grafikChartInstance = new Chart(ctx, {
+      type: 'bar',
+      data: { labels, datasets: [{ label:'Jumlah', data:dataValues, backgroundColor:bg, borderColor:bd, borderWidth:2, borderRadius:4 }] },
+      options: { responsive:true, maintainAspectRatio:false,
+        plugins:{ legend:{display:false},
+          title:{ display:true, text:`Rekapitulasi Semester (Bulan ${b} Tahun ${t})`, font:{size:18,weight:'bold'} },
+          tooltip:{ backgroundColor:'rgba(0,0,0,0.8)', callbacks:{ label: c => `Jumlah: ${c.raw}` } } },
+        scales:{ y:{ beginAtZero:true, title:{display:true,text:'Jumlah',font:{size:14,weight:'bold'}} },
+                 x:{ ticks:{font:{size:13,weight:'bold'}} } } }
+    });
+
+    document.getElementById('grafikLegend').innerHTML = labels.map((l,i) => `
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div style="width:22px;height:22px;background:${bg[i]};border-radius:5px;border:2px solid ${bd[i]};"></div>
+        <span style="font-size:0.85rem;font-weight:500;">${l}: ${dataValues[i]}</span>
+      </div>`).join('');
+    ts(`✅ Grafik dimuat | Hari Absen: ${hariAbsen}`);
+  } catch (e) { ts('❌ Gagal: ' + e.message, 1); }
 }
 function downloadGrafik() {
     const canvas = document.getElementById('chartGrafikSemester');
@@ -1475,60 +1674,144 @@ function downloadGrafik() {
     ts('✅ Grafik berhasil diunduh!');
 }
 async function loadDash() {
-    try {
-        let targetDate = document.getElementById('dDate').value;
-        if (!targetDate) { targetDate = new Date().toISOString().split('T')[0]; document.getElementById('dDate').value = targetDate; }
-        if ((!siswaData || siswaData.length === 0) && currentUser &&
-            String(currentUser.role).trim() !== 'Guru BK' &&
-            String(currentUser.kelas).trim().toUpperCase() !== 'ALL') {
-            await loadSiswa();
-        }
-        const d = await run('getDashboardStats', targetDate) || { totalSiswa:0, h:0, i:0, s:0, a:0, ts:0, totalAbsen:0 };
-        let totalSiswa = d.totalSiswa;
-        if (currentUser && String(currentUser.role).trim() !== 'Guru BK' &&
-            String(currentUser.kelas).trim().toUpperCase() !== 'ALL') {
-            const userKelasNorm = normalizeKelas(currentUser.kelas);
-            let filteredSiswa = (siswaData || []).filter(s => normalizeKelas(s.kelas) === userKelasNorm);
-            if (filteredSiswa.length === 0 && siswaData.length > 0) filteredSiswa = siswaData;
-            totalSiswa = filteredSiswa.length;
-        }
-        document.getElementById('d1').textContent = totalSiswa;
-        document.getElementById('d4').textContent = d.totalAbsen > 0 ? 1 : 0;
-        const h = d.h + d.ts;
-        const persen = d.totalAbsen > 0 ? ((h / d.totalAbsen) * 100) : 0;
-        document.getElementById('d3').textContent = persen.toFixed(1) + '%';
-        document.getElementById('d2').textContent = totalSiswa > 0 ? (persen >= 90 ? totalSiswa : 0) : 0;
-        document.getElementById('dChart').innerHTML = `
-            <div class="d-stat" style="background:#d1fae5;"><div class="icon">✅</div><div class="count">${d.h}</div><div class="label">Hadir (H)</div></div>
-            <div class="d-stat" style="background:#e0e7ff;"><div class="icon">📝</div><div class="count">${d.i}</div><div class="label">Izin (I)</div></div>
-            <div class="d-stat" style="background:#fef3c7;"><div class="icon">🤒</div><div class="count">${d.s}</div><div class="label">Sakit (S)</div></div>
-            <div class="d-stat" style="background:#ccfbf1;"><div class="icon">📚</div><div class="count">${d.ts}</div><div class="label">TS (Hadir)</div></div>
-            <div class="d-stat" style="background:#fee2e2;"><div class="icon">❌</div><div class="count">${d.a}</div><div class="label">Tanpa Ket (A)</div></div>
-        `;
-    } catch (e) { ts('❌ Gagal memuat Dashboard: ' + e.message, 1); }
-}
-function expSemesterXlsx() {
-    const rows = document.querySelectorAll('#tRS tr');
-    if (!rows.length) return ts('Data kosong', 1);
-    const ws = [['No','NIS','Nama','Kelas','H','S','I','TS','A','%','Status']];
-    rows.forEach(r => { ws.push(Array.from(r.querySelectorAll('td')).map(c => c.textContent)); });
-    const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(ws), 'Rekap');
-    XLSX.writeFile(wb, 'Rekap.xlsx');
-    ts('✅ Export berhasil');
-}
-function konfirmasiHapus(mode) {
-    let pesan = "Yakin ingin menghapus? Data akan di-backup otomatis.";
-    if (mode === 'total') pesan = "⚠️ PERINGATAN: HAPUS SEMUA DATA? Backup otomatis akan disimpan.";
-    else if (['semester','bulanan','harian'].includes(mode)) {
-        pesan = `Hapus data ${mode==='harian'?'Harian':mode==='bulanan'?'Bulanan':'Persemester'}?`;
+  try {
+    // 1. Set tanggal default
+    let targetDate = document.getElementById('dDate').value;
+    if (!targetDate) { 
+      targetDate = new Date().toISOString().split('T')[0]; 
+      document.getElementById('dDate').value = targetDate; 
     }
-    if (confirm(pesan)) {
-        ts('⏳ Memproses...');
-        run('hapusDataSistem', mode, currentUser.role)
-            .then(res => { ts(res); loadDash(); loadSiswa(); syncSheets(); })
-            .catch(err => ts('❌ Gagal: ' + err.message, 1));
+    
+    // 2. Load data siswa jika belum ada
+    if (!siswaData || siswaData.length === 0) await loadSiswa();
+
+    // 3. Statistik HARIAN (H/I/S/TS/A hari ini)
+    const d = await run('getDashboardStats', targetDate) || { h:0, i:0, s:0, a:0, ts:0 };
+
+    // 4. Data SEMESTER - pakai getRekapRataRata (SUMBER YANG SUDAH TERBUKTI BENAR)
+    const now = new Date();
+    const bulanAwal = (now.getMonth() + 1) >= 7 ? 7 : 1;
+    let rr = await run('getRekapRataRata', bulanAwal, now.getFullYear()) || [];
+    
+    // Filter berdasarkan kelas user (jika bukan Guru BK)
+    if (currentUser && String(currentUser.role).trim() !== 'Guru BK' && String(currentUser.kelas).trim().toUpperCase() !== 'ALL') {
+      const nk = normalizeKelas(currentUser.kelas);
+      rr = rr.filter(x => normalizeKelas(x.kelas) === nk);
     }
+
+    // 5. Hitung statistik dashboard
+    const hariAbsen = rr.length ? Math.max(...rr.map(x => parseInt(x.totalHari || 0))) : 0;
+    const memenuhi = rr.filter(x => parseFloat(x.rataRata) >= 90).length;
+    const avg = rr.length ? (rr.reduce((a,c) => a + parseFloat(c.rataRata||0), 0) / rr.length).toFixed(1) : 0;
+    const totalSiswa = rr.length || siswaData.length;
+
+    // 6. Update card dashboard
+    document.getElementById('d1').textContent = totalSiswa;
+    document.getElementById('d2').textContent = memenuhi;
+    document.getElementById('d3').textContent = avg + '%';
+    document.getElementById('d4').textContent = hariAbsen;
+
+    // 7. Update statistik kehadiran harian
+    document.getElementById('dChart').innerHTML = `
+      <div class="d-stat" style="background:#d1fae5;"><div class="icon">✅</div><div class="count">${d.h||0}</div><div class="label">Hadir (H)</div></div>
+      <div class="d-stat" style="background:#e0e7ff;"><div class="icon">📝</div><div class="count">${d.i||0}</div><div class="label">Izin (I)</div></div>
+      <div class="d-stat" style="background:#fef3c7;"><div class="icon">🤒</div><div class="count">${d.s||0}</div><div class="label">Sakit (S)</div></div>
+      <div class="d-stat" style="background:#ccfbf1;"><div class="icon">📚</div><div class="count">${d.ts||0}</div><div class="label">TS (Hadir)</div></div>
+      <div class="d-stat" style="background:#fee2e2;"><div class="icon">❌</div><div class="count">${d.a||0}</div><div class="label">Tanpa Ket (A)</div></div>
+    `;
+
+    // 8. 🆕 PANGGIL FITUR BARU: Load siswa tidak memenuhi kehadiran
+    loadSiswaTidakMemenuhi();
+
+  } catch (e) { 
+    ts('❌ Dashboard: ' + e.message, 1); 
+    console.error('Dashboard Error:', e);
+  }
+}
+
+// ==========================================
+// 🆕 LOAD SISWA TIDAK MEMENUHI KEHADIRAN (< 90%)
+// ==========================================
+async function loadSiswaTidakMemenuhi() {
+  try {
+    const now = new Date();
+    const currentMonth = now.getMonth() + 1;
+    const currentYear = now.getFullYear();
+    const bulanAwal = currentMonth >= 7 ? 7 : 1;
+    
+    // Panggil fungsi backend
+    let data = await run('getSiswaTidakMemenuhi', bulanAwal, currentYear) || [];
+    
+    // Filter berdasarkan kelas user (jika bukan Guru BK)
+    if (currentUser && String(currentUser.role).trim() !== 'Guru BK' &&
+        String(currentUser.kelas).trim().toUpperCase() !== 'ALL') {
+      const userKelasNorm = normalizeKelas(currentUser.kelas);
+      data = data.filter(x => normalizeKelas(x.kelas) === userKelasNorm);
+    }
+    
+    const container = document.getElementById('tidakMemenuhiList');
+    const countEl = document.getElementById('tidakMemenuhiCount');
+    
+    // Update counter
+    if (countEl) countEl.textContent = `${data.length} siswa`;
+    
+    // Jika tidak ada siswa yang tidak memenuhi
+    if (data.length === 0) {
+      if (container) {
+        container.innerHTML = '<p style="text-align:center; color:#10b981; padding:20px; font-weight:600;">✅ Semua siswa memenuhi kehadiran ≥ 90%</p>';
+      }
+      return;
+    }
+    
+    // Render tabel siswa tidak memenuhi
+    if (container) {
+      container.innerHTML = `
+        <table style="width:100%; font-size:0.85rem; border-collapse:collapse;">
+          <thead>
+            <tr style="background:#fee2e2; border-bottom:2px solid #ef4444;">
+              <th style="padding:10px; text-align:left;">No</th>
+              <th style="padding:10px; text-align:left;">NIS</th>
+              <th style="padding:10px; text-align:left;">Nama</th>
+              <th style="padding:10px; text-align:center;">H</th>
+              <th style="padding:10px; text-align:center;">I</th>
+              <th style="padding:10px; text-align:center;">S</th>
+              <th style="padding:10px; text-align:center;">TS</th>
+              <th style="padding:10px; text-align:center;">A</th>
+              <th style="padding:10px; text-align:center;">Total</th>
+              <th style="padding:10px; text-align:center;">%</th>
+              <th style="padding:10px; text-align:center;">Kurang</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${data.map((s, i) => {
+              const total = parseInt(s.hadir||0) + parseInt(s.izin||0) + parseInt(s.sakit||0) + parseInt(s.alpha||0) + parseInt(s.ts||0);
+              return `
+                <tr style="border-bottom:1px solid #e5e7eb; ${i % 2 === 0 ? 'background:#fef2f2;' : ''}">
+                  <td style="padding:10px;">${i + 1}</td>
+                  <td style="padding:10px; font-family:monospace;">${s.nis}</td>
+                  <td style="padding:10px; font-weight:600;">${s.nama}</td>
+                  <td style="padding:10px; text-align:center; color:#10b981; font-weight:600;">${s.hadir||0}</td>
+                  <td style="padding:10px; text-align:center; color:#3b82f6;">${s.izin||0}</td>
+                  <td style="padding:10px; text-align:center; color:#f59e0b;">${s.sakit||0}</td>
+                  <td style="padding:10px; text-align:center; color:#0d9488;">${s.ts||0}</td>
+                  <td style="padding:10px; text-align:center; color:#ef4444; font-weight:600;">${s.alpha||0}</td>
+                  <td style="padding:10px; text-align:center; font-weight:600;">${total}</td>
+                  <td style="padding:10px; text-align:center; font-weight:700; color:#ef4444;">${s.persentase}%</td>
+                  <td style="padding:10px; text-align:center; color:#991b1b; font-weight:600;">-${s.selisih}%</td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+  } catch (e) {
+    console.error('Gagal memuat siswa tidak memenuhi:', e);
+    const container = document.getElementById('tidakMemenuhiList');
+    if (container) {
+      container.innerHTML = '<p style="text-align:center; color:#ef4444; padding:20px;">❌ Gagal memuat data</p>';
+    }
+  }
 }
 function undoAll() {
     if (!confirm("Kembalikan semua data ke kondisi sebelum penghapusan terakhir?")) return;
@@ -1565,6 +1848,379 @@ async function konfirmasiHapusPerTanggal() {
     syncSheets();
   } catch (e) {
     ts('❌ Gagal: ' + e.message, 1);
+  }
+}
+// ==========================================
+// 🎨 PATCH UNIVERSAL - MODAL NOTIFIKASI CANTIK
+// ==========================================
+let modalNotifCallback = null;
+
+function showNotif({ type = 'warn', icon = '⚠️', title = 'Peringatan', body = '', showCancel = true, onConfirm = null }) {
+  const modal = document.getElementById('modalNotif');
+  const header = document.getElementById('mnHeader');
+  const iconEl = document.getElementById('mnIcon');
+  const titleEl = document.getElementById('mnTitle');
+  const bodyEl = document.getElementById('mnBody');
+  const btnBatal = document.getElementById('mnBtnBatal');
+  
+  header.className = 'modal-notif-header ' + type;
+  iconEl.textContent = icon;
+  titleEl.textContent = title;
+  bodyEl.innerHTML = body;
+  btnBatal.style.display = showCancel ? 'inline-flex' : 'none';
+  
+  modalNotifCallback = onConfirm;
+  modal.classList.add('show');
+}
+
+function closeModalNotif(confirmed) {
+  document.getElementById('modalNotif').classList.remove('show');
+  if (confirmed && typeof modalNotifCallback === 'function') {
+    modalNotifCallback();
+  }
+  modalNotifCallback = null;
+}
+
+// ==========================================
+// 🗓️ PATCH UNIVERSAL - HAPUS ABSENSI PER TANGGAL
+// ==========================================
+async function konfirmasiHapusPerTanggal() {
+  const tgl = document.getElementById('hapusTglSpesifik').value;
+  if (!tgl) return ts('⚠️ Pilih tanggal terlebih dahulu!', 1);
+  
+  const tglObj = new Date(tgl + 'T00:00:00');
+  const hariNama = tglObj.toLocaleDateString('id-ID', { weekday: 'long' });
+  const tglIndo = tglObj.toLocaleDateString('id-ID', { 
+    day: 'numeric', month: 'long', year: 'numeric' 
+  });
+  
+  const hariLibur = await getHariLiburCached();
+  const isLibur = hariLibur.some(h => h.tanggal === tgl);
+  const infoLibur = isLibur 
+    ? '<div class="info-box" style="border-left-color:#f59e0b;">🎉 <strong>Tanggal ini adalah hari libur.</strong> Penghapusan masuk akal.</div>' 
+    : '';
+  
+  showNotif({
+    type: 'warn',
+    icon: '🗑️',
+    title: 'Hapus Absensi per Tanggal',
+    body: `
+      <p>Anda akan menghapus <strong>semua data absensi</strong> pada:</p>
+      <div class="info-box">
+        📅 <strong>${hariNama}, ${tglIndo}</strong><br>
+        <small style="color:#6b7280;">Format: ${tgl}</small>
+      </div>
+      ${infoLibur}
+      <p style="margin-top:10px; font-size:0.85rem; color:#6b7280;">
+        💾 Backup otomatis akan dibuat. Semua sheet rekap (Pertanggal, Bulanan, Semester) akan ikut diperbarui.
+      </p>
+    `,
+    onConfirm: async () => {
+      try {
+        ts('⏳ Menghapus data & memperbarui rekap...');
+        const res = await run('hapusAbsensiPerTanggal', tgl, currentUser.role);
+        ts(res);
+        document.getElementById('hapusTglSpesifik').value = '';
+        loadDash();
+      } catch (e) {
+        ts('❌ Gagal: ' + e.message, 1);
+      }
+    }
+  });
+}
+
+// ==========================================
+// 📅 PATCH UNIVERSAL - KELOLA HARI LIBUR
+// ==========================================
+let cacheHariLibur = null;
+let cacheHariLiburTime = 0;
+
+async function getHariLiburCached() {
+  const now = Date.now();
+  if (cacheHariLibur && (now - cacheHariLiburTime) < 60000) {
+    return cacheHariLibur;
+  }
+  try {
+    cacheHariLibur = await run('getHariLibur') || [];
+    cacheHariLiburTime = now;
+    return cacheHariLibur;
+  } catch (e) {
+    console.error(e);
+    return cacheHariLibur || [];
+  }
+}
+
+async function loadDaftarHariLibur() {
+  const container = document.getElementById('daftarHariLibur');
+  if (!container) return;
+  
+  try {
+    const list = await getHariLiburCached();
+    if (!list.length) {
+      container.innerHTML = '<p style="color:#6b7280; text-align:center; padding:20px;">📭 Belum ada hari libur terdaftar</p>';
+      return;
+    }
+    
+    list.sort((a, b) => a.tanggal.localeCompare(b.tanggal));
+    
+    container.innerHTML = list.map(h => {
+      const tglObj = new Date(h.tanggal + 'T00:00:00');
+      const hariNama = tglObj.toLocaleDateString('id-ID', { weekday: 'short' });
+      const tglIndo = tglObj.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+      
+      let cardClass = '';
+      let jenisClass = '';
+      let jenisIcon = '🇮🇩';
+      
+      if (h.jenis === 'Agama') {
+        cardClass = 'agama';
+        jenisClass = 'agama';
+        jenisIcon = '🕌';
+      } else if (h.jenis === 'Cuti Bersama') {
+        cardClass = 'cuti';
+        jenisClass = 'cuti';
+        jenisIcon = '🏖️';
+      }
+      
+      return `
+        <div class="hari-libur-card ${cardClass}">
+          <div class="hari-libur-info">
+            <div class="hari-libur-tgl">📅 ${hariNama}, ${tglIndo}</div>
+            <div class="hari-libur-ket">
+              ${h.keterangan}
+              <span class="hari-libur-jenis ${jenisClass}">${jenisIcon} ${h.jenis}</span>
+            </div>
+          </div>
+          <button class="btn sm err" onclick="konfirmasiHapusHariLibur('${h.tanggal}', '${h.keterangan.replace(/'/g, "\\'")}')">🗑️</button>
+        </div>
+      `;
+    }).join('');
+  } catch (e) {
+    container.innerHTML = `<p style="color:#ef4444;">❌ Gagal memuat: ${e.message}</p>`;
+  }
+}
+
+async function tambahHariLibur() {
+  const tgl = document.getElementById('hlTanggal').value;
+  const ket = document.getElementById('hlKeterangan').value.trim();
+  const jenis = document.getElementById('hlJenis').value;
+  
+  if (!tgl || !ket) return ts('⚠️ Tanggal dan keterangan wajib diisi!', 1);
+  
+  try {
+    const res = await run('tambahHariLibur', tgl, ket, jenis, currentUser.role);
+    ts(res);
+    document.getElementById('hlTanggal').value = '';
+    document.getElementById('hlKeterangan').value = '';
+    cacheHariLibur = null;
+    loadDaftarHariLibur();
+  } catch (e) {
+    ts('❌ Gagal: ' + e.message, 1);
+  }
+}
+
+function konfirmasiHapusHariLibur(tgl, ket) {
+  const tglObj = new Date(tgl + 'T00:00:00');
+  const tglIndo = tglObj.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  
+  showNotif({
+    type: 'danger',
+    icon: '🗑️',
+    title: 'Hapus Hari Libur?',
+    body: `
+      <p>Anda akan menghapus hari libur:</p>
+      <div class="info-box" style="border-left-color:#ef4444;">
+        📅 <strong>${tglIndo}</strong><br>
+        📝 <strong>${ket}</strong>
+      </div>
+    `,
+    onConfirm: async () => {
+      try {
+        const res = await run('hapusHariLibur', tgl, currentUser.role);
+        ts(res);
+        cacheHariLibur = null;
+        loadDaftarHariLibur();
+      } catch (e) {
+        ts('❌ Gagal: ' + e.message, 1);
+      }
+    }
+  });
+}
+
+// ==========================================
+// ⚠️ PATCH UNIVERSAL - VALIDASI HARI LIBUR SAAT INPUT ABSENSI
+// ==========================================
+async function cekDanPeringatkanHariLibur(tgl) {
+  const hariLibur = await getHariLiburCached();
+  const tglNorm = tgl.substring(0, 10);
+  const liburInfo = hariLibur.find(h => h.tanggal === tglNorm);
+  
+  const tglObj = new Date(tgl + 'T00:00:00');
+  const hari = tglObj.getDay(); // 0=Minggu, 6=Sabtu
+  const tglIndo = tglObj.toLocaleDateString('id-ID', { 
+    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' 
+  });
+  
+  // 1️⃣ CEK HARI MINGGU (prioritas tertinggi)
+  if (hari === 0) {
+    return new Promise(resolve => {
+      showNotif({
+        type: 'minggu',
+        icon: '🛑',
+        title: 'Hari Minggu - Sekolah Libur!',
+        body: `
+          <p>Anda memilih:</p>
+          <div class="info-box minggu">
+            📅 <strong>${tglIndo}</strong>
+          </div>
+          <p style="margin-top:10px;">⚠️ <strong>Hari Minggu</strong> adalah hari libur sekolah. Biasanya tidak ada kegiatan belajar mengajar.</p>
+          <p style="font-size:0.85rem; color:#6b7280; margin-top:8px;">
+            💡 Apakah Anda <strong>YAKIN</strong> ingin tetap menyimpan absensi di hari Minggu?
+          </p>
+        `,
+        onConfirm: () => resolve(true)
+      });
+    });
+  }
+  
+  // 2️⃣ CEK HARI SABTU (peringatan ringan)
+  if (hari === 6) {
+    return new Promise(resolve => {
+      showNotif({
+        type: 'warn',
+        icon: '📅',
+        title: 'Hari Sabtu',
+        body: `
+          <p>Anda memilih:</p>
+          <div class="info-box">
+            📅 <strong>${tglIndo}</strong>
+          </div>
+          <p style="margin-top:10px;">⚠️ <strong>Hari Sabtu</strong> biasanya sekolah libur. Pastikan ini memang hari sekolah aktif.</p>
+        `,
+        onConfirm: () => resolve(true)
+      });
+    });
+  }
+  
+  // 3️⃣ CEK HARI LIBUR NASIONAL / AGAMA / CUTI BERSAMA
+  if (liburInfo) {
+    let headerType = 'warn';
+    let icon = '🎉';
+    let title = 'Hari Libur';
+    let infoBoxClass = '';
+    let deskripsi = '';
+    
+    if (liburInfo.jenis === 'Nasional') {
+      headerType = 'libur-nasional';
+      icon = '🇮🇩';
+      title = 'Hari Libur Nasional';
+      infoBoxClass = 'nasional';
+      deskripsi = 'Hari libur nasional yang ditetapkan oleh pemerintah Republik Indonesia.';
+    } else if (liburInfo.jenis === 'Agama') {
+      headerType = 'libur-agama';
+      icon = '🕌';
+      title = 'Hari Libur Keagamaan';
+      infoBoxClass = 'agama';
+      deskripsi = 'Hari besar keagamaan yang ditetapkan sebagai hari libur.';
+    } else if (liburInfo.jenis === 'Cuti Bersama') {
+      headerType = 'libur-cutibersama';
+      icon = '🏖️';
+      title = 'Cuti Bersama';
+      infoBoxClass = 'cuti';
+      deskripsi = 'Cuti bersama yang ditetapkan oleh pemerintah.';
+    }
+    
+    return new Promise(resolve => {
+      showNotif({
+        type: headerType,
+        icon: icon,
+        title: title,
+        body: `
+          <p>Tanggal yang Anda pilih adalah hari libur:</p>
+          <div class="info-box ${infoBoxClass}">
+            📅 <strong>${tglIndo}</strong><br>
+            🎊 <strong>${liburInfo.keterangan}</strong><br>
+            🏷️ <small>Jenis: ${liburInfo.jenis}</small>
+          </div>
+          <p style="font-size:0.85rem; color:#6b7280; margin-top:8px;">
+            ${deskripsi}<br>
+            💡 Lanjutkan menyimpan absensi?
+          </p>
+        `,
+        onConfirm: () => resolve(true)
+      });
+    });
+  }
+  
+  return true; // Bukan hari libur, lanjutkan
+}
+// ==========================================
+// 🆕 LOAD SISWA TIDAK MEMENUHI
+// ==========================================
+async function loadSiswaTidakMemenuhi() {
+  try {
+    const now = new Date();
+    const currentMonth = now.getMonth() + 1;
+    const currentYear = now.getFullYear();
+    const bulanAwal = currentMonth >= 7 ? 7 : 1;
+    
+    let data = await run('getSiswaTidakMemenuhi', bulanAwal, currentYear) || [];
+    
+    // Filter berdasarkan kelas user (jika bukan Guru BK)
+    if (currentUser && String(currentUser.role).trim() !== 'Guru BK' &&
+        String(currentUser.kelas).trim().toUpperCase() !== 'ALL') {
+      const userKelasNorm = normalizeKelas(currentUser.kelas);
+      data = data.filter(x => normalizeKelas(x.kelas) === userKelasNorm);
+    }
+    
+    const container = document.getElementById('tidakMemenuhiList');
+    const countEl = document.getElementById('tidakMemenuhiCount');
+    
+    countEl.textContent = `${data.length} siswa`;
+    
+    if (data.length === 0) {
+      container.innerHTML = '<p style="text-align:center; color:#10b981; padding:20px;">✅ Semua siswa memenuhi kehadiran ≥ 90%</p>';
+      return;
+    }
+    
+    container.innerHTML = `
+      <table style="width:100%; font-size:0.85rem;">
+        <thead>
+          <tr style="background:#fee2e2;">
+            <th style="padding:8px; text-align:left;">No</th>
+            <th style="padding:8px; text-align:left;">NIS</th>
+            <th style="padding:8px; text-align:left;">Nama</th>
+            <th style="padding:8px; text-align:center;">H</th>
+            <th style="padding:8px; text-align:center;">I</th>
+            <th style="padding:8px; text-align:center;">S</th>
+            <th style="padding:8px; text-align:center;">TS</th>
+            <th style="padding:8px; text-align:center;">A</th>
+            <th style="padding:8px; text-align:center;">%</th>
+            <th style="padding:8px; text-align:center;">Kurang</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${data.map((s, i) => `
+            <tr style="border-bottom:1px solid #e5e7eb;">
+              <td style="padding:8px;">${i + 1}</td>
+              <td style="padding:8px;">${s.nis}</td>
+              <td style="padding:8px; font-weight:600;">${s.nama}</td>
+              <td style="padding:8px; text-align:center; color:#10b981;">${s.hadir}</td>
+              <td style="padding:8px; text-align:center; color:#3b82f6;">${s.izin}</td>
+              <td style="padding:8px; text-align:center; color:#f59e0b;">${s.sakit}</td>
+              <td style="padding:8px; text-align:center; color:#0d9488;">${s.ts}</td>
+              <td style="padding:8px; text-align:center; color:#ef4444;">${s.alpha}</td>
+              <td style="padding:8px; text-align:center; font-weight:700; color:#ef4444;">${s.persentase}%</td>
+              <td style="padding:8px; text-align:center; color:#991b1b; font-weight:600;">-${s.selisih}%</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    `;
+  } catch (e) {
+    console.error('Gagal memuat siswa tidak memenuhi:', e);
+    document.getElementById('tidakMemenuhiList').innerHTML = 
+      '<p style="text-align:center; color:#ef4444; padding:20px;">❌ Gagal memuat data</p>';
   }
 }
 </script>
