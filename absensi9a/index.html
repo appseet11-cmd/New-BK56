@@ -2391,17 +2391,17 @@ async function loadSiswaTidakMemenuhi() {
 }
 </script>
 <!-- ==========================================
-⚡ PATCH v7 - TAP INSTANT (SIMPLE & CORRECT)
+⚡ PATCH UNIVERSAL v8 - PRELOAD SERENTAK (2 DETIK)
 =========================================== -->
 <script>
 (function() {
   'use strict';
 
-  // ===== 1. CACHE IN-MEMORY SAJA (CEPAT, NO BLOCKING) =====
+  // ===== 1. CACHE MANAGER =====
   const FC = {
     data: {},
     ts: {},
-    TTL: 300000, // 5 MENIT - cukup untuk navigasi bolak-balik
+    TTL: 300000, // 5 menit
     
     get(key) {
       if (this.data[key] && (Date.now() - this.ts[key]) < this.TTL) {
@@ -2419,32 +2419,69 @@ async function loadSiswaTidakMemenuhi() {
     invalidate() {
       this.data = {};
       this.ts = {};
-    },
-    
-    age(key) {
-      if (!this.ts[key]) return null;
-      return ((Date.now() - this.ts[key]) / 1000).toFixed(0);
     }
   };
   window.FastCache = FC;
 
-  // ===== 2. INDIKATOR MINI =====
+  // ===== 2. INDIKATOR VISUAL =====
   function showIndicator(msg, color) {
     let el = document.getElementById('fastInd');
     if (!el) {
       el = document.createElement('div');
       el.id = 'fastInd';
-      el.style.cssText = 'position:fixed;bottom:15px;left:15px;z-index:999;padding:6px 14px;border-radius:20px;font-size:0.75rem;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,0.15);transition:opacity 0.3s;font-family:Inter,sans-serif;color:#fff;';
+      el.style.cssText = 'position:fixed;bottom:15px;left:15px;z-index:999;padding:8px 16px;border-radius:20px;font-size:0.8rem;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,0.15);transition:opacity 0.3s;font-family:Inter,sans-serif;color:#fff;';
       document.body.appendChild(el);
     }
     el.style.background = color;
     el.textContent = msg;
     el.style.opacity = '1';
     clearTimeout(el._t);
-    el._t = setTimeout(() => el.style.opacity = '0', 2000);
+    el._t = setTimeout(() => el.style.opacity = '0', 2500);
   }
 
-  // ===== 3. WRAP loadDash =====
+  // ===== 3. PRELOAD SEMUA DATA SAAT LOGIN =====
+  async function preloadAllData() {
+    if (!window.currentUser) return;
+    
+    showIndicator('🔄 Memuat semua data...', '#8b5cf6');
+    const t0 = performance.now();
+    
+    const today = new Date().toISOString().split('T')[0];
+    const cm = new Date().getMonth() + 1;
+    const cy = new Date().getFullYear();
+    const ba = cm >= 7 ? 7 : 1;
+    const role = currentUser.role || '';
+    const kelas = currentUser.kelas || '';
+    
+    try {
+      // ⚡ PRELOAD PARALEL - semua data di-fetch bersamaan
+      const [siswa, dash, rh, rb, rs, rr] = await Promise.all([
+        run('getDataSiswa').catch(() => []),
+        run('getDashboardStats', today, role, kelas).catch(() => null),
+        run('getRekapHarian', today).catch(() => null),
+        run('getRekapBulanan', cm, cy).catch(() => []),
+        run('getRekapSemester', ba, cy).catch(() => []),
+        run('getRekapRataRata', ba, cy).catch(() => [])
+      ]);
+      
+      // Simpan ke cache
+      if (siswa) FC.set('siswa', siswa);
+      if (dash) FC.set('dash_' + today, dash);
+      if (rh) FC.set('rh_' + today, rh);
+      if (rb) FC.set('rb_' + cm + '_' + cy, rb);
+      if (rs) FC.set('rs_' + ba + '_' + cy, rs);
+      if (rr) FC.set('rr_' + ba + '_' + cy, rr);
+      
+      const dt = ((performance.now() - t0) / 1000).toFixed(1);
+      console.log(`⚡ Preload selesai dalam ${dt}s`);
+      showIndicator(`✅ Semua data siap! (${dt}s)`, '#10b981');
+    } catch (e) {
+      console.error('Preload error:', e);
+      showIndicator('⚠️ Preload error', '#ef4444');
+    }
+  }
+
+  // ===== 4. WRAP loadDash =====
   if (typeof window.loadDash === 'function') {
     const _orig = window.loadDash;
     window.loadDash = async function() {
@@ -2452,22 +2489,22 @@ async function loadSiswaTidakMemenuhi() {
       const key = 'dash_' + tgl;
       const cached = FC.get(key);
       
-      // ⚡ RENDER CACHE DULU (INSTANT!)
       if (cached) {
         _renderDash(cached);
-        showIndicator('⚡ Tap Instant (' + FC.age(key) + 's)', '#f59e0b');
+        return;
       }
       
-      // 🔄 Fetch fresh di background (silent update)
+      // Fallback: fetch dari server
       try {
-        const fresh = await run('getDashboardStats', tgl, currentUser?.role || '', currentUser?.kelas || '');
+        const userRole = currentUser ? currentUser.role : '';
+        const userKelas = currentUser ? currentUser.kelas : '';
+        const fresh = await run('getDashboardStats', tgl, userRole, userKelas);
         if (fresh) {
           FC.set(key, fresh);
-          _renderDash(fresh); // Update dengan data fresh
-          if (!cached) showIndicator('✅ Data dimuat', '#10b981');
+          _renderDash(fresh);
         }
       } catch (e) {
-        if (!cached) { console.error(e); showIndicator('❌ Error', '#ef4444'); }
+        console.error(e);
       }
     };
   }
@@ -2501,7 +2538,7 @@ async function loadSiswaTidakMemenuhi() {
     }
   }
 
-  // ===== 4. WRAP loadRH =====
+  // ===== 5. WRAP loadRH =====
   if (typeof window.loadRH === 'function') {
     window.loadRH = async function() {
       let t = document.getElementById('rHT')?.value;
@@ -2511,7 +2548,7 @@ async function loadSiswaTidakMemenuhi() {
       
       if (cached) {
         _renderRH(cached);
-        showIndicator('⚡ Tap Instant (' + FC.age(key) + 's)', '#f59e0b');
+        return;
       }
       
       try {
@@ -2519,10 +2556,9 @@ async function loadSiswaTidakMemenuhi() {
         if (fresh) {
           FC.set(key, fresh);
           _renderRH(fresh);
-          if (!cached) showIndicator('✅ Data dimuat', '#10b981');
         }
       } catch (e) {
-        if (!cached) ts('❌ Rekap Harian: ' + e.message, 1);
+        console.error(e);
       }
     };
   }
@@ -2552,7 +2588,7 @@ async function loadSiswaTidakMemenuhi() {
       : '<tr><td colspan="6" style="text-align:center">Belum ada data</td></tr>';
   }
 
-  // ===== 5. WRAP loadRB & loadRS =====
+  // ===== 6. WRAP loadRB & loadRS =====
   if (typeof window.loadRB === 'function') {
     window.loadRB = async function() {
       const b = document.getElementById('rB')?.value;
@@ -2563,7 +2599,7 @@ async function loadSiswaTidakMemenuhi() {
       
       if (cached) {
         _renderRekap('tRB', cached, 'rb');
-        showIndicator('⚡ Tap Instant (' + FC.age(key) + 's)', '#f59e0b');
+        return;
       }
       
       try {
@@ -2571,10 +2607,9 @@ async function loadSiswaTidakMemenuhi() {
         if (fresh) {
           FC.set(key, fresh);
           _renderRekap('tRB', fresh, 'rb');
-          if (!cached) showIndicator('✅ Data dimuat', '#10b981');
         }
       } catch (e) {
-        if (!cached) ts('❌ Rekap Bulanan: ' + e.message, 1);
+        console.error(e);
       }
     };
   }
@@ -2589,7 +2624,7 @@ async function loadSiswaTidakMemenuhi() {
       
       if (cached) {
         _renderRekap('tRS', cached, 'rs');
-        showIndicator('⚡ Tap Instant (' + FC.age(key) + 's)', '#f59e0b');
+        return;
       }
       
       try {
@@ -2597,10 +2632,9 @@ async function loadSiswaTidakMemenuhi() {
         if (fresh) {
           FC.set(key, fresh);
           _renderRekap('tRS', fresh, 'rs');
-          if (!cached) showIndicator('✅ Data dimuat', '#10b981');
         }
       } catch (e) {
-        if (!cached) ts('❌ Rekap Semester: ' + e.message, 1);
+        console.error(e);
       }
     };
   }
@@ -2640,7 +2674,7 @@ async function loadSiswaTidakMemenuhi() {
       : '<tr><td colspan="11" style="text-align:center">Belum ada data</td></tr>';
   }
 
-  // ===== 6. WRAP loadRR =====
+  // ===== 7. WRAP loadRR =====
   if (typeof window.loadRR === 'function') {
     window.loadRR = async function() {
       const now = new Date();
@@ -2652,7 +2686,7 @@ async function loadSiswaTidakMemenuhi() {
       
       if (cached) {
         _renderRR(cached);
-        showIndicator('⚡ Tap Instant (' + FC.age(key) + 's)', '#f59e0b');
+        return;
       }
       
       try {
@@ -2660,10 +2694,9 @@ async function loadSiswaTidakMemenuhi() {
         if (fresh) {
           FC.set(key, fresh);
           _renderRR(fresh);
-          if (!cached) showIndicator('✅ Data dimuat', '#10b981');
         }
       } catch (e) {
-        if (!cached) ts('❌ Rekap Rata-rata: ' + e.message, 1);
+        console.error(e);
       }
     };
   }
@@ -2702,7 +2735,19 @@ async function loadSiswaTidakMemenuhi() {
       : '<tr><td colspan="13" style="text-align:center">Belum ada data</td></tr>';
   }
 
-  // ===== 7. INVALIDATE CACHE SAAT SIMPAN/HAPUS =====
+  // ===== 8. HOOK doLogin - Trigger Preload =====
+  if (typeof window.doLogin === 'function') {
+    const _origDoLogin = window.doLogin;
+    window.doLogin = async function() {
+      await _origDoLogin.apply(this, arguments);
+      if (window.currentUser) {
+        // Tunggu 500ms biar login selesai penuh
+        setTimeout(() => preloadAllData(), 500);
+      }
+    };
+  }
+
+  // ===== 9. INVALIDATE CACHE SAAT SIMPAN/HAPUS =====
   document.addEventListener('click', (e) => {
     const btn = e.target.closest('button');
     if (!btn) return;
@@ -2715,11 +2760,13 @@ async function loadSiswaTidakMemenuhi() {
       setTimeout(() => {
         FC.invalidate();
         showIndicator('🔄 Cache direset', '#3b82f6');
+        // Preload ulang
+        preloadAllData();
       }, 800);
     }
   });
 
-  console.log('⚡ PATCH v7 aktif (TTL: 5 menit, Tap Instant setelah tap pertama)');
+  console.log('⚡ PATCH v8 aktif - Preload Serentak (2 detik)');
 })();
 </script>
 </body>
