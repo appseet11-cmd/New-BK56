@@ -2391,247 +2391,434 @@ async function loadSiswaTidakMemenuhi() {
 }
 </script>
 <!-- ==========================================
-⚡ PATCH UNIVERSAL v2 - FAST LOADING (ROBUST)
+🎯 PATCH AKURAT v4 - DATA REAL, 2-SECOND CACHE
 =========================================== -->
 <script>
 (function() {
   'use strict';
 
-  // ===== 1. CACHE MANAGER =====
+  // ===== 1. CACHE MANAGER (TTL 2 DETIK) =====
   const FC = {
     data: {},
     ts: {},
-    TTL: 3000, // 3 detik
-    loading: {}
-  };
-
-  function cacheKey(action, params) {
-    return action + '|' + JSON.stringify(params || []);
-  }
-
-  function cacheGet(key) {
-    if (FC.data.hasOwnProperty(key) && FC.ts[key] && (Date.now() - FC.ts[key]) < FC.TTL) {
-      return FC.data[key];
-    }
-    return null;
-  }
-
-  function cacheSet(key, data) {
-    FC.data[key] = data;
-    FC.ts[key] = Date.now();
-  }
-
-  function cacheInvalidate(actionPrefix) {
-    if (!actionPrefix) {
-      FC.data = {};
-      FC.ts = {};
-      return;
-    }
-    Object.keys(FC.data).forEach(k => {
-      if (k.startsWith(actionPrefix)) {
-        delete FC.data[k];
-        delete FC.ts[k];
-      }
-    });
-  }
-
-  // ===== 2. OVERRIDE FETCH (SINGLE POINT OF CACHING) =====
-  const _origFetch = window.fetch;
-  window.fetch = async function(url, options) {
-    // Hanya cache API calls ke Apps Script
-    if (typeof url === 'string' && url.includes('macros/s/') && options && options.body) {
-      try {
-        const body = JSON.parse(options.body);
-        const action = body.action;
-        const params = body.params || [];
-        const key = cacheKey(action, params);
-
-        // Cek cache dulu
-        const cached = cacheGet(key);
-        if (cached !== null) {
-          console.log(`⚡ Cache HIT: ${action}`);
-          updateLiveIndicator('Cache ⚡');
-          return new Response(JSON.stringify({ success: true, data: cached }), {
-            status: 200,
-            headers: { 'Content-Type': 'application/json' }
-          });
+    TTL: 2000, // 2 detik sesuai permintaan
+    
+    get(key) {
+      if (this.data.hasOwnProperty(key) && this.ts[key]) {
+        if ((Date.now() - this.ts[key]) < this.TTL) {
+          return this.data[key];
         }
-
-        // Cek apakah sedang loading (dedupe)
-        if (FC.loading[key]) {
-          console.log(`⚡ Dedupe: ${action}`);
-          const result = await FC.loading[key];
-          return new Response(JSON.stringify({ success: true, data: result }), {
-            status: 200,
-            headers: { 'Content-Type': 'application/json' }
-          });
-        }
-
-        // Fetch dari server
-        const promise = _origFetch.apply(this, arguments).then(async response => {
-          const cloned = response.clone();
-          try {
-            const json = await cloned.json();
-            if (json.success && json.data !== undefined) {
-              cacheSet(key, json.data);
-            }
-          } catch (e) {
-            // Ignore parse errors
-          }
-          FC.loading[key] = null;
-          return response;
-        }).catch(e => {
-          FC.loading[key] = null;
-          throw e;
-        });
-
-        FC.loading[key] = promise;
-        return promise;
-
-      } catch (e) {
-        // Fallback jika parsing gagal
-        return _origFetch.apply(this, arguments);
+        // Expired - hapus
+        delete this.data[key];
+        delete this.ts[key];
       }
+      return null;
+    },
+    
+    set(key, data) {
+      this.data[key] = data;
+      this.ts[key] = Date.now();
+    },
+    
+    invalidate(prefix) {
+      Object.keys(this.data).forEach(k => {
+        if (!prefix || k.startsWith(prefix)) {
+          delete this.data[k];
+          delete this.ts[k];
+        }
+      });
     }
-
-    return _origFetch.apply(this, arguments);
   };
+  window.FastCache = FC;
 
-  // ===== 3. LIVE INDICATOR =====
-  function updateLiveIndicator(msg) {
-    let el = document.getElementById('liveIndicator');
+  // ===== 2. INDIKATOR VISUAL =====
+  function updateIndicator(msg, type = 'info') {
+    let el = document.getElementById('fastIndicator');
     if (!el) {
       el = document.createElement('div');
-      el.id = 'liveIndicator';
-      el.style.cssText = 'position:fixed;bottom:20px;left:20px;z-index:999;background:rgba(16,185,129,0.95);color:#fff;padding:6px 14px;border-radius:20px;font-size:0.75rem;font-weight:600;display:flex;align-items:center;gap:6px;box-shadow:0 4px 12px rgba(16,185,129,0.3);backdrop-filter:blur(10px);transition:all 0.3s;';
-      el.innerHTML = '<span class="live-dot"></span><span id="liveText">LIVE</span>';
-      const style = document.createElement('style');
-      style.textContent = '.live-dot{width:8px;height:8px;background:#fff;border-radius:50%;animation:livePulse 1.5s infinite;}@keyframes livePulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.4;transform:scale(0.7);}}';
-      document.head.appendChild(style);
+      el.id = 'fastIndicator';
+      el.style.cssText = 'position:fixed;bottom:20px;left:20px;z-index:999;padding:8px 16px;border-radius:20px;font-size:0.75rem;font-weight:700;display:flex;align-items:center;gap:8px;box-shadow:0 4px 12px rgba(0,0,0,0.15);backdrop-filter:blur(10px);transition:all 0.3s;font-family:Inter,sans-serif;';
       document.body.appendChild(el);
     }
-    const now = new Date();
-    const time = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-    document.getElementById('liveText').textContent = msg || 'LIVE • ' + time;
-
-    if (msg) {
-      setTimeout(() => {
-        const t = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-        const lt = document.getElementById('liveText');
-        if (lt) lt.textContent = 'LIVE • ' + t;
-      }, 2000);
+    
+    const colors = {
+      loading: { bg: 'rgba(59,130,246,0.95)', text: '#fff' },
+      cache: { bg: 'rgba(245,158,11,0.95)', text: '#fff' },
+      fresh: { bg: 'rgba(16,185,129,0.95)', text: '#fff' },
+      error: { bg: 'rgba(239,68,68,0.95)', text: '#fff' }
+    };
+    
+    const c = colors[type] || colors.info;
+    el.style.background = c.bg;
+    el.style.color = c.text;
+    el.innerHTML = msg;
+    
+    // Auto-hide setelah 3 detik (kecuali loading)
+    if (type !== 'loading') {
+      clearTimeout(el._hideTimer);
+      el._hideTimer = setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => { el.style.opacity = '1'; }, 300);
+      }, 3000);
     }
   }
 
-  // ===== 4. AUTO-REFRESH SETIAP 3 DETIK =====
-  let refreshTimer = null;
-  function startAutoRefresh() {
-    if (refreshTimer) clearInterval(refreshTimer);
-    refreshTimer = setInterval(() => {
-      // Invalidate cache untuk data yang sering berubah
-      cacheInvalidate('getDashboardStats');
-      cacheInvalidate('getRekapHarian');
-      cacheInvalidate('getRekapBulanan');
-      cacheInvalidate('getRekapSemester');
-      cacheInvalidate('getRekapRataRata');
-      updateLiveIndicator();
-    }, 3000);
+  // ===== 3. WRAP loadDash - AKURAT & CEPAT =====
+  if (typeof window.loadDash === 'function') {
+    const _origLoadDash = window.loadDash;
+    window.loadDash = async function() {
+      const targetDate = document.getElementById('dDate')?.value || new Date().toISOString().split('T')[0];
+      const cacheKey = 'dash_' + targetDate;
+      const cached = FC.get(cacheKey);
+      
+      // 1️⃣ Render dari cache jika ada (INSTANT) - TAPI hanya jika cache valid
+      if (cached && cached.totalSiswa !== undefined) {
+        _renderDashData(cached);
+        updateIndicator('⚡ Cache (' + targetDate + ')', 'cache');
+      } else {
+        // JANGAN render 0 - tampilkan loading
+        updateIndicator('⏳ Memuat Dashboard...', 'loading');
+      }
+      
+      // 2️⃣ SELALU fetch fresh dari server (AKURAT)
+      try {
+        const userRole = currentUser ? currentUser.role : '';
+        const userKelas = currentUser ? currentUser.kelas : '';
+        const freshData = await run('getDashboardStats', targetDate, userRole, userKelas);
+        
+        if (freshData) {
+          FC.set(cacheKey, freshData);
+          _renderDashData(freshData); // Render data AKURAT
+          updateIndicator('✅ Fresh Data (' + targetDate + ')', 'fresh');
+        }
+      } catch (e) {
+        console.error('loadDash error:', e);
+        if (!cached) {
+          ts('❌ Dashboard: ' + e.message, 1);
+          updateIndicator('❌ Error', 'error');
+        }
+      }
+    };
   }
 
-  // ===== 5. PRELOAD DATA SETELAH LOGIN =====
-  async function preloadAfterLogin() {
-    if (typeof currentUser === 'undefined' || !currentUser) return;
+  // Helper render Dashboard (copy logic asli)
+  function _renderDashData(d) {
+    if (!d) return;
+    
+    document.getElementById('d1').textContent = d.totalSiswa || 0;
+    document.getElementById('d2').textContent = d.memenuhi || 0;
+    document.getElementById('d3').textContent = (d.rataRataKehadiran || 0).toFixed(1) + '%';
+    document.getElementById('d4').textContent = d.hariAbsen || 0;
+    
+    let badgeTanggal = '';
+    if (d.isFallback && d.dateData) {
+      const tglObj = new Date(d.dateData + 'T00:00:00');
+      const tglIndo = tglObj.toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' });
+      badgeTanggal = `<div style="background:#fef3c7; border:1px solid #f59e0b; border-radius:8px; padding:8px 14px; margin-bottom:12px; font-size:0.85rem; color:#92400e;">📅 <strong>Hari ini belum diabsen.</strong> Menampilkan data terakhir: <strong>${tglIndo}</strong></div>`;
+    }
+    
+    document.getElementById('dChart').innerHTML = `
+      ${badgeTanggal}
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <div class="d-stat" style="background:#d1fae5;"><div class="icon">✅</div><div class="count">${d.h||0}</div><div class="label">Hadir (H)</div></div>
+        <div class="d-stat" style="background:#e0e7ff;"><div class="icon">📝</div><div class="count">${d.i||0}</div><div class="label">Izin (I)</div></div>
+        <div class="d-stat" style="background:#fef3c7;"><div class="icon">🤒</div><div class="count">${d.s||0}</div><div class="label">Sakit (S)</div></div>
+        <div class="d-stat" style="background:#ccfbf1;"><div class="icon">📚</div><div class="count">${d.ts||0}</div><div class="label">TS (Hadir)</div></div>
+        <div class="d-stat" style="background:#fee2e2;"><div class="icon">❌</div><div class="count">${d.a||0}</div><div class="label">Tanpa Ket (A)</div></div>
+      </div>`;
+    
+    if (typeof renderSiswaTidakMemenuhi === 'function') {
+      renderSiswaTidakMemenuhi(d.tidakMemenuhi || []);
+    }
+  }
 
-    console.log('⚡ Preloading data setelah login...');
+  // ===== 4. WRAP loadRH =====
+  if (typeof window.loadRH === 'function') {
+    window.loadRH = async function() {
+      let t = document.getElementById('rHT')?.value;
+      if (!t) { t = new Date().toISOString().split('T')[0]; document.getElementById('rHT').value = t; }
+      const cacheKey = 'rh_' + t;
+      const cached = FC.get(cacheKey);
+      
+      if (cached && cached.detail) {
+        _renderRHData(cached, t);
+        updateIndicator('⚡ Cache Harian', 'cache');
+      } else {
+        updateIndicator('⏳ Memuat Rekap Harian...', 'loading');
+      }
+      
+      try {
+        const freshData = await run('getRekapHarian', t);
+        if (freshData) {
+          FC.set(cacheKey, freshData);
+          _renderRHData(freshData, t);
+          updateIndicator('✅ Fresh Harian', 'fresh');
+        }
+      } catch (e) {
+        if (!cached) ts('❌ Rekap Harian: ' + e.message, 1);
+      }
+    };
+  }
+
+  function _renderRHData(d, t) {
+    const data = d || { hadir:0, sakit:0, izin:0, alpha:0, ts:0, detail:[] };
+    document.getElementById('rHS').innerHTML = `
+      <div class="stat-box" style="border-left-color:var(--ok)"><i>✅</i><div><h3>${data.hadir}</h3><p>Hadir</p></div></div>
+      <div class="stat-box" style="border-left-color:var(--warn)"><i>🤒</i><div><h3>${data.sakit}</h3><p>Sakit</p></div></div>
+      <div class="stat-box" style="border-left-color:var(--p)"><i>📝</i><div><h3>${data.izin}</h3><p>Izin</p></div></div>
+      <div class="stat-box" style="border-left-color:#0d9488"><i>📚</i><div><h3>${data.ts}</h3><p>TS</p></div></div>
+      <div class="stat-box" style="border-left-color:var(--err)"><i>❌</i><div><h3>${data.alpha}</h3><p>Tanpa Ket</p></div></div>
+    `;
+    
+    let det = data.detail || [];
+    if (currentUser && String(currentUser.role).trim() !== 'Guru BK' &&
+      String(currentUser.kelas).trim().toUpperCase() !== 'ALL') {
+      const userKelasNorm = normalizeKelas(currentUser.kelas);
+      let filteredDet = det.filter(x => normalizeKelas(x.kelas) === userKelasNorm);
+      if (filteredDet.length === 0 && det.length > 0) filteredDet = det;
+      det = filteredDet;
+    }
+    
+    document.getElementById('tRH').innerHTML = det.length
+      ? det.map((x, i) => `<tr><td>${i+1}</td><td>${x.nis}</td><td>${x.nama}</td><td>${x.kelas}</td>
+          <td><span class="bad ${x.status==='-'?'A':x.status}">${x.status}</span></td><td>${x.ket||'-'}</td></tr>`).join('')
+      : '<tr><td colspan="6" style="text-align:center">Belum ada data</td></tr>';
+  }
+
+  // ===== 5. WRAP loadRB & loadRS (pakai rekap helper) =====
+  if (typeof window.loadRB === 'function') {
+    window.loadRB = async function() {
+      const b = document.getElementById('rB')?.value;
+      const t = document.getElementById('rT')?.value;
+      if (!b || !t) return;
+      
+      const cacheKey = 'rb_' + b + '_' + t;
+      const cached = FC.get(cacheKey);
+      
+      if (cached && Array.isArray(cached)) {
+        _renderRekapData('tRB', cached, 'rb');
+        updateIndicator('⚡ Cache Bulanan', 'cache');
+      } else {
+        updateIndicator('⏳ Memuat Rekap Bulanan...', 'loading');
+      }
+      
+      try {
+        const freshData = await run('getRekapBulanan', b, t);
+        if (freshData) {
+          FC.set(cacheKey, freshData);
+          _renderRekapData('tRB', freshData, 'rb');
+          updateIndicator('✅ Fresh Bulanan', 'fresh');
+        }
+      } catch (e) {
+        if (!cached) ts('❌ Rekap Bulanan: ' + e.message, 1);
+      }
+    };
+  }
+
+  if (typeof window.loadRS === 'function') {
+    window.loadRS = async function() {
+      const b = document.getElementById('sB')?.value;
+      const t = document.getElementById('sT')?.value;
+      if (!b || !t) return;
+      
+      const cacheKey = 'rs_' + b + '_' + t;
+      const cached = FC.get(cacheKey);
+      
+      if (cached && Array.isArray(cached)) {
+        _renderRekapData('tRS', cached, 'rs');
+        updateIndicator('⚡ Cache Semester', 'cache');
+      } else {
+        updateIndicator('⏳ Memuat Rekap Semester...', 'loading');
+      }
+      
+      try {
+        const freshData = await run('getRekapSemester', b, t);
+        if (freshData) {
+          FC.set(cacheKey, freshData);
+          _renderRekapData('tRS', freshData, 'rs');
+          updateIndicator('✅ Fresh Semester', 'fresh');
+        }
+      } catch (e) {
+        if (!cached) ts('❌ Rekap Semester: ' + e.message, 1);
+      }
+    };
+  }
+
+  function _renderRekapData(tableId, data, type) {
+    let d = data || [];
+    if (currentUser && String(currentUser.role).trim() !== 'Guru BK' &&
+      String(currentUser.kelas).trim().toUpperCase() !== 'ALL') {
+      const userKelasNorm = normalizeKelas(currentUser.kelas);
+      let filteredD = d.filter(x => normalizeKelas(x.kelas) === userKelasNorm);
+      if (filteredD.length === 0 && d.length > 0) filteredD = d;
+      d = filteredD;
+    }
+    
+    if (type === 'rs') {
+      const m = d.filter(x => x.status == 'Memenuhi').length;
+      const avg = d.length ? (d.reduce((a,c) => a + parseFloat(c.persentase||0), 0) / d.length).toFixed(1) : 0;
+      document.getElementById('sSum').innerHTML = `
+        <div class="stat-box"><i></i><div><h3>${d.length}</h3><p>Total</p></div></div>
+        <div class="stat-box"><i>✅</i><div><h3>${m}</h3><p>Memenuhi</p></div></div>
+        <div class="stat-box"><i>❌</i><div><h3>${d.length-m}</h3><p>Tidak Memenuhi</p></div></div>
+        <div class="stat-box"><i>📈</i><div><h3>${avg}%</h3><p>Rata-rata</p></div></div>
+      `;
+    }
+    
+    document.getElementById(tableId).innerHTML = d.length
+      ? d.map((x, i) => `<tr>
+          <td>${i+1}</td><td>${x.nis}</td><td>${x.nama}</td><td>${x.kelas}</td>
+          <td style="color:var(--ok)">${x.hadir||0}</td>
+          <td style="color:var(--warn)">${x.sakit||0}</td>
+          <td style="color:var(--p)">${x.izin||0}</td>
+          <td style="color:#0d9488">${x.ts||0}</td>
+          <td style="color:var(--err)">${x.alpha||0}</td>
+          <td style="font-weight:700">${x.persentase||0}%</td>
+          <td><span class="bad ${x.status=='Memenuhi'?'M':'NM'}">${x.status}</span></td>
+        </tr>`).join('')
+      : '<tr><td colspan="11" style="text-align:center">Belum ada data</td></tr>';
+  }
+
+  // ===== 6. WRAP loadRR =====
+  if (typeof window.loadRR === 'function') {
+    window.loadRR = async function() {
+      const now = new Date();
+      const cm = now.getMonth() + 1;
+      const cy = now.getFullYear();
+      const ba = cm >= 7 ? 7 : 1;
+      const cacheKey = 'rr_' + ba + '_' + cy;
+      const cached = FC.get(cacheKey);
+      
+      if (cached && Array.isArray(cached)) {
+        _renderRRData(cached);
+        updateIndicator('⚡ Cache Rata-rata', 'cache');
+      } else {
+        updateIndicator('⏳ Memuat Rekap Rata-rata...', 'loading');
+      }
+      
+      try {
+        const freshData = await run('getRekapRataRata', ba, cy);
+        if (freshData) {
+          FC.set(cacheKey, freshData);
+          _renderRRData(freshData);
+          updateIndicator('✅ Fresh Rata-rata', 'fresh');
+        }
+      } catch (e) {
+        if (!cached) ts('❌ Rekap Rata-rata: ' + e.message, 1);
+      }
+    };
+  }
+
+  function _renderRRData(d) {
+    let data = d || [];
+    if (currentUser && String(currentUser.role).trim() !== 'Guru BK' &&
+      String(currentUser.kelas).trim().toUpperCase() !== 'ALL') {
+      const userKelasNorm = normalizeKelas(currentUser.kelas);
+      data = data.filter(x => normalizeKelas(x.kelas) === userKelasNorm);
+    }
+    
+    const total = data.length;
+    const memenuhi = data.filter(x => x.rataRata >= 90).length;
+    const tidakMemenuhi = total - memenuhi;
+    const avg = total > 0 ? (data.reduce((a,c) => a + parseFloat(c.rataRata||0), 0) / total).toFixed(2) : 0;
+    
+    document.getElementById('rrSummary').innerHTML = `
+      <div class="stat-box"><i>👥</i><div><h3>${total}</h3><p>Total Siswa</p></div></div>
+      <div class="stat-box" style="border-left-color:var(--ok)"><i>✅</i><div><h3>${memenuhi}</h3><p>Memenuhi (≥90%)</p></div></div>
+      <div class="stat-box" style="border-left-color:var(--err)"><i>❌</i><div><h3>${tidakMemenuhi}</h3><p>Tidak Memenuhi</p></div></div>
+      <div class="stat-box" style="border-left-color:var(--p)"><i>📈</i><div><h3>${avg}%</h3><p>Rata-rata</p></div></div>
+    `;
+    
+    document.getElementById('tRR').innerHTML = data.length
+      ? data.map((x, i) => `<tr>
+          <td>${i+1}</td><td>${x.nis}</td><td>${x.nama}</td><td>${x.kelas}</td><td>${x.jk}</td>
+          <td>${x.totalHari||0}</td>
+          <td style="color:var(--ok)">${x.hadir||0}</td>
+          <td style="color:var(--p)">${x.izin||0}</td>
+          <td style="color:var(--warn)">${x.sakit||0}</td>
+          <td style="color:var(--err)">${x.alpha||0}</td>
+          <td style="font-weight:700; color:${x.rataRata>=90?'var(--ok)':'var(--err)'}">${x.rataRata||0}%</td>
+          <td><span class="bad ${x.rataRata>=90?'M':'NM'}">${x.statusRataRata}</span></td>
+          <td style="font-size:0.8rem; color:#6b7280;">${x.selisih||'-'}</td>
+        </tr>`).join('')
+      : '<tr><td colspan="13" style="text-align:center">Belum ada data</td></tr>';
+  }
+
+  // ===== 7. PRELOAD SETELAH LOGIN MATANG =====
+  async function preloadAfterLogin() {
+    // Tunggu sampai currentUser & siswaData siap
+    let waitCount = 0;
+    while ((!window.currentUser || !siswaData || siswaData.length === 0) && waitCount < 20) {
+      await new Promise(r => setTimeout(r, 200));
+      waitCount++;
+    }
+    
+    if (!window.currentUser) {
+      console.log('⚡ Preload dibatalkan: currentUser belum siap');
+      return;
+    }
+    
+    console.log('⚡ Preload data setelah login...');
     const today = new Date().toISOString().split('T')[0];
     const cm = new Date().getMonth() + 1;
     const cy = new Date().getFullYear();
     const ba = cm >= 7 ? 7 : 1;
-
+    
     try {
       // Preload paralel - semua akan ter-cache
       await Promise.all([
-        fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'getDataSiswa', params: [] })
-        }).catch(() => {}),
-        fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'getDashboardStats', params: [today, currentUser.role || '', currentUser.kelas || ''] })
-        }).catch(() => {}),
-        fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'getRekapHarian', params: [today] })
-        }).catch(() => {}),
-        fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'getRekapBulanan', params: [cm, cy] })
-        }).catch(() => {}),
-        fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'getRekapSemester', params: [ba, cy] })
-        }).catch(() => {}),
-        fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'getRekapRataRata', params: [ba, cy] })
-        }).catch(() => {})
-      ]);
-
-      console.log('⚡ Preload selesai!');
-      updateLiveIndicator('Data siap ⚡');
+        run('getDashboardStats', today, currentUser.role || '', currentUser.kelas || '').catch(() => null),
+        run('getRekapHarian', today).catch(() => null),
+        run('getRekapBulanan', cm, cy).catch(() => []),
+        run('getRekapSemester', ba, cy).catch(() => []),
+        run('getRekapRataRata', ba, cy).catch(() => [])
+      ]).then(([dash, rh, rb, rs, rr]) => {
+        if (dash) FC.set('dash_' + today, dash);
+        if (rh) FC.set('rh_' + today, rh);
+        if (rb) FC.set('rb_' + cm + '_' + cy, rb);
+        if (rs) FC.set('rs_' + ba + '_' + cy, rs);
+        if (rr) FC.set('rr_' + ba + '_' + cy, rr);
+        
+        console.log('⚡ Preload selesai!');
+        updateIndicator('✅ Data siap', 'fresh');
+      });
     } catch (e) {
       console.error('⚡ Preload error:', e);
     }
   }
 
-  // ===== 6. DETECT LOGIN DENGAN MUTATION OBSERVER =====
-  const loginScreen = document.getElementById('loginScreen');
-  if (loginScreen) {
-    const observer = new MutationObserver((mutations) => {
-      mutations.forEach((mutation) => {
-        if (mutation.type === 'attributes' && mutation.attributeName === 'style') {
-          const display = loginScreen.style.display;
-          if (display === 'none') {
-            console.log('⚡ Login terdeteksi!');
-            setTimeout(() => {
-              preloadAfterLogin();
-              startAutoRefresh();
-            }, 500);
-            observer.disconnect();
-          }
-        }
-      });
-    });
-
-    observer.observe(loginScreen, { attributes: true, attributeFilter: ['style'] });
+  // ===== 8. HOOK DOLOGIN =====
+  if (typeof window.doLogin === 'function') {
+    const _origDoLogin = window.doLogin;
+    window.doLogin = async function() {
+      await _origDoLogin.apply(this, arguments);
+      if (window.currentUser) {
+        // Tunggu 500ms biar login selesai penuh
+        setTimeout(() => preloadAfterLogin(), 500);
+      }
+    };
   }
 
-  // ===== 7. INVALIDATE CACHE SAAT USER SIMPAN/HAPUS =====
-  // Hook ke fungsi save via event delegation
+  // ===== 9. INVALIDATE CACHE SAAT USER SIMPAN/HAPUS =====
   document.addEventListener('click', (e) => {
     const btn = e.target.closest('button');
     if (!btn) return;
-
+    
     const onclick = btn.getAttribute('onclick') || '';
-
+    
     // Invalidate cache setelah operasi simpan/hapus
     if (onclick.includes('saveBulk') || onclick.includes('saveMan') ||
         onclick.includes('saveS') || onclick.includes('delS') ||
-        onclick.includes('hapusAbsensiPerTanggal') || onclick.includes('undoAll')) {
+        onclick.includes('hapusAbsensiPerTanggal') || onclick.includes('undoAll') ||
+        onclick.includes('impSiswaXlsx')) {
       setTimeout(() => {
-        cacheInvalidate();
-        updateLiveIndicator('Cache diperbarui 🔄');
+        FC.invalidate();
+        updateIndicator('🔄 Cache direset', 'cache');
       }, 1000);
     }
   });
 
-  console.log('⚡ Fast Loading PATCH v2 aktif (TTL: 3 detik)');
+  console.log('🎯 PATCH AKURAT v4 aktif (TTL: 2 detik, DATA REAL)');
 })();
 </script>
 </body>
