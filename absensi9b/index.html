@@ -1163,7 +1163,6 @@ async function doLogin() {
             applyPermissions();
             await loadSiswa();
             loadDash();
-            syncSheets();
         } else {
             if (res.message && res.message.includes('Buka Ruang Kelas')) {
                 alert('⛔ ' + res.message);
@@ -1449,7 +1448,6 @@ async function processSaveBulk(t, checkedRows) {
         loadA();
         if (document.getElementById('rHT').value === t) loadRH();
         loadDash();
-        run('syncRekapToSheets').catch(e => console.error(e));
     } catch (e) { ts('❌ Gagal: ' + e.message, 1); }
     finally {
         const btn = document.querySelector('#conBulk .btn.ok');
@@ -1492,7 +1490,6 @@ async function processSaveMan(t, n) {
         document.getElementById('mKt').value = '';
         if (document.getElementById('rHT').value === t) loadRH();
         loadDash();
-        run('syncRekapToSheets').catch(e => console.error(e));
     } catch (e) { ts('❌ Gagal: ' + e.message, 1); }
     finally { btn.innerHTML = '💾 Simpan'; btn.disabled = false; }
 }
@@ -1817,7 +1814,7 @@ function undoAll() {
     if (!confirm("Kembalikan semua data ke kondisi sebelum penghapusan terakhir?")) return;
     ts('⏳ Memproses pemulihan...');
     run('undoHapusData', currentUser.role)
-        .then(res => { ts(res); loadDash(); loadSiswa(); syncSheets(); })
+        .then(res => { ts(res); loadDash(); loadSiswa(); })
         .catch(err => ts('❌ Gagal: ' + err.message, 1));
 }
 async function konfirmasiHapusPerTanggal() {
@@ -1845,7 +1842,6 @@ async function konfirmasiHapusPerTanggal() {
     ts(res);
     document.getElementById('hapusTglSpesifik').value = '';
     loadDash();
-    syncSheets();
   } catch (e) {
     ts('❌ Gagal: ' + e.message, 1);
   }
