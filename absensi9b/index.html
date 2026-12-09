@@ -828,6 +828,18 @@ input:focus, select:focus { outline: none; border-color: var(--p); }
                 </div>
                 <div id="dChart" style="display:flex; gap:12px; flex-wrap:wrap;"></div>
             </div>
+            <!-- 🆕 SISWA TIDAK MEMENUHI KEHADIRAN -->
+<div class="card" style="margin-top: 20px; border-left: 4px solid #ef4444;">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+    <h3>⚠️ Siswa Tidak Memenuhi Kehadiran (&lt; 90%)</h3>
+    <div id="tidakMemenuhiCount" style="background:#fee2e2; color:#991b1b; padding:6px 12px; border-radius:20px; font-weight:700; font-size:0.9rem;">
+      0 siswa
+    </div>
+  </div>
+  <div id="tidakMemenuhiList" style="max-height: 400px; overflow-y: auto;">
+    <p style="text-align:center; color:#6b7280; padding:20px;">⏳ Memuat data...</p>
+  </div>
+</div>
         </section>
         <section id="siswa" class="page">
             <div class="card">
@@ -1663,40 +1675,143 @@ function downloadGrafik() {
 }
 async function loadDash() {
   try {
+    // 1. Set tanggal default
     let targetDate = document.getElementById('dDate').value;
-    if (!targetDate) { targetDate = new Date().toISOString().split('T')[0]; document.getElementById('dDate').value = targetDate; }
+    if (!targetDate) { 
+      targetDate = new Date().toISOString().split('T')[0]; 
+      document.getElementById('dDate').value = targetDate; 
+    }
+    
+    // 2. Load data siswa jika belum ada
     if (!siswaData || siswaData.length === 0) await loadSiswa();
 
-    // Statistik HARIAN (H/I/S/TS/A hari ini) - tetap pakai getDashboardStats
+    // 3. Statistik HARIAN (H/I/S/TS/A hari ini)
     const d = await run('getDashboardStats', targetDate) || { h:0, i:0, s:0, a:0, ts:0 };
 
-    // Data SEMESTER - pakai getRekapRataRata (SUMBER YANG SUDAH TERBUKTI BENAR di menu Rekap Rata-Rata)
+    // 4. Data SEMESTER - pakai getRekapRataRata (SUMBER YANG SUDAH TERBUKTI BENAR)
     const now = new Date();
     const bulanAwal = (now.getMonth() + 1) >= 7 ? 7 : 1;
     let rr = await run('getRekapRataRata', bulanAwal, now.getFullYear()) || [];
+    
+    // Filter berdasarkan kelas user (jika bukan Guru BK)
     if (currentUser && String(currentUser.role).trim() !== 'Guru BK' && String(currentUser.kelas).trim().toUpperCase() !== 'ALL') {
       const nk = normalizeKelas(currentUser.kelas);
       rr = rr.filter(x => normalizeKelas(x.kelas) === nk);
     }
 
-    // HARI ABSEN = jumlah hari MAKSIMAL yang diabsen (bukan rata-rata, bukan jumlah siswa)
+    // 5. Hitung statistik dashboard
     const hariAbsen = rr.length ? Math.max(...rr.map(x => parseInt(x.totalHari || 0))) : 0;
     const memenuhi = rr.filter(x => parseFloat(x.rataRata) >= 90).length;
     const avg = rr.length ? (rr.reduce((a,c) => a + parseFloat(c.rataRata||0), 0) / rr.length).toFixed(1) : 0;
     const totalSiswa = rr.length || siswaData.length;
 
+    // 6. Update card dashboard
     document.getElementById('d1').textContent = totalSiswa;
     document.getElementById('d2').textContent = memenuhi;
     document.getElementById('d3').textContent = avg + '%';
-    document.getElementById('d4').textContent = hariAbsen;   // <-- sekarang = 98
+    document.getElementById('d4').textContent = hariAbsen;
 
+    // 7. Update statistik kehadiran harian
     document.getElementById('dChart').innerHTML = `
       <div class="d-stat" style="background:#d1fae5;"><div class="icon">✅</div><div class="count">${d.h||0}</div><div class="label">Hadir (H)</div></div>
       <div class="d-stat" style="background:#e0e7ff;"><div class="icon">📝</div><div class="count">${d.i||0}</div><div class="label">Izin (I)</div></div>
       <div class="d-stat" style="background:#fef3c7;"><div class="icon">🤒</div><div class="count">${d.s||0}</div><div class="label">Sakit (S)</div></div>
       <div class="d-stat" style="background:#ccfbf1;"><div class="icon">📚</div><div class="count">${d.ts||0}</div><div class="label">TS (Hadir)</div></div>
-      <div class="d-stat" style="background:#fee2e2;"><div class="icon">❌</div><div class="count">${d.a||0}</div><div class="label">Tanpa Ket (A)</div></div>`;
-  } catch (e) { ts('❌ Dashboard: ' + e.message, 1); }
+      <div class="d-stat" style="background:#fee2e2;"><div class="icon">❌</div><div class="count">${d.a||0}</div><div class="label">Tanpa Ket (A)</div></div>
+    `;
+
+    // 8. 🆕 PANGGIL FITUR BARU: Load siswa tidak memenuhi kehadiran
+    loadSiswaTidakMemenuhi();
+
+  } catch (e) { 
+    ts('❌ Dashboard: ' + e.message, 1); 
+    console.error('Dashboard Error:', e);
+  }
+}
+
+// ==========================================
+// 🆕 LOAD SISWA TIDAK MEMENUHI KEHADIRAN (< 90%)
+// ==========================================
+async function loadSiswaTidakMemenuhi() {
+  try {
+    const now = new Date();
+    const currentMonth = now.getMonth() + 1;
+    const currentYear = now.getFullYear();
+    const bulanAwal = currentMonth >= 7 ? 7 : 1;
+    
+    // Panggil fungsi backend
+    let data = await run('getSiswaTidakMemenuhi', bulanAwal, currentYear) || [];
+    
+    // Filter berdasarkan kelas user (jika bukan Guru BK)
+    if (currentUser && String(currentUser.role).trim() !== 'Guru BK' &&
+        String(currentUser.kelas).trim().toUpperCase() !== 'ALL') {
+      const userKelasNorm = normalizeKelas(currentUser.kelas);
+      data = data.filter(x => normalizeKelas(x.kelas) === userKelasNorm);
+    }
+    
+    const container = document.getElementById('tidakMemenuhiList');
+    const countEl = document.getElementById('tidakMemenuhiCount');
+    
+    // Update counter
+    if (countEl) countEl.textContent = `${data.length} siswa`;
+    
+    // Jika tidak ada siswa yang tidak memenuhi
+    if (data.length === 0) {
+      if (container) {
+        container.innerHTML = '<p style="text-align:center; color:#10b981; padding:20px; font-weight:600;">✅ Semua siswa memenuhi kehadiran ≥ 90%</p>';
+      }
+      return;
+    }
+    
+    // Render tabel siswa tidak memenuhi
+    if (container) {
+      container.innerHTML = `
+        <table style="width:100%; font-size:0.85rem; border-collapse:collapse;">
+          <thead>
+            <tr style="background:#fee2e2; border-bottom:2px solid #ef4444;">
+              <th style="padding:10px; text-align:left;">No</th>
+              <th style="padding:10px; text-align:left;">NIS</th>
+              <th style="padding:10px; text-align:left;">Nama</th>
+              <th style="padding:10px; text-align:center;">H</th>
+              <th style="padding:10px; text-align:center;">I</th>
+              <th style="padding:10px; text-align:center;">S</th>
+              <th style="padding:10px; text-align:center;">TS</th>
+              <th style="padding:10px; text-align:center;">A</th>
+              <th style="padding:10px; text-align:center;">Total</th>
+              <th style="padding:10px; text-align:center;">%</th>
+              <th style="padding:10px; text-align:center;">Kurang</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${data.map((s, i) => {
+              const total = parseInt(s.hadir||0) + parseInt(s.izin||0) + parseInt(s.sakit||0) + parseInt(s.alpha||0) + parseInt(s.ts||0);
+              return `
+                <tr style="border-bottom:1px solid #e5e7eb; ${i % 2 === 0 ? 'background:#fef2f2;' : ''}">
+                  <td style="padding:10px;">${i + 1}</td>
+                  <td style="padding:10px; font-family:monospace;">${s.nis}</td>
+                  <td style="padding:10px; font-weight:600;">${s.nama}</td>
+                  <td style="padding:10px; text-align:center; color:#10b981; font-weight:600;">${s.hadir||0}</td>
+                  <td style="padding:10px; text-align:center; color:#3b82f6;">${s.izin||0}</td>
+                  <td style="padding:10px; text-align:center; color:#f59e0b;">${s.sakit||0}</td>
+                  <td style="padding:10px; text-align:center; color:#0d9488;">${s.ts||0}</td>
+                  <td style="padding:10px; text-align:center; color:#ef4444; font-weight:600;">${s.alpha||0}</td>
+                  <td style="padding:10px; text-align:center; font-weight:600;">${total}</td>
+                  <td style="padding:10px; text-align:center; font-weight:700; color:#ef4444;">${s.persentase}%</td>
+                  <td style="padding:10px; text-align:center; color:#991b1b; font-weight:600;">-${s.selisih}%</td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+  } catch (e) {
+    console.error('Gagal memuat siswa tidak memenuhi:', e);
+    const container = document.getElementById('tidakMemenuhiList');
+    if (container) {
+      container.innerHTML = '<p style="text-align:center; color:#ef4444; padding:20px;">❌ Gagal memuat data</p>';
+    }
+  }
 }
 function undoAll() {
     if (!confirm("Kembalikan semua data ke kondisi sebelum penghapusan terakhir?")) return;
@@ -2038,6 +2153,75 @@ async function cekDanPeringatkanHariLibur(tgl) {
   }
   
   return true; // Bukan hari libur, lanjutkan
+}
+// ==========================================
+// 🆕 LOAD SISWA TIDAK MEMENUHI
+// ==========================================
+async function loadSiswaTidakMemenuhi() {
+  try {
+    const now = new Date();
+    const currentMonth = now.getMonth() + 1;
+    const currentYear = now.getFullYear();
+    const bulanAwal = currentMonth >= 7 ? 7 : 1;
+    
+    let data = await run('getSiswaTidakMemenuhi', bulanAwal, currentYear) || [];
+    
+    // Filter berdasarkan kelas user (jika bukan Guru BK)
+    if (currentUser && String(currentUser.role).trim() !== 'Guru BK' &&
+        String(currentUser.kelas).trim().toUpperCase() !== 'ALL') {
+      const userKelasNorm = normalizeKelas(currentUser.kelas);
+      data = data.filter(x => normalizeKelas(x.kelas) === userKelasNorm);
+    }
+    
+    const container = document.getElementById('tidakMemenuhiList');
+    const countEl = document.getElementById('tidakMemenuhiCount');
+    
+    countEl.textContent = `${data.length} siswa`;
+    
+    if (data.length === 0) {
+      container.innerHTML = '<p style="text-align:center; color:#10b981; padding:20px;">✅ Semua siswa memenuhi kehadiran ≥ 90%</p>';
+      return;
+    }
+    
+    container.innerHTML = `
+      <table style="width:100%; font-size:0.85rem;">
+        <thead>
+          <tr style="background:#fee2e2;">
+            <th style="padding:8px; text-align:left;">No</th>
+            <th style="padding:8px; text-align:left;">NIS</th>
+            <th style="padding:8px; text-align:left;">Nama</th>
+            <th style="padding:8px; text-align:center;">H</th>
+            <th style="padding:8px; text-align:center;">I</th>
+            <th style="padding:8px; text-align:center;">S</th>
+            <th style="padding:8px; text-align:center;">TS</th>
+            <th style="padding:8px; text-align:center;">A</th>
+            <th style="padding:8px; text-align:center;">%</th>
+            <th style="padding:8px; text-align:center;">Kurang</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${data.map((s, i) => `
+            <tr style="border-bottom:1px solid #e5e7eb;">
+              <td style="padding:8px;">${i + 1}</td>
+              <td style="padding:8px;">${s.nis}</td>
+              <td style="padding:8px; font-weight:600;">${s.nama}</td>
+              <td style="padding:8px; text-align:center; color:#10b981;">${s.hadir}</td>
+              <td style="padding:8px; text-align:center; color:#3b82f6;">${s.izin}</td>
+              <td style="padding:8px; text-align:center; color:#f59e0b;">${s.sakit}</td>
+              <td style="padding:8px; text-align:center; color:#0d9488;">${s.ts}</td>
+              <td style="padding:8px; text-align:center; color:#ef4444;">${s.alpha}</td>
+              <td style="padding:8px; text-align:center; font-weight:700; color:#ef4444;">${s.persentase}%</td>
+              <td style="padding:8px; text-align:center; color:#991b1b; font-weight:600;">-${s.selisih}%</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    `;
+  } catch (e) {
+    console.error('Gagal memuat siswa tidak memenuhi:', e);
+    document.getElementById('tidakMemenuhiList').innerHTML = 
+      '<p style="text-align:center; color:#ef4444; padding:20px;">❌ Gagal memuat data</p>';
+  }
 }
 </script>
 </body>
