@@ -15,7 +15,7 @@
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
-const API_URL = 'https://script.google.com/macros/s/AKfycbyQIGZNgs41-LZs9rIRJzJrzst8dScerJjMTYoQJGyIhjOQZARW_EjeKp_MuY1HIkyjeg/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbyIPl5Jo1y169-otDviqGn7_srdigC5DpDqAAyrcLoib-6A_NF3swFwAvs-W-GzqDUk9A/exec';
 const PLATFORM_URL = 'https://appseet11-cmd.github.io/New-BK56/arsip-lama/';
 const run = async (funcName, ...args) => {
     try {
@@ -787,7 +787,7 @@ input:focus, select:focus { outline: none; border-color: var(--p); }
 <div class="toast" id="ts"></div>
 <div class="wrap">
     <aside class="side">
-        <h2>📚 Absensi IX-C</h2>
+        <h2>📚 Absensi IX-A</h2>
         <p>Sistem Absensi 1 Semester</p>
         <p>Team BK SMP Negeri 56 Jakarta</p>
         <button class="btn-nav active" id="navDash" onclick="nav('dash',this)">📊 Dashboard</button>
@@ -1163,7 +1163,6 @@ async function doLogin() {
             applyPermissions();
             await loadSiswa();
             loadDash();
-            syncSheets();
         } else {
             if (res.message && res.message.includes('Buka Ruang Kelas')) {
                 alert('⛔ ' + res.message);
@@ -1449,7 +1448,6 @@ async function processSaveBulk(t, checkedRows) {
         loadA();
         if (document.getElementById('rHT').value === t) loadRH();
         loadDash();
-        run('syncRekapToSheets').catch(e => console.error(e));
     } catch (e) { ts('❌ Gagal: ' + e.message, 1); }
     finally {
         const btn = document.querySelector('#conBulk .btn.ok');
@@ -1492,7 +1490,6 @@ async function processSaveMan(t, n) {
         document.getElementById('mKt').value = '';
         if (document.getElementById('rHT').value === t) loadRH();
         loadDash();
-        run('syncRekapToSheets').catch(e => console.error(e));
     } catch (e) { ts('❌ Gagal: ' + e.message, 1); }
     finally { btn.innerHTML = '💾 Simpan'; btn.disabled = false; }
 }
@@ -1675,58 +1672,96 @@ function downloadGrafik() {
 }
 async function loadDash() {
   try {
-    // 1. Set tanggal default
     let targetDate = document.getElementById('dDate').value;
-    if (!targetDate) { 
-      targetDate = new Date().toISOString().split('T')[0]; 
-      document.getElementById('dDate').value = targetDate; 
+    if (!targetDate) {
+      targetDate = new Date().toISOString().split('T')[0];
+      document.getElementById('dDate').value = targetDate;
     }
-    
-    // 2. Load data siswa jika belum ada
-    if (!siswaData || siswaData.length === 0) await loadSiswa();
-
-    // 3. Statistik HARIAN (H/I/S/TS/A hari ini)
-    const d = await run('getDashboardStats', targetDate) || { h:0, i:0, s:0, a:0, ts:0 };
-
-    // 4. Data SEMESTER - pakai getRekapRataRata (SUMBER YANG SUDAH TERBUKTI BENAR)
-    const now = new Date();
-    const bulanAwal = (now.getMonth() + 1) >= 7 ? 7 : 1;
-    let rr = await run('getRekapRataRata', bulanAwal, now.getFullYear()) || [];
-    
-    // Filter berdasarkan kelas user (jika bukan Guru BK)
-    if (currentUser && String(currentUser.role).trim() !== 'Guru BK' && String(currentUser.kelas).trim().toUpperCase() !== 'ALL') {
-      const nk = normalizeKelas(currentUser.kelas);
-      rr = rr.filter(x => normalizeKelas(x.kelas) === nk);
+    if ((!siswaData || siswaData.length === 0) && currentUser &&
+        String(currentUser.role).trim() !== 'Guru BK' &&
+        String(currentUser.kelas).trim().toUpperCase() !== 'ALL') {
+      await loadSiswa();
     }
 
-    // 5. Hitung statistik dashboard
-    const hariAbsen = rr.length ? Math.max(...rr.map(x => parseInt(x.totalHari || 0))) : 0;
-    const memenuhi = rr.filter(x => parseFloat(x.rataRata) >= 90).length;
-    const avg = rr.length ? (rr.reduce((a,c) => a + parseFloat(c.rataRata||0), 0) / rr.length).toFixed(1) : 0;
-    const totalSiswa = rr.length || siswaData.length;
+    const userRole = currentUser ? currentUser.role : '';
+    const userKelas = currentUser ? currentUser.kelas : '';
+    const d = await run('getDashboardStats', targetDate, userRole, userKelas) ||
+      { totalSiswa:0, h:0, i:0, s:0, a:0, ts:0, hariAbsen:0, memenuhi:0, rataRataKehadiran:0, tidakMemenuhi:[], isFallback:false, dateData:'' };
 
-    // 6. Update card dashboard
-    document.getElementById('d1').textContent = totalSiswa;
-    document.getElementById('d2').textContent = memenuhi;
-    document.getElementById('d3').textContent = avg + '%';
-    document.getElementById('d4').textContent = hariAbsen;
+    // 4 Card Atas
+    document.getElementById('d1').textContent = d.totalSiswa || 0;
+    document.getElementById('d2').textContent = d.memenuhi || 0;
+    document.getElementById('d3').textContent = (d.rataRataKehadiran || 0).toFixed(1) + '%';
+    document.getElementById('d4').textContent = d.hariAbsen || 0;
 
-    // 7. Update statistik kehadiran harian
+    // 🆕 Badge info tanggal (jika fallback)
+    let badgeTanggal = '';
+    if (d.isFallback && d.dateData) {
+      const tglObj = new Date(d.dateData + 'T00:00:00');
+      const tglIndo = tglObj.toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' });
+      badgeTanggal = `
+        <div style="background:#fef3c7; border:1px solid #f59e0b; border-radius:8px;
+                    padding:8px 14px; margin-bottom:12px; font-size:0.85rem; color:#92400e;">
+          📅 <strong>Hari ini belum diabsen.</strong> Menampilkan data terakhir: <strong>${tglIndo}</strong>
+        </div>`;
+    }
+
+    // Statistik Kehadiran
     document.getElementById('dChart').innerHTML = `
-      <div class="d-stat" style="background:#d1fae5;"><div class="icon">✅</div><div class="count">${d.h||0}</div><div class="label">Hadir (H)</div></div>
-      <div class="d-stat" style="background:#e0e7ff;"><div class="icon">📝</div><div class="count">${d.i||0}</div><div class="label">Izin (I)</div></div>
-      <div class="d-stat" style="background:#fef3c7;"><div class="icon">🤒</div><div class="count">${d.s||0}</div><div class="label">Sakit (S)</div></div>
-      <div class="d-stat" style="background:#ccfbf1;"><div class="icon">📚</div><div class="count">${d.ts||0}</div><div class="label">TS (Hadir)</div></div>
-      <div class="d-stat" style="background:#fee2e2;"><div class="icon">❌</div><div class="count">${d.a||0}</div><div class="label">Tanpa Ket (A)</div></div>
-    `;
+      ${badgeTanggal}
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <div class="d-stat" style="background:#d1fae5;"><div class="icon">✅</div><div class="count">${d.h||0}</div><div class="label">Hadir (H)</div></div>
+        <div class="d-stat" style="background:#e0e7ff;"><div class="icon">📝</div><div class="count">${d.i||0}</div><div class="label">Izin (I)</div></div>
+        <div class="d-stat" style="background:#fef3c7;"><div class="icon">🤒</div><div class="count">${d.s||0}</div><div class="label">Sakit (S)</div></div>
+        <div class="d-stat" style="background:#ccfbf1;"><div class="icon">📚</div><div class="count">${d.ts||0}</div><div class="label">TS (Hadir)</div></div>
+        <div class="d-stat" style="background:#fee2e2;"><div class="icon">❌</div><div class="count">${d.a||0}</div><div class="label">Tanpa Ket (A)</div></div>
+      </div>`;
 
-    // 8. 🆕 PANGGIL FITUR BARU: Load siswa tidak memenuhi kehadiran
-    loadSiswaTidakMemenuhi();
+    // Render siswa tidak memenuhi
+    renderSiswaTidakMemenuhi(d.tidakMemenuhi || []);
 
-  } catch (e) { 
-    ts('❌ Dashboard: ' + e.message, 1); 
-    console.error('Dashboard Error:', e);
+  } catch (e) { ts('❌ Dashboard: ' + e.message, 1); }
+}
+
+// Fungsi render daftar siswa tidak memenuhi (jika belum ada)
+function renderSiswaTidakMemenuhi(data) {
+  const container = document.getElementById('tidakMemenuhiList');
+  const countEl = document.getElementById('tidakMemenuhiCount');
+  if (!container) return;
+  if (countEl) countEl.textContent = `${data.length} siswa`;
+  if (data.length === 0) {
+    container.innerHTML = '<p style="text-align:center; color:#10b981; padding:20px; font-weight:600;">✅ Semua siswa memenuhi kehadiran ≥ 90%</p>';
+    return;
   }
+  container.innerHTML = `
+    <table style="width:100%; font-size:0.85rem; border-collapse:collapse;">
+      <thead><tr style="background:#fee2e2; border-bottom:2px solid #ef4444;">
+        <th style="padding:10px; text-align:left;">No</th>
+        <th style="padding:10px; text-align:left;">NIS</th>
+        <th style="padding:10px; text-align:left;">Nama</th>
+        <th style="padding:10px; text-align:center;">H</th>
+        <th style="padding:10px; text-align:center;">I</th>
+        <th style="padding:10px; text-align:center;">S</th>
+        <th style="padding:10px; text-align:center;">TS</th>
+        <th style="padding:10px; text-align:center;">A</th>
+        <th style="padding:10px; text-align:center;">%</th>
+        <th style="padding:10px; text-align:center;">Kurang</th>
+      </tr></thead>
+      <tbody>${data.map((s, i) => `
+        <tr style="border-bottom:1px solid #e5e7eb; ${i%2===0?'background:#fef2f2;':''}">
+          <td style="padding:10px;">${i+1}</td>
+          <td style="padding:10px; font-family:monospace;">${s.nis}</td>
+          <td style="padding:10px; font-weight:600;">${s.nama}</td>
+          <td style="padding:10px; text-align:center; color:#10b981; font-weight:600;">${s.hadir||0}</td>
+          <td style="padding:10px; text-align:center; color:#3b82f6;">${s.izin||0}</td>
+          <td style="padding:10px; text-align:center; color:#f59e0b;">${s.sakit||0}</td>
+          <td style="padding:10px; text-align:center; color:#0d9488;">${s.ts||0}</td>
+          <td style="padding:10px; text-align:center; color:#ef4444; font-weight:600;">${s.alpha||0}</td>
+          <td style="padding:10px; text-align:center; font-weight:700; color:#ef4444;">${s.persentase}%</td>
+          <td style="padding:10px; text-align:center; color:#991b1b; font-weight:600;">-${s.selisih}%</td>
+        </tr>`).join('')}
+      </tbody>
+    </table>`;
 }
 
 // ==========================================
@@ -1817,7 +1852,7 @@ function undoAll() {
     if (!confirm("Kembalikan semua data ke kondisi sebelum penghapusan terakhir?")) return;
     ts('⏳ Memproses pemulihan...');
     run('undoHapusData', currentUser.role)
-        .then(res => { ts(res); loadDash(); loadSiswa(); syncSheets(); })
+        .then(res => { ts(res); loadDash(); loadSiswa(); })
         .catch(err => ts('❌ Gagal: ' + err.message, 1));
 }
 async function konfirmasiHapusPerTanggal() {
@@ -1845,7 +1880,6 @@ async function konfirmasiHapusPerTanggal() {
     ts(res);
     document.getElementById('hapusTglSpesifik').value = '';
     loadDash();
-    syncSheets();
   } catch (e) {
     ts('❌ Gagal: ' + e.message, 1);
   }
