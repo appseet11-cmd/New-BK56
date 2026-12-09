@@ -15,7 +15,7 @@
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
-const API_URL = 'https://script.google.com/macros/s/AKfycbxGx-HVonC2trYKTtBhZfyir9qQCd4__Im5hp1CKljptJOT1tKow-Ii7DUGsnSOEJ0OHQ/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbyIPl5Jo1y169-otDviqGn7_srdigC5DpDqAAyrcLoib-6A_NF3swFwAvs-W-GzqDUk9A/exec';
 const PLATFORM_URL = 'https://appseet11-cmd.github.io/New-BK56/arsip-lama/';
 const run = async (funcName, ...args) => {
     try {
@@ -1163,7 +1163,6 @@ async function doLogin() {
             applyPermissions();
             await loadSiswa();
             loadDash();
-            syncSheets();
         } else {
             if (res.message && res.message.includes('Buka Ruang Kelas')) {
                 alert('⛔ ' + res.message);
@@ -1212,17 +1211,19 @@ function syncSheets() {
         .catch(e => console.error(e));
 }
 function nav(id, el) {
-  document.querySelectorAll('.btn-nav').forEach(b => b.classList.remove('active'));
-  if (el) el.classList.add('active');
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  document.getElementById('tit').textContent =
-    el ? el.textContent.trim().replace(/^[^\w\s]+/, '').trim() : 'Dashboard';
-  const map = {
-    dash: loadDash, siswa: loadSiswa, absen: loadA, rh: loadRH,
-    rb: loadRB, rs: loadRS, rr: loadRR, grafik: loadGrafik, pengaturan: () => {}
-  };
-  if (map[id]) map[id]();
+    document.querySelectorAll('.btn-nav').forEach(b => b.classList.remove('active'));
+    if (el) el.classList.add('active');
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.getElementById('tit').textContent =
+        el ? el.textContent.trim().replace(/^[^\w\s]+/, '').trim() : 'Dashboard';
+    const map = {
+  dash: loadDash, siswa: loadSiswa, absen: loadA, rh: loadRH,
+  rb: loadRB, rs: loadRS, rr: loadRR, grafik: loadGrafik,
+  // 🆕 PATCH UNIVERSAL - Load daftar hari libur saat buka pengaturan
+  pengaturan: () => { loadDaftarHariLibur(); }
+};
+    if (map[id]) map[id]();
 }
 function tab(t) {
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -1447,7 +1448,6 @@ async function processSaveBulk(t, checkedRows) {
         loadA();
         if (document.getElementById('rHT').value === t) loadRH();
         loadDash();
-        run('syncRekapToSheets').catch(e => console.error(e));
     } catch (e) { ts('❌ Gagal: ' + e.message, 1); }
     finally {
         const btn = document.querySelector('#conBulk .btn.ok');
@@ -1490,7 +1490,6 @@ async function processSaveMan(t, n) {
         document.getElementById('mKt').value = '';
         if (document.getElementById('rHT').value === t) loadRH();
         loadDash();
-        run('syncRekapToSheets').catch(e => console.error(e));
     } catch (e) { ts('❌ Gagal: ' + e.message, 1); }
     finally { btn.innerHTML = '💾 Simpan'; btn.disabled = false; }
 }
@@ -1609,128 +1608,52 @@ function expRataRataXlsx() {
     XLSX.writeFile(wb, `Rekap_RataRata_${new Date().toISOString().split('T')[0]}.xlsx`);
     ts('✅ Export berhasil');
 }
-// Cache untuk grafik
-let grafikCache = {};
-
 async function loadGrafik() {
   try {
     const b = document.getElementById('gB').value;
     const t = document.getElementById('gT').value;
-    const cacheKey = `${b}_${t}`;
-    
-    // 🚀 OPTIMASI: Gunakan cache jika ada
-    if (grafikCache[cacheKey]) {
-      console.log('📊 Menggunakan cache grafik');
-      renderGrafik(grafikCache[cacheKey], b, t);
-      ts('✅ Grafik dimuat (dari cache)!');
-      return;
-    }
-    
-    ts('⏳ Memuat data grafik...');
     let d = await run('getRekapSemester', b, t) || [];
-    
-    // Filter berdasarkan kelas user
-    if (currentUser && String(currentUser.role).trim() !== 'Guru BK' &&
-        String(currentUser.kelas).trim().toUpperCase() !== 'ALL') {
-      const userKelasNorm = normalizeKelas(currentUser.kelas);
-      let filteredD = d.filter(x => normalizeKelas(x.kelas) === userKelasNorm);
-      if (filteredD.length === 0 && d.length > 0) filteredD = d;
-      d = filteredD;
+    if (currentUser && String(currentUser.role).trim() !== 'Guru BK' && String(currentUser.kelas).trim().toUpperCase() !== 'ALL') {
+      const nk = normalizeKelas(currentUser.kelas);
+      let f = d.filter(x => normalizeKelas(x.kelas) === nk);
+      if (f.length > 0) d = f;
     }
-    
-    // Hitung statistik
-    let totalI=0, totalS=0, totalA=0, totalTS=0;
-    let totalMemenuhi=0, totalTidakMemenuhi=0;
-    let totalHariAbsen = 0;
-    
-    d.forEach(x => {
-      totalI += parseInt(x.izin||0);
-      totalS += parseInt(x.sakit||0);
-      totalA += parseInt(x.alpha||0);
-      totalTS += parseInt(x.ts||0);
-      if (x.status === 'Memenuhi') totalMemenuhi++; else totalTidakMemenuhi++;
-    });
-    
-    // 🎯 HARI ABSEN = nilai MAKSIMUM kolom "total"
-    totalHariAbsen = d.length ? Math.max(...d.map(x => parseInt(x.total || 0))) : 0;
-    
-    // 🚀 OPTIMASI: Simpan ke cache
-    grafikCache[cacheKey] = {
-      totalI, totalS, totalA, totalTS,
-      totalMemenuhi, totalTidakMemenuhi,
-      totalHariAbsen
-    };
-    
-    renderGrafik(grafikCache[cacheKey], b, t);
-    ts('✅ Grafik berhasil dimuat!');
-    
-  } catch (e) { 
-    ts('❌ Gagal: ' + e.message, 1); 
-  }
-}
 
-// 🆕 Fungsi untuk render grafik
-function renderGrafik(data, b, t) {
-  const ctx = document.getElementById('chartGrafikSemester');
-  if (grafikChartInstance) grafikChartInstance.destroy();
-  
-  const labels = ['Hari Absen','Total I','Total S','Total A','Total TS','Memenuhi','Tidak Memenuhi'];
-  const dataValues = [
-    data.totalHariAbsen, 
-    data.totalI, 
-    data.totalS, 
-    data.totalA, 
-    data.totalTS, 
-    data.totalMemenuhi, 
-    data.totalTidakMemenuhi
-  ];
-  const backgroundColors = ['#10b981','#3b82f6','#fbbf24','#ef4444','#8b5cf6','#059669','#dc2626'];
-  const borderColors = ['#059669','#2563eb','#d97706','#dc2626','#7c3aed','#047857','#b91c1c'];
-  
-  grafikChartInstance = new Chart(ctx, {
-    type: 'bar',
-    data: {
-      labels: labels,
-      datasets: [{ 
-        label: 'Jumlah', 
-        data: dataValues, 
-        backgroundColor: backgroundColors, 
-        borderColor: borderColors, 
-        borderWidth: 2, 
-        borderRadius: 4 
-      }]
-    },
-    options: {
-      responsive: true, 
-      maintainAspectRatio: false,
-      plugins: {
-        legend: { display: false },
-        title: { 
-          display: true, 
-          text: `Rekapitulasi Semester (Bulan ${b} Tahun ${t})`, 
-          font: { size: 18, weight: 'bold' } 
-        },
-        tooltip: { 
-          backgroundColor: 'rgba(0,0,0,0.8)', 
-          callbacks: { label: ctx => `Jumlah: ${ctx.raw}` } 
-        }
-      },
-      scales: {
-        y: { 
-          beginAtZero: true, 
-          title: { display: true, text: 'Jumlah', font: { size: 14, weight: 'bold' } } 
-        },
-        x: { ticks: { font: { size: 13, weight: 'bold' } } }
-      }
-    }
-  });
-  
-  const legendHTML = labels.map((label, i) => `
-    <div style="display:flex; align-items:center; gap:8px;">
-      <div style="width:22px; height:22px; background:${backgroundColors[i]}; border-radius:5px; border:2px solid ${borderColors[i]};"></div>
-      <span style="font-size:0.85rem; font-weight:500;">${label}: ${dataValues[i]}</span>
-    </div>`).join('');
-  document.getElementById('grafikLegend').innerHTML = legendHTML;
+    let totalI=0, totalS=0, totalA=0, totalTS=0, totalMem=0, totalTidak=0;
+    d.forEach(x => {
+      totalI += parseInt(x.izin||0); totalS += parseInt(x.sakit||0);
+      totalA += parseInt(x.alpha||0); totalTS += parseInt(x.ts||0);
+      if (x.status === 'Memenuhi') totalMem++; else totalTidak++;
+    });
+
+    // 🎯 HARI ABSEN = nilai MAKSIMUM kolom "total" (jumlah hari sekolah yang diabsen)
+    const hariAbsen = d.length ? Math.max(...d.map(x => parseInt(x.total || 0))) : 0;
+
+    const ctx = document.getElementById('chartGrafikSemester');
+    if (grafikChartInstance) grafikChartInstance.destroy();
+    const labels = ['Hari Absen','Total I','Total S','Total A','Total TS','Memenuhi','Tidak Memenuhi'];
+    const dataValues = [hariAbsen, totalI, totalS, totalA, totalTS, totalMem, totalTidak];
+    const bg = ['#10b981','#3b82f6','#fbbf24','#ef4444','#8b5cf6','#059669','#dc2626'];
+    const bd = ['#059669','#2563eb','#d97706','#dc2626','#7c3aed','#047857','#b91c1c'];
+
+    grafikChartInstance = new Chart(ctx, {
+      type: 'bar',
+      data: { labels, datasets: [{ label:'Jumlah', data:dataValues, backgroundColor:bg, borderColor:bd, borderWidth:2, borderRadius:4 }] },
+      options: { responsive:true, maintainAspectRatio:false,
+        plugins:{ legend:{display:false},
+          title:{ display:true, text:`Rekapitulasi Semester (Bulan ${b} Tahun ${t})`, font:{size:18,weight:'bold'} },
+          tooltip:{ backgroundColor:'rgba(0,0,0,0.8)', callbacks:{ label: c => `Jumlah: ${c.raw}` } } },
+        scales:{ y:{ beginAtZero:true, title:{display:true,text:'Jumlah',font:{size:14,weight:'bold'}} },
+                 x:{ ticks:{font:{size:13,weight:'bold'}} } } }
+    });
+
+    document.getElementById('grafikLegend').innerHTML = labels.map((l,i) => `
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div style="width:22px;height:22px;background:${bg[i]};border-radius:5px;border:2px solid ${bd[i]};"></div>
+        <span style="font-size:0.85rem;font-weight:500;">${l}: ${dataValues[i]}</span>
+      </div>`).join('');
+    ts(`✅ Grafik dimuat | Hari Absen: ${hariAbsen}`);
+  } catch (e) { ts('❌ Gagal: ' + e.message, 1); }
 }
 function downloadGrafik() {
     const canvas = document.getElementById('chartGrafikSemester');
@@ -1749,101 +1672,96 @@ function downloadGrafik() {
 }
 async function loadDash() {
   try {
-    // 1. Set tanggal default
     let targetDate = document.getElementById('dDate').value;
-    if (!targetDate) { 
-      targetDate = new Date().toISOString().split('T')[0]; 
-      document.getElementById('dDate').value = targetDate; 
+    if (!targetDate) {
+      targetDate = new Date().toISOString().split('T')[0];
+      document.getElementById('dDate').value = targetDate;
     }
-    
-    // 2. 🚀 OPTIMASI: 1 REQUEST untuk semua data dashboard
+    if ((!siswaData || siswaData.length === 0) && currentUser &&
+        String(currentUser.role).trim() !== 'Guru BK' &&
+        String(currentUser.kelas).trim().toUpperCase() !== 'ALL') {
+      await loadSiswa();
+    }
+
     const userRole = currentUser ? currentUser.role : '';
     const userKelas = currentUser ? currentUser.kelas : '';
-    
-    ts('⏳ Memuat dashboard...');
-    const d = await run('getDashboardData', targetDate, userRole, userKelas);
-    
-    // 3. Update card dashboard
+    const d = await run('getDashboardStats', targetDate, userRole, userKelas) ||
+      { totalSiswa:0, h:0, i:0, s:0, a:0, ts:0, hariAbsen:0, memenuhi:0, rataRataKehadiran:0, tidakMemenuhi:[], isFallback:false, dateData:'' };
+
+    // 4 Card Atas
     document.getElementById('d1').textContent = d.totalSiswa || 0;
     document.getElementById('d2').textContent = d.memenuhi || 0;
     document.getElementById('d3').textContent = (d.rataRataKehadiran || 0).toFixed(1) + '%';
     document.getElementById('d4').textContent = d.hariAbsen || 0;
-    
-    // 4. Update statistik kehadiran harian
+
+    // 🆕 Badge info tanggal (jika fallback)
+    let badgeTanggal = '';
+    if (d.isFallback && d.dateData) {
+      const tglObj = new Date(d.dateData + 'T00:00:00');
+      const tglIndo = tglObj.toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' });
+      badgeTanggal = `
+        <div style="background:#fef3c7; border:1px solid #f59e0b; border-radius:8px;
+                    padding:8px 14px; margin-bottom:12px; font-size:0.85rem; color:#92400e;">
+          📅 <strong>Hari ini belum diabsen.</strong> Menampilkan data terakhir: <strong>${tglIndo}</strong>
+        </div>`;
+    }
+
+    // Statistik Kehadiran
     document.getElementById('dChart').innerHTML = `
-      <div class="d-stat" style="background:#d1fae5;"><div class="icon">✅</div><div class="count">${d.h || 0}</div><div class="label">Hadir (H)</div></div>
-      <div class="d-stat" style="background:#e0e7ff;"><div class="icon">📝</div><div class="count">${d.i || 0}</div><div class="label">Izin (I)</div></div>
-      <div class="d-stat" style="background:#fef3c7;"><div class="icon">🤒</div><div class="count">${d.s || 0}</div><div class="label">Sakit (S)</div></div>
-      <div class="d-stat" style="background:#ccfbf1;"><div class="icon">📚</div><div class="count">${d.ts || 0}</div><div class="label">TS (Hadir)</div></div>
-      <div class="d-stat" style="background:#fee2e2;"><div class="icon">❌</div><div class="count">${d.a || 0}</div><div class="label">Tanpa Ket (A)</div></div>
-    `;
-    
-    // 5. 🚀 OPTIMASI: Lazy load daftar siswa tidak memenuhi (setelah dashboard tampil)
-    setTimeout(() => {
-      renderSiswaTidakMemenuhi(d.tidakMemenuhi || []);
-    }, 100);
-    
-    ts('✅ Dashboard dimuat!');
-    
-  } catch (e) { 
-    ts('❌ Gagal memuat Dashboard: ' + e.message, 1); 
-    console.error('Dashboard Error:', e);
-  }
+      ${badgeTanggal}
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <div class="d-stat" style="background:#d1fae5;"><div class="icon">✅</div><div class="count">${d.h||0}</div><div class="label">Hadir (H)</div></div>
+        <div class="d-stat" style="background:#e0e7ff;"><div class="icon">📝</div><div class="count">${d.i||0}</div><div class="label">Izin (I)</div></div>
+        <div class="d-stat" style="background:#fef3c7;"><div class="icon">🤒</div><div class="count">${d.s||0}</div><div class="label">Sakit (S)</div></div>
+        <div class="d-stat" style="background:#ccfbf1;"><div class="icon">📚</div><div class="count">${d.ts||0}</div><div class="label">TS (Hadir)</div></div>
+        <div class="d-stat" style="background:#fee2e2;"><div class="icon">❌</div><div class="count">${d.a||0}</div><div class="label">Tanpa Ket (A)</div></div>
+      </div>`;
+
+    // Render siswa tidak memenuhi
+    renderSiswaTidakMemenuhi(d.tidakMemenuhi || []);
+
+  } catch (e) { ts('❌ Dashboard: ' + e.message, 1); }
 }
 
-// 🆕 Fungsi untuk render daftar siswa tidak memenuhi
+// Fungsi render daftar siswa tidak memenuhi (jika belum ada)
 function renderSiswaTidakMemenuhi(data) {
   const container = document.getElementById('tidakMemenuhiList');
   const countEl = document.getElementById('tidakMemenuhiCount');
-  
   if (!container) return;
-  
   if (countEl) countEl.textContent = `${data.length} siswa`;
-  
   if (data.length === 0) {
     container.innerHTML = '<p style="text-align:center; color:#10b981; padding:20px; font-weight:600;">✅ Semua siswa memenuhi kehadiran ≥ 90%</p>';
     return;
   }
-  
   container.innerHTML = `
     <table style="width:100%; font-size:0.85rem; border-collapse:collapse;">
-      <thead>
-        <tr style="background:#fee2e2; border-bottom:2px solid #ef4444;">
-          <th style="padding:10px; text-align:left;">No</th>
-          <th style="padding:10px; text-align:left;">NIS</th>
-          <th style="padding:10px; text-align:left;">Nama</th>
-          <th style="padding:10px; text-align:center;">H</th>
-          <th style="padding:10px; text-align:center;">I</th>
-          <th style="padding:10px; text-align:center;">S</th>
-          <th style="padding:10px; text-align:center;">TS</th>
-          <th style="padding:10px; text-align:center;">A</th>
-          <th style="padding:10px; text-align:center;">Total</th>
-          <th style="padding:10px; text-align:center;">%</th>
-          <th style="padding:10px; text-align:center;">Kurang</th>
-        </tr>
-      </thead>
-      <tbody>
-        ${data.map((s, i) => {
-          const total = parseInt(s.hadir||0) + parseInt(s.izin||0) + parseInt(s.sakit||0) + parseInt(s.alpha||0) + parseInt(s.ts||0);
-          return `
-            <tr style="border-bottom:1px solid #e5e7eb; ${i % 2 === 0 ? 'background:#fef2f2;' : ''}">
-              <td style="padding:10px;">${i + 1}</td>
-              <td style="padding:10px; font-family:monospace;">${s.nis}</td>
-              <td style="padding:10px; font-weight:600;">${s.nama}</td>
-              <td style="padding:10px; text-align:center; color:#10b981; font-weight:600;">${s.hadir||0}</td>
-              <td style="padding:10px; text-align:center; color:#3b82f6;">${s.izin||0}</td>
-              <td style="padding:10px; text-align:center; color:#f59e0b;">${s.sakit||0}</td>
-              <td style="padding:10px; text-align:center; color:#0d9488;">${s.ts||0}</td>
-              <td style="padding:10px; text-align:center; color:#ef4444; font-weight:600;">${s.alpha||0}</td>
-              <td style="padding:10px; text-align:center; font-weight:600;">${total}</td>
-              <td style="padding:10px; text-align:center; font-weight:700; color:#ef4444;">${s.persentase}%</td>
-              <td style="padding:10px; text-align:center; color:#991b1b; font-weight:600;">-${s.selisih}%</td>
-            </tr>
-          `;
-        }).join('')}
+      <thead><tr style="background:#fee2e2; border-bottom:2px solid #ef4444;">
+        <th style="padding:10px; text-align:left;">No</th>
+        <th style="padding:10px; text-align:left;">NIS</th>
+        <th style="padding:10px; text-align:left;">Nama</th>
+        <th style="padding:10px; text-align:center;">H</th>
+        <th style="padding:10px; text-align:center;">I</th>
+        <th style="padding:10px; text-align:center;">S</th>
+        <th style="padding:10px; text-align:center;">TS</th>
+        <th style="padding:10px; text-align:center;">A</th>
+        <th style="padding:10px; text-align:center;">%</th>
+        <th style="padding:10px; text-align:center;">Kurang</th>
+      </tr></thead>
+      <tbody>${data.map((s, i) => `
+        <tr style="border-bottom:1px solid #e5e7eb; ${i%2===0?'background:#fef2f2;':''}">
+          <td style="padding:10px;">${i+1}</td>
+          <td style="padding:10px; font-family:monospace;">${s.nis}</td>
+          <td style="padding:10px; font-weight:600;">${s.nama}</td>
+          <td style="padding:10px; text-align:center; color:#10b981; font-weight:600;">${s.hadir||0}</td>
+          <td style="padding:10px; text-align:center; color:#3b82f6;">${s.izin||0}</td>
+          <td style="padding:10px; text-align:center; color:#f59e0b;">${s.sakit||0}</td>
+          <td style="padding:10px; text-align:center; color:#0d9488;">${s.ts||0}</td>
+          <td style="padding:10px; text-align:center; color:#ef4444; font-weight:600;">${s.alpha||0}</td>
+          <td style="padding:10px; text-align:center; font-weight:700; color:#ef4444;">${s.persentase}%</td>
+          <td style="padding:10px; text-align:center; color:#991b1b; font-weight:600;">-${s.selisih}%</td>
+        </tr>`).join('')}
       </tbody>
-    </table>
-  `;
+    </table>`;
 }
 
 // ==========================================
@@ -1934,7 +1852,7 @@ function undoAll() {
     if (!confirm("Kembalikan semua data ke kondisi sebelum penghapusan terakhir?")) return;
     ts('⏳ Memproses pemulihan...');
     run('undoHapusData', currentUser.role)
-        .then(res => { ts(res); loadDash(); loadSiswa(); syncSheets(); })
+        .then(res => { ts(res); loadDash(); loadSiswa(); })
         .catch(err => ts('❌ Gagal: ' + err.message, 1));
 }
 async function konfirmasiHapusPerTanggal() {
@@ -1962,7 +1880,6 @@ async function konfirmasiHapusPerTanggal() {
     ts(res);
     document.getElementById('hapusTglSpesifik').value = '';
     loadDash();
-    syncSheets();
   } catch (e) {
     ts('❌ Gagal: ' + e.message, 1);
   }
