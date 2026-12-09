@@ -2391,24 +2391,23 @@ async function loadSiswaTidakMemenuhi() {
 }
 </script>
 <!-- ==========================================
-🎯 PATCH AKURAT v4 - DATA REAL, 2-SECOND CACHE
+⚡ PATCH AKURAT v5 - DATA REAL, 1-SECOND CACHE
 =========================================== -->
 <script>
 (function() {
   'use strict';
 
-  // ===== 1. CACHE MANAGER (TTL 2 DETIK) =====
+  // ===== 1. CACHE MANAGER (TTL 1 DETIK) =====
   const FC = {
     data: {},
     ts: {},
-    TTL: 2000, // 2 detik sesuai permintaan
+    TTL: 1000, // ⚡ 1 detik sesuai permintaan
     
     get(key) {
       if (this.data.hasOwnProperty(key) && this.ts[key]) {
         if ((Date.now() - this.ts[key]) < this.TTL) {
           return this.data[key];
         }
-        // Expired - hapus
         delete this.data[key];
         delete this.ts[key];
       }
@@ -2431,7 +2430,7 @@ async function loadSiswaTidakMemenuhi() {
   };
   window.FastCache = FC;
 
-  // ===== 2. INDIKATOR VISUAL =====
+  // ===== 2. INDIKATOR VISUAL (1.5 DETIK) =====
   function updateIndicator(msg, type = 'info') {
     let el = document.getElementById('fastIndicator');
     if (!el) {
@@ -2453,34 +2452,29 @@ async function loadSiswaTidakMemenuhi() {
     el.style.color = c.text;
     el.innerHTML = msg;
     
-    // Auto-hide setelah 3 detik (kecuali loading)
     if (type !== 'loading') {
       clearTimeout(el._hideTimer);
       el._hideTimer = setTimeout(() => {
         el.style.opacity = '0';
         setTimeout(() => { el.style.opacity = '1'; }, 300);
-      }, 3000);
+      }, 1500); // ⚡ 1.5 detik
     }
   }
 
-  // ===== 3. WRAP loadDash - AKURAT & CEPAT =====
+  // ===== 3. WRAP loadDash =====
   if (typeof window.loadDash === 'function') {
-    const _origLoadDash = window.loadDash;
     window.loadDash = async function() {
       const targetDate = document.getElementById('dDate')?.value || new Date().toISOString().split('T')[0];
       const cacheKey = 'dash_' + targetDate;
       const cached = FC.get(cacheKey);
       
-      // 1️⃣ Render dari cache jika ada (INSTANT) - TAPI hanya jika cache valid
       if (cached && cached.totalSiswa !== undefined) {
         _renderDashData(cached);
         updateIndicator('⚡ Cache (' + targetDate + ')', 'cache');
       } else {
-        // JANGAN render 0 - tampilkan loading
         updateIndicator('⏳ Memuat Dashboard...', 'loading');
       }
       
-      // 2️⃣ SELALU fetch fresh dari server (AKURAT)
       try {
         const userRole = currentUser ? currentUser.role : '';
         const userKelas = currentUser ? currentUser.kelas : '';
@@ -2488,7 +2482,7 @@ async function loadSiswaTidakMemenuhi() {
         
         if (freshData) {
           FC.set(cacheKey, freshData);
-          _renderDashData(freshData); // Render data AKURAT
+          _renderDashData(freshData);
           updateIndicator('✅ Fresh Data (' + targetDate + ')', 'fresh');
         }
       } catch (e) {
@@ -2501,7 +2495,6 @@ async function loadSiswaTidakMemenuhi() {
     };
   }
 
-  // Helper render Dashboard (copy logic asli)
   function _renderDashData(d) {
     if (!d) return;
     
@@ -2585,7 +2578,7 @@ async function loadSiswaTidakMemenuhi() {
       : '<tr><td colspan="6" style="text-align:center">Belum ada data</td></tr>';
   }
 
-  // ===== 5. WRAP loadRB & loadRS (pakai rekap helper) =====
+  // ===== 5. WRAP loadRB & loadRS =====
   if (typeof window.loadRB === 'function') {
     window.loadRB = async function() {
       const b = document.getElementById('rB')?.value;
@@ -2744,12 +2737,11 @@ async function loadSiswaTidakMemenuhi() {
       : '<tr><td colspan="13" style="text-align:center">Belum ada data</td></tr>';
   }
 
-  // ===== 7. PRELOAD SETELAH LOGIN MATANG =====
+  // ===== 7. PRELOAD SETELAH LOGIN (300ms) =====
   async function preloadAfterLogin() {
-    // Tunggu sampai currentUser & siswaData siap
     let waitCount = 0;
-    while ((!window.currentUser || !siswaData || siswaData.length === 0) && waitCount < 20) {
-      await new Promise(r => setTimeout(r, 200));
+    while ((!window.currentUser || !siswaData || siswaData.length === 0) && waitCount < 30) {
+      await new Promise(r => setTimeout(r, 100)); // ⚡ 100ms interval
       waitCount++;
     }
     
@@ -2765,7 +2757,6 @@ async function loadSiswaTidakMemenuhi() {
     const ba = cm >= 7 ? 7 : 1;
     
     try {
-      // Preload paralel - semua akan ter-cache
       await Promise.all([
         run('getDashboardStats', today, currentUser.role || '', currentUser.kelas || '').catch(() => null),
         run('getRekapHarian', today).catch(() => null),
@@ -2787,26 +2778,24 @@ async function loadSiswaTidakMemenuhi() {
     }
   }
 
-  // ===== 8. HOOK DOLOGIN =====
+  // ===== 8. HOOK DOLOGIN (300ms delay) =====
   if (typeof window.doLogin === 'function') {
     const _origDoLogin = window.doLogin;
     window.doLogin = async function() {
       await _origDoLogin.apply(this, arguments);
       if (window.currentUser) {
-        // Tunggu 500ms biar login selesai penuh
-        setTimeout(() => preloadAfterLogin(), 500);
+        setTimeout(() => preloadAfterLogin(), 300); // ⚡ 300ms
       }
     };
   }
 
-  // ===== 9. INVALIDATE CACHE SAAT USER SIMPAN/HAPUS =====
+  // ===== 9. INVALIDATE CACHE (500ms) =====
   document.addEventListener('click', (e) => {
     const btn = e.target.closest('button');
     if (!btn) return;
     
     const onclick = btn.getAttribute('onclick') || '';
     
-    // Invalidate cache setelah operasi simpan/hapus
     if (onclick.includes('saveBulk') || onclick.includes('saveMan') ||
         onclick.includes('saveS') || onclick.includes('delS') ||
         onclick.includes('hapusAbsensiPerTanggal') || onclick.includes('undoAll') ||
@@ -2814,11 +2803,11 @@ async function loadSiswaTidakMemenuhi() {
       setTimeout(() => {
         FC.invalidate();
         updateIndicator('🔄 Cache direset', 'cache');
-      }, 1000);
+      }, 500); // ⚡ 500ms
     }
   });
 
-  console.log('🎯 PATCH AKURAT v4 aktif (TTL: 2 detik, DATA REAL)');
+  console.log('⚡ PATCH AKURAT v5 aktif (TTL: 1 detik, DATA REAL)');
 })();
 </script>
 </body>
