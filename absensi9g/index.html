@@ -787,7 +787,7 @@ input:focus, select:focus { outline: none; border-color: var(--p); }
 <div class="toast" id="ts"></div>
 <div class="wrap">
     <aside class="side">
-        <h2>📚 Absensi IX-H</h2>
+        <h2>📚 Absensi IX-G</h2>
         <p>Sistem Absensi 1 Semester</p>
         <p>Team BK SMP Negeri 56 Jakarta</p>
         <button class="btn-nav active" id="navDash" onclick="nav('dash',this)">📊 Dashboard</button>
@@ -921,6 +921,9 @@ input:focus, select:focus { outline: none; border-color: var(--p); }
                     <button class="btn s" onclick="setD('rHT')">Hari Ini</button>
                 </div>
                 <div id="rHS" class="grid" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr));"></div>
+                <div style="text-align:right; margin-bottom:14px;">
+  <button class="btn ok" onclick="expHarianXlsx()">📥 Export Harian (.xlsx)</button>
+</div>
                 <table>
                     <thead><tr><th>No</th><th>NIS</th><th>Nama</th><th>Kelas</th><th>Status</th><th>Ket</th></tr></thead>
                     <tbody id="tRH"></tbody>
@@ -935,6 +938,9 @@ input:focus, select:focus { outline: none; border-color: var(--p); }
                     <input type="number" id="rT" value="2026" style="width:100px;">
                     <button class="btn p" onclick="loadRB()">Tampilkan</button>
                 </div>
+                <div style="text-align:right; margin-bottom:14px;">
+  <button class="btn ok" onclick="expBulananXlsx()">📥 Export Bulanan (.xlsx)</button>
+</div>
                 <table>
                     <thead><tr><th>No</th><th>NIS</th><th>Nama</th><th>Kelas</th><th>H</th><th>S</th><th>I</th><th>TS</th><th>A</th><th>%</th><th>Status</th></tr></thead>
                     <tbody id="tRB"></tbody>
@@ -1319,18 +1325,24 @@ async function delS(id) {
     } catch (e) { ts('❌ Gagal: ' + e.message, 1); }
 }
 function expSiswaXlsx() {
-    let dataToExport = siswaData || [];
-    if (currentUser && String(currentUser.role).trim() !== 'Guru BK' &&
-        String(currentUser.kelas).trim().toUpperCase() !== 'ALL') {
-        const userKelasNorm = normalizeKelas(currentUser.kelas);
-        dataToExport = dataToExport.filter(s => normalizeKelas(s.kelas) === userKelasNorm);
-    }
-    if (!dataToExport.length) return ts('Data kosong', 1);
-    const wsData = [['NIS', 'Nama', 'Kelas', 'JK'], ...dataToExport.map(s => [s.nis, s.nama, s.kelas, s.jk])];
-    const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(wsData), "DataSiswa");
-    XLSX.writeFile(wb, "DataSiswa.xlsx");
-    ts('✅ Export berhasil');
+  let dataToExport = siswaData || [];
+  if (currentUser && String(currentUser.role).trim() !== 'Guru BK' &&
+      String(currentUser.kelas).trim().toUpperCase() !== 'ALL') {
+    const userKelasNorm = normalizeKelas(currentUser.kelas);
+    dataToExport = dataToExport.filter(s => normalizeKelas(s.kelas) === userKelasNorm);
+  }
+  if (!dataToExport.length) return ts('Data kosong', 1);
+  
+  const wsData = [['No', 'NIS', 'Nama', 'Kelas', 'JK']];
+  // 🆕 ATURAN BARU: Urutan sudah otomatis sesuai siswaData (Master)
+  dataToExport.forEach((s, i) => {
+    wsData.push([i + 1, s.nis, s.nama, s.kelas, s.jk]);
+  });
+  
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(wsData), "DataSiswa");
+  XLSX.writeFile(wb, "DataSiswa.xlsx");
+  ts('✅ Export Data Siswa berhasil');
 }
 function downloadTemplate() {
     const wsData = [['NIS', 'Nama Lengkap', 'Kelas', 'Jenis Kelamin'], ['12345', 'Contoh Nama Siswa', '9A', 'L']];
@@ -1599,14 +1611,134 @@ async function loadRR() {
     } catch (e) { ts('❌ Gagal: ' + e.message, 1); }
 }
 function expRataRataXlsx() {
-    const rows = document.querySelectorAll('#tRR tr');
-    if (!rows.length) return ts('Data kosong', 1);
-    const ws = [['No','NIS','Nama','Kelas','JK','Total Hari','H+TS','I','S','A','Rata-rata %','Status','Selisih']];
-    rows.forEach(r => { ws.push(Array.from(r.querySelectorAll('td')).map(c => c.textContent)); });
-    const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(ws), 'RekapRataRata');
-    XLSX.writeFile(wb, `Rekap_RataRata_${new Date().toISOString().split('T')[0]}.xlsx`);
-    ts('✅ Export berhasil');
+  const table = document.getElementById('tRR');
+  if (!table || table.rows.length <= 1) return ts('Data kosong', 1);
+  
+  const rows = Array.from(table.querySelectorAll('tbody tr'));
+  
+  // 🆕 ATURAN BARU: Paksa urutan sesuai master siswaData
+  rows.sort((a, b) => {
+    const nisA = a.cells[1]?.textContent.trim();
+    const nisB = b.cells[1]?.textContent.trim();
+    const idxA = siswaData.findIndex(s => s.nis === nisA);
+    const idxB = siswaData.findIndex(s => s.nis === nisB);
+    if (idxA === -1 && idxB === -1) return 0;
+    if (idxA === -1) return 1;
+    if (idxB === -1) return -1;
+    return idxA - idxB;
+  });
+
+  const ws = [['No','NIS','Nama','Kelas','JK','Total Hari','H+TS','I','S','A','Rata-rata %','Status','Selisih']];
+  rows.forEach((r, index) => { 
+    const cells = Array.from(r.querySelectorAll('td'));
+    const rowData = cells.map(c => c.textContent);
+    rowData[0] = index + 1;
+    ws.push(rowData); 
+  });
+  
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(ws), 'RekapRataRata');
+  XLSX.writeFile(wb, `Rekap_RataRata_${new Date().toISOString().split('T')[0]}.xlsx`);
+  ts('✅ Export Rata-Rata berhasil (Urutan dipertahankan)');
+}
+// ==========================================
+// 🆕 EXPORT REKAP SEMESTER (Dengan Urutan Nama)
+// ==========================================
+function expSemesterXlsx() {
+  const rows = Array.from(document.querySelectorAll('#tRS tr'));
+  if (!rows.length) return ts('Data kosong', 1);
+  const firstCell = rows[0].querySelector('td');
+  if (firstCell && firstCell.colSpan > 1) return ts('Data kosong', 1);
+  rows.sort((a, b) => {
+    const nisA = a.cells[1]?.textContent.trim();
+    const nisB = b.cells[1]?.textContent.trim();
+    const idxA = siswaData.findIndex(s => String(s.nis).trim() === nisA);
+    const idxB = siswaData.findIndex(s => String(s.nis).trim() === nisB);
+    if (idxA === -1 && idxB === -1) return 0;
+    if (idxA === -1) return 1;
+    if (idxB === -1) return -1;
+    return idxA - idxB;
+  });
+
+  const ws = [['No','NIS','Nama','Kelas','H','S','I','TS','A','%','Status']];
+  rows.forEach((r, index) => { 
+    const cells = Array.from(r.querySelectorAll('td'));
+    const rowData = cells.map(c => c.textContent);
+    rowData[0] = index + 1; // Reset nomor urut
+    ws.push(rowData); 
+  });
+  
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(ws), 'RekapSemester');
+  XLSX.writeFile(wb, `Rekap_Semester_${new Date().toISOString().split('T')[0]}.xlsx`);
+  ts('✅ Export Semester berhasil (Urutan dipertahankan)');
+}
+
+// ==========================================
+// 🆕 EXPORT REKAP BULANAN (Dengan Urutan Nama)
+// ==========================================
+function expBulananXlsx() {
+  const rows = Array.from(document.querySelectorAll('#tRB tr'));
+  if (!rows.length) return ts('Data kosong', 1);
+  const firstCell = rows[0].querySelector('td');
+  if (firstCell && firstCell.colSpan > 1) return ts('Data kosong', 1);
+  rows.sort((a, b) => {
+    const nisA = a.cells[1]?.textContent.trim();
+    const nisB = b.cells[1]?.textContent.trim();
+    const idxA = siswaData.findIndex(s => String(s.nis).trim() === nisA);
+    const idxB = siswaData.findIndex(s => String(s.nis).trim() === nisB);
+    if (idxA === -1 && idxB === -1) return 0;
+    if (idxA === -1) return 1;
+    if (idxB === -1) return -1;
+    return idxA - idxB;
+  });
+
+  const ws = [['No','NIS','Nama','Kelas','H','S','I','TS','A','%','Status']];
+  rows.forEach((r, index) => { 
+    const cells = Array.from(r.querySelectorAll('td'));
+    const rowData = cells.map(c => c.textContent);
+    rowData[0] = index + 1;
+    ws.push(rowData); 
+  });
+  
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(ws), 'RekapBulanan');
+  XLSX.writeFile(wb, `Rekap_Bulanan_${document.getElementById('rB').value}_${document.getElementById('rT').value}.xlsx`);
+  ts('✅ Export Bulanan berhasil (Urutan dipertahankan)');
+}
+
+// ==========================================
+// 🆕 EXPORT REKAP HARIAN (Dengan Urutan Nama)
+// ==========================================
+function expHarianXlsx() {
+  const rows = Array.from(document.querySelectorAll('#tRH tr'));
+  if (!rows.length) return ts('Data kosong', 1);
+  // Cek baris "Belum ada data" (colspan > 1)
+  const firstCell = rows[0].querySelector('td');
+  if (firstCell && firstCell.colSpan > 1) return ts('Data kosong', 1);
+  rows.sort((a, b) => {
+    const nisA = a.cells[1]?.textContent.trim();
+    const nisB = b.cells[1]?.textContent.trim();
+    const idxA = siswaData.findIndex(s => String(s.nis).trim() === nisA);
+    const idxB = siswaData.findIndex(s => String(s.nis).trim() === nisB);
+    if (idxA === -1 && idxB === -1) return 0;
+    if (idxA === -1) return 1;
+    if (idxB === -1) return -1;
+    return idxA - idxB;
+  });
+
+  const ws = [['No','NIS','Nama','Kelas','Status','Ket']];
+  rows.forEach((r, index) => { 
+    const cells = Array.from(r.querySelectorAll('td'));
+    const rowData = cells.map(c => c.textContent);
+    rowData[0] = index + 1;
+    ws.push(rowData); 
+  });
+  
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(ws), 'RekapHarian');
+  XLSX.writeFile(wb, `Rekap_Harian_${document.getElementById('rHT').value}.xlsx`);
+  ts('✅ Export Harian berhasil (Urutan dipertahankan)');
 }
 async function loadGrafik() {
   try {
