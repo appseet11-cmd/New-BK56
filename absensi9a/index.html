@@ -1417,6 +1417,7 @@ function applyBulk() {
     document.querySelectorAll('.rChk:checked').forEach(c => c.checked = false);
     ts('✅ Status diterapkan pada siswa yang dicentang');
 }
+
 async function saveBulk() {
   const t = document.getElementById('aT').value;
   if (!t) return ts('Pilih tanggal terlebih dahulu', 1);
@@ -1505,6 +1506,7 @@ async function processSaveMan(t, n) {
     } catch (e) { ts('❌ Gagal: ' + e.message, 1); }
     finally { btn.innerHTML = '💾 Simpan'; btn.disabled = false; }
 }
+
 async function loadRH() {
     let t = document.getElementById('rHT').value;
     if (!t) { t = new Date().toISOString().split('T')[0]; document.getElementById('rHT').value = t; }
