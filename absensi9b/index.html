@@ -2810,5 +2810,617 @@ async function loadSiswaTidakMemenuhi() {
   console.log('⚡ PATCH AKURAT v5 aktif (TTL: 1 detik, DATA REAL)');
 })();
 </script>
+<!-- ==========================================
+⚡ PATCH v9 - QUICK SAVE (INPUT ABSEN < 3 DETIK)
+Strategi:
+  1. Optimistic UI - tampilkan sukses langsung
+  2. Debounce sync rekap (tunda 2 detik)
+  3. Background processing - tidak blocking UI
+  4. Batch API calls untuk multiple save
+=========================================== -->
+<script>
+(function() {
+'use strict';
+
+// ============================================================
+// 1. DEBOUNCE MANAGER untuk SYNC REKAP
+// ============================================================
+var QuickSave = {
+    syncTimer: null,
+    syncDelay: 2000, // ⚡ Tunda 2 detik setelah save terakhir
+    isSyncing: false,
+    pendingSync: false,
+    
+    // Panggil sync rekap dengan debounce
+    scheduleSync: function() {
+        var self = this;
+        
+        // Reset timer setiap kali ada save baru
+        if (this.syncTimer) {
+            clearTimeout(this.syncTimer);
+        }
+        
+        // Jika sedang sync, tandai untuk sync ulang setelah selesai
+        if (this.isSyncing) {
+            this.pendingSync = true;
+            return;
+        }
+        
+        // Tunda sync 2 detik
+        this.syncTimer = setTimeout(function() {
+            self.doBackgroundSync();
+        }, this.syncDelay);
+    },
+    
+    // Eksekusi sync di background
+    doBackgroundSync: function() {
+        var self = this;
+        this.isSyncing = true;
+        this.pendingSync = false;
+        
+        console.log('⚡ [QuickSave] Background sync dimulai...');
+        
+        // Panggil sync di background (tidak blocking)
+        run('syncSemuaRekap')
+            .then(function(result) {
+                console.log('✅ [QuickSave] Sync selesai:', result);
+                self.isSyncing = false;
+                
+                // Jika ada sync tertunda, jalankan lagi
+                if (self.pendingSync) {
+                    self.pendingSync = false;
+                    self.scheduleSync();
+                }
+            })
+            .catch(function(err) {
+                console.error('❌ [QuickSave] Sync gagal:', err);
+                self.isSyncing = false;
+                
+                // Retry sekali setelah 3 detik
+                if (!self._retryCount) self._retryCount = 0;
+                if (self._retryCount < 1) {
+                    self._retryCount++;
+                    setTimeout(function() {
+                        self.doBackgroundSync();
+                    }, 3000);
+                }
+            });
+    },
+    
+    // Cancel pending sync
+    cancelPendingSync: function() {
+        if (this.syncTimer) {
+            clearTimeout(this.syncTimer);
+            this.syncTimer = null;
+        }
+    }
+};
+
+window.QuickSave = QuickSave;
+
+// ============================================================
+// 2. WRAP saveBulk() - OPTIMISTIC UI
+// ============================================================
+var _origSaveBulk = window.saveBulk;
+window.saveBulk = async function() {
+    var t = document.getElementById('aT').value;
+    if (!t) return ts('Pilih tanggal terlebih dahulu', 1);
+    
+    var checkedRows = document.querySelectorAll('#tAB tr .rChk:checked');
+    if (checkedRows.length === 0) return ts('⚠️ Centang minimal satu siswa!', 1);
+    
+    // Validasi hari libur (tetap ada)
+    var bolehLanjut = await cekDanPeringatkanHariLibur(t);
+    if (!bolehLanjut) return ts('⚠️ Penyimpanan dibatalkan', 1);
+    
+    // Kumpulkan data
+    var list = [];
+    checkedRows.forEach(function(c) {
+        var tr = c.closest('tr');
+        list.push({
+            tanggal: t,
+            nis: tr.cells[2]?.textContent || '',
+            nama: tr.cells[3]?.textContent || '',
+            kelas: tr.cells[4]?.textContent || '',
+            status: tr.cells[5]?.querySelector('.bad')?.textContent || 'H',
+            ket: tr.cells[6]?.textContent || ''
+        });
+    });
+    
+    // Cek password jika data sudah ada
+    try {
+        var existingData = await run('getAbsensiByTanggal', t);
+        if (existingData && existingData.length > 0) {
+            var pwd = prompt("⚠️ Data sudah pernah disimpan.\nMasukkan Password Admin:\n(Default: bkadmin2026)");
+            if (!pwd) return ts('Pengeditan dibatalkan.', 1);
+            var isVerified = await run('verifyEditPassword', pwd);
+            if (!isVerified) return ts('❌ Password salah!', 1);
+        }
+    } catch (e) {
+        console.error('Error cek existing:', e);
+    }
+    
+    // ⚡ OPTIMISTIC UI - Tampilkan loading
+    var btn = document.querySelector('#conBulk .btn.ok');
+    var originalText = btn.innerHTML;
+    btn.innerHTML = '⏳ Menyimpan...';
+    btn.disabled = true;
+    
+    try {
+        // Simpan data (cepat)
+        await run('simpanAbsensiBulk', list);
+        
+        // ✅ Tampilkan sukses LANGSUNG (tidak tunggu sync)
+        ts('✅ Data berhasil disimpan! (' + list.length + ' siswa)');
+        
+        // Reset UI
+        document.querySelectorAll('.rChk').forEach(function(c) { c.checked = false; });
+        
+        // Reload data absensi (cepat)
+        loadA();
+        if (document.getElementById('rHT').value === t) loadRH();
+        loadDash();
+        
+        // ⚡ JADWALKAN SYNC REKAP DI BACKGROUND (tidak blocking)
+        QuickSave.scheduleSync();
+        
+    } catch (e) {
+        ts('❌ Gagal: ' + e.message, 1);
+    } finally {
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+    }
+};
+
+// ============================================================
+// 3. WRAP saveMan() - OPTIMISTIC UI
+// ============================================================
+var _origSaveMan = window.saveMan;
+window.saveMan = async function() {
+    var t = document.getElementById('aT').value;
+    var n = document.getElementById('mN').value;
+    if (!t || !n) return ts('Isi lengkap', 1);
+    
+    // Validasi hari libur
+    var bolehLanjut = await cekDanPeringatkanHariLibur(t);
+    if (!bolehLanjut) return ts('⚠️ Penyimpanan dibatalkan', 1);
+    
+    var btn = document.querySelector('#conMan .btn.ok');
+    var originalText = btn.innerHTML;
+    btn.innerHTML = '⏳ Menyimpan...';
+    btn.disabled = true;
+    
+    try {
+        await run('simpanAbsensiManual', {
+            tanggal: t,
+            nis: n,
+            nama: document.getElementById('mNa').value,
+            kelas: document.getElementById('mK').value,
+            status: document.getElementById('mS').value,
+            ket: document.getElementById('mKt').value
+        });
+        
+        // ✅ Tampilkan sukses LANGSUNG
+        ts('✅ Data berhasil disimpan!');
+        
+        // Reset form
+        document.getElementById('mN').value = '';
+        document.getElementById('mNa').value = '';
+        document.getElementById('mK').value = '';
+        document.getElementById('mKt').value = '';
+        
+        // Reload data
+        if (document.getElementById('rHT').value === t) loadRH();
+        loadDash();
+        
+        // ⚡ JADWALKAN SYNC REKAP DI BACKGROUND
+        QuickSave.scheduleSync();
+        
+    } catch (e) {
+        ts('❌ Gagal: ' + e.message, 1);
+    } finally {
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+    }
+};
+
+// ============================================================
+// 4. INDICATOR untuk BACKGROUND SYNC
+// ============================================================
+setInterval(function() {
+    if (QuickSave.isSyncing) {
+        var el = document.getElementById('fastIndicator');
+        if (el) {
+            el.innerHTML = '🔄 Sync rekap di background...';
+            el.style.background = 'rgba(59,130,246,0.95)';
+            el.classList.add('show');
+        }
+    }
+}, 500);
+
+console.log('⚡ PATCH v9 QUICK SAVE aktif (Input absen < 3 detik)');
+console.log('📊 Strategi: Optimistic UI + Debounce Sync (2s) + Background Processing');
+
+})();
+</script>
+<!-- ==========================================
+🔒 PATCH v10 - STABLE STUDENT ORDER
+Strategi:
+  1. Buat Master Order Map dari siswaData
+  2. Gunakan map ini di semua render
+  3. Sort berdasarkan index master, bukan alphabetical
+  4. Urutan tetap konsisten meskipun data berubah
+=========================================== -->
+<script>
+(function() {
+'use strict';
+
+// ============================================================
+// 1. MASTER ORDER MANAGER
+// ============================================================
+var StudentOrder = {
+    masterMap: {}, // Map[NIS] = index urutan
+    lastUpdate: 0,
+    
+    // Update master order dari siswaData
+    updateMasterOrder: function() {
+        if (!window.siswaData || window.siswaData.length === 0) {
+            return;
+        }
+        
+        this.masterMap = {};
+        window.siswaData.forEach(function(s, idx) {
+            if (s && s.nis) {
+                this.masterMap[String(s.nis).trim()] = idx;
+            }
+        }.bind(this));
+        
+        this.lastUpdate = Date.now();
+        console.log('🔒 [StudentOrder] Master order updated:', Object.keys(this.masterMap).length, 'siswa');
+    },
+    
+    // Get index siswa (untuk sorting)
+    getIndex: function(nis) {
+        var idx = this.masterMap[String(nis).trim()];
+        return idx !== undefined ? idx : 999999; // Jika tidak ada, taruh di akhir
+    },
+    
+    // Sort array berdasarkan master order
+    sortByMasterOrder: function(arr, nisField) {
+        nisField = nisField || 'nis';
+        var self = this;
+        return arr.slice().sort(function(a, b) {
+            var idxA = self.getIndex(a[nisField]);
+            var idxB = self.getIndex(b[nisField]);
+            return idxA - idxB;
+        });
+    }
+};
+
+window.StudentOrder = StudentOrder;
+
+// ============================================================
+// 2. AUTO-UPDATE MASTER ORDER saat siswaData berubah
+// ============================================================
+// Hook ke loadSiswa() untuk update master order
+var _origLoadSiswa = window.loadSiswa;
+window.loadSiswa = async function() {
+    await _origLoadSiswa.apply(this, arguments);
+    // Update master order setelah siswaData di-load
+    StudentOrder.updateMasterOrder();
+};
+
+// ============================================================
+// 3. WRAP loadA() - STABLE ORDER di Input Absensi
+// ============================================================
+var _origLoadA = window.loadA;
+window.loadA = async function() {
+    var t = document.getElementById('aT').value;
+    if (!t) {
+        t = new Date().toISOString().split('T')[0];
+        document.getElementById('aT').value = t;
+    }
+    
+    try {
+        var results = await Promise.all([
+            run('getAbsensiByTanggal', t),
+            run('getDataSiswa')
+        ]);
+        
+        var abs = results[0] || [];
+        var sis = results[1] || [];
+        
+        var m = {};
+        abs.forEach(function(a) {
+            if (a && a.nis) m[a.nis] = a;
+        });
+        
+        var displaySiswa = sis || [];
+        
+        // Filter kelas jika bukan Guru BK
+        if (window.currentUser && 
+            String(window.currentUser.role).trim() !== 'Guru BK' &&
+            String(window.currentUser.kelas).trim().toUpperCase() !== 'ALL') {
+            var userKelasNorm = normalizeKelas(window.currentUser.kelas);
+            displaySiswa = displaySiswa.filter(function(s) {
+                return normalizeKelas(s.kelas) === userKelasNorm;
+            });
+            if (displaySiswa.length === 0 && sis.length > 0) {
+                displaySiswa = sis;
+            }
+        }
+        
+        // 🔒 STABLE ORDER - Sort berdasarkan master order
+        displaySiswa = StudentOrder.sortByMasterOrder(displaySiswa, 'nis');
+        
+        // Render tabel
+        document.getElementById('tAB').innerHTML = displaySiswa.map(function(s, i) {
+            var ex = m[s.nis] || {};
+            return '<tr>' +
+                '<td><input type="checkbox" class="chk rChk" data-nis="' + s.nis + '"></td>' +
+                '<td>' + (i + 1) + '</td>' +
+                '<td>' + s.nis + '</td>' +
+                '<td>' + s.nama + '</td>' +
+                '<td>' + s.kelas + '</td>' +
+                '<td><span class="bad ' + (ex.status || 'H') + '">' + (ex.status || 'H') + '</span></td>' +
+                '<td>' + (ex.ket || '-') + '</td>' +
+                '</tr>';
+        }).join('');
+        
+    } catch (e) {
+        ts('❌ Gagal memuat: ' + e.message, 1);
+    }
+};
+
+// ============================================================
+// 4. WRAP loadRH() - STABLE ORDER di Rekap Harian
+// ============================================================
+var _origLoadRH = window.loadRH;
+window.loadRH = async function() {
+    var t = document.getElementById('rHT').value;
+    if (!t) {
+        t = new Date().toISOString().split('T')[0];
+        document.getElementById('rHT').value = t;
+    }
+    
+    try {
+        var d = await run('getRekapHarian', t) || {
+            hadir: 0, sakit: 0, izin: 0, alpha: 0, ts: 0, detail: []
+        };
+        
+        // Render statistik
+        document.getElementById('rHS').innerHTML =
+            '<div class="stat-box" style="border-left-color:var(--ok)"><i>✅</i><div><h3>' + d.hadir + '</h3><p>Hadir</p></div></div>' +
+            '<div class="stat-box" style="border-left-color:var(--warn)"><i>🤒</i><div><h3>' + d.sakit + '</h3><p>Sakit</p></div></div>' +
+            '<div class="stat-box" style="border-left-color:var(--p)"><i>📝</i><div><h3>' + d.izin + '</h3><p>Izin</p></div></div>' +
+            '<div class="stat-box" style="border-left-color:#0d9488"><i>📚</i><div><h3>' + d.ts + '</h3><p>TS</p></div></div>' +
+            '<div class="stat-box" style="border-left-color:var(--err)"><i>❌</i><div><h3>' + d.alpha + '</h3><p>Tanpa Ket</p></div></div>';
+        
+        var det = d.detail || [];
+        
+        // Filter kelas jika bukan Guru BK
+        if (window.currentUser && 
+            String(window.currentUser.role).trim() !== 'Guru BK' &&
+            String(window.currentUser.kelas).trim().toUpperCase() !== 'ALL') {
+            var userKelasNorm = normalizeKelas(window.currentUser.kelas);
+            var filteredDet = det.filter(function(x) {
+                return normalizeKelas(x.kelas) === userKelasNorm;
+            });
+            if (filteredDet.length === 0 && det.length > 0) {
+                filteredDet = det;
+            }
+            det = filteredDet;
+        }
+        
+        // 🔒 STABLE ORDER - Sort berdasarkan master order
+        det = StudentOrder.sortByMasterOrder(det, 'nis');
+        
+        // Render tabel
+        document.getElementById('tRH').innerHTML = det.length
+            ? det.map(function(x, i) {
+                return '<tr>' +
+                    '<td>' + (i + 1) + '</td>' +
+                    '<td>' + x.nis + '</td>' +
+                    '<td>' + x.nama + '</td>' +
+                    '<td>' + x.kelas + '</td>' +
+                    '<td><span class="bad ' + (x.status === '-' ? 'A' : x.status) + '">' + x.status + '</span></td>' +
+                    '<td>' + (x.ket || '-') + '</td>' +
+                    '</tr>';
+            }).join('')
+            : '<tr><td colspan="6" style="text-align:center">Belum ada data</td></tr>';
+        
+    } catch (e) {
+        ts('❌ Gagal: ' + e.message, 1);
+    }
+};
+
+// ============================================================
+// 5. WRAP rekap() - STABLE ORDER di Rekap Bulanan & Semester
+// ============================================================
+var _origRekap = window.rekap;
+window.rekap = async function(page, id, func, b, t) {
+    try {
+        var d = await run(func, b, t) || [];
+        
+        // Filter kelas jika bukan Guru BK
+        if (window.currentUser && 
+            String(window.currentUser.role).trim() !== 'Guru BK' &&
+            String(window.currentUser.kelas).trim().toUpperCase() !== 'ALL') {
+            var userKelasNorm = normalizeKelas(window.currentUser.kelas);
+            var filteredD = d.filter(function(x) {
+                return normalizeKelas(x.kelas) === userKelasNorm;
+            });
+            if (filteredD.length === 0 && d.length > 0) {
+                filteredD = d;
+            }
+            d = filteredD;
+        }
+        
+        // 🔒 STABLE ORDER - Sort berdasarkan master order
+        d = StudentOrder.sortByMasterOrder(d, 'nis');
+        
+        // Render summary untuk semester
+        if (page === 'rs') {
+            var m = d.filter(function(x) { return x.status === 'Memenuhi'; }).length;
+            var avg = d.length
+                ? (d.reduce(function(a, c) { return a + parseFloat(c.persentase || 0); }, 0) / d.length).toFixed(1)
+                : 0;
+            document.getElementById('sSum').innerHTML =
+                '<div class="stat-box"><i></i><div><h3>' + d.length + '</h3><p>Total</p></div></div>' +
+                '<div class="stat-box"><i>✅</i><div><h3>' + m + '</h3><p>Memenuhi</p></div></div>' +
+                '<div class="stat-box"><i>❌</i><div><h3>' + (d.length - m) + '</h3><p>Tidak Memenuhi</p></div></div>' +
+                '<div class="stat-box"><i>📈</i><div><h3>' + avg + '%</h3><p>Rata-rata</p></div></div>';
+        }
+        
+        // Render tabel
+        document.getElementById(id).innerHTML = d.length
+            ? d.map(function(x, i) {
+                return '<tr>' +
+                    '<td>' + (i + 1) + '</td>' +
+                    '<td>' + x.nis + '</td>' +
+                    '<td>' + x.nama + '</td>' +
+                    '<td>' + x.kelas + '</td>' +
+                    '<td style="color:var(--ok)">' + (x.hadir || 0) + '</td>' +
+                    '<td style="color:var(--warn)">' + (x.sakit || 0) + '</td>' +
+                    '<td style="color:var(--p)">' + (x.izin || 0) + '</td>' +
+                    '<td style="color:#0d9488">' + (x.ts || 0) + '</td>' +
+                    '<td style="color:var(--err)">' + (x.alpha || 0) + '</td>' +
+                    '<td style="font-weight:700">' + (x.persentase || 0) + '%</td>' +
+                    '<td><span class="bad ' + (x.status === 'Memenuhi' ? 'M' : 'NM') + '">' + x.status + '</span></td>' +
+                    '</tr>';
+            }).join('')
+            : '<tr><td colspan="11" style="text-align:center">Belum ada data</td></tr>';
+        
+    } catch (e) {
+        ts('❌ Gagal: ' + e.message, 1);
+    }
+};
+
+// ============================================================
+// 6. WRAP loadRR() - STABLE ORDER di Rekap Rata-Rata
+// ============================================================
+var _origLoadRR = window.loadRR;
+window.loadRR = async function() {
+    try {
+        ts('⏳ Memuat data rekap rata-rata...');
+        
+        var now = new Date();
+        var currentMonth = now.getMonth() + 1;
+        var currentYear = now.getFullYear();
+        var bulanAwal = currentMonth >= 7 ? 7 : 1;
+        
+        var d = await run('getRekapRataRata', bulanAwal, currentYear) || [];
+        
+        // Filter kelas jika bukan Guru BK
+        if (window.currentUser && 
+            String(window.currentUser.role).trim() !== 'Guru BK' &&
+            String(window.currentUser.kelas).trim().toUpperCase() !== 'ALL') {
+            var userKelasNorm = normalizeKelas(window.currentUser.kelas);
+            d = d.filter(function(x) {
+                return normalizeKelas(x.kelas) === userKelasNorm;
+            });
+        }
+        
+        // 🔒 STABLE ORDER - Sort berdasarkan master order
+        d = StudentOrder.sortByMasterOrder(d, 'nis');
+        
+        // Render summary
+        var total = d.length;
+        var memenuhi = d.filter(function(x) { return x.rataRata >= 90; }).length;
+        var tidakMemenuhi = total - memenuhi;
+        var avg = total > 0
+            ? (d.reduce(function(a, c) { return a + parseFloat(c.rataRata || 0); }, 0) / total).toFixed(2)
+            : 0;
+        
+        document.getElementById('rrSummary').innerHTML =
+            '<div class="stat-box"><i>👥</i><div><h3>' + total + '</h3><p>Total Siswa</p></div></div>' +
+            '<div class="stat-box" style="border-left-color:var(--ok)"><i>✅</i><div><h3>' + memenuhi + '</h3><p>Memenuhi (≥90%)</p></div></div>' +
+            '<div class="stat-box" style="border-left-color:var(--err)"><i>❌</i><div><h3>' + tidakMemenuhi + '</h3><p>Tidak Memenuhi</p></div></div>' +
+            '<div class="stat-box" style="border-left-color:var(--p)"><i>📈</i><div><h3>' + avg + '%</h3><p>Rata-rata</p></div></div>';
+        
+        // Render tabel
+        document.getElementById('tRR').innerHTML = d.length
+            ? d.map(function(x, i) {
+                return '<tr>' +
+                    '<td>' + (i + 1) + '</td>' +
+                    '<td>' + x.nis + '</td>' +
+                    '<td>' + x.nama + '</td>' +
+                    '<td>' + x.kelas + '</td>' +
+                    '<td>' + x.jk + '</td>' +
+                    '<td>' + (x.totalHari || 0) + '</td>' +
+                    '<td style="color:var(--ok)">' + (x.hadir || 0) + '</td>' +
+                    '<td style="color:var(--p)">' + (x.izin || 0) + '</td>' +
+                    '<td style="color:var(--warn)">' + (x.sakit || 0) + '</td>' +
+                    '<td style="color:var(--err)">' + (x.alpha || 0) + '</td>' +
+                    '<td style="font-weight:700; color:' + (x.rataRata >= 90 ? 'var(--ok)' : 'var(--err)') + '">' + (x.rataRata || 0) + '%</td>' +
+                    '<td><span class="bad ' + (x.rataRata >= 90 ? 'M' : 'NM') + '">' + x.statusRataRata + '</span></td>' +
+                    '<td style="font-size:0.8rem; color:#6b7280;">' + (x.selisih || '-') + '</td>' +
+                    '</tr>';
+            }).join('')
+            : '<tr><td colspan="13" style="text-align:center">Belum ada data</td></tr>';
+        
+        ts('✅ Data rekap rata-rata dimuat!');
+        
+    } catch (e) {
+        ts('❌ Gagal: ' + e.message, 1);
+    }
+};
+
+// ============================================================
+// 7. WRAP renderSiswaTidakMemenuhi() - STABLE ORDER
+// ============================================================
+var _origRenderSiswaTidakMemenuhi = window.renderSiswaTidakMemenuhi;
+window.renderSiswaTidakMemenuhi = function(data) {
+    var container = document.getElementById('tidakMemenuhiList');
+    var countEl = document.getElementById('tidakMemenuhiCount');
+    
+    if (!container) return;
+    if (countEl) countEl.textContent = data.length + ' siswa';
+    
+    if (data.length === 0) {
+        container.innerHTML = '<p style="text-align:center; color:#10b981; padding:20px; font-weight:600;">✅ Semua siswa memenuhi kehadiran ≥ 90%</p>';
+        return;
+    }
+    
+    // 🔒 STABLE ORDER - Sort berdasarkan master order
+    data = StudentOrder.sortByMasterOrder(data, 'nis');
+    
+    container.innerHTML =
+        '<table style="width:100%; font-size:0.85rem; border-collapse:collapse;">' +
+        '<thead><tr style="background:#fee2e2; border-bottom:2px solid #ef4444;">' +
+        '<th style="padding:10px; text-align:left;">No</th>' +
+        '<th style="padding:10px; text-align:left;">NIS</th>' +
+        '<th style="padding:10px; text-align:left;">Nama</th>' +
+        '<th style="padding:10px; text-align:center;">H</th>' +
+        '<th style="padding:10px; text-align:center;">I</th>' +
+        '<th style="padding:10px; text-align:center;">S</th>' +
+        '<th style="padding:10px; text-align:center;">TS</th>' +
+        '<th style="padding:10px; text-align:center;">A</th>' +
+        '<th style="padding:10px; text-align:center;">%</th>' +
+        '<th style="padding:10px; text-align:center;">Kurang</th>' +
+        '</tr></thead>' +
+        '<tbody>' +
+        data.map(function(s, i) {
+            return '<tr style="border-bottom:1px solid #e5e7eb; ' + (i % 2 === 0 ? 'background:#fef2f2;' : '') + '">' +
+                '<td style="padding:10px;">' + (i + 1) + '</td>' +
+                '<td style="padding:10px; font-family:monospace;">' + s.nis + '</td>' +
+                '<td style="padding:10px; font-weight:600;">' + s.nama + '</td>' +
+                '<td style="padding:10px; text-align:center; color:#10b981; font-weight:600;">' + (s.hadir || 0) + '</td>' +
+                '<td style="padding:10px; text-align:center; color:#3b82f6;">' + (s.izin || 0) + '</td>' +
+                '<td style="padding:10px; text-align:center; color:#f59e0b;">' + (s.sakit || 0) + '</td>' +
+                '<td style="padding:10px; text-align:center; color:#0d9488;">' + (s.ts || 0) + '</td>' +
+                '<td style="padding:10px; text-align:center; color:#ef4444; font-weight:600;">' + (s.alpha || 0) + '</td>' +
+                '<td style="padding:10px; text-align:center; font-weight:700; color:#ef4444;">' + s.persentase + '%</td>' +
+                '<td style="padding:10px; text-align:center; color:#991b1b; font-weight:600;">-' + s.selisih + '%</td>' +
+                '</tr>';
+        }).join('') +
+        '</tbody></table>';
+};
+
+console.log('🔒 PATCH v10 STABLE ORDER aktif (Urutan nama siswa tetap konsisten)');
+console.log('📊 Strategi: Master Order Map + Auto-sort di semua render');
+
+})();
+</script>
 </body>
 </html>
