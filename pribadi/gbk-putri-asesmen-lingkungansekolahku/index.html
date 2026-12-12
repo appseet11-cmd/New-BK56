@@ -751,6 +751,15 @@ document.addEventListener('DOMContentLoaded', function() {
   document.getElementById('searchNIS').addEventListener('keypress', function(e) { if (e.key === 'Enter') searchPDF(); });
 });
 </script>
+<!-- ============================================================
+🩹 UNIVERSAL PATCH KHUSUS — Tombol "Kembali ke Beranda"
+→ Mengarah ke Halaman Asesmen Layanan BK (#asasemen-layanan-bk)
+Tempel SEBELUM </body> di BELAJAR.txt (dan file sejenis)
+============================================================ -->
+<script id="patch-back-to-asesmen-bk">
+(function() {
+'use strict';
+
 // ========== KONFIGURASI ==========
 // URL tujuan: Halaman Asesmen Layanan BK di web.txt
 // Sesuaikan URL_ROOT jika domain berbeda
@@ -911,6 +920,5 @@ window.navigateToAsesmenBK = navigateToAsesmenBK;
 
 })();
 </script>
-<!-- ================= AKHIR PATCH KHUSUS BACK TO ASESMEN BK ================= -->
 </body>
 </html>
