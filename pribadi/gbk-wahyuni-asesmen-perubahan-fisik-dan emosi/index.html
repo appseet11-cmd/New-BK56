@@ -125,6 +125,8 @@ a, button { touch-action: manipulation; }
 }
 </style>
 </head>
+<main class="main-content">
+<a href="index.html" class="back-btn">← Kembali ke Beranda</a>
 <body>
 <div id="app">
 <div id="spinner-overlay" class="spinner-overlay">
@@ -313,7 +315,7 @@ a, button { touch-action: manipulation; }
 // ============================================================
 // 🔧 KONFIGURASI - GANTI URL DI BAWAH DENGAN URL APPS SCRIPT ANDA
 // ============================================================
-const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwy7qubW-3SPSn721YFi0UuSdxNiJ_hVy5ueCkttiyczqgrz9awUhpG4JTP86fTv_pAcg/exec';
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyJIFGqBhGKX5sJXJqBaZgFuzEyOGNYA_u-zNQKfzwB1zwWT4H0Fc8ZKjse39_Lshbe_w/exec';
 // ============================================================
 
 async function callServer(action, data = {}) {
@@ -749,5 +751,120 @@ document.addEventListener('DOMContentLoaded', function() {
   document.getElementById('searchNIS').addEventListener('keypress', function(e) { if (e.key === 'Enter') searchPDF(); });
 });
 </script>
+<!-- ============================================================
+🩹 UNIVERSAL PATCH KHUSUS — Tombol "Kembali ke Beranda"
+→ Mengarah ke Halaman Asesmen Layanan BK (#asasemen-layanan-bk)
+============================================================ -->
+<script id="patch-back-to-asesmen-bk">
+(function() {
+'use strict';
+var URL_ROOT = 'https://appseet11-cmd.github.io/New-BK56/';
+var TARGET_HASH = '#asasemen-layanan-bk';
+var TARGET_URL = URL_ROOT + TARGET_HASH;
+var BACK_HOME_REGEX = /kembali\s+ke\s+beranda|kembali\s+ke\s+home|←\s*kembali\s+ke\s+beranda|back\s+to\s+home/i;
+var STICKY_HEIGHT = 94 + 20;
+var isInIframe = (window !== window.top);
+function isBackToHomeButton(el) {
+if (!el) return false;
+var text = (el.textContent || '').trim();
+var href = el.getAttribute('href') || '';
+var className = el.className || '';
+if (BACK_HOME_REGEX.test(text)) return true;
+if (className.indexOf('back-btn') !== -1 && /beranda|home/i.test(text)) return true;
+if ((href === 'index.html' || href === './index.html' || href === '../index.html')
+&& /kembali\s+ke\s+beranda/i.test(text)) {
+return true;
+}
+return false;
+}
+function navigateToAsesmenBK(e, el) {
+if (e) {
+e.preventDefault();
+e.stopPropagation();
+}
+if (isInIframe) {
+try {
+if (window.parent && window.parent.location) {
+var parentHref = window.parent.location.href || '';
+if (parentHref.indexOf(URL_ROOT) !== -1 || parentHref.indexOf('bimbingan-konseling') !== -1) {
+var target = window.parent.document.querySelector('#asasemen-layanan-bk');
+if (target) {
+var pos = target.getBoundingClientRect().top + window.parent.pageYOffset - STICKY_HEIGHT;
+window.parent.scrollTo({ top: pos, behavior: 'smooth' });
+var subNavLinks = window.parent.document.querySelectorAll('.sub-nav ul li a');
+subNavLinks.forEach(function(l) { l.classList.remove('active'); });
+var asesmenLink = window.parent.document.querySelector('.sub-nav ul li a[href="#asasemen-layanan-bk"]');
+if (asesmenLink) asesmenLink.classList.add('active');
+return;
+}
+}
+window.parent.location.href = TARGET_URL;
+return;
+}
+} catch (err) {}
+if (window.top) {
+window.top.location.href = TARGET_URL;
+} else {
+window.location.href = TARGET_URL;
+}
+} else {
+var currentHref = window.location.href;
+if (currentHref.indexOf('bimbingan-konseling') !== -1 || currentHref.indexOf(URL_ROOT) !== -1) {
+var target = document.querySelector('#asasemen-layanan-bk');
+if (target) {
+var pos = target.getBoundingClientRect().top + window.pageYOffset - STICKY_HEIGHT;
+window.scrollTo({ top: pos, behavior: 'smooth' });
+var subNavLinks = document.querySelectorAll('.sub-nav ul li a');
+subNavLinks.forEach(function(l) { l.classList.remove('active'); });
+var asesmenLink = document.querySelector('.sub-nav ul li a[href="#asasemen-layanan-bk"]');
+if (asesmenLink) asesmenLink.classList.add('active');
+return;
+}
+}
+window.location.href = TARGET_URL;
+}
+}
+function patchBackToHomeButtons() {
+var buttons = document.querySelectorAll('a, button');
+var patchedCount = 0;
+buttons.forEach(function(btn) {
+if (isBackToHomeButton(btn) && !btn.dataset.backToAsesmenPatched) {
+btn.dataset.backToAsesmenPatched = '1';
+btn.dataset.originalHref = btn.getAttribute('href') || '';
+btn.addEventListener('click', function(e) {
+navigateToAsesmenBK(e, btn);
+}, true);
+if (btn.tagName === 'A') {
+btn.setAttribute('href', TARGET_URL);
+btn.setAttribute('title', 'Kembali ke Halaman Asesmen Layanan BK');
+}
+patchedCount++;
+}
+});
+if (patchedCount > 0) {
+console.log('[Patch BK] ✅ ' + patchedCount + ' tombol "Kembali ke Beranda" berhasil dipatch → ' + TARGET_URL);
+}
+}
+if (document.readyState === 'loading') {
+document.addEventListener('DOMContentLoaded', patchBackToHomeButtons);
+} else {
+patchBackToHomeButtons();
+}
+if (window.MutationObserver) {
+new MutationObserver(function(mutations) {
+var needsPatch = false;
+mutations.forEach(function(m) {
+if (m.addedNodes && m.addedNodes.length > 0) needsPatch = true;
+});
+if (needsPatch) patchBackToHomeButtons();
+}).observe(document.documentElement, {
+childList: true,
+subtree: true
+});
+}
+window.navigateToAsesmenBK = navigateToAsesmenBK;
+})();
+</script>
+<!-- ================= AKHIR PATCH KHUSUS BACK TO ASESMEN BK ================= -->
 </body>
 </html>
