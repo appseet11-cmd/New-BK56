@@ -111,7 +111,7 @@ display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
 gap: 14px;
 }
 .link-box { transition: all 0.3s ease; }
-.link-box.hidden-by-tag { display: none !important; }
+.link-box.hidden-by-filter { display: none !important; }
 .link-box a {
 display: flex; align-items: center; gap: 14px; padding: 16px;
 background: var(--surface); border-radius: var(--radius-md);
@@ -260,7 +260,7 @@ display: flex; align-items: center; gap: 10px;
 </header>
 <main class="main-content">
 <a href="index.html" class="back-btn">← Kembali ke Beranda</a>
-<main class="main-content">
+
 <!-- ========== SECTION 1: PILIH JENJANG KELAS ========== -->
 <div id="section-grade" class="section active">
 <h2 class="page-title">📋 Asesmen Layanan BK Bidang Pribadi</h2>
@@ -282,6 +282,7 @@ display: flex; align-items: center; gap: 10px;
 </button>
 </div>
 </div>
+
 <!-- ========== SECTION 2: PILIH GURU BK ========== -->
 <div id="section-teacher" class="section">
 <a href="#" class="back-btn" onclick="showSection('section-grade'); return false;">← Kembali ke Pilih Jenjang</a>
@@ -289,6 +290,7 @@ display: flex; align-items: center; gap: 10px;
 <p class="page-desc" id="teacherPageDesc">Pilih nama guru BK untuk melihat daftar asesmen bidang pribadi pada kelas yang menjadi tanggung jawabnya.</p>
 <div class="teacher-grid" id="teacherGrid"></div>
 </div>
+
 <!-- ========== SECTION 3: DAFTAR ASESMEN ========== -->
 <div id="section-list" class="section">
 <a href="#" class="back-btn" onclick="showSection('section-teacher'); return false;">← Kembali ke Pilih Guru</a>
@@ -304,12 +306,13 @@ display: flex; align-items: center; gap: 10px;
 <button class="filter-tag-btn active" data-filter="all" onclick="filterList('all', this)">
 📋 Semua Kelas <span class="tag-count" id="count-all">0</span>
 </button>
-<div id="classFilterButtons"></div>
+<div id="classFilterButtons" style="display: contents;"></div>
 </div>
 <!-- Daftar Link -->
 <div class="link-grid" id="listGrid"></div>
 </div>
 </main>
+
 <footer class="footer" role="contentinfo">
 <div class="footer-content">
 <div class="footer-brand">🎓 Platform BK SMP Negeri 56 Jakarta</div>
@@ -323,59 +326,49 @@ display: flex; align-items: center; gap: 10px;
 <div class="footer-copyright">© 2026 SMP Negeri 56 Jakarta. All rights reserved.</div>
 </div>
 </footer>
+
 <div class="toast" id="toast">✅ Berhasil</div>
+
 <script>
 // ================== URL APPS SCRIPT PER GURU BK & PER JUDUL ASESMEN ==================
-// Setiap guru BK memiliki URL deploy Apps Script-nya sendiri untuk setiap judul asesmen
-// Ganti URL di bawah ini dengan URL hasil deploy Anda yang sebenarnya
 const assessmentUrls = {
-// ----- GURU BK: Siti Wahyuni (VII-A,B,C,D,I & VIII-H,I) -----
 'Siti Wahyuni': {
-'aku-dan-lingkungan-sekolah-baruku': ' https://appseet11-cmd.github.io/New-BK56/pribadi/gbk-putri-asesmen-lingkungansekolahku/',
-'mengenal-perubahan-fisik-dan-emosiku': ' https://appseet11-cmd.github.io/New-BK56/pribadi/gbk-putri-asesmen-perubahan-fisik-dan-emosi/',
+'aku-dan-lingkungan-sekolah-baruku': 'https://appseet11-cmd.github.io/New-BK56/pribadi/gbk-putri-asesmen-lingkungansekolahku/',
+'mengenal-perubahan-fisik-dan-emosiku': 'https://appseet11-cmd.github.io/New-BK56/pribadi/gbk-putri-asesmen-perubahan-fisik-dan-emosi/',
 'membangun-konsep-diri-dan-kepercayaan-diri': 'https://script.google.com/macros/s/GANTI_URL_SITI_3/exec',
 'remaja-tangguh-mengelola-stres-dan-emosi': 'https://script.google.com/macros/s/GANTI_URL_SITI_4/exec',
 'mental-tangguh-menghadapi-ujian-dan-perubahan': 'https://script.google.com/macros/s/GANTI_URL_SITI_5/exec',
 'menerima-diri-secara-utuh-dan-bersyukur': 'https://script.google.com/macros/s/GANTI_URL_SITI_6/exec'
 },
-// ----- GURU BK: Putri Rizqi Sholihatin (VII-E,F,G,H,J) -----
 'Putri Rizqi Sholihatin': {
-'aku-dan-lingkungan-sekolah-baruku': '  https://appseet11-cmd.github.io/New-BK56/pribadi/gbk-putri-asesmen-lingkungansekolahku/',
-'mengenal-perubahan-fisik-dan-emosiku': '  https://appseet11-cmd.github.io/New-BK56/pribadi/gbk-putri-asesmen-perubahan-fisik-dan-emosi/',
+'aku-dan-lingkungan-sekolah-baruku': 'https://appseet11-cmd.github.io/New-BK56/pribadi/gbk-putri-asesmen-lingkungansekolahku/',
+'mengenal-perubahan-fisik-dan-emosiku': 'https://appseet11-cmd.github.io/New-BK56/pribadi/gbk-putri-asesmen-perubahan-fisik-dan-emosi/',
 'membangun-konsep-diri-dan-kepercayaan-diri': 'https://script.google.com/macros/s/GANTI_URL_PUTRI_3/exec',
 'remaja-tangguh-mengelola-stres-dan-emosi': 'https://script.google.com/macros/s/GANTI_URL_PUTRI_4/exec',
 'mental-tangguh-menghadapi-ujian-dan-perubahan': 'https://script.google.com/macros/s/GANTI_URL_PUTRI_5/exec',
 'menerima-diri-secara-utuh-dan-bersyukur': 'https://script.google.com/macros/s/GANTI_URL_PUTRI_6/exec'
 },
-// ----- GURU BK: Halaliah (VIII-A,B,C,D,E,F,G) -----
 'Halaliah': {
 'aku-dan-lingkungan-sekolah-baruku': 'https://script.google.com/macros/s/GANTI_URL_HALALIAH_1/exec',
 'mengenal-perubahan-fisik-dan-emosiku': 'https://script.google.com/macros/s/GANTI_URL_HALALIAH_2/exec',
-'membangun-konsep-diri-dan-kepercayaan-diri': ' https://appseet11-cmd.github.io/New-BK56/pribadi/gbk-halaliah-asesmen-konsep-percaya-diri-poistif/',
-'remaja-tangguh-mengelola-stres-dan-emosi': ' https://appseet11-cmd.github.io/New-BK56/pribadi/gbk-halaliah-asesmen-remaja-tangguh/',
+'membangun-konsep-diri-dan-kepercayaan-diri': 'https://appseet11-cmd.github.io/New-BK56/pribadi/gbk-halaliah-asesmen-konsep-percaya-diri-poistif/',
+'remaja-tangguh-mengelola-stres-dan-emosi': 'https://appseet11-cmd.github.io/New-BK56/pribadi/gbk-halaliah-asesmen-remaja-tangguh/',
 'mental-tangguh-menghadapi-ujian-dan-perubahan': 'https://script.google.com/macros/s/GANTI_URL_HALALIAH_5/exec',
 'menerima-diri-secara-utuh-dan-bersyukur': 'https://script.google.com/macros/s/GANTI_URL_HALALIAH_6/exec'
 },
-// ----- GURU BK: Wahyuni (VIII-H,I) -----
-'Wahyuni': {
-'aku-dan-lingkungan-sekolah-baruku': 'https://script.google.com/macros/s/GANTI_URL_HALALIAH_1/exec',
-'mengenal-perubahan-fisik-dan-emosiku': 'https://script.google.com/macros/s/GANTI_URL_HALALIAH_2/exec',
-'membangun-konsep-diri-dan-kepercayaan-diri': '  https://appseet11-cmd.github.io/New-BK56/pribadi/gbk-wahyuni-asesmen-konsep-percaya-diri-poistif/',
-'remaja-tangguh-mengelola-stres-dan-emosi': ' https://appseet11-cmd.github.io/New-BK56/pribadi/gbk-wahyuni-asesmen-remaja-tangguh/',
-'mental-tangguh-menghadapi-ujian-dan-perubahan': 'https://script.google.com/macros/s/GANTI_URL_HALALIAH_5/exec',
-'menerima-diri-secara-utuh-dan-bersyukur': 'https://script.google.com/macros/s/GANTI_URL_HALALIAH_6/exec'
-},
-// ----- GURU BK: Sotya Palupi (IX-A s/d IX-I) -----
 'Sotya Palupi': {
 'aku-dan-lingkungan-sekolah-baruku': 'https://script.google.com/macros/s/GANTI_URL_SOTYA_1/exec',
 'mengenal-perubahan-fisik-dan-emosiku': 'https://script.google.com/macros/s/GANTI_URL_SOTYA_2/exec',
 'membangun-konsep-diri-dan-kepercayaan-diri': 'https://script.google.com/macros/s/GANTI_URL_SOTYA_3/exec',
 'remaja-tangguh-mengelola-stres-dan-emosi': 'https://script.google.com/macros/s/GANTI_URL_SOTYA_4/exec',
 'mental-tangguh-menghadapi-ujian-dan-perubahan': 'https://appseet11-cmd.github.io/New-BK56/pribadi/gbk-palupi-asesmen-mental-tangguh-hadapi-ujian/',
-'menerima-diri-secara-utuh-dan-bersyukur': ' https://appseet11-cmd.github.io/New-BK56/pribadi/gbk-palupi-asesmen-menerima-diri-dan-bersyukur/'
+'menerima-diri-secara-utuh-dan-bersyukur': 'https://appseet11-cmd.github.io/New-BK56/pribadi/gbk-palupi-asesmen-menerima-diri-dan-bersyukur/'
 }
 };
+
 // ================== DATA GURU & KELAS ==================
+// PERBAIKAN: Entri "Wahyuni" (avatar SW duplikat) telah DIHAPUS
+// karena kelasnya sama persis dengan "Siti Wahyuni" (VIII-H & VIII-I)
 const teacherData = {
 'Siti Wahyuni': {
 avatar: 'SW',
@@ -396,12 +389,6 @@ classes: {
 'viii': ['VIII-A','VIII-B','VIII-C','VIII-D','VIII-E','VIII-F','VIII-G']
 }
 },
-'Wahyuni':{
-  avatar:'SW',
-  classes {
-  'viii': ['VIII-H','VIII-I']
-}
-},
 'Sotya Palupi': {
 avatar: 'SP',
 classes: {
@@ -409,6 +396,7 @@ classes: {
 }
 }
 };
+
 // ================== DATA TEMPLATE ASESMEN ==================
 const assessmentTemplates = {
 'vii': [
@@ -424,15 +412,18 @@ const assessmentTemplates = {
 { title: 'Menerima Diri Secara Utuh dan Bersyukur', desc: 'Penerimaan diri dan rasa syukur sebagai fondasi pribadi', slug: 'menerima-diri-secara-utuh-dan-bersyukur' }
 ]
 };
+
 // ================== STATE ==================
 let currentGrade = '';
 let currentTeacher = '';
+
 // ================== NAVIGATION ==================
 function showSection(sectionId) {
 document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
 document.getElementById(sectionId).classList.add('active');
 window.scrollTo({ top: 0, behavior: 'smooth' });
 }
+
 function selectGrade(grade, btn) {
 currentGrade = grade;
 const gradeLabel = { 'vii': 'VII', 'viii': 'VIII', 'ix': 'IX' };
@@ -442,6 +433,7 @@ renderTeacherGrid(grade);
 showSection('section-teacher');
 showToast(`📘 Menampilkan guru BK Kelas ${gradeLabel[grade]}`, 'info');
 }
+
 function renderTeacherGrid(grade) {
 const grid = document.getElementById('teacherGrid');
 grid.innerHTML = '';
@@ -462,6 +454,7 @@ card.innerHTML = `
 grid.appendChild(card);
 });
 }
+
 function selectTeacher(teacherName) {
 currentTeacher = teacherName;
 const teacher = teacherData[teacherName];
@@ -472,35 +465,34 @@ renderAssessmentList(classes);
 showSection('section-list');
 showToast(`✅ Dibuka: ${teacherName}`, 'success');
 }
+
 function renderAssessmentList(classes) {
 const grid = document.getElementById('listGrid');
 const filterContainer = document.getElementById('classFilterButtons');
 grid.innerHTML = '';
 filterContainer.innerHTML = '';
-// Build filter buttons per class
+
 classes.forEach(cls => {
+const filterValue = cls.toLowerCase().replace(/[^a-z0-9]/g, '');
 const btn = document.createElement('button');
 btn.className = 'filter-tag-btn';
-btn.setAttribute('data-filter', cls.toLowerCase());
-btn.onclick = function() { filterList(cls.toLowerCase(), this); };
-btn.innerHTML = `📚 ${cls} <span class="tag-count">2</span>`;
+btn.setAttribute('data-filter', filterValue);
+btn.onclick = function() { filterList(filterValue, this); };
+btn.innerHTML = `📚 ${cls} <span class="tag-count">${assessmentTemplates[currentGrade].length}</span>`;
 filterContainer.appendChild(btn);
 });
-// Build link boxes - URL otomatis dipilih berdasarkan currentTeacher
-// TARGET: _self (dibuka di tab/window yang sama)
+
 let counter = 1;
 let totalAll = 0;
 classes.forEach(cls => {
-const clsLower = cls.toLowerCase();
+const filterValue = cls.toLowerCase().replace(/[^a-z0-9]/g, '');
 assessmentTemplates[currentGrade].forEach(template => {
-// Ambil URL Apps Script milik guru BK yang sedang dipilih
 const teacherUrls = assessmentUrls[currentTeacher] || {};
 const appScriptUrl = teacherUrls[template.slug] || '#';
-// Tambahkan parameter class agar Apps Script tahu kelas mana yang sedang diakses
-const fullUrl = `${appScriptUrl}?class=${clsLower}&teacher=${encodeURIComponent(currentTeacher)}`;
+const fullUrl = `${appScriptUrl}?class=${cls.toLowerCase()}&teacher=${encodeURIComponent(currentTeacher)}`;
 const box = document.createElement('div');
 box.className = 'link-box';
-box.setAttribute('data-category', clsLower);
+box.setAttribute('data-filter', filterValue);
 box.innerHTML = `
 <a href="${fullUrl}" target="_self" onclick="showToast('🚀 Membuka asesmen ${template.title.replace(/'/g,"\\'")}...', 'success')">
 <span class="link-num">${counter}</span>
@@ -516,32 +508,37 @@ counter++;
 totalAll++;
 });
 });
-// Update counts
+
 document.getElementById('count-all').textContent = totalAll;
 }
+
 function filterList(category, clickedBtn) {
 const grid = document.getElementById('listGrid');
 const cards = grid.querySelectorAll('.link-box');
 const filterContainer = document.getElementById('listFilterContainer');
 const allBtns = filterContainer.querySelectorAll('.filter-tag-btn');
+
 allBtns.forEach(btn => btn.classList.remove('active'));
 if (clickedBtn) clickedBtn.classList.add('active');
+
 let visibleCount = 0;
 cards.forEach(card => {
-const cat = card.getAttribute('data-category');
-if (category === 'all' || cat === category) {
-card.classList.remove('hidden-by-tag');
+const cardFilter = card.getAttribute('data-filter');
+if (category === 'all' || cardFilter === category) {
+card.classList.remove('hidden-by-filter');
 visibleCount++;
 } else {
-card.classList.add('hidden-by-tag');
+card.classList.add('hidden-by-filter');
 }
 });
+
 if (category === 'all') {
 showToast(`📋 Menampilkan semua asesmen (${visibleCount} template)`, 'info');
 } else {
 showToast(`🏷️ Filter: ${category.toUpperCase()} (${visibleCount} template)`, 'info');
 }
 }
+
 // Toast
 let toastTimer;
 function showToast(message, type) {
@@ -554,75 +551,47 @@ setTimeout(() => toast.classList.add('show'), 10);
 toastTimer = setTimeout(() => toast.classList.remove('show'), 3500);
 }
 </script>
+
 <!-- ============================================================
 🩹 UNIVERSAL PATCH KHUSUS — Tombol "Kembali ke Beranda"
 → Mengarah ke Halaman Asesmen Layanan BK (#asasemen-layanan-bk)
-Tempel SEBELUM </body> di BELAJAR.txt (dan file sejenis)
 ============================================================ -->
 <script id="patch-back-to-asesmen-bk">
 (function() {
 'use strict';
-
-// ========== KONFIGURASI ==========
-// URL tujuan: Halaman Asesmen Layanan BK di web.txt
-// Sesuaikan URL_ROOT jika domain berbeda
 var URL_ROOT = 'https://appseet11-cmd.github.io/New-BK56/';
 var TARGET_HASH = '#asasemen-layanan-bk';
 var TARGET_URL = URL_ROOT + TARGET_HASH;
-
-// Regex untuk mendeteksi tombol "Kembali ke Beranda"
-var BACK_HOME_REGEX = /kembali\s+ke\s+beranda|kembali\s+ke\s+home|←\s*kembali\s+ke\s+beranda|back\s+to\s+home/i;
-
-// Tinggi sticky header web.txt (untuk offset scroll)
+var BACK_HOME_REGEX = /kembali\s+ke\s+beranda|kembali\s+ke\s+home|←\s+kembali\s+ke\s+beranda|back\s+to\s+home/i;
 var STICKY_HEIGHT = 94 + 20;
 
-// =================================
 var isInIframe = (window !== window.top);
 
-// Deteksi apakah elemen adalah tombol "Kembali ke Beranda"
 function isBackToHomeButton(el) {
 if (!el) return false;
 var text = (el.textContent || '').trim();
 var href = el.getAttribute('href') || '';
 var className = el.className || '';
-var id = el.id || '';
-
-// Cek teks tombol
 if (BACK_HOME_REGEX.test(text)) return true;
-
-// Cek class/id khusus
 if (className.indexOf('back-btn') !== -1 && /beranda|home/i.test(text)) return true;
-
-// Cek href yang mengarah ke index.html dengan teks "Kembali ke Beranda"
 if ((href === 'index.html' || href === './index.html' || href === '../index.html')
 && /kembali\s+ke\s+beranda/i.test(text)) {
 return true;
 }
-
 return false;
 }
 
-// Navigasi ke halaman Asesmen Layanan BK
 function navigateToAsesmenBK(e, el) {
-if (e) {
-e.preventDefault();
-e.stopPropagation();
-}
-
+if (e) { e.preventDefault(); e.stopPropagation(); }
 if (isInIframe) {
-// Di dalam iframe → coba panggil parent untuk scroll ke section
 try {
 if (window.parent && window.parent.location) {
-// Cek apakah parent sudah di halaman yang sama
 var parentHref = window.parent.location.href || '';
 if (parentHref.indexOf(URL_ROOT) !== -1 || parentHref.indexOf('bimbingan-konseling') !== -1) {
-// Parent sudah di web.txt → scroll ke section
 var target = window.parent.document.querySelector('#asasemen-layanan-bk');
 if (target) {
 var pos = target.getBoundingClientRect().top + window.parent.pageYOffset - STICKY_HEIGHT;
 window.parent.scrollTo({ top: pos, behavior: 'smooth' });
-
-// Aktifkan sub-nav "Asesmen Layanan BK"
 var subNavLinks = window.parent.document.querySelectorAll('.sub-nav ul li a');
 subNavLinks.forEach(function(l) { l.classList.remove('active'); });
 var asesmenLink = window.parent.document.querySelector('.sub-nav ul li a[href="#asasemen-layanan-bk"]');
@@ -630,31 +599,19 @@ if (asesmenLink) asesmenLink.classList.add('active');
 return;
 }
 }
-// Fallback: navigasi parent ke URL target
 window.parent.location.href = TARGET_URL;
 return;
 }
-} catch (err) {
-// Cross-origin, tidak bisa akses parent
-}
-// Fallback terakhir: top window
-if (window.top) {
-window.top.location.href = TARGET_URL;
+} catch (err) {}
+if (window.top) { window.top.location.href = TARGET_URL; }
+else { window.location.href = TARGET_URL; }
 } else {
-window.location.href = TARGET_URL;
-}
-} else {
-// Standalone (tidak di iframe) → navigasi langsung
-// Cek apakah sudah di halaman web.txt
 var currentHref = window.location.href;
 if (currentHref.indexOf('bimbingan-konseling') !== -1 || currentHref.indexOf(URL_ROOT) !== -1) {
-// Sudah di halaman yang sama → scroll ke section
 var target = document.querySelector('#asasemen-layanan-bk');
 if (target) {
 var pos = target.getBoundingClientRect().top + window.pageYOffset - STICKY_HEIGHT;
 window.scrollTo({ top: pos, behavior: 'smooth' });
-
-// Aktifkan sub-nav
 var subNavLinks = document.querySelectorAll('.sub-nav ul li a');
 subNavLinks.forEach(function(l) { l.classList.remove('active'); });
 var asesmenLink = document.querySelector('.sub-nav ul li a[href="#asasemen-layanan-bk"]');
@@ -662,49 +619,38 @@ if (asesmenLink) asesmenLink.classList.add('active');
 return;
 }
 }
-// Navigasi penuh ke URL target
 window.location.href = TARGET_URL;
 }
 }
 
-// Patch semua tombol "Kembali ke Beranda"
 function patchBackToHomeButtons() {
 var buttons = document.querySelectorAll('a, button');
 var patchedCount = 0;
-
 buttons.forEach(function(btn) {
 if (isBackToHomeButton(btn) && !btn.dataset.backToAsesmenPatched) {
 btn.dataset.backToAsesmenPatched = '1';
 btn.dataset.originalHref = btn.getAttribute('href') || '';
-
-// Tambah event listener (capture phase agar didahulukan)
 btn.addEventListener('click', function(e) {
 navigateToAsesmenBK(e, btn);
 }, true);
-
-// Update href untuk accessibility & SEO
 if (btn.tagName === 'A') {
 btn.setAttribute('href', TARGET_URL);
 btn.setAttribute('title', 'Kembali ke Halaman Asesmen Layanan BK');
 }
-
 patchedCount++;
 }
 });
-
 if (patchedCount > 0) {
 console.log('[Patch BK] ✅ ' + patchedCount + ' tombol "Kembali ke Beranda" berhasil dipatch → ' + TARGET_URL);
 }
 }
 
-// Jalankan patch
 if (document.readyState === 'loading') {
 document.addEventListener('DOMContentLoaded', patchBackToHomeButtons);
 } else {
 patchBackToHomeButtons();
 }
 
-// Monitor DOM changes (untuk konten dinamis)
 if (window.MutationObserver) {
 new MutationObserver(function(mutations) {
 var needsPatch = false;
@@ -712,17 +658,11 @@ mutations.forEach(function(m) {
 if (m.addedNodes && m.addedNodes.length > 0) needsPatch = true;
 });
 if (needsPatch) patchBackToHomeButtons();
-}).observe(document.documentElement, {
-childList: true,
-subtree: true
-});
+}).observe(document.documentElement, { childList: true, subtree: true });
 }
 
-// Expose global function untuk pemanggilan manual jika perlu
 window.navigateToAsesmenBK = navigateToAsesmenBK;
-
 })();
 </script>
-<!-- ================= AKHIR PATCH KHUSUS BACK TO ASESMEN BK ================= -->
 </body>
 </html>
