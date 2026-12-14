@@ -709,5 +709,151 @@ window.navigateToAsesmenBK = navigateToAsesmenBK;
 })();
 </script>
 <!-- ================= AKHIR PATCH KHUSUS BACK TO ASESMEN BK ================= -->
+<!-- ============================================================
+🩹 UNIVERSAL PATCH v2.0 — Anti-Auto-Scroll Komprehensif
+→ Mencegah SEMUA jenis scroll (anchor + programmatic)
+→ Override fungsi showSection() untuk menghapus scrollTo
+→ Tidak konflik dengan fungsi existing
+Tempel SEBELUM </body> di karir.txt (GANTI patch v1.0)
+============================================================ -->
+<script id="patch-universal-anti-scroll-v2">
+(function() {
+'use strict';
+
+// ========== KONFIGURASI ==========
+var PATCH_ID = '[Patch Anti-Scroll v2.0]';
+var DEBUG = false;
+
+// =================================
+
+function log() {
+if (DEBUG && console && console.log) {
+var args = Array.prototype.slice.call(arguments);
+args.unshift(PATCH_ID);
+console.log.apply(console, args);
+}
+}
+
+/**
+ * Override fungsi showSection() untuk menghapus scrollTo
+ */
+function overrideShowSection() {
+if (typeof window.showSection !== 'function') {
+log('⚠️ showSection belum ada, skip override');
+return;
+}
+
+// Simpan referensi fungsi original
+var originalShowSection = window.showSection;
+
+// Override fungsi
+window.showSection = function(sectionId) {
+log('🔄 showSection dipanggil →', sectionId);
+
+// Jalankan logika original (switch section)
+document.querySelectorAll('.section').forEach(function(s) {
+s.classList.remove('active');
+});
+var targetSection = document.getElementById(sectionId);
+if (targetSection) {
+targetSection.classList.add('active');
+}
+
+// ❌ TIDAK scroll ke top (ini yang dihapus dari original)
+// window.scrollTo({ top: 0, behavior: 'smooth' }); ← DIHAPUS
+
+log('✅ Section switched tanpa scroll');
+};
+
+log('✅ showSection() berhasil di-override (scroll dihapus)');
+}
+
+/**
+ * Intercept semua anchor clicks (backup untuk anchor-only)
+ */
+function interceptAnchorClicks(e) {
+var target = e.target;
+var el = target;
+
+// Cari elemen <a> terdekat
+var limit = 5;
+while (el && limit-- > 0) {
+if (el.tagName === 'A') break;
+el = el.parentNode;
+}
+
+if (!el || el.tagName !== 'A') return;
+
+var href = el.getAttribute('href');
+
+// Hanya intercept anchor-only (# atau #hash)
+if (href && /^#([a-zA-Z0-9_\-]*)?$/.test(href.trim())) {
+// Cegah default scroll behavior
+e.preventDefault();
+
+log('🚫 Anchor click dicegah →', href);
+
+// Jika ada onclick handler, biarkan jalan
+// (tidak perlu stopPropagation agar onclick tetap jalan)
+}
+}
+
+/**
+ * Override window.scrollTo untuk kasus tertentu (opsional)
+ * Hati-hati: ini bisa konflik dengan fungsi lain
+ */
+function overrideWindowScrollTo() {
+var originalScrollTo = window.scrollTo;
+
+window.scrollTo = function() {
+// Cek apakah ini dari showSection (sudah dihandle di atas)
+// Atau dari fungsi lain yang legitimate
+var stack = new Error().stack;
+
+// Jika dipanggil dari showSection, skip (sudah dihandle)
+if (stack && stack.indexOf('showSection') !== -1) {
+log('🚫 scrollTo dari showSection dicegah');
+return;
+}
+
+// Untuk kasus lain, biarkan normal
+return originalScrollTo.apply(window, arguments);
+};
+
+log('✅ window.scrollTo() di-override (selective)');
+}
+
+/**
+ * Inisialisasi patch
+ */
+function init() {
+// 1. Override showSection (PALING PENTING)
+overrideShowSection();
+
+// 2. Intercept anchor clicks (backup)
+document.addEventListener('click', interceptAnchorClicks, true);
+
+// 3. Override window.scrollTo (opsional, selective)
+// overrideWindowScrollTo(); // Uncomment jika masih ada scroll
+
+log('✅ Patch v2.0 aktif');
+}
+
+// Jalankan saat DOM ready
+if (document.readyState === 'loading') {
+document.addEventListener('DOMContentLoaded', init);
+} else {
+init();
+}
+
+// Expose untuk debugging
+window.__antiScrollPatchV2 = {
+version: '2.0.0',
+setDebug: function(v) { DEBUG = !!v; }
+};
+
+})();
+</script>
+<!-- ================= AKHIR PATCH UNIVERSAL ANTI-SCROLL v2.0 ================= -->
 </body>
 </html>
