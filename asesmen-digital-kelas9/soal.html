@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Lembar Soal Kelas 9 - SMPN 56</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+body { margin: 0; min-height: 100vh; background: linear-gradient(135deg, #9a3412, #c2410c); padding: 20px; }
+.peserta-bar { background: white; border-radius: 15px; padding: 15px 25px; margin-bottom: 20px; max-width: 1200px; margin-left: auto; margin-right: auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+.peserta-info { display: flex; gap: 25px; flex-wrap: wrap; }
+.peserta-item { display: flex; flex-direction: column; }
+.peserta-item label { font-size: 11px; color: #78909c; text-transform: uppercase; }
+.peserta-item span { font-size: 14px; font-weight: 600; color: #9a3412; }
+.timer-box { display: flex; align-items: center; gap: 15px; }
+.timer { background: linear-gradient(135deg, #e53935, #c62828); color: white; padding: 10px 20px; border-radius: 12px; font-weight: 700; font-size: 18px; }
+.timer.warning { background: linear-gradient(135deg, #fb8c00, #ef6c00); animation: pulse 1s infinite; }
+.timer.danger { background: linear-gradient(135deg, #c62828, #b71c1c); animation: pulse 0.5s infinite; }
+@keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.05)} }
+.durasi-info { font-size: 11px; color: #78909c; text-align: right; margin-top: 5px; }
+.cache-badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 12px; font-size: 10px; font-weight: 700; margin-left: 8px; }
+.cache-badge.local { background: #ffedd5; color: #9a3412; border: 1px solid #fdba74; }
+.cache-badge.server { background: #fff7ed; color: #c2410c; border: 1px solid #fdba74; }
+.container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 250px; gap: 20px; }
+.soal-card { background: white; border-radius: 20px; padding: 35px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); min-height: 400px; }
+.soal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; padding-bottom: 20px; border-bottom: 2px solid #eceff1; }
+.soal-number { background: linear-gradient(135deg, #c2410c, #f97316); color: white; padding: 8px 20px; border-radius: 25px; font-weight: 700; }
+.soal-type { padding: 6px 15px; border-radius: 15px; font-size: 12px; font-weight: 600; }
+.type-pg { background: #ffedd5; color: #c2410c; }
+.type-essay { background: #fff3e0; color: #e65100; }
+.soal-text { font-size: 17px; line-height: 1.7; color: #263238; margin-bottom: 20px; }
+.soal-image { max-width: 100%; max-height: 300px; border-radius: 12px; margin: 15px 0 25px; }
+.option { display: flex; align-items: center; gap: 15px; padding: 15px 20px; border: 2px solid #e0e0e0; border-radius: 12px; margin-bottom: 12px; cursor: pointer; transition: 0.3s; background: #fafafa; }
+.option:hover { border-color: #c2410c; background: #ffedd5; }
+.option.selected { border-color: #ea580c; background: #ffedd5; }
+.option-letter { width: 40px; height: 40px; background: #c2410c; color: white; border-radius: 10px; display: flex; justify-content: center; align-items: center; font-weight: 700; flex-shrink: 0; }
+.option.selected .option-letter { background: #ea580c; }
+.option-text { flex: 1; font-size: 15px; color: #37474f; font-weight: 500; }
+.option-radio { width: 24px; height: 24px; border: 2px solid #90a4ae; border-radius: 50%; flex-shrink: 0; }
+.option.selected .option-radio { border-color: #ea580c; background: #ea580c; }
+textarea { width: 100%; min-height: 200px; padding: 18px; border: 2px solid #e0e0e0; border-radius: 12px; font-size: 15px; font-family: inherit; resize: vertical; }
+textarea:focus { outline: none; border-color: #c2410c; }
+.nav-panel { background: white; border-radius: 20px; padding: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); height: fit-content; position: sticky; top: 20px; }
+.nav-title { font-size: 16px; font-weight: 700; color: #9a3412; margin-bottom: 15px; text-align: center; }
+.nav-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 20px; }
+.nav-btn { aspect-ratio: 1; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; background: #fecaca; color: #991b1b; }
+.nav-btn.answered { background: #fed7aa; color: #9a3412; }
+.nav-btn.current { background: linear-gradient(135deg, #c2410c, #f97316); color: white; transform: scale(1.1); }
+.nav-btn.essay { background: #ffe0b2; color: #e65100; }
+.btn-nav { padding: 12px 25px; border: none; border-radius: 10px; font-weight: 600; cursor: pointer; }
+.btn-prev { background: #eceff1; color: #455a64; }
+.btn-next { background: linear-gradient(135deg, #c2410c, #f97316); color: white; }
+.btn-submit { width: 100%; padding: 14px; background: linear-gradient(135deg, #ea580c, #9a3412); color: white; border: none; border-radius: 12px; font-weight: 700; cursor: pointer; margin-top: 15px; }
+.nav-buttons { display: flex; justify-content: space-between; margin-top: 30px; padding-top: 20px; border-top: 2px solid #eceff1; }
+.loading { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 9999; justify-content: center; align-items: center; flex-direction: column; gap: 20px; color: white; }
+.loading.aktif { display: flex; }
+.spinner { width: 60px; height: 60px; border: 5px solid rgba(255,255,255,0.3); border-top-color: #ea580c; border-radius: 50%; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.result-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 9999; justify-content: center; align-items: center; padding: 20px; }
+.result-modal.aktif { display: flex; }
+.result-card { background: white; border-radius: 25px; padding: 40px; max-width: 500px; width: 100%; text-align: center; }
+.result-score { font-size: 72px; font-weight: 800; background: linear-gradient(135deg, #ea580c, #9a3412); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 20px 0; }
+.error-box { background: #fff3e0; border-left: 5px solid #fb8c00; padding: 25px; border-radius: 10px; margin: 20px 0; display: none; }
+.error-box.show { display: block; }
+.error-box h3 { color: #e65100; margin-bottom: 15px; font-size: 18px; }
+.error-box p { color: #546e7a; font-size: 14px; margin-bottom: 10px; line-height: 1.6; }
+.error-box code { background: #f5f5f5; padding: 2px 6px; border-radius: 4px; font-size: 12px; color: #c62828; }
+.btn-retry { background: linear-gradient(135deg, #c2410c, #f97316); color: white; border: none; padding: 12px 25px; border-radius: 10px; font-weight: 600; cursor: pointer; margin-top: 10px; margin-right: 10px; }
+.btn-import { background: linear-gradient(135deg, #ea580c, #9a3412); color: white; border: none; padding: 12px 25px; border-radius: 10px; font-weight: 600; cursor: pointer; margin-top: 10px; margin-right: 10px; }
+.btn-back { background: linear-gradient(135deg, #78909c, #546e7a); color: white; border: none; padding: 12px 25px; border-radius: 10px; font-weight: 600; cursor: pointer; margin-top: 10px; }
+@media (max-width: 968px) { .container { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="loading" id="loading"><div class="spinner"></div><div id="loadingText">Memuat soal...</div></div>
+<div class="peserta-bar">
+<div class="peserta-info">
+<div class="peserta-item"><label>Nama</label><span id="displayNama">-</span></div>
+<div class="peserta-item"><label>NIS</label><span id="displayNIS">-</span></div>
+<div class="peserta-item"><label>Kelas</label><span id="displayKelas">-</span></div>
+<div class="peserta-item">
+<label>Mapel</label>
+<span id="displayMapel">-</span>
+</div>
+</div>
+<div class="timer-box">
+<div>
+<div class="timer" id="timerBox">⏱️ <span id="timer">--:--</span></div>
+<div class="durasi-info" id="durasiInfo">Memuat durasi...</div>
+</div>
+</div>
+</div>
+<div class="container">
+<div class="soal-card">
+<div class="error-box" id="errorBox">
+<h3 id="errorTitle">⚠️ Gagal Memuat Soal</h3>
+<p id="errorMessage">Terjadi kesalahan.</p>
+<p><strong>Detail:</strong> <code id="errorDetail">-</code></p>
+<div style="margin-top: 15px;">
+<button class="btn-retry" onclick="retryLoadSoal()">🔄 Coba Lagi</button>
+<button class="btn-import" onclick="window.location.href='dashboard.html'">📤 Import Soal</button>
+<button class="btn-back" onclick="window.location.href='siswa.html'">← Kembali</button>
+</div>
+</div>
+<div id="soalWrapper">
+<div class="soal-header">
+<span class="soal-number" id="soalNumber">Soal 1</span>
+<span class="soal-type type-pg" id="soalType">Pilihan Ganda</span>
+</div>
+<div id="soalContent"></div>
+<div class="nav-buttons">
+<button class="btn-nav btn-prev" id="btnPrev" onclick="prevSoal()">← Sebelumnya</button>
+<button class="btn-nav btn-next" id="btnNext" onclick="nextSoal()">Selanjutnya →</button>
+</div>
+</div>
+</div>
+<div class="nav-panel">
+<div class="nav-title">📋 Navigasi</div>
+<div class="nav-grid" id="navGrid"></div>
+<button class="btn-submit" onclick="submitSoal()">✅ Selesai & Kirim</button>
+</div>
+</div>
+<div class="result-modal" id="resultModal">
+<div class="result-card">
+<div style="font-size: 80px;">🎉</div>
+<h1 style="color: #9a3412;">Asesmen Selesai!</h1>
+<div class="result-score" id="finalScore">0</div>
+<p style="color: #78909c;">Nilai Akhir Anda</p>
+<div style="background: #fff7ed; padding: 20px; border-radius: 12px; margin: 20px 0; text-align: left;">
+<p><b>Nama:</b> <span id="resultNama"></span></p>
+<p><b>NIS:</b> <span id="resultNIS"></span></p>
+<p><b>Kelas:</b> <span id="resultKelas"></span></p>
+<p><b>PG Benar:</b> <span id="resultPG"></span></p>
+<p><b>Essay Terjawab:</b> <span id="resultEssay"></span></p>
+<p><b>Durasi Alokasi:</b> <span id="resultDurasiAlokasi">-</span> menit</p>
+<p><b>Waktu Mengerjakan:</b> <span id="resultDurasi">-</span> menit</p>
+</div>
+<button class="btn-nav btn-next" onclick="window.location.href='siswa.html'">🏠 Kembali</button>
+</div>
+</div>
+<script>
+const URL_DEPLOY = "https://script.google.com/macros/s/AKfycbxCgYcz1jk5Njl3B6_sDr2zLWqGYo-lUUUsE-SQ4a1eAd6kH1c_0sJDU0movdccc3Hh/exec";
+const params = new URLSearchParams(window.location.search);
+const peserta = {
+nama: params.get('nama') || sessionStorage.getItem('siswaNama') || 'Siswa',
+nis: params.get('nis') || sessionStorage.getItem('siswaNIS') || '-',
+kelas: params.get('kelas') || sessionStorage.getItem('siswaKelas') || '-',
+mapel: params.get('mapel') || 'Umum'
+};
+document.getElementById('displayNama').textContent = peserta.nama;
+document.getElementById('displayNIS').textContent = peserta.nis;
+document.getElementById('displayKelas').textContent = peserta.kelas;
+document.getElementById('displayMapel').innerHTML = peserta.mapel + '<span class="cache-badge" id="cacheBadge">...</span>';
+let soalList = [], jawaban = [], currentIndex = 0, waktuMulai = new Date(), timerInterval, submitted = false;
+let retryCount = 0;
+const MAX_RETRY = 3;
+const DURASI_DEFAULT = 60;
+const BOBOT_PG_DEFAULT = 70;
+const BOBOT_ESSAY_DEFAULT = 30;
+let durasiAktif = DURASI_DEFAULT;
+let bobotPG = BOBOT_PG_DEFAULT;
+let bobotEssay = BOBOT_ESSAY_DEFAULT;
+const LS_KEYS = {
+SOAL_PREFIX: 'smpn56_soal_',
+DURASI_PREFIX: 'smpn56_durasi_',
+BOBOT_PREFIX: 'smpn56_bobot_',
+ALL_DATA: 'smpn56_all_data'
+};
+function getSoalDariCache(mapel) {
+try {
+const cached = localStorage.getItem(LS_KEYS.SOAL_PREFIX + mapel);
+if (cached) return JSON.parse(cached);
+} catch (e) {}
+return null;
+}
+function simpanSoalKeCache(mapel, data) {
+try { localStorage.setItem(LS_KEYS.SOAL_PREFIX + mapel, JSON.stringify(data)); } catch (e) {}
+}
+function getDurasiDariCache(mapel) {
+try {
+const cached = localStorage.getItem(LS_KEYS.DURASI_PREFIX + mapel);
+if (cached) { const d = parseInt(cached); if (!isNaN(d) && d > 0) return d; }
+} catch (e) {}
+return null;
+}
+function simpanDurasiKeCache(mapel, durasi) {
+try { localStorage.setItem(LS_KEYS.DURASI_PREFIX + mapel, durasi.toString()); } catch (e) {}
+}
+function getBobotDariCache(mapel) {
+try {
+const cached = localStorage.getItem(LS_KEYS.BOBOT_PREFIX + mapel);
+if (cached) return JSON.parse(cached);
+} catch (e) {}
+return null;
+}
+function simpanBobotKeCache(mapel, pg, essay) {
+try { localStorage.setItem(LS_KEYS.BOBOT_PREFIX + mapel, JSON.stringify({ pg, essay })); } catch (e) {}
+}
+function updateCacheBadge(status) {
+const badge = document.getElementById('cacheBadge');
+if (!badge) return;
+if (status === 'local') {
+badge.className = 'cache-badge local';
+badge.textContent = '⚡ Cache';
+} else if (status === 'server') {
+badge.className = 'cache-badge server';
+badge.textContent = '🌐 Server';
+}
+}
+async function getBobotDariServer() {
+const cachedBobot = getBobotDariCache(peserta.mapel);
+if (cachedBobot) {
+bobotPG = cachedBobot.pg;
+bobotEssay = cachedBobot.essay;
+return;
+}
+try {
+const url = URL_DEPLOY + '?action=getBobot&mapel=' + encodeURIComponent(peserta.mapel);
+const res = await fetch(url);
+if (!res.ok) return;
+const result = await res.json();
+if (result.status === 'success') {
+bobotPG = result.bobotPG || BOBOT_PG_DEFAULT;
+bobotEssay = result.bobotEssay || BOBOT_ESSAY_DEFAULT;
+simpanBobotKeCache(peserta.mapel, bobotPG, bobotEssay);
+}
+} catch (e) { console.warn('Gagal ambil bobot:', e.message); }
+}
+async function getDurasiDariServer() {
+const cachedDurasi = getDurasiDariCache(peserta.mapel);
+if (cachedDurasi !== null) return cachedDurasi;
+try {
+const url = URL_DEPLOY + '?action=getDurasi&mapel=' + encodeURIComponent(peserta.mapel);
+const res = await fetch(url);
+if (!res.ok) return DURASI_DEFAULT;
+const result = await res.json();
+if (result.status === 'success' && result.durasi) {
+const d = parseInt(result.durasi);
+if (!isNaN(d) && d > 0) {
+simpanDurasiKeCache(peserta.mapel, d);
+return d;
+}
+}
+} catch (e) {}
+return DURASI_DEFAULT;
+}
+async function loadSoal() {
+const loadingEl = document.getElementById('loading');
+const loadingText = document.getElementById('loadingText');
+const errorBox = document.getElementById('errorBox');
+const soalWrapper = document.getElementById('soalWrapper');
+errorBox.classList.remove('show');
+soalWrapper.style.display = 'block';
+loadingEl.classList.add('aktif');
+const cachedSoal = getSoalDariCache(peserta.mapel);
+if (cachedSoal && cachedSoal.length > 0) {
+loadingText.textContent = '⚡ Memuat dari cache lokal...';
+const pg = cachedSoal.filter(s => (s.tipe||'').toString().toUpperCase() === 'PG');
+const essay = cachedSoal.filter(s => (s.tipe||'').toString().toUpperCase() === 'ESSAY');
+for (let i = pg.length-1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [pg[i], pg[j]] = [pg[j], pg[i]]; }
+soalList = [...pg, ...essay];
+jawaban = new Array(soalList.length).fill(null);
+loadingText.textContent = '⚡ Mengatur durasi & bobot...';
+durasiAktif = await getDurasiDariServer();
+await getBobotDariServer();
+document.getElementById('durasiInfo').textContent = 'Alokasi: ' + durasiAktif + ' mnt | Bobot: PG=' + bobotPG + ', Essay=' + bobotEssay;
+updateCacheBadge('local');
+renderSoal();
+updateNav();
+startTimer(durasiAktif);
+loadingEl.classList.remove('aktif');
+retryCount = 0;
+return;
+}
+loadingText.textContent = '🌐 Memuat dari server...';
+updateCacheBadge('server');
+try {
+const controller = new AbortController();
+const timeoutId = setTimeout(() => controller.abort(), 15000);
+const res = await fetch(URL_DEPLOY + '?action=getDataSoal&mapel=' + encodeURIComponent(peserta.mapel), { signal: controller.signal });
+clearTimeout(timeoutId);
+if (!res.ok) throw new Error('HTTP ' + res.status);
+const result = await res.json();
+if (result.status === 'success' && result.data && result.data.length > 0) {
+simpanSoalKeCache(peserta.mapel, result.data);
+const pg = result.data.filter(s => (s.tipe||'').toString().toUpperCase() === 'PG');
+const essay = result.data.filter(s => (s.tipe||'').toString().toUpperCase() === 'ESSAY');
+for (let i = pg.length-1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [pg[i], pg[j]] = [pg[j], pg[i]]; }
+soalList = [...pg, ...essay];
+jawaban = new Array(soalList.length).fill(null);
+loadingText.textContent = '🌐 Mengatur durasi & bobot...';
+durasiAktif = await getDurasiDariServer();
+await getBobotDariServer();
+document.getElementById('durasiInfo').textContent = 'Alokasi: ' + durasiAktif + ' mnt | Bobot: PG=' + bobotPG + ', Essay=' + bobotEssay;
+renderSoal();
+updateNav();
+startTimer(durasiAktif);
+loadingEl.classList.remove('aktif');
+retryCount = 0;
+} else {
+loadingEl.classList.remove('aktif');
+document.getElementById('errorTitle').textContent = '📭 Belum Ada Soal untuk ' + peserta.mapel;
+errorBox.classList.add('show');
+soalWrapper.style.display = 'none';
+}
+} catch (e) {
+loadingEl.classList.remove('aktif');
+retryCount++;
+document.getElementById('errorTitle').textContent = '⚠️ Gagal Memuat Soal';
+document.getElementById('errorMessage').textContent = e.message || 'Terjadi kesalahan';
+errorBox.classList.add('show');
+soalWrapper.style.display = 'none';
+}
+}
+function retryLoadSoal() { if (retryCount >= MAX_RETRY) retryCount = 0; loadSoal(); }
+function startTimer(menit) {
+let detik = menit * 60;
+const timerEl = document.getElementById('timer');
+const timerBox = document.getElementById('timerBox');
+const totalDetik = detik;
+timerInterval = setInterval(() => {
+const m = Math.floor(detik/60), s = detik%60;
+timerEl.textContent = String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+const sisaPersen = (detik/totalDetik)*100;
+timerBox.classList.remove('warning','danger');
+if (sisaPersen <= 10) timerBox.classList.add('danger');
+else if (sisaPersen <= 25) timerBox.classList.add('warning');
+if (detik <= 0) { clearInterval(timerInterval); alert('⏰ Waktu habis!'); submitSoal(true); }
+detik--;
+}, 1000);
+}
+function renderSoal() {
+const s = soalList[currentIndex];
+document.getElementById('soalNumber').textContent = 'Soal ' + (currentIndex+1) + ' dari ' + soalList.length;
+const tipe = (s.tipe||'').toString().toUpperCase();
+const typeEl = document.getElementById('soalType');
+typeEl.textContent = tipe === 'PG' ? 'Pilihan Ganda' : 'Essay';
+typeEl.className = 'soal-type ' + (tipe==='PG'?'type-pg':'type-essay');
+let html = '<div class="soal-text">' + (currentIndex+1) + '. ' + (s.pertanyaan||'') + '</div>';
+if (s.gambarSoal) html += '<img src="' + s.gambarSoal + '" class="soal-image" onerror="this.style.display=\'none\'">';
+if (tipe === 'PG') {
+html += '<div>';
+['A','B','C','D'].forEach(h => {
+const teks = s['opsi'+h] || s['Opsi '+h] || '';
+const gambar = s['gambar'+h] || s['Link Gambar '+h] || '';
+const selected = jawaban[currentIndex] === h ? 'selected' : '';
+html += '<div class="option '+selected+'" onclick="pilihJawaban(\''+h+'\')"><div class="option-letter">'+h+'</div><div class="option-text">'+teks+(gambar?'<br><img src="'+gambar+'" style="max-width:100px;max-height:60px;border-radius:8px;margin-top:5px;" onerror="this.style.display=\'none\'">':'')+'</div><div class="option-radio"></div></div>';
+});
+html += '</div>';
+} else {
+html += '<textarea placeholder="Tulis jawaban Anda..." oninput="simpanEssay(this.value)">'+(jawaban[currentIndex]||'')+'</textarea>';
+}
+document.getElementById('soalContent').innerHTML = html;
+document.getElementById('btnPrev').disabled = currentIndex === 0;
+document.getElementById('btnNext').disabled = currentIndex === soalList.length-1;
+}
+function pilihJawaban(h) { jawaban[currentIndex] = h; renderSoal(); updateNav(); }
+function simpanEssay(v) { jawaban[currentIndex] = v; updateNav(); }
+function nextSoal() { if (currentIndex < soalList.length-1) { currentIndex++; renderSoal(); } }
+function prevSoal() { if (currentIndex > 0) { currentIndex--; renderSoal(); } }
+function goTo(i) { currentIndex = i; renderSoal(); updateNav(); }
+function updateNav() {
+const grid = document.getElementById('navGrid');
+grid.innerHTML = '';
+soalList.forEach((s, i) => {
+const answered = jawaban[i] !== null && jawaban[i] !== '';
+const current = i === currentIndex;
+const isEssay = (s.tipe||'').toString().toUpperCase() === 'ESSAY';
+let cls = 'nav-btn';
+if (answered) cls += ' answered';
+if (current) cls += ' current';
+if (isEssay) cls += ' essay';
+const btn = document.createElement('button');
+btn.className = cls;
+btn.textContent = i+1;
+btn.onclick = () => goTo(i);
+grid.appendChild(btn);
+});
+}
+function hitungSkor() {
+let pgBenar=0, pgTotal=0, essayTerjawab=0;
+soalList.forEach((s,i) => {
+const tipe = (s.tipe||'').toString().toUpperCase();
+if (tipe === 'PG') {
+pgTotal++;
+const hDipilih = jawaban[i];
+if (hDipilih) {
+const teksDipilih = s['opsi'+hDipilih] || s['Opsi '+hDipilih];
+const hBenar = (s.jawabanBenar || '').toString().toUpperCase();
+const teksBenar = s['opsi'+hBenar] || s['Opsi '+hBenar];
+if (teksDipilih && teksBenar && teksDipilih === teksBenar) pgBenar++;
+}
+} else if (tipe === 'ESSAY') {
+if (jawaban[i] && jawaban[i].trim().length > 10) essayTerjawab++;
+}
+});
+const skorPG = pgTotal > 0 ? (pgBenar / pgTotal) * bobotPG : 0;
+const essayTotal = soalList.filter(s => (s.tipe||'').toString().toUpperCase()==='ESSAY').length;
+const skorEssaySementara = essayTotal > 0 ? (essayTerjawab / essayTotal) * bobotEssay : 0;
+const totalBobot = bobotPG + bobotEssay;
+let skor;
+if (totalBobot === 0) {
+skor = 0;
+} else if (totalBobot === 100) {
+skor = Math.round(skorPG + skorEssaySementara);
+} else {
+skor = Math.round((skorPG + skorEssaySementara) * (100 / totalBobot));
+}
+return { skor, pgBenar, pgTotal, essayTerjawab, essayTotal, bobotPG, bobotEssay };
+}
+async function submitSoal(auto=false) {
+if (submitted) return;
+if (!auto) {
+const belum = jawaban.filter(j => j===null||j==='').length;
+if (belum>0 && !confirm('⚠️ Masih ada '+belum+' soal belum dijawab. Yakin kirim?')) return;
+if (!confirm('Yakin kirim jawaban?')) return;
+}
+submitted = true;
+clearInterval(timerInterval);
+const hasil = hitungSkor();
+const waktuSelesai = new Date();
+const durasiMengerjakan = Math.floor((waktuSelesai-waktuMulai)/60000);
+document.getElementById('finalScore').textContent = hasil.skor;
+document.getElementById('resultNama').textContent = peserta.nama;
+document.getElementById('resultNIS').textContent = peserta.nis;
+document.getElementById('resultKelas').textContent = peserta.kelas;
+document.getElementById('resultPG').textContent = hasil.pgBenar+'/'+hasil.pgTotal;
+document.getElementById('resultEssay').textContent = hasil.essayTerjawab+'/'+hasil.essayTotal;
+document.getElementById('resultDurasiAlokasi').textContent = durasiAktif;
+document.getElementById('resultDurasi').textContent = durasiMengerjakan;
+document.getElementById('resultModal').classList.add('aktif');
+try {
+await fetch(URL_DEPLOY, {
+method: "POST", mode: "no-cors",
+headers: {"Content-Type": "application/json"},
+body: JSON.stringify({
+action: "simpanHasilAsesmen",
+nama: peserta.nama, nis: peserta.nis, kelas: peserta.kelas, mapel: peserta.mapel,
+skor: hasil.skor, pgBenar: hasil.pgBenar, pgTotal: hasil.pgTotal,
+essayTerjawab: hasil.essayTerjawab, jawaban: jawaban, durasiMenit: durasiMengerjakan
+})
+});
+} catch (e) { console.warn('Gagal kirim:', e); }
+}
+loadSoal();
+</script>
+</body>
+</html>
