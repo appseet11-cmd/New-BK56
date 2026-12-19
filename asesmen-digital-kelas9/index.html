@@ -43,6 +43,8 @@ body { min-height: 100vh; background: linear-gradient(135deg, #431407 0%, #7c2d1
 .spinner-subtext { color: rgba(255, 255, 255, 0.7); font-size: 12px; margin-top: -10px; }
 </style>
 </head>
+<main class="main-content">
+<a href="index.html" class="back-btn">← Kembali ke Beranda</a>
 <body>
 <div class="spinner-overlay" id="spinnerOverlay">
 <div class="spinner-circle"></div>
@@ -202,5 +204,120 @@ if (roleAktif === 'admin') loginAdmin(); else loginSiswa();
 }
 });
 </script>
+<!-- ============================================================
+🩹 UNIVERSAL PATCH KHUSUS — Tombol "Kembali ke Beranda"
+→ Mengarah ke Halaman Asesmen Layanan BK (#asasemen-layanan-bk)
+============================================================ -->
+<script id="patch-back-to-asesmen-bk">
+(function() {
+'use strict';
+var URL_ROOT = 'https://appseet11-cmd.github.io/New-BK56/asesmen-digital-kelas9/index.html';
+var TARGET_HASH = '#asasemen-digital-kelas9';
+var TARGET_URL = URL_ROOT + TARGET_HASH;
+var BACK_HOME_REGEX = /kembali\s+ke\s+beranda|kembali\s+ke\s+home|←\s*kembali\s+ke\s+beranda|back\s+to\s+home/i;
+var STICKY_HEIGHT = 94 + 20;
+var isInIframe = (window !== window.top);
+function isBackToHomeButton(el) {
+if (!el) return false;
+var text = (el.textContent || '').trim();
+var href = el.getAttribute('href') || '';
+var className = el.className || '';
+if (BACK_HOME_REGEX.test(text)) return true;
+if (className.indexOf('back-btn') !== -1 && /beranda|home/i.test(text)) return true;
+if ((href === 'index.html' || href === './index.html' || href === '../index.html')
+&& /kembali\s+ke\s+beranda/i.test(text)) {
+return true;
+}
+return false;
+}
+function navigateToAsesmenBK(e, el) {
+if (e) {
+e.preventDefault();
+e.stopPropagation();
+}
+if (isInIframe) {
+try {
+if (window.parent && window.parent.location) {
+var parentHref = window.parent.location.href || '';
+if (parentHref.indexOf(URL_ROOT) !== -1 || parentHref.indexOf('bimbingan-konseling') !== -1) {
+var target = window.parent.document.querySelector('#asasemen-layanan-bk');
+if (target) {
+var pos = target.getBoundingClientRect().top + window.parent.pageYOffset - STICKY_HEIGHT;
+window.parent.scrollTo({ top: pos, behavior: 'smooth' });
+var subNavLinks = window.parent.document.querySelectorAll('.sub-nav ul li a');
+subNavLinks.forEach(function(l) { l.classList.remove('active'); });
+var asesmenLink = window.parent.document.querySelector('.sub-nav ul li a[href="#asasemen-layanan-bk"]');
+if (asesmenLink) asesmenLink.classList.add('active');
+return;
+}
+}
+window.parent.location.href = TARGET_URL;
+return;
+}
+} catch (err) {}
+if (window.top) {
+window.top.location.href = TARGET_URL;
+} else {
+window.location.href = TARGET_URL;
+}
+} else {
+var currentHref = window.location.href;
+if (currentHref.indexOf('bimbingan-konseling') !== -1 || currentHref.indexOf(URL_ROOT) !== -1) {
+var target = document.querySelector('#asasemen-layanan-bk');
+if (target) {
+var pos = target.getBoundingClientRect().top + window.pageYOffset - STICKY_HEIGHT;
+window.scrollTo({ top: pos, behavior: 'smooth' });
+var subNavLinks = document.querySelectorAll('.sub-nav ul li a');
+subNavLinks.forEach(function(l) { l.classList.remove('active'); });
+var asesmenLink = document.querySelector('.sub-nav ul li a[href="#asasemen-layanan-bk"]');
+if (asesmenLink) asesmenLink.classList.add('active');
+return;
+}
+}
+window.location.href = TARGET_URL;
+}
+}
+function patchBackToHomeButtons() {
+var buttons = document.querySelectorAll('a, button');
+var patchedCount = 0;
+buttons.forEach(function(btn) {
+if (isBackToHomeButton(btn) && !btn.dataset.backToAsesmenPatched) {
+btn.dataset.backToAsesmenPatched = '1';
+btn.dataset.originalHref = btn.getAttribute('href') || '';
+btn.addEventListener('click', function(e) {
+navigateToAsesmenBK(e, btn);
+}, true);
+if (btn.tagName === 'A') {
+btn.setAttribute('href', TARGET_URL);
+btn.setAttribute('title', 'Kembali ke Halaman Asesmen Layanan BK');
+}
+patchedCount++;
+}
+});
+if (patchedCount > 0) {
+console.log('[Patch BK] ✅ ' + patchedCount + ' tombol "Kembali ke Beranda" berhasil dipatch → ' + TARGET_URL);
+}
+}
+if (document.readyState === 'loading') {
+document.addEventListener('DOMContentLoaded', patchBackToHomeButtons);
+} else {
+patchBackToHomeButtons();
+}
+if (window.MutationObserver) {
+new MutationObserver(function(mutations) {
+var needsPatch = false;
+mutations.forEach(function(m) {
+if (m.addedNodes && m.addedNodes.length > 0) needsPatch = true;
+});
+if (needsPatch) patchBackToHomeButtons();
+}).observe(document.documentElement, {
+childList: true,
+subtree: true
+});
+}
+window.navigateToAsesmenBK = navigateToAsesmenBK;
+})();
+</script>
+<!-- ================= AKHIR PATCH KHUSUS BACK TO ASESMEN BK ================= -->
 </body>
 </html>
