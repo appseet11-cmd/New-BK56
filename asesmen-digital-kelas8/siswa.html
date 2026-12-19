@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal Siswa Kelas 8 - SMP Negeri 56 Jakarta</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+body { min-height: 100vh; background: linear-gradient(135deg, #14532d 0%, #166534 100%); display: flex; justify-content: center; align-items: center; padding: 20px; }
+.siswa-container { background: white; border-radius: 25px; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3); max-width: 700px; width: 100%; overflow: hidden; animation: fadeIn 0.8s ease-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+.siswa-header { background: linear-gradient(135deg, #14532d 0%, #166534 100%); color: white; padding: 35px 30px; text-align: center; position: relative; overflow: hidden; }
+.siswa-header::before { content: ''; position: absolute; top: -50%; right: -10%; width: 300px; height: 300px; background: rgba(255,255,255,0.08); border-radius: 50%; }
+.siswa-logo { width: 90px; height: 90px; background: white; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin: 0 auto 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); position: relative; z-index: 2; overflow: hidden; }
+.siswa-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.siswa-logo svg { width: 60px; height: 60px; }
+.siswa-title { font-size: 26px; font-weight: 700; margin-bottom: 5px; position: relative; z-index: 2; }
+.siswa-subtitle { font-size: 13px; opacity: 0.9; position: relative; z-index: 2; }
+.siswa-body { padding: 40px 30px; }
+.welcome-message { background: linear-gradient(135deg, #dcfce7 0%, #f0fdf4 100%); border-radius: 15px; padding: 25px; margin-bottom: 25px; border-left: 5px solid #166534; text-align: center; }
+.welcome-line1 { font-size: 20px; font-weight: 700; color: #14532d; margin-bottom: 10px; line-height: 1.4; }
+.welcome-line2 { font-size: 16px; color: #455a64; font-style: italic; font-weight: 500; }
+.siswa-info { background: #f0fdf4; border-radius: 12px; padding: 20px; margin-bottom: 25px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; text-align: left; }
+.info-item { display: flex; flex-direction: column; }
+.info-label { font-size: 11px; color: #78909c; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 3px; }
+.info-value { font-size: 14px; font-weight: 600; color: #14532d; }
+.form-group { margin-bottom: 20px; text-align: left; }
+.form-label { font-size: 13px; font-weight: 600; color: #455a64; display: block; margin-bottom: 8px; }
+.form-input, .form-select { width: 100%; padding: 14px; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 14px; font-family: inherit; background: white; transition: border-color 0.3s; }
+.form-input:focus, .form-select:focus { outline: none; border-color: #166534; }
+.btn-mulai { width: 100%; padding: 16px; background: linear-gradient(135deg, #15803d, #14532d); color: white; border: none; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; transition: all 0.3s; box-shadow: 0 6px 20px rgba(21,128,61,0.4); margin-top: 10px; }
+.btn-mulai:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(21,128,61,0.5); }
+.btn-mulai:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+.btn-kembali { display: inline-block; margin-top: 15px; padding: 10px 25px; background: transparent; color: #78909c; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.3s; text-decoration: none; }
+.btn-kembali:hover { border-color: #166534; color: #166534; }
+.info-box { background: #dcfce7; border-left: 4px solid #15803d; padding: 15px 20px; border-radius: 8px; margin-top: 25px; text-align: left; font-size: 13px; color: #14532d; line-height: 1.6; }
+.info-box strong { display: block; margin-bottom: 5px; }
+.footer-text { background: #f0fdf4; padding: 15px; text-align: center; color: #166534; font-size: 12px; border-top: 1px solid #dcfce7; }
+.loading-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 9999; justify-content: center; align-items: center; flex-direction: column; gap: 20px; color: white; }
+.loading-overlay.active { display: flex; }
+.spinner { width: 60px; height: 60px; border: 5px solid rgba(255,255,255,0.3); border-top-color: #22c55e; border-radius: 50%; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.error-toast { position: fixed; top: 20px; right: 20px; background: #c62828; color: white; padding: 15px 25px; border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.3); z-index: 10000; display: none; max-width: 400px; animation: slideIn 0.3s; }
+.error-toast.show { display: block; }
+@keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@media (max-width: 600px) { .siswa-info { grid-template-columns: 1fr; } .welcome-line1 { font-size: 17px; } .welcome-line2 { font-size: 14px; } }
+</style>
+</head>
+<body>
+<div class="loading-overlay" id="loadingOverlay"><div class="spinner"></div><div id="loadingText">Memverifikasi PIN...</div></div>
+<div class="error-toast" id="errorToast"></div>
+<div class="siswa-container">
+<div class="siswa-header">
+<div class="siswa-logo">
+<img id="siswaLogoImage" src="" alt="Logo Sekolah" style="display:none;">
+<svg id="siswaLogoFallback" viewBox="0 0 24 24" fill="none" style="display:block;">
+<path d="M12 2L14.5 8.5L21 9.5L16 14L17.5 21L12 17.5L6.5 21L8 14L3 9.5L9.5 8.5L12 2Z" fill="#14532d" stroke="#14532d" stroke-width="1.5"/>
+</svg>
+</div>
+<div class="siswa-title">SMP Negeri 56 Jakarta</div>
+<div class="siswa-subtitle">Portal Asesmen Siswa Kelas 8 - TA 2026/2027</div>
+</div>
+<div class="siswa-body">
+<div class="welcome-message">
+<div class="welcome-line1">🎓 Selamat Datang Di Ujian CBT Online<br>SMP Negeri 56 Jakarta</div>
+<div class="welcome-line2">✨ Selamat Mengerjakan dan Jangan Lupa Berdoa ✨</div>
+</div>
+<div class="siswa-info">
+<div class="info-item"><span class="info-label">Nama</span><span class="info-value" id="displayNama">-</span></div>
+<div class="info-item"><span class="info-label">NIS</span><span class="info-value" id="displayNIS">-</span></div>
+<div class="info-item"><span class="info-label">Kelas</span><span class="info-value" id="displayKelas">-</span></div>
+</div>
+<div class="form-group">
+<label class="form-label">🔐 Kode PIN Asesmen:</label>
+<input type="password" id="inputPinSiswa" class="form-input" placeholder="Masukkan PIN dari Guru (Contoh: 1234)">
+</div>
+<div class="form-group">
+<label class="form-label">📚 Pilih Mata Pelajaran:</label>
+<select id="inputMapelSiswa" class="form-select">
+<option value="">-- Silakan Pilih Mapel --</option>
+<optgroup label="📖 Mata Pelajaran Umum">
+<option>Bahasa Indonesia</option><option>Bahasa Inggris</option><option>Matematika</option>
+<option>IPA</option><option>IPS</option><option>Pendidikan Pancasila</option>
+<option>Seni Budaya</option><option>Informatika</option><option>PJOK</option>
+<option>Prakarya</option><option>Muatan Lokal</option>
+</optgroup>
+<optgroup label="🕌⛪🛕 Pendidikan Agama">
+<option>Pendidikan Agama Islam</option><option>Pendidikan Agama Kristen</option>
+<option>Pendidikan Agama Katolik</option><option>Pendidikan Agama Buddha</option>
+<option>Pendidikan Agama Hindu</option>
+</optgroup>
+</select>
+</div>
+<button class="btn-mulai" id="btnMulai" onclick="mulaiAsesmen()">📝 Mulai Asesmen</button>
+<div style="text-align: center;">
+<a href="index.html" class="btn-kembali">← Kembali ke Login</a>
+</div>
+<div class="info-box">
+<strong>📋 Petunjuk Pengerjaan:</strong>
+• Pastikan koneksi internet stabil<br>
+• Minta Kode PIN khusus Mapel kepada Guru Pengawas<br>
+• Baca setiap soal dengan teliti sebelum menjawab<br>
+• Dilarang menggunakan bantuan orang lain
+</div>
+</div>
+<div class="footer-text">© 2026 SMP Negeri 56 Jakarta — Jl. Jeruk Purut I, Cilandak Timur, Jakarta Selatan</div>
+</div>
+<script>
+const URL_LOGO_SEKOLAH = "https://cdn.phototourl.com/member/2026-12-16-8ee19b2e-d67c-4961-8845-26b4523b3d46.png";
+const URL_DEPLOY = "https://script.google.com/macros/s/AKfycbwmEzgZgcjdQC1HG0DG-N7gvuBZQkZ_5QvYROMuYKZ_vuwWF7uVq-TNh5UtI0iCt5GI/exec";
+document.addEventListener('DOMContentLoaded', function() {
+const logoImg = document.getElementById('siswaLogoImage');
+const logoFallback = document.getElementById('siswaLogoFallback');
+if (URL_LOGO_SEKOLAH && URL_LOGO_SEKOLAH.trim() !== '') {
+logoImg.src = URL_LOGO_SEKOLAH;
+logoImg.style.display = 'block';
+logoFallback.style.display = 'none';
+logoImg.onerror = function() { this.style.display = 'none'; logoFallback.style.display = 'block'; };
+}
+});
+const nama = sessionStorage.getItem('siswaNama') || 'Siswa';
+const nis = sessionStorage.getItem('siswaNIS') || '-';
+const kelas = sessionStorage.getItem('siswaKelas') || '-';
+document.getElementById('displayNama').textContent = nama;
+document.getElementById('displayNIS').textContent = nis;
+document.getElementById('displayKelas').textContent = kelas;
+if (!sessionStorage.getItem('siswaNIS')) {
+alert('⚠️ Silakan login terlebih dahulu!');
+window.location.href = 'index.html';
+}
+function showError(msg) {
+const toast = document.getElementById('errorToast');
+toast.textContent = msg;
+toast.classList.add('show');
+setTimeout(() => toast.classList.remove('show'), 5000);
+}
+async function mulaiAsesmen() {
+const mapel = document.getElementById('inputMapelSiswa').value;
+const pin = document.getElementById('inputPinSiswa').value.trim();
+const btn = document.getElementById('btnMulai');
+if (!mapel) { alert('⚠️ Silakan pilih mata pelajaran!'); return; }
+if (!pin) { alert('⚠️ Silakan masukkan Kode PIN!'); return; }
+btn.disabled = true;
+btn.textContent = '⏳ Memverifikasi...';
+document.getElementById('loadingOverlay').classList.add('active');
+document.getElementById('loadingText').textContent = 'Memverifikasi PIN untuk ' + mapel + '...';
+try {
+const controller = new AbortController();
+const timeoutId = setTimeout(() => controller.abort(), 15000);
+const res = await fetch(URL_DEPLOY + '?action=cekPIN&mapel=' + encodeURIComponent(mapel) + '&pin=' + encodeURIComponent(pin), { signal: controller.signal });
+clearTimeout(timeoutId);
+if (!res.ok) throw new Error('HTTP ' + res.status);
+const result = await res.json();
+document.getElementById('loadingOverlay').classList.remove('active');
+btn.disabled = false;
+btn.textContent = '📝 Mulai Asesmen';
+if (result.valid === true || result.valid === 'true') {
+if (confirm('✅ PIN Benar!\nAnda akan mengerjakan asesmen: ' + mapel + '\nLanjutkan?')) {
+sessionStorage.setItem('siswaMapel', mapel);
+window.location.href = 'soal.html?nama=' + encodeURIComponent(nama) + '&nis=' + encodeURIComponent(nis) + '&kelas=' + encodeURIComponent(kelas) + '&mapel=' + encodeURIComponent(mapel);
+}
+} else {
+alert('❌ Kode PIN salah untuk mata pelajaran ' + mapel + '!\nSilakan cek kembali atau tanya guru pengawas.');
+}
+} catch (err) {
+document.getElementById('loadingOverlay').classList.remove('active');
+btn.disabled = false;
+btn.textContent = '📝 Mulai Asesmen';
+let errorMsg = '⚠️ Gagal terhubung ke server.\n';
+if (err.name === 'AbortError') errorMsg += 'Timeout: Server tidak merespons dalam 15 detik.';
+else if (err.message.includes('Failed to fetch')) errorMsg += 'Network Error: Tidak dapat menghubungi server.\nKemungkinan penyebab:\n1. Koneksi internet tidak stabil\n2. URL Deploy salah\n3. Apps Script belum di-deploy';
+else errorMsg += 'Error: ' + err.message;
+showError(errorMsg);
+alert(errorMsg);
+}
+}
+document.addEventListener('keypress', (e) => {
+if (e.key === 'Enter' && !document.getElementById('btnMulai').disabled) mulaiAsesmen();
+});
+</script>
+</body>
+</html>
