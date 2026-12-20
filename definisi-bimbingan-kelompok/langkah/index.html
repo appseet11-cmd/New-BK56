@@ -489,6 +489,21 @@ body { background: #fff; }
 .container { box-shadow: none; }
 .header { background: #008B45 !important; }
 }
+/* ================= TOMBOL BACK ================= */
+.nav-tabs a.btn-back {
+    background: transparent !important;
+    color: #555 !important;
+    font-weight: 600;
+    border: none;
+    box-shadow: none;
+    margin-left: 8px;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+.nav-tabs a.btn-back:hover {
+    background: transparent !important;
+    color: #00E5FF !important;
+    text-shadow: 0 0 8px rgba(0, 229, 255, 0.6);
+}
 </style>
 </head>
 <body>
@@ -532,6 +547,7 @@ fill="#ffffff"/>
 <a href="#pelaporan">Pelaporan</a>
 <a href="#prinsip">Prinsip</a>
 <a href="#sop">SOP</a>
+<a href="https://appseet11-cmd.github.io/New-BK56/#jenis-layanan" class="btn-back">← Back</a>
 </nav>
 </div>
 <!-- ================= MAIN CONTENT ================= -->
@@ -702,71 +718,55 @@ Untuk menjamin konsistensi dan kualitas layanan sesuai Standar Nasional Tingkat 
 <button class="back-to-top" id="backToTop" aria-label="Kembali ke atas" title="Kembali ke atas">↑</button>
 <!-- ================= JAVASCRIPT ================= -->
 <script>
-// 1. Sticky wrapper shadow saat scroll
+const nav = document.getElementById('navTabs');
 const stickyWrapper = document.getElementById('stickyWrapper');
-const backToTopBtn = document.getElementById('backToTop');
-window.addEventListener('scroll', () => {
-if (window.scrollY > 10) {
-stickyWrapper.classList.add('scrolled');
-backToTopBtn.classList.add('show');
-} else {
-stickyWrapper.classList.remove('scrolled');
-backToTopBtn.classList.remove('show');
-}
-});
-// 2. LANGSUNG JUMP (tanpa smooth scroll) saat klik menu
 const navLinks = document.querySelectorAll('.nav-tabs a');
-navLinks.forEach(link => {
-link.addEventListener('click', function(e) {
-e.preventDefault();
-const targetId = this.getAttribute('href');
-const targetSection = document.querySelector(targetId);
-if (targetSection) {
-const stickyHeight = stickyWrapper.offsetHeight;
-const targetPosition = targetSection.getBoundingClientRect().top + window.pageYOffset - stickyHeight - 10;
-window.scrollTo({
-top: targetPosition
-});
-history.pushState(null, null, targetId);
-navLinks.forEach(l => l.classList.remove('active'));
-this.classList.add('active');
-}
-});
-});
-// 3. Highlight menu aktif saat scroll
 const sections = document.querySelectorAll('.section[id]');
-const observer = new IntersectionObserver((entries) => {
-entries.forEach(entry => {
-if (entry.isIntersecting) {
-const id = entry.target.getAttribute('id');
+
+// 1. JUMP INSTAN untuk link internal, BIARKAN NORMAL untuk link eksternal
 navLinks.forEach(link => {
-link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+    link.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+
+        // ✅ CEK: jika link eksternal (http/https), JANGAN blokir
+        if (href && href.startsWith('http')) {
+            return; // biarkan browser pindah halaman secara normal
+        }
+
+        // Link internal (#pengertian, #jenis, dst) → scroll instan
+        e.preventDefault();
+        const target = document.querySelector(href);
+        if (target && stickyWrapper) {
+            const wrapperHeight = stickyWrapper.offsetHeight;
+            const targetPos = target.getBoundingClientRect().top + window.pageYOffset - wrapperHeight - 5;
+            window.scrollTo({ top: targetPos, behavior: 'instant' });
+        }
+    });
 });
-}
-});
+
+// 2. Highlight menu aktif sesuai section yang sedang terlihat
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            navLinks.forEach(link => {
+                const href = link.getAttribute('href');
+                // Hanya toggle active untuk link internal
+                if (href && href.startsWith('#')) {
+                    link.classList.toggle('active', href === '#' + id);
+                }
+            });
+        }
+    });
 }, {
-rootMargin: '-150px 0px -70% 0px',
-threshold: 0
+    rootMargin: '-' + (stickyWrapper ? stickyWrapper.offsetHeight + 10 : 150) + 'px 0px -60% 0px',
+    threshold: 0
 });
+
 sections.forEach(section => observer.observe(section));
+
+// 3. Set menu pertama aktif saat halaman dibuka
 if (navLinks.length > 0) navLinks[0].classList.add('active');
-// 4. Back to top
-backToTopBtn.addEventListener('click', () => {
-window.scrollTo({ top: 0 });
-});
-// 5. Handle hash URL
-window.addEventListener('load', () => {
-if (window.location.hash) {
-const target = document.querySelector(window.location.hash);
-if (target) {
-setTimeout(() => {
-const stickyHeight = stickyWrapper.offsetHeight;
-const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - stickyHeight - 10;
-window.scrollTo({ top: targetPosition });
-}, 50);
-}
-}
-});
 </script>
 </body>
 </html>
