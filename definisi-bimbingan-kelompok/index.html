@@ -435,6 +435,21 @@ body { background: #fff; }
 .container { box-shadow: none; }
 .header { background: #6B8E23 !important; }
 }
+/* ================= TOMBOL BACK ================= */
+.nav-tabs a.btn-back {
+    background: transparent !important;
+    color: #555 !important;
+    font-weight: 600;
+    border: none;
+    box-shadow: none;
+    margin-left: 8px;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+.nav-tabs a.btn-back:hover {
+    background: transparent !important;
+    color: #00E5FF !important;
+    text-shadow: 0 0 8px rgba(0, 229, 255, 0.6);
+}
 </style>
 </head>
 <body>
@@ -472,6 +487,7 @@ body { background: #fff; }
 <a href="#prosedur">Prosedur</a>
 <a href="#manfaat">Manfaat</a>
 <a href="#dasar">Dasar Hukum</a>
+<a href="https://appseet11-cmd.github.io/New-BK56/#jenis-layanan" class="btn-back">← Back</a>
 </nav>
 </div>
 <!-- ================= END STICKY WRAPPER ================= -->
@@ -618,35 +634,50 @@ const nav = document.getElementById('navTabs');
 const stickyWrapper = document.getElementById('stickyWrapper');
 const navLinks = document.querySelectorAll('.nav-tabs a');
 const sections = document.querySelectorAll('.section[id]');
-// 1. JUMP INSTAN TANPA SCROLL saat menu diklik
+
+// 1. JUMP INSTAN untuk link internal, BIARKAN NORMAL untuk link eksternal
 navLinks.forEach(link => {
-link.addEventListener('click', function(e) {
-e.preventDefault();
-const targetId = this.getAttribute('href');
-const target = document.querySelector(targetId);
-if (target && stickyWrapper) {
-const wrapperHeight = stickyWrapper.offsetHeight;
-const targetPos = target.getBoundingClientRect().top + window.pageYOffset - wrapperHeight - 5;
-window.scrollTo({ top: targetPos, behavior: 'instant' });
-}
+    link.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+
+        // ✅ CEK: jika link eksternal (http/https), JANGAN blokir
+        if (href && href.startsWith('http')) {
+            return; // biarkan browser pindah halaman secara normal
+        }
+
+        // Link internal (#pengertian, #jenis, dst) → scroll instan
+        e.preventDefault();
+        const target = document.querySelector(href);
+        if (target && stickyWrapper) {
+            const wrapperHeight = stickyWrapper.offsetHeight;
+            const targetPos = target.getBoundingClientRect().top + window.pageYOffset - wrapperHeight - 5;
+            window.scrollTo({ top: targetPos, behavior: 'instant' });
+        }
+    });
 });
-});
+
 // 2. Highlight menu aktif sesuai section yang sedang terlihat
 const observer = new IntersectionObserver((entries) => {
-entries.forEach(entry => {
-if (entry.isIntersecting) {
-const id = entry.target.getAttribute('id');
-navLinks.forEach(link => {
-link.classList.toggle('active', link.getAttribute('href') === '#' + id);
-});
-}
-});
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            navLinks.forEach(link => {
+                const href = link.getAttribute('href');
+                // Hanya toggle active untuk link internal
+                if (href && href.startsWith('#')) {
+                    link.classList.toggle('active', href === '#' + id);
+                }
+            });
+        }
+    });
 }, {
-rootMargin: '-' + (stickyWrapper ? stickyWrapper.offsetHeight + 10 : 150) + 'px 0px -60% 0px',
-threshold: 0
+    rootMargin: '-' + (stickyWrapper ? stickyWrapper.offsetHeight + 10 : 150) + 'px 0px -60% 0px',
+    threshold: 0
 });
+
 sections.forEach(section => observer.observe(section));
-// 3. Set menu pertama aktif saat halaman pertama dibuka
+
+// 3. Set menu pertama aktif saat halaman dibuka
 if (navLinks.length > 0) navLinks[0].classList.add('active');
 </script>
 </body>
