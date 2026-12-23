@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e74c3c">
+<title>Kemampuan Mengambil Keputusan | BK SMPN 56 Jakarta — Bidang Pribadi</title>
+<meta name="description" content="Materi Bimbingan Konseling: Kemampuan Mengambil Keputusan untuk siswa SMP. Membangun keterampilan berpikir rasional, mempertimbangkan konsekuensi, dan memilih tindakan terbaik.">
+<meta name="keywords" content="mengambil keputusan, decision making, berpikir rasional, konsekuensi, BK SMP, bimbingan pribadi, problem solving">
+<meta name="author" content="Tim BK SMP Negeri 56 Jakarta">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://smpn56jkt.sch.id/bimbingan-konseling/pribadi/mengambil-keputusan.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+--primary: #1a5276;
+--secondary: #2980b9;
+--accent: #f39c12;
+--light: #ecf0f1;
+--dark: #2c3e50;
+--success: #27ae60;
+--white: #ffffff;
+--border: #e0e0e0;
+--pribadi: #e74c3c;
+--pribadi-dark: #c0392b;
+}
+html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+body {
+font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+line-height: 1.7;
+color: #333;
+background-color: #f5f6fa;
+-webkit-font-smoothing: antialiased;
+}
+.top-bar {
+background: linear-gradient(135deg, var(--pribadi), var(--pribadi-dark));
+color: #fff;
+padding: 10px 20px;
+font-size: 0.82rem;
+text-align: center;
+}
+.top-bar a { color: #ffd700; text-decoration: none; font-weight: 600; }
+.top-bar a:hover { text-decoration: underline; }
+.page-header {
+background: linear-gradient(135deg, var(--pribadi), var(--pribadi-dark));
+color: var(--white);
+padding: 50px 20px 40px;
+text-align: center;
+position: relative;
+overflow: hidden;
+}
+.page-header::before {
+content: '🎯';
+position: absolute;
+font-size: 15rem;
+opacity: 0.08;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+}
+.breadcrumb-materi {
+display: inline-flex;
+gap: 8px;
+align-items: center;
+background: rgba(255,255,255,0.15);
+padding: 6px 16px;
+border-radius: 20px;
+font-size: 0.82rem;
+margin-bottom: 20px;
+backdrop-filter: blur(10px);
+}
+.breadcrumb-materi a { color: #fff; text-decoration: none; }
+.breadcrumb-materi a:hover { text-decoration: underline; }
+.page-header h1 {
+font-size: 2.3rem;
+font-weight: 800;
+margin-bottom: 12px;
+position: relative;
+}
+.page-header .subtitle {
+font-size: 1.05rem;
+opacity: 0.95;
+max-width: 700px;
+margin: 0 auto;
+position: relative;
+}
+.badge-bidang {
+display: inline-block;
+background: rgba(255,255,255,0.2);
+padding: 5px 14px;
+border-radius: 15px;
+font-size: 0.78rem;
+font-weight: 600;
+margin-top: 15px;
+position: relative;
+}
+.internal-nav {
+background: var(--white);
+border-bottom: 2px solid var(--border);
+position: sticky;
+top: 0;
+z-index: 100;
+box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+overflow-x: auto;
+}
+.internal-nav ul {
+list-style: none;
+display: flex;
+justify-content: center;
+flex-wrap: nowrap;
+max-width: 1200px;
+margin: 0 auto;
+padding: 0 10px;
+}
+.internal-nav ul li a {
+color: var(--dark);
+text-decoration: none;
+padding: 14px 18px;
+display: block;
+font-size: 0.85rem;
+font-weight: 500;
+white-space: nowrap;
+border-bottom: 3px solid transparent;
+transition: all 0.3s;
+}
+.internal-nav ul li a:hover,
+.internal-nav ul li a.active {
+color: var(--pribadi);
+border-bottom-color: var(--pribadi);
+background: rgba(231, 76, 60, 0.05);
+}
+.container {
+max-width: 900px;
+margin: 0 auto;
+padding: 40px 20px;
+}
+.materi-section {
+background: var(--white);
+border-radius: 15px;
+padding: 35px;
+margin-bottom: 30px;
+box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+border-left: 5px solid var(--pribadi);
+}
+.materi-section h2 {
+color: var(--pribadi-dark);
+font-size: 1.5rem;
+margin-bottom: 18px;
+display: flex;
+align-items: center;
+gap: 10px;
+font-weight: 700;
+}
+.materi-section h2 .sec-icon {
+background: linear-gradient(135deg, var(--pribadi), var(--pribadi-dark));
+color: #fff;
+width: 40px;
+height: 40px;
+border-radius: 10px;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 1.2rem;
+flex-shrink: 0;
+}
+.materi-section p {
+color: #444;
+font-size: 0.95rem;
+margin-bottom: 12px;
+text-align: justify;
+}
+.materi-section ul, .materi-section ol {
+margin: 12px 0 12px 20px;
+color: #444;
+}
+.materi-section li {
+margin-bottom: 8px;
+font-size: 0.93rem;
+}
+.materi-section strong { color: var(--pribadi-dark); }
+.highlight-box {
+background: linear-gradient(135deg, #fdecea, #fbd5cf);
+border-left: 4px solid var(--pribadi);
+padding: 18px 22px;
+border-radius: 10px;
+margin: 18px 0;
+}
+.highlight-box h4 {
+color: var(--pribadi-dark);
+margin-bottom: 8px;
+font-size: 1rem;
+}
+.highlight-box p {
+font-size: 0.9rem;
+margin: 0;
+}
+.quote-box {
+background: linear-gradient(135deg, #fff3cd, #ffe69c);
+border-radius: 12px;
+padding: 25px 30px;
+margin: 25px 0;
+position: relative;
+font-style: italic;
+color: #6d4c00;
+text-align: center;
+font-size: 1.05rem;
+}
+.quote-box::before {
+content: '"';
+position: absolute;
+top: -10px;
+left: 15px;
+font-size: 4rem;
+color: var(--accent);
+opacity: 0.4;
+font-family: Georgia, serif;
+}
+.cta-box {
+background: linear-gradient(135deg, var(--pribadi), var(--pribadi-dark));
+color: #fff;
+padding: 30px;
+border-radius: 15px;
+text-align: center;
+margin: 30px 0;
+}
+.cta-box h3 {
+font-size: 1.3rem;
+margin-bottom: 10px;
+}
+.cta-box p {
+opacity: 0.95;
+margin-bottom: 18px;
+}
+.btn-cta {
+display: inline-block;
+background: var(--white);
+color: var(--pribadi-dark);
+padding: 12px 28px;
+border-radius: 25px;
+text-decoration: none;
+font-weight: 600;
+transition: all 0.3s;
+margin: 5px;
+}
+.btn-cta:hover {
+transform: translateY(-2px);
+box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+footer {
+background: var(--dark);
+color: #bbb;
+text-align: center;
+padding: 25px 20px;
+font-size: 0.85rem;
+}
+footer a { color: var(--accent); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+@media (max-width: 768px) {
+.page-header h1 { font-size: 1.7rem; }
+.materi-section { padding: 25px 20px; }
+.materi-section h2 { font-size: 1.25rem; }
+.internal-nav ul { justify-content: flex-start; }
+}
+.internal-nav ul {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: 12px;
+list-style: none;
+padding: 0;
+margin: 0;
+}
+.internal-nav ul li a {
+font-size: 16px;
+text-decoration: none;
+color: #333;
+display: inline-flex;
+align-items: center;
+}
+.internal-nav ul li a.btn-back {
+font-size: inherit;
+font-weight: normal;
+}
+.internal-nav ul li a:hover,
+.internal-nav ul li a.btn-back:hover {
+color: #0056b3;
+}
+</style>
+<!-- ========== PATCH UNIVERSAL: INSTANT JUMP + ANTI-OVERLAP ========== -->
+<style id="patch-instant-jump-css">
+  html {
+    scroll-behavior: auto !important;
+    scroll-padding-top: 120px !important; /* offset lebih besar dari tinggi navbar */
+  }
+  html, body, main, section, .container, .materi-section {
+    scroll-snap-type: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+  /* Pastikan section punya padding-top cukup agar tidak tertutup */
+  .materi-section {
+    scroll-margin-top: 120px !important;
+  }
+
+</style>
+</head>
+<body>
+<div class="top-bar">
+📚 Materi Bidang Pribadi |
+<a href="https://appseet11-cmd.github.io/New-BK56/" target="_self">🏠 BK SMPN 56</a> |
+<a href="evaluasi-proses.html" target="_self">📋 Evaluasi Proses</a> |
+<a href="evaluasi-hasil.html" target="_self">📊 Evaluasi Hasil</a> |
+<a href="materi-resources.html" target="_self">📎 Download Materi</a>
+</div>
+<header class="page-header">
+<div class="breadcrumb-materi">
+<a href="../index.html" target="_self">BK</a> ›
+<a href="../index.html#bidang-layanan" target="_self">Bidang Pribadi</a> ›
+<span>Kemampuan Mengambil Keputusan</span>
+</div>
+<h1>🎯 Kemampuan Mengambil Keputusan</h1>
+<p class="subtitle">Belajar berpikir rasional, mempertimbangkan pilihan, dan memilih tindakan terbaik untuk masa depanmu.</p>
+<span class="badge-bidang">Bidang Pribadi • Kelas VII - IX SMP</span>
+</header>
+<nav class="internal-nav" aria-label="Navigasi Materi">
+<ul>
+<li><a href="#pendahuluan" class="active">Pendahuluan</a></li>
+<li><a href="#pemahaman">Pemahaman</a></li>
+<li><a href="#materi-inti">Materi Inti</a></li>
+<li><a href="#permasalahan">Tantangan</a></li>
+<li><a href="#solusi">Solusi</a></li>
+<li><a href="#kesimpulan">Kesimpulan</a></li>
+<li><a href="https://appseet11-cmd.github.io/New-BK56/#bidang-layanan" class="btn-back">← Back</a></li>
+</ul>
+</nav>
+<main class="container">
+<section class="materi-section" id="pendahuluan">
+<h2><span class="sec-icon">1</span> Pendahuluan</h2>
+<p>Setiap hari, kamu membuat <strong>ratusan keputusan</strong> — mulai dari yang sederhana seperti "mau pakai baju apa" hingga yang penting seperti "mau pilih jurusan SMA mana" atau "harus ikut teman yang mengajak bolos atau tidak". Setiap keputusan, sekecil apapun, akan membentuk jalan hidupmu.</p>
+<p>Masa SMP adalah fase latihan yang sangat baik untuk membangun <strong>kemampuan mengambil keputusan</strong>. Semakin sering kamu berlatih mengambil keputusan dengan bijak, semakin siap kamu menghadapi tantangan hidup yang lebih besar di masa depan.</p>
+<p>Materi ini akan membantumu memahami apa itu pengambilan keputusan, langkah-langkah rasional yang perlu kamu lakukan, serta teknik-teknik praktis untuk memilih tindakan terbaik dalam berbagai situasi.</p>
+<div class="highlight-box">
+<h4>🎯 Tujuan Pembelajaran</h4>
+<p>Setelah mempelajari materi ini, siswa diharapkan mampu: (1) Menjelaskan pengertian dan pentingnya pengambilan keputusan, (2) Mengidentifikasi langkah-langkah pengambilan keputusan secara rasional, (3) Menerapkan teknik analisis pilihan (pro-kontra, SWOT sederhana), dan (4) Mengambil keputusan yang bertanggung jawab dalam kehidupan sehari-hari.</p>
+</div>
+</section>
+<section class="materi-section" id="pemahaman">
+<h2><span class="sec-icon">2</span> Pemahaman Konsep</h2>
+<h3 style="color:var(--pribadi-dark); margin: 18px 0 10px;">🤔 Apa itu Mengambil Keputusan?</h3>
+<p><strong>Mengambil keputusan</strong> (decision making) adalah proses memilih satu tindakan terbaik dari beberapa alternatif yang ada, berdasarkan pertimbangan matang, nilai-nilai yang dipegang, dan konsekuensi yang mungkin terjadi.</p>
+<p>Keputusan bukan sekadar "pilih A atau B", melainkan sebuah <strong>proses berpikir</strong> yang melibatkan:</p>
+<ul>
+<li><strong>Informasi</strong> — data dan fakta yang kamu kumpulkan</li>
+<li><strong>Logika</strong> — kemampuan menganalisis sebab-akibat</li>
+<li><strong>Nilai & Prinsip</strong> — apa yang kamu anggap benar dan penting</li>
+<li><strong>Emosi</strong> — perasaan yang perlu dikelola agar tidak mendominasi</li>
+<li><strong>Pengalaman</strong> — pelajaran dari masa lalu</li>
+</ul>
+<h3 style="color:var(--pribadi-dark); margin: 18px 0 10px;">📌 Jenis-Jenis Keputusan</h3>
+<ol>
+<li><strong>Keputusan Rutin</strong> — keputusan sederhana yang sering dilakukan (contoh: mau makan apa, mau belajar jam berapa)</li>
+<li><strong>Keputusan Penting</strong> — keputusan yang berdampak jangka panjang (contoh: memilih ekstrakurikuler, memilih sahabat)</li>
+<li><strong>Keputusan Mendesak</strong> — keputusan yang harus diambil cepat dalam situasi darurat (contoh: menolak ajakan negatif dari teman)</li>
+<li><strong>Keputusan Bersama</strong> — keputusan yang melibatkan orang lain (contoh: kerja kelompok, musyawarah kelas)</li>
+</ol>
+<div class="quote-box">
+Hidup adalah serangkaian keputusan.<br>
+Kualitas hidupmu ditentukan oleh kualitas keputusanmu.
+</div>
+</section>
+<section class="materi-section" id="materi-inti">
+<h2><span class="sec-icon">3</span> Materi Inti</h2>
+<h3 style="color:var(--pribadi-dark); margin-bottom: 12px;">🌟 A. 7 Langkah Pengambilan Keputusan Rasional</h3>
+<p>Para ahli sepakat bahwa keputusan yang baik tidak diambil secara impulsif. Gunakan langkah-langkah berikut:</p>
+<ol>
+<li><strong>🔍 Sadari Masalah</strong> — Identifikasi dengan jelas apa yang harus diputuskan. Tanyakan: "Apa sebenarnya yang sedang aku hadapi?"</li>
+<li><strong>📋 Kumpulkan Informasi</strong> — Cari fakta, tanyakan pada orang yang berpengalaman, baca referensi. Jangan memutuskan hanya berdasarkan asumsi.</li>
+<li><strong>🎯 Tentukan Pilihan</strong> -Tuliskan semua alternatif yang mungkin, seburuk atau segila apapun. Semakin banyak pilihan, semakin besar peluang menemukan yang terbaik.</li>
+<li><strong>⚖️ Timbang Pro dan Kontra</strong> — Untuk setiap alternatif, tuliskan kelebihan (pro) dan kekurangan (kontra). Pertimbangkan dampak jangka pendek dan jangka panjang.</li>
+<li><strong>💎 Sesuaikan dengan Nilai Diri</strong> — Pilih alternatif yang paling sesuai dengan nilai-nilai yang kamu pegang (jujur, tanggung jawab, agama, norma).</li>
+<li><strong>🚀 Ambil Tindakan</strong> — Setelah yakin, ambil keputusan dan laksanakan dengan penuh tanggung jawab.</li>
+<li><strong>🔎 Evaluasi Hasil</strong> — Setelah keputusan dijalankan, refleksi: "Apa yang berhasil? Apa yang bisa diperbaiki?" Ini menjadi pelajaran untuk keputusan berikutnya.</li>
+</ol>
+<h3 style="color:var(--pribadi-dark); margin: 20px 0 12px;">🛠️ B. Teknik Praktis: Analisis SWOT Sederhana</h3>
+<p>Sebelum mengambil keputusan besar, gunakan analisis <strong>SWOT</strong> untuk memetakan situasi:</p>
+<ul>
+<li><strong>S — Strengths (Kekuatan):</strong> Apa kelebihan yang aku miliki untuk menghadapi situasi ini?</li>
+<li><strong>W — Weaknesses (Kelemahan):</strong> Apa kekurangan yang perlu aku waspadai?</li>
+<li><strong>O — Opportunities (Peluang):</strong> Apa kesempatan yang bisa aku manfaatkan?</li>
+<li><strong>T — Threats (Ancaman):</strong> Apa risiko atau hambatan yang mungkin muncul?</li>
+</ul>
+<h3 style="color:var(--pribadi-dark); margin: 20px 0 12px;">⚠️ C. Prinsip Penting dalam Mengambil Keputusan</h3>
+<ol>
+<li><strong>Jangan memutuskan saat emosi tinggi</strong> — marah, takut, atau terlalu gembira bisa mengaburkan logika. Tunggu hingga tenang.</li>
+<li><strong>Pertimbangkan dampaknya pada orang lain</strong> — keputusanmu tidak hanya mempengaruhi dirimu, tapi juga keluarga, teman, dan lingkungan.</li>
+<li><strong>Tetap berpegang pada nilai dan prinsip</strong> — keputusan yang bertentangan dengan nilai hidupmu akan membawa penyesalan.</li>
+<li><strong>Berani bertanggung jawab atas keputusan</strong> — apapun hasilnya, itu adalah konsekuensi dari pilihanmu. Jangan menyalahkan orang lain.</li>
+<li><strong>Minta masukan, tapi keputusan tetap di tanganmu</strong> — orang tua, guru, atau teman bisa memberi perspektif, tapi kamu yang paling tahu dirimu sendiri.</li>
+</ol>
+<div class="highlight-box">
+<h4>💡 Tahukah Kamu?</h4>
+<p>Menurut psikolog Daniel Kahneman, otak manusia memiliki dua sistem berpikir: <em>Sistem 1</em> (cepat, otomatis, emosional) dan <em>Sistem 2</em> (lambat, analitis, rasional). Keputusan yang baik biasanya melibatkan <strong>Sistem 2</strong> — artinya, kamu perlu berhenti sejenak, berpikir, dan menganalisis sebelum memilih.</p>
+</div>
+</section>
+<section class="materi-section" id="permasalahan">
+<h2><span class="sec-icon">4</span> Tantangan yang Sering Muncul</h2>
+<p>Dalam proses mengambil keputusan, siswa SMP sering menghadapi beberapa hambatan berikut:</p>
+<ol>
+<li>
+<strong>😰 Ragu-ragu Berlebihan (Overthinking)</strong>
+<p>Terlalu banyak berpikir hingga akhirnya tidak mengambil keputusan sama sekali. Akibatnya, kesempatan hilang atau orang lain yang memutuskan untukmu.</p>
+</li>
+<li>
+<strong>👥 Tekanan Teman Sebaya (Peer Pressure)</strong>
+<p>Mengambil keputusan hanya agar diterima oleh kelompok, padahal hati dan logika mengatakan itu salah. Contoh: ikut merokok, membolos, atau menyontek.</p>
+</li>
+<li>
+<strong>💥 Keputusan Impulsif</strong>
+<p>Memutuskan sesuatu secara spontan tanpa berpikir panjang — biasanya dipicu emosi sesaat (marah, kesal, excited). Keputusan seperti ini sering kali membawa penyesalan.</p>
+</li>
+<li>
+<strong>📱 Pengaruh Media Sosial</strong>
+<p>Mengambil keputusan berdasarkan tren di TikTok atau Instagram tanpa mempertimbangkan apakah itu cocok atau baik untuk diri sendiri.</p>
+</li>
+<li>
+<strong>👨‍👩‍👧 Terlalu Bergantung pada Orang Tua</strong>
+<p>Semua keputusan — dari memilih baju sampai memilih jurusan — diserahkan kepada orang tua. Akibatnya, kamu tidak pernah belajar mandiri.</p>
+</li>
+<li>
+<strong>😓 Takut Salah</strong>
+<p>Ketakutan akan kegagalan membuat kamu menghindari mengambil keputusan. Padahal, tidak mengambil keputusan pun sebenarnya adalah sebuah keputusan — dan seringkali keputusan yang buruk.</p>
+</li>
+</ol>
+</section>
+<section class="materi-section" id="solusi">
+<h2><span class="sec-icon">5</span> Solusi & Strategi</h2>
+<h3 style="color:var(--pribadi-dark); margin: 15px 0 10px;">✅ 1. Terapkan "Aturan 24 Jam" untuk Keputusan Penting</h3>
+<p>Jika keputusan tidak mendesak, tunggu 24 jam sebelum memutuskan. Gunakan waktu ini untuk mengumpulkan informasi, berpikir jernih, dan berdoa. Keputusan yang diambil setelah "masak" biasanya lebih bijaksana.</p>
+<h3 style="color:var(--pribadi-dark); margin: 15px 0 10px;">✅ 2. Tulis "Daftar Pro dan Kontra"</h3>
+<p>Ambil kertas, bagi dua kolom. Tulis semua kelebihan di kiri, semua kekurangan di kanan. Lihat secara visual akan membantumu melihat gambaran utuh.</p>
+<h3 style="color:var(--pribadi-dark); margin: 15px 0 10px;">✅ 3. Tanyakan "3 Pertanyaan Ajaib"</h3>
+<p>Sebelum memutuskan, tanyakan pada dirimu:</p>
+<ul>
+<li><em>"Apakah ini sesuai dengan nilai-nilai yang aku pegang?"</em></li>
+<li><em>"Bagaimana dampaknya 5 menit, 5 bulan, dan 5 tahun dari sekarang?"</em></li>
+<li><em>"Apakah aku akan bangga dengan keputusan ini jika orang tuaku tahu?"</em></li>
+</ul>
+<h3 style="color:var(--pribadi-dark); margin: 15px 0 10px;">✅ 4. Belajar dari Pengalaman Masa Lalu</h3>
+<p>Ingat keputusan-keputusan yang pernah kamu ambil — baik yang berhasil maupun yang menyesakkan. Apa yang kamu pelajari? Jadikan itu kompas untuk keputusan berikutnya.</p>
+<h3 style="color:var(--pribadi-dark); margin: 15px 0 10px;">✅ 5. Berani Berkata "TIDAK"</h3>
+<p>Menolak ajakan negatif bukan berarti kamu tidak asyik. Justru itu tanda kamu punya prinsip. Latih kalimat: <em>"Maaf, aku tidak bisa. Aku punya rencana lain."</em></p>
+<h3 style="color:var(--pribadi-dark); margin: 15px 0 10px;">✅ 6. Konsultasi dengan Orang yang Dipercaya</h3>
+<p>Orang tua, guru BK, atau mentor bisa memberikan sudut pandang yang tidak kamu lihat. Tapi ingat: <strong>masukan mereka adalah bahan pertimbangan, keputusan akhir tetap di tanganmu</strong>.</p>
+<div class="quote-box">
+Keputusan yang sulit hari ini<br>
+adalah fondasi kekuatanmu di masa depan.
+</div>
+</section>
+<section class="materi-section" id="kesimpulan">
+<h2><span class="sec-icon">6</span> Kesimpulan</h2>
+<p>Mengambil keputusan adalah <strong>keterampilan hidup yang paling penting</strong>. Ia tidak datang secara otomatis — harus dilatih, dipraktikkan, dan dievaluasi. Setiap keputusan yang kamu ambil hari ini adalah batu bata yang membangun masa depanmu.</p>
+<p>Ingatlah tiga hal penting:</p>
+<ol>
+<li><strong>Keputusan yang baik lahir dari proses, bukan impuls</strong> — berhenti, berpikir, pertimbangkan, baru bertindak.</li>
+<li><strong>Tidak ada keputusan yang 100% sempurna</strong> — selalu ada risiko. Yang penting, kamu sudah mempertimbangkan sebaik mungkin.</li>
+<li><strong>Bertanggung jawablah atas setiap keputusan</strong> — itulah tanda kedewasaan. Jangan menyalahkan keadaan atau orang lain.</li>
+</ol>
+<div class="highlight-box">
+<h4>🌈 Pesan Penutup</h4>
+<p>Jadilah nahkoda bagi hidupmu sendiri. Kamu punya akal, hati, dan prinsip — gunakan ketiganya untuk mengambil keputusan yang membuatmu bangga. Ingat: <strong>hidupmu adalah hasil dari keputusan-keputusanmu</strong>. Maka, putuskanlah dengan bijak.</p>
+</div>
+<div class="cta-box">
+<h3>📝 Lanjutkan Evaluasi</h3>
+<p>Setelah mempelajari materi, lanjutkan dengan mengisi instrumen evaluasi untuk mengukur pemahamanmu.</p>
+<a href="evaluasi-hasil.html" target="_self" class="btn-cta">📊 Isi Evaluasi Hasil (Siswa)</a>
+<a href="evaluasi-proses.html" target="_self" class="btn-cta">📋 Evaluasi Proses (Guru BK)</a>
+<a href="materi-resources.html" target="_self" class="btn-cta">📂 Download Materi</a>
+<a href="../index.html#bidang-layanan" target="_self" class="btn-cta">🏠 Kembali ke Bidang Layanan</a>
+</div>
+</section>
+</main>
+<footer>
+<p>&copy; 2026 <strong>Unit BK SMP Negeri 56 Jakarta</strong> — Bidang Pribadi</p>
+<p style="margin-top:5px;">Bagian dari <a href="../index.html" target="_self">smpn56jkt.sch.id/bimbingan-konseling</a></p>
+</footer>
+<script>
+const navLinks = document.querySelectorAll('.internal-nav ul li a');
+const sections = document.querySelectorAll('.materi-section');
+window.addEventListener('scroll', () => {
+let current = '';
+sections.forEach(sec => {
+if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
+});
+navLinks.forEach(link => {
+link.classList.remove('active');
+if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+});
+}, { passive: true });
+</script>
+<!-- ========== PATCH UNIVERSAL: INSTANT JUMP + ANTI-OVERLAP (JS) ========== -->
+<script id="patch-instant-jump-js">
+(function () {
+  'use strict';
+
+  // Matikan smooth scroll
+  document.documentElement.style.scrollBehavior = 'auto';
+  document.body.style.scrollBehavior = 'auto';
+
+  /**
+   * Hitung offset navbar secara dinamis
+   * (tinggi navbar sticky + sedikit jarak napas)
+   */
+  function getNavOffset() {
+    const nav = document.querySelector('.internal-nav');
+    const topBar = document.querySelector('.top-bar');
+    let offset = 20; // jarak napas default
+
+    if (nav) {
+      offset += nav.offsetHeight;
+    }
+    if (topBar && window.getComputedStyle(topBar).position !== 'fixed') {
+      // topBar tidak fixed, jadi tidak perlu ditambah
+    }
+    return offset;
+  }
+
+  /**
+   * Fungsi instant jump ke elemen target
+   */
+  function instantJumpTo(selector) {
+    const el = document.querySelector(selector);
+    if (!el) return;
+
+    const offset = getNavOffset();
+    const elRect = el.getBoundingClientRect();
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    const targetTop = elRect.top + scrollTop - offset;
+
+    // Langsung lompat — tanpa animasi
+    window.scrollTo({ top: targetTop, behavior: 'auto' });
+
+    // Update URL hash tanpa trigger scroll ulang
+    if (history.replaceState) {
+      history.replaceState(null, '', selector);
+    } else {
+      location.hash = selector;
+    }
+
+    // Fokus untuk aksesibilitas (tanpa scroll)
+    el.setAttribute('tabindex', '-1');
+    el.focus({ preventScroll: true });
+  }
+
+  // Intersep SEMUA klik pada link internal & tombol navigasi
+  document.addEventListener('click', function (e) {
+    const target = e.target.closest('a[href^="#"], a[href*="#"]');
+    if (!target) return;
+
+    const href = target.getAttribute('href') || '';
+
+    // Jika anchor mengarah ke halaman lain (page.html#section)
+    if (href.includes('.html#') || href.includes('.htm#')) {
+      try { sessionStorage.setItem('instantJump', '1'); } catch (_) {}
+      return; // biarkan navigasi normal
+    }
+
+    // Anchor di halaman yang sama → instant jump
+    if (href.startsWith('#') && href.length > 1) {
+      e.preventDefault();
+      instantJumpTo(href);
+    }
+  }, true);
+
+  // Saat halaman dimuat dengan hash (dari link eksternal)
+  window.addEventListener('load', function () {
+    try { sessionStorage.removeItem('instantJump'); } catch (_) {}
+    if (location.hash && location.hash.length > 1) {
+      // Tunggu sebentar agar layout stabil
+      setTimeout(function () {
+        instantJumpTo(location.hash);
+      }, 50);
+    }
+  });
+
+  // Override scrollIntoView agar selalu instant + dengan offset
+  const originalScrollIntoView = Element.prototype.scrollIntoView;
+  Element.prototype.scrollIntoView = function (options) {
+    const offset = getNavOffset();
+    const elRect = this.getBoundingClientRect();
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    const targetTop = elRect.top + scrollTop - offset;
+    window.scrollTo({ top: targetTop, behavior: 'auto' });
+  };
+
+  console.log('[Patch] Instant Jump + Anti-Overlap aktif. Offset navbar:', getNavOffset() + 'px');
+})();
+</script>
+</body>
+</html>
