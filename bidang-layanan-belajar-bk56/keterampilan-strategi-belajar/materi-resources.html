@@ -458,8 +458,8 @@ fetch(BACKEND_URL + '?action=getFiles')
     if (e.target === modal) mBatal.click();
   });
 
-  // ============================================
-  // 🎯 INTERCEPTOR: TANGKAP SEMUA KLIK TOMBOL HAPUS
+    // ============================================
+  // 🎯 INTERCEPTOR UTAMA
   // ============================================
   document.addEventListener('click', function(e) {
     const tombol = e.target.closest('button, a');
@@ -467,13 +467,17 @@ fetch(BACKEND_URL + '?action=getFiles')
     
     // Skip jika sedang bypass
     if (tombol.dataset.skipPwd === '1') return;
-    
+
+    // 🛡️ WHITELIST: Abaikan tombol Sync & tombol non-hapus lainnya
+    const teksTombol = (tombol.textContent || '').toLowerCase();
+    if (teksTombol.includes('sync') || teksTombol.includes('sinkron') || teksTombol.includes('tambah')) {
+        return; // Biarkan berjalan normal
+    }
+
     const onclick = tombol.getAttribute('onclick') || '';
     const html    = tombol.innerHTML || '';
-    const text    = (tombol.textContent || '').toLowerCase();
     
     // === DETEKSI: Tombol Hapus Per-Item ===
-    // Mencocokkan onclick="deleteFile('...')" atau icon 🗑️
     const matchDelete = onclick.match(/deleteFile\s*\(\s*['"]([^'"]+)['"]\s*\)/);
     const adaIconHapus = html.includes('🗑️') || html.includes('fa-trash');
     const adaKeywordHapus = onclick.toLowerCase().includes('deletefile') ||
@@ -482,11 +486,10 @@ fetch(BACKEND_URL + '?action=getFiles')
     const adalahHapusItem = matchDelete || (adaIconHapus && adaKeywordHapus);
     
     // === DETEKSI: Tombol Hapus Semua ===
-    const adalahHapusSemua = text.includes('hapus semua') ||
-                             text.includes('delete all') ||
+    const adalahHapusSemua = teksTombol.includes('hapus semua') ||
+                             teksTombol.includes('delete all') ||
                              onclick.toLowerCase().includes('hapussemua') ||
-                             onclick.toLowerCase().includes('deleteall') ||
-                             onclick.toLowerCase().includes('hapus_semua');
+                             onclick.toLowerCase().includes('deleteall');
     
     // === INTERCEPT: HAPUS PER-ITEM ===
     if (adalahHapusItem) {
@@ -494,21 +497,15 @@ fetch(BACKEND_URL + '?action=getFiles')
       e.preventDefault();
       e.stopPropagation();
       
-      // Ekstrak ID file jika ada di onclick
-      let fileId = null;
-      if (matchDelete) {
-        fileId = matchDelete[1];
-      }
+      let fileId = matchDelete ? matchDelete[1] : null;
       
       bukaModal(
         '🗑️ Hapus File',
         'Yakin ingin menghapus file ini? Masukkan password untuk melanjutkan.',
         function() {
-          // ⭐ PANGGIL LANGSUNG FUNGSI ASLI
           if (fileId && typeof window.deleteFile === 'function') {
             window.deleteFile(fileId);
           } else {
-            // Fallback: klik ulang tombol dengan bypass
             tombol.dataset.skipPwd = '1';
             tombol.click();
             setTimeout(() => delete tombol.dataset.skipPwd, 500);
@@ -528,21 +525,14 @@ fetch(BACKEND_URL + '?action=getFiles')
         '⚠️ Hapus Semua File',
         'PERINGATAN: Semua file akan dihapus permanen! Masukkan password untuk melanjutkan.',
         function() {
-          // Cari fungsi hapus semua di window
-          const namaFungsi = ['hapusSemua', 'hapus_semua', 'deleteAll', 'deleteAllFiles', 'clearAllFiles'];
+          const namaFungsi = ['hapusSemua', 'hapus_semua', 'deleteAll', 'deleteAllFiles'];
           let fnDitemukan = null;
-          
           for (const nama of namaFungsi) {
-            if (typeof window[nama] === 'function') {
-              fnDitemukan = window[nama];
-              break;
-            }
+            if (typeof window[nama] === 'function') { fnDitemukan = window[nama]; break; }
           }
-          
           if (fnDitemukan) {
             fnDitemukan();
           } else {
-            // Fallback: klik ulang
             tombol.dataset.skipPwd = '1';
             tombol.click();
             setTimeout(() => delete tombol.dataset.skipPwd, 500);
