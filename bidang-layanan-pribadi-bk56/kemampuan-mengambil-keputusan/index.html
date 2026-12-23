@@ -668,5 +668,222 @@ if (link.getAttribute('href') === '#' + current) link.classList.add('active');
   }
 })();
 </script>
+<!-- ========== PATCH: STICKY TOP-BAR, BREADCRUMB & INTERNAL NAV ========== -->
+<style id="patch-sticky-nav-css">
+/* Container untuk Top Bar & Breadcrumb yang akan di-sticky di paling atas */
+#sticky-top-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10002; /* Paling atas */
+  display: none; 
+  flex-direction: column;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+  background: #fff;
+}
+#sticky-top-container.active {
+  display: flex;
+}
+
+/* Styling Top Bar clone */
+#sticky-top-container .s-topbar {
+  background: linear-gradient(135deg, #e74c3c, #c0392b);
+  color: #fff;
+  padding: 8px 20px;
+  font-size: 0.82rem;
+  text-align: center;
+}
+#sticky-top-container .s-topbar a { color: #ffd700; text-decoration: none; font-weight: 600; }
+
+/* Styling Breadcrumb clone */
+#sticky-top-container .s-breadcrumb {
+  background: rgba(192, 57, 43, 0.95);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  padding: 8px 20px;
+  font-size: 0.82rem;
+  text-align: center;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0 auto;
+  width: fit-content;
+  border-radius: 0 0 15px 15px;
+}
+#sticky-top-container .s-breadcrumb a { color: #fff; text-decoration: none; }
+#sticky-top-container .s-breadcrumb a:hover { text-decoration: underline; }
+
+/* Update Internal Nav (Menu Sidebar) agar posisinya dinamis di bawah breadcrumb */
+.internal-nav {
+  top: var(--nav-sticky-top, 0px) !important;
+  z-index: 10001 !important; /* Di bawah sticky-top-container */
+  transition: top 0.2s ease-out;
+}
+</style>
+
+<script id="patch-sticky-nav-js">
+(function() {
+  'use strict';
+  
+  const topBar = document.querySelector('.top-bar');
+  const breadcrumb = document.querySelector('.breadcrumb-materi');
+  const internalNav = document.querySelector('.internal-nav');
+  const pageHeader = document.querySelector('.page-header');
+
+  if (!topBar || !breadcrumb || !internalNav || !pageHeader) return;
+
+  // 1. Buat container sticky
+  const stickyContainer = document.createElement('div');
+  stickyContainer.id = 'sticky-top-container';
+
+  // 2. Clone Top Bar
+  const sTopBar = topBar.cloneNode(true);
+  sTopBar.className = 's-topbar';
+  stickyContainer.appendChild(sTopBar);
+
+  // 3. Clone Breadcrumb
+  const sBreadcrumb = breadcrumb.cloneNode(true);
+  sBreadcrumb.className = 's-breadcrumb';
+  stickyContainer.appendChild(sBreadcrumb);
+
+  document.body.appendChild(stickyContainer);
+
+  // 4. Fungsi untuk mengecek posisi scroll dan mengatur posisi menu sidebar
+  function updateStickyState() {
+    const headerRect = pageHeader.getBoundingClientRect();
+    // Jika header asli sudah terlewati (keluar dari layar bagian atas)
+    const isScrolledPast = headerRect.bottom <= 0;
+
+    if (isScrolledPast) {
+      if (!stickyContainer.classList.contains('active')) {
+        stickyContainer.classList.add('active');
+        
+        // Hitung tinggi container yang baru muncul, lalu set ke CSS Variable
+        // Menu sidebar akan otomatis turun sejauh tinggi container ini
+        const containerHeight = stickyContainer.offsetHeight;
+        document.documentElement.style.setProperty('--nav-sticky-top', containerHeight + 'px');
+      }
+    } else {
+      if (stickyContainer.classList.contains('active')) {
+        stickyContainer.classList.remove('active');
+        // Kembalikan menu sidebar ke posisi top: 0
+        document.documentElement.style.setProperty('--nav-sticky-top', '0px');
+      }
+    }
+  }
+
+  // Jalankan saat scroll dan resize layar
+  window.addEventListener('scroll', updateStickyState, { passive: true });
+  window.addEventListener('resize', updateStickyState, { passive: true });
+
+  // Cek kondisi awal saat halaman dimuat
+  updateStickyState();
+
+  console.log('[Patch] Sticky Top & Nav aktif. Menu sidebar akan menempel di bawah breadcrumb.');
+})();
+</script>
+<!-- ========== PATCH: OFFSET JUMP + JARAK NAPAS JUDUL ========== -->
+<style id="patch-jump-offset-css">
+/* Tambah scroll-margin-top lebih besar agar judul tidak mepet navbar */
+.materi-section {
+  scroll-margin-top: 180px !important;
+}
+
+/* Spacer virtual di atas setiap section — memberi "ruang napas" visual */
+.materi-section::before {
+  content: '';
+  display: block;
+  height: 15px; /* jarak napas tambahan di atas judul */
+}
+</style>
+
+<script id="patch-jump-offset-js">
+(function () {
+  'use strict';
+
+  /**
+   * Hitung tinggi total semua elemen sticky di atas konten:
+   *   top-bar (jika sticky) + breadcrumb (jika sticky) + internal-nav
+   */
+  function getTotalStickyHeight() {
+    let total = 0;
+
+    // 1. Sticky top container (clone top-bar + breadcrumb)
+    const stickyTop = document.getElementById('sticky-top-container');
+    if (stickyTop && stickyTop.classList.contains('active')) {
+      total += stickyTop.offsetHeight;
+    }
+
+    // 2. Internal nav
+    const nav = document.querySelector('.internal-nav');
+    if (nav) {
+      const navStyle = window.getComputedStyle(nav);
+      if (navStyle.position === 'sticky' || navStyle.position === 'fixed') {
+        total += nav.offsetHeight;
+      }
+    }
+
+    return total;
+  }
+
+  /**
+   * Override instantJumpTo dari patch lama — tambah offset dinamis
+   * + jarak napas agar judul section benar-benar terlihat utuh.
+   */
+  const originalInstantJumpTo = window.instantJumpTo;
+
+  // Patch lama menyimpan instantJumpTo di dalam IIFE, jadi kita
+  // intersep via click handler yang terdaftar SETELAH patch lama.
+  // Kita gunakan MutationObserver-free approach: override scrollTo.
+
+  const originalScrollTo = window.scrollTo;
+  let jumpExtraOffset = 0;
+
+  window.scrollTo = function (options) {
+    // Jika dipanggil dengan object { top, behavior } dan ada extra offset
+    if (options && typeof options === 'object' && options.top !== undefined) {
+      options = Object.assign({}, options);
+      options.top = (options.top || 0) - jumpExtraOffset;
+    }
+    return originalScrollTo.apply(this, arguments);
+  };
+
+  // Deteksi klik link anchor → hitung extra offset sebelum jump
+  document.addEventListener('click', function (e) {
+    const target = e.target.closest('a[href^="#"]');
+    if (!target) return;
+
+    const href = target.getAttribute('href') || '';
+    if (!href.startsWith('#') || href.length < 2) return;
+    if (href.includes('.html')) return; // link antar halaman
+
+    const el = document.querySelector(href);
+    if (!el) return;
+
+    // Hitung tambahan offset = tinggi sticky elements + jarak napas
+    const stickyH = getTotalStickyHeight();
+    const navH = (document.querySelector('.internal-nav') || {}).offsetHeight || 0;
+    // Jarak napas: biar judul tidak mepet, tambah 25px
+    jumpExtraOffset = stickyH + 25;
+
+    // Reset setelah jump selesai
+    setTimeout(() => { jumpExtraOffset = 0; }, 300);
+  }, true);
+
+  // Juga handle saat halaman dimuat dengan hash
+  window.addEventListener('load', function () {
+    if (location.hash && location.hash.length > 1) {
+      setTimeout(() => {
+        const stickyH = getTotalStickyHeight();
+        jumpExtraOffset = stickyH + 25;
+        setTimeout(() => { jumpExtraOffset = 0; }, 500);
+      }, 100);
+    }
+  });
+
+  console.log('[Patch] Jump Offset aktif. Extra offset dinamis berdasarkan tinggi sticky elements.');
+})();
+</script>
 </body>
 </html>
