@@ -548,5 +548,117 @@ fetch(BACKEND_URL + '?action=getFiles')
   console.log('🎯 Fungsi target: deleteFile()');
 })();
 </script>
+<!-- ============================================= -->
+<!-- 🔄 PATCH SPINNER TOMBOL SYNC (UNIVERSAL)      -->
+<!-- ============================================= -->
+<style>
+  .sync-spinner {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: syncSpin 0.65s linear infinite;
+    vertical-align: -2px;
+    margin-right: 6px;
+  }
+  @keyframes syncSpin {
+    to { transform: rotate(360deg); }
+  }
+  .btn-syncing {
+    opacity: 0.75 !important;
+    cursor: wait !important;
+    pointer-events: auto; /* tetap bisa kena event, tapi diblokir via flag */
+  }
+</style>
+
+<script>
+(function() {
+  'use strict';
+
+  // ============================================
+  // ⚙️ KONFIGURASI
+  // ============================================
+  const DURASI_MAKS_SYNC = 4000;            // ms — batas waktu spinner jika fungsi tidak pakai Promise
+  const TEKS_SYNCING     = 'Syncing...';    // teks saat spinner jalan
+  const KATA_KUNCI_SYNC  = ['sync', 'sinkron']; // deteksi tombol sync dari teks/onclick
+
+  // ============================================
+  // 🎯 INTERCEPTOR KLIK TOMBOL SYNC
+  // ============================================
+  document.addEventListener('click', function(e) {
+    const tombol = e.target.closest('button, a');
+    if (!tombol) return;
+
+    const teks    = (tombol.textContent || '').toLowerCase();
+    const onclick = (tombol.getAttribute('onclick') || '').toLowerCase();
+
+    // Hanya tangkap tombol Sync
+    const adalahSync = KATA_KUNCI_SYNC.some(k => teks.includes(k) || onclick.includes(k));
+    if (!adalahSync) return;
+
+    // 🔒 Blokir klik ganda saat sedang sync
+    if (tombol.dataset.syncing === '1') {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      return;
+    }
+
+    // 💾 Simpan kondisi awal tombol
+    const htmlAsli = tombol.innerHTML;
+    tombol.dataset.syncing = '1';
+    tombol.classList.add('btn-syncing');
+    tombol.innerHTML = '<span class="sync-spinner"></span>' + TEKS_SYNCING;
+
+    // 🧹 Fungsi pemulihan tombol
+    let sudahDipulihkan = false;
+    function pulihkan() {
+      if (sudahDipulihkan) return;
+      sudahDipulihkan = true;
+      tombol.innerHTML = htmlAsli;
+      tombol.classList.remove('btn-syncing');
+      delete tombol.dataset.syncing;
+    }
+
+    // 🕐 Fallback: pulihkan otomatis setelah durasi maksimal
+    const timerFallback = setTimeout(pulihkan, DURASI_MAKS_SYNC);
+
+    // 🧠 DETEKSI FUNGSI ASLI dari onclick (misal: syncFiles())
+    //    Jika fungsi mengembalikan Promise, spinner berhenti saat selesai — lebih akurat!
+    const matchFn = (tombol.getAttribute('onclick') || '').match(/([a-zA-Z_$][a-zA-Z0-9_$]*)\s*\(/);
+    if (matchFn) {
+      const namaFungsi = matchFn[1];
+      const fungsiAsli = window[namaFungsi];
+
+      if (typeof fungsiAsli === 'function' && !fungsiAsli.__syncWrapped) {
+        // Bungkus fungsi asli (sekali saja)
+        const wrapper = function() {
+          const hasil = fungsiAsli.apply(this, arguments);
+          if (hasil && typeof hasil.then === 'function') {
+            hasil.then(function() {
+              clearTimeout(timerFallback);
+              pulihkan();
+            }).catch(function() {
+              clearTimeout(timerFallback);
+              pulihkan();
+            });
+          }
+          return hasil;
+        };
+        wrapper.__syncWrapped = true;
+        window[namaFungsi] = wrapper;
+        console.log('🔄 Spinner Sync: fungsi "' + namaFungsi + '" terdeteksi, menunggu Promise selesai.');
+      }
+    }
+
+    // ⚠️ PENTING: kita TIDAK preventDefault di sini,
+    //    sehingga onclick / addEventListener asli tetap berjalan normal.
+    console.log('🔄 Spinner Sync aktif...');
+  }, true); // capture phase — jalan sebelum handler asli
+
+  console.log('🔄 Patch Spinner Sync aktif (universal)');
+})();
+</script>
 </body>
 </html>
