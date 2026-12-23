@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#4682B4">
+<title>Materi Pendukung | Keterampilan & Strategi Belajar — BK SMPN 56</title>
+<meta name="description" content="Koleksi file PPT, PDF, DOC, dan video pendukung materi Keterampilan & Strategi Belajar untuk siswa SMP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+--primary: #4682B4; --primary-dark: #36648B; --secondary: #5F9EA0;
+--accent: #f39c12; --light: #ecf0f1; --dark: #2c3e50;
+--success: #27ae60; --belajar: #4682B4; --belajar-dark: #36648B;
+--white: #ffffff; --border: #e0e0e0;
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif; line-height: 1.7; color: #333; background-color: #f5f6fa; -webkit-font-smoothing: antialiased; }
+.top-bar { background: linear-gradient(135deg, var(--belajar), var(--belajar-dark)); color: #fff; padding: 10px 20px; font-size: 0.82rem; text-align: center; }
+.top-bar a { color: #ffd700; text-decoration: none; font-weight: 600; }
+.top-bar a:hover { text-decoration: underline; }
+.page-header { background: linear-gradient(135deg, var(--belajar), var(--belajar-dark)); color: var(--white); padding: 45px 20px; text-align: center; }
+.page-header h1 { font-size: 2rem; font-weight: 800; margin-bottom: 10px; }
+.page-header p { font-size: 1rem; opacity: 0.95; max-width: 650px; margin: 0 auto; }
+.container { max-width: 1000px; margin: 0 auto; padding: 30px 20px; }
+.form-card { background: var(--white); border-radius: 15px; padding: 28px; box-shadow: 0 5px 20px rgba(0,0,0,0.06); margin-bottom: 30px; border-top: 5px solid var(--belajar); }
+.form-card h2 { color: var(--belajar-dark); font-size: 1.3rem; margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px; }
+.form-group { display: flex; flex-direction: column; }
+.form-group label { font-weight: 600; color: var(--dark); margin-bottom: 6px; font-size: 0.88rem; }
+.form-group input, .form-group select { padding: 10px 14px; border: 2px solid var(--border); border-radius: 8px; font-size: 0.9rem; font-family: inherit; transition: border-color 0.3s; }
+.form-group input:focus, .form-group select:focus { outline: none; border-color: var(--belajar); box-shadow: 0 0 0 3px rgba(70, 130, 180, 0.15); }
+.btn { padding: 11px 24px; border: none; border-radius: 25px; font-size: 0.9rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; transition: all 0.3s; font-family: inherit; }
+.btn-primary { background: var(--belajar); color: var(--white); }
+.btn-primary:hover { background: var(--belajar-dark); transform: translateY(-2px); }
+.btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn-secondary { background: var(--border); color: var(--dark); }
+.btn-secondary:hover { background: #ccc; }
+.btn-sync { background: #27ae60; color: #fff; border: 1.5px solid #27ae60; }
+.btn-sync:hover { background: #219150; }
+.btn-sync:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn-danger { background: #fff; color: var(--belajar); border: 1.5px solid var(--belajar); padding: 6px 14px; font-size: 0.8rem; border-radius: 20px; }
+.btn-danger:hover { background: var(--belajar); color: #fff; }
+.btn-clear { background: transparent; color: var(--belajar); border: 1.5px dashed var(--belajar); }
+.btn-clear:hover { background: var(--belajar); color: #fff; }
+.filter-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+.filter-tab { padding: 8px 18px; background: var(--white); border: 2px solid var(--border); border-radius: 20px; cursor: pointer; font-size: 0.85rem; font-weight: 500; transition: all 0.3s; font-family: inherit; color: var(--dark); }
+.filter-tab:hover { border-color: var(--belajar); color: var(--belajar); }
+.filter-tab.active { background: var(--belajar); color: #fff; border-color: var(--belajar); }
+.files-section { background: var(--white); border-radius: 15px; padding: 28px; box-shadow: 0 5px 20px rgba(0,0,0,0.06); }
+.files-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
+.files-header h2 { color: var(--dark); font-size: 1.3rem; }
+.file-count { background: var(--belajar); color: #fff; padding: 3px 12px; border-radius: 15px; font-size: 0.8rem; font-weight: 600; margin-left: 8px; }
+.file-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 15px; }
+.file-item { background: #f8f9fa; border: 2px solid var(--border); border-radius: 12px; padding: 18px; transition: all 0.3s; display: flex; flex-direction: column; gap: 10px; position: relative; }
+.file-item:hover { border-color: var(--belajar); transform: translateY(-3px); box-shadow: 0 8px 20px rgba(70, 130, 180, 0.12); }
+.file-top { display: flex; align-items: center; gap: 12px; }
+.file-icon { width: 45px; height: 45px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; color: #fff; flex-shrink: 0; font-weight: 700; }
+.file-icon.ppt { background: linear-gradient(135deg, #4682B4, #36648B); }
+.file-icon.pdf { background: linear-gradient(135deg, #36648B, #27496d); }
+.file-icon.doc { background: linear-gradient(135deg, #5F9EA0, #4682B4); }
+.file-icon.video { background: linear-gradient(135deg, #f39c12, #d68910); }
+.file-info { flex: 1; min-width: 0; }
+.file-title { font-weight: 600; color: var(--dark); font-size: 0.95rem; margin-bottom: 3px; word-break: break-word; }
+.file-category { font-size: 0.75rem; color: #888; text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px; }
+.file-link { display: inline-block; color: var(--secondary); text-decoration: none; font-size: 0.85rem; font-weight: 500; word-break: break-all; padding: 6px 10px; background: #e3f2fd; border-radius: 6px; transition: background 0.3s; }
+.file-link:hover { background: #bbdefb; }
+.file-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 5px; }
+.empty-state { text-align: center; padding: 50px 20px; color: #888; }
+.empty-state .empty-icon { font-size: 4rem; margin-bottom: 15px; opacity: 0.4; }
+.empty-state h3 { color: var(--dark); margin-bottom: 8px; font-size: 1.1rem; }
+.empty-state p { font-size: 0.9rem; }
+.info-box { background: linear-gradient(135deg, #e3f2fd, #bbdefb); border-left: 4px solid var(--belajar); padding: 15px 20px; border-radius: 8px; margin: 20px 0; font-size: 0.88rem; color: #555; }
+.info-box strong { color: var(--belajar-dark); }
+.sync-status { position: fixed; bottom: 10px; left: 10px; padding: 6px 12px; border-radius: 15px; font-size: 0.72rem; font-family: sans-serif; z-index: 99997; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+footer { background: var(--dark); color: #bbb; text-align: center; padding: 25px 20px; font-size: 0.85rem; margin-top: 40px; }
+footer a { color: var(--accent); text-decoration: none; }
+@media (max-width: 768px) {
+.page-header h1 { font-size: 1.5rem; }
+.form-row { grid-template-columns: 1fr; }
+.form-card, .files-section { padding: 20px; }
+}
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.file-item { animation: fadeIn 0.4s ease; }
+</style>
+</head>
+<body>
+<div class="top-bar">
+📎 Materi Pendukung | <a href="index.html" target="_self">← Kembali ke Materi</a> | <a href="https://appseet11-cmd.github.io/New-BK56/" target="_self">🏠 BK SMPN 56</a>
+</div>
+<header class="page-header">
+<h1>📂 Materi Pendukung</h1>
+<p>Koleksi file PPT, PDF, DOC, dan video untuk materi <strong>Keterampilan & Strategi Belajar</strong></p>
+<div style="text-align: center; margin-top: 16px; position: relative; z-index: 9999;">
+<a href="https://appseet11-cmd.github.io/New-BK56/#bidang-layanan" target="_self" style="color: #ffffff !important; text-decoration: none !important; font-family: Arial, sans-serif; font-size: 16px; font-weight: bold; cursor: pointer !important; pointer-events: auto !important; position: relative; z-index: 9999; transition: color 0.3s ease;" onmouseover="this.style.color='#00E5FF'" onmouseout="this.style.color='#ffffff'">
+← Kembali ke Menu Utama
+</a>
+</div>
+</header>
+<main class="container">
+<section class="form-card">
+<h2>➕ Tambahkan File Baru</h2>
+<form id="addFileForm">
+<div class="form-row">
+<div class="form-group">
+<label for="fileTitle">Judul File *</label>
+<input type="text" id="fileTitle" placeholder="Contoh: Template Cornell Notes" required>
+</div>
+<div class="form-group">
+<label for="fileCategory">Jenis File *</label>
+<select id="fileCategory" required>
+<option value="">-- Pilih Jenis --</option>
+<option value="ppt">📊 Presentasi (PPT)</option>
+<option value="pdf">📄 Dokumen (PDF)</option>
+<option value="doc">📝 Dokumen (DOC/DOCX)</option>
+<option value="video">🎥 Video</option>
+</select>
+</div>
+</div>
+<div class="form-group" style="margin-bottom: 15px;">
+<label for="fileUrl">Link/URL File *</label>
+<input type="url" id="fileUrl" placeholder="https://contoh.com/file.pdf" required>
+</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap;">
+<button type="submit" class="btn btn-primary" id="submitFileBtn">💾 Simpan File</button>
+<button type="reset" class="btn btn-secondary">🔄 Reset Form</button>
+</div>
+</form>
+<div class="info-box">
+<strong>💡 Catatan:</strong> File yang ditambahkan akan <strong>tersimpan permanen</strong> di browser DAN di Spreadsheet (sinkron otomatis). File hanya akan hilang jika Anda menekan tombol <strong>"Hapus"</strong> pada masing-masing item.
+</div>
+</section>
+<section class="files-section">
+<div class="files-header">
+<h2>📚 Daftar File Tersimpan <span class="file-count" id="fileCount">0</span></h2>
+<div style="display:flex; gap:8px; flex-wrap:wrap;">
+<button class="btn btn-sync" id="syncBtn" title="Sinkronkan dengan Spreadsheet">🔄 Sync</button>
+<button class="btn btn-clear" id="clearAllBtn" style="display:none;">🗑️ Hapus Semua</button>
+</div>
+</div>
+<div class="filter-tabs">
+<button class="filter-tab active" data-filter="all">Semua</button>
+<button class="filter-tab" data-filter="ppt">📊 PPT</button>
+<button class="filter-tab" data-filter="pdf">📄 PDF</button>
+<button class="filter-tab" data-filter="doc">📝 DOC</button>
+<button class="filter-tab" data-filter="video">🎥 Video</button>
+</div>
+<div class="file-list" id="fileList"></div>
+<div class="empty-state" id="emptyState" style="display:none;">
+<div class="empty-icon">📭</div>
+<h3>Belum Ada File</h3>
+<p>Gunakan form di atas untuk menambahkan file PPT, PDF, DOC, atau Video.</p>
+</div>
+</section>
+</main>
+<footer>
+<p>&copy; 2026 <strong>Unit BK SMP Negeri 56 Jakarta</strong> — Bidang Belajar</p>
+<p style="margin-top:5px;">Materi: <a href="index.html" target="_self">Keterampilan & Strategi Belajar</a></p>
+</footer>
+
+<script>
+// ⚠️ URL BACKEND (Sudah Diverifikasi Berfungsi)
+var BACKEND_URL = 'https://script.google.com/macros/s/AKfycbyFLHuv476JBt5nj4_EgIlEQzYInsoCD1MUiQV5A2qiZHT2RQ2HN-JHM0Ev68tJgbrW/exec';
+var STORAGE_KEY = 'bk56_materi_keterampilan_strategi_belajar_files';
+var currentFilter = 'all';
+
+// ============================================================
+// 1. FUNGSI LOCAL STORAGE
+// ============================================================
+function getFiles() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch(e) { return []; }
+}
+function saveFiles(files) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(files));
+}
+
+// ============================================================
+// 2. FUNGSI RENDER TAMPILAN
+// ============================================================
+function renderFiles(filter) {
+  filter = filter || currentFilter;
+  currentFilter = filter;
+  
+  var files = getFiles();
+  var filtered = filter === 'all' ? files : files.filter(function(f) { return f.category === filter; });
+  
+  document.getElementById('fileCount').textContent = files.length;
+  document.getElementById('clearAllBtn').style.display = files.length > 0 ? 'inline-block' : 'none';
+  
+  var list = document.getElementById('fileList');
+  var empty = document.getElementById('emptyState');
+  
+  if (filtered.length === 0) {
+    list.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+  
+  var icons = { ppt: '📊', pdf: '📄', doc: '📝', video: '🎥' };
+  list.innerHTML = filtered.map(function(f) {
+    return '<div class="file-item"><div class="file-top">' +
+      '<div class="file-icon ' + f.category + '">' + (icons[f.category]||'📁') + '</div>' +
+      '<div class="file-info"><div class="file-title">' + escapeHtml(f.title) + '</div>' +
+      '<div class="file-category">' + f.category.toUpperCase() + '</div></div></div>' +
+      '<a href="' + escapeHtml(f.url) + '" target="_blank" class="file-link">🔗 ' + escapeHtml(f.url.substring(0,50)) + '</a>' +
+      '<div class="file-actions"><button class="btn btn-danger" onclick="deleteFile(\'' + f.id + '\')">🗑️ Hapus</button></div></div>';
+  }).join('');
+}
+
+function escapeHtml(text) {
+  var div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+// ============================================================
+// 3. TAMBAH FILE (PAKAI GET REQUEST - ANTI BLOKIR)
+// ============================================================
+document.getElementById('addFileForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  var title = document.getElementById('fileTitle').value.trim();
+  var category = document.getElementById('fileCategory').value;
+  var url = document.getElementById('fileUrl').value.trim();
+  
+  if (!title || !category || !url) { alert('Lengkapi semua field!'); return; }
+
+  // Simpan lokal dulu
+  var files = getFiles();
+  var id = 'file_' + Date.now() + '_' + Math.random().toString(36).substr(2,9);
+  files.unshift({ id: id, title: title, category: category, url: url, createdAt: new Date().toISOString() });
+  saveFiles(files);
+  renderFiles();
+  this.reset();
+
+  // Kirim ke backend PAKAI GET (Aman dari CORS)
+  var fetchUrl = BACKEND_URL + '?action=addFile&title=' + encodeURIComponent(title) + '&category=' + encodeURIComponent(category) + '&url=' + encodeURIComponent(url);
+  
+  console.log('Mengirim ke:', fetchUrl);
+  
+  fetch(fetchUrl)
+    .then(function(r) { return r.json(); })
+    .then(function(res) {
+      if (res.success) {
+        alert('✅ BERHASIL! File tersimpan di browser DAN spreadsheet.');
+      } else {
+        alert('⚠️ Browser OK, spreadsheet gagal: ' + (res.error || 'Unknown'));
+      }
+    })
+    .catch(function(err) {
+      alert('❌ GAGAL TOTAL: ' + err.message);
+    });
+});
+
+// ============================================================
+// 4. HAPUS FILE
+// ============================================================
+function deleteFile(id) {
+  if (!confirm('Hapus file ini?')) return;
+  var files = getFiles().filter(function(f) { return f.id !== id; });
+  saveFiles(files);
+  renderFiles();
+  
+  // Hapus dari backend PAKAI GET
+  fetch(BACKEND_URL + '?action=deleteFile&id=' + id).catch(function(){});
+}
+
+// ============================================================
+// 5. HAPUS SEMUA & FILTER
+// ============================================================
+document.getElementById('clearAllBtn').addEventListener('click', function() {
+  if (confirm('Hapus SEMUA file?')) { localStorage.removeItem(STORAGE_KEY); renderFiles(); }
+});
+
+document.querySelectorAll('.filter-tab').forEach(function(tab) {
+  tab.addEventListener('click', function() {
+    document.querySelectorAll('.filter-tab').forEach(function(t) { t.classList.remove('active'); });
+    this.classList.add('active');
+    renderFiles(this.dataset.filter);
+  });
+});
+
+// ============================================================
+// 6. LOAD DATA DARI SPREADSHEET SAAT HALAMAN DIBUKA
+// ============================================================
+fetch(BACKEND_URL + '?action=getFiles')
+  .then(function(r) { return r.json(); })
+  .then(function(res) {
+    if (res.success && res.files && res.files.length > 0) {
+      saveFiles(res.files);
+    }
+    renderFiles('all');
+  })
+  .catch(function() { renderFiles('all'); });
+</script>
+<!-- ============================================= -->
+<!-- 🔒 MODAL MULTI-PASSWORD UNTUK HAPUS FILE    -->
+<!-- ============================================= -->
+<style>
+  #modalPwdBK56 {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 99999;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+  }
+  #modalPwdBK56 .box {
+    background: #fff;
+    border-radius: 14px;
+    padding: 28px 30px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    border-top: 5px solid #e74c3c;
+  }
+  #modalPwdBK56 h3 { margin: 0 0 6px 0; color: #c0392b; }
+  #modalPwdBK56 p { margin: 0 0 18px 0; color: #555; font-size: 0.92em; }
+  #modalPwdBK56 input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 1em;
+    box-sizing: border-box;
+  }
+  #modalPwdBK56 input:focus { outline: none; border-color: #3498db; }
+  #modalPwdBK56 .actions {
+    display: flex; gap: 10px; margin-top: 18px; justify-content: flex-end;
+  }
+  #modalPwdBK56 button {
+    padding: 10px 20px; border: none; border-radius: 8px;
+    font-size: 0.95em; font-weight: 600; cursor: pointer;
+  }
+  #modalPwdBK56 .btn-cancel { background: #ecf0f1; color: #555; }
+  #modalPwdBK56 .btn-ok { background: #e74c3c; color: #fff; }
+  #modalPwdBK56 .err { color: #e74c3c; font-size: 0.85em; margin-top: 8px; display: none; }
+</style>
+
+<div id="modalPwdBK56">
+  <div class="box">
+    <h3>🔒 <span id="mJudul">Konfirmasi Hapus</span></h3>
+    <p id="mDesk">Masukkan password guru/admin untuk melanjutkan:</p>
+    <input type="password" id="mInput" placeholder="Ketik password..." autocomplete="off">
+    <div class="err" id="mErr">❌ Password salah! Coba lagi.</div>
+    <div class="actions">
+      <button class="btn-cancel" id="mBatal">Batal</button>
+      <button class="btn-ok" id="mOk">Hapus</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  'use strict';
+
+  // ============================================
+  // 🔑 KONFIGURASI MULTI-PASSWORD
+  // Tambah/kurangi password di array ini
+  // ============================================
+  const DAFTAR_PASSWORD = ['palupi6676', 'halaliah67', 'wahyuni80', 'putri96'];
+
+  // ============================================
+  // VARIABEL MODAL
+  // ============================================
+  const modal   = document.getElementById('modalPwdBK56');
+  const mInput  = document.getElementById('mInput');
+  const mErr    = document.getElementById('mErr');
+  const mJudul  = document.getElementById('mJudul');
+  const mDesk   = document.getElementById('mDesk');
+  const mBatal  = document.getElementById('mBatal');
+  const mOk     = document.getElementById('mOk');
+
+  // Variabel penampung aksi yang akan dijalankan
+  let aksiTertunda = null;
+
+  // ============================================
+  // BUKA & TUTUP MODAL
+  // ============================================
+  function bukaModal(judul, deskripsi, fungsiAksi) {
+    mJudul.textContent = judul;
+    mDesk.textContent  = deskripsi;
+    mInput.value = '';
+    mErr.style.display = 'none';
+    modal.style.display = 'flex';
+    
+    // ⭐ SIMPAN FUNGSI AKSI SEBELUM APAPUN
+    aksiTertunda = fungsiAksi;
+    
+    setTimeout(() => mInput.focus(), 100);
+  }
+
+  function tutupModal() {
+    modal.style.display = 'none';
+    mInput.value = '';
+    mErr.style.display = 'none';
+    // ⭐ JANGAN RESET aksiTertunda DI SINI!
+    // Reset dilakukan SETELAH aksi dijalankan
+  }
+
+  // ============================================
+  // EVENT: TOMBOL BATAL
+  // ============================================
+  mBatal.addEventListener('click', function() {
+    tutupModal();
+    aksiTertunda = null; // baru di-reset di sini
+  });
+
+  // ============================================
+  // EVENT: TOMBOL HAPUS (KONFIRMASI)
+  // ============================================
+  mOk.addEventListener('click', function() {
+    const pwd = mInput.value.trim();
+    
+    if (DAFTAR_PASSWORD.includes(pwd)) {
+      // ✅ Password BENAR
+      // ⭐ SIMPAN dulu aksinya ke variabel lokal
+      const aksiYangAkJalankan = aksiTertunda;
+      
+      // Tutup modal
+      tutupModal();
+      aksiTertunda = null;
+      
+      // Jalankan aksi
+      if (typeof aksiYangAkJalankan === 'function') {
+        try {
+          aksiYangAkJalankan();
+          console.log('✅ File berhasil dihapus');
+        } catch(err) {
+          console.error('❌ Error:', err);
+          alert('Terjadi kesalahan saat menghapus file.');
+        }
+      }
+    } else {
+      // ❌ Password SALAH
+      mErr.style.display = 'block';
+      mInput.value = '';
+      mInput.focus();
+    }
+  });
+
+  // ============================================
+  // EVENT: KEYBOARD (Enter & Escape)
+  // ============================================
+  mInput.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter')  mOk.click();
+    if (e.key === 'Escape') mBatal.click();
+  });
+
+  // Klik di luar modal = tutup
+  modal.addEventListener('click', function(e) {
+    if (e.target === modal) mBatal.click();
+  });
+
+  // ============================================
+  // 🎯 INTERCEPTOR: TANGKAP SEMUA KLIK TOMBOL HAPUS
+  // ============================================
+  document.addEventListener('click', function(e) {
+    const tombol = e.target.closest('button, a');
+    if (!tombol) return;
+    
+    // Skip jika sedang bypass
+    if (tombol.dataset.skipPwd === '1') return;
+    
+    const onclick = tombol.getAttribute('onclick') || '';
+    const html    = tombol.innerHTML || '';
+    const text    = (tombol.textContent || '').toLowerCase();
+    
+    // === DETEKSI: Tombol Hapus Per-Item ===
+    // Mencocokkan onclick="deleteFile('...')" atau icon 🗑️
+    const matchDelete = onclick.match(/deleteFile\s*\(\s*['"]([^'"]+)['"]\s*\)/);
+    const adaIconHapus = html.includes('🗑️') || html.includes('fa-trash');
+    const adaKeywordHapus = onclick.toLowerCase().includes('deletefile') ||
+                            onclick.toLowerCase().includes('hapusfile');
+    
+    const adalahHapusItem = matchDelete || (adaIconHapus && adaKeywordHapus);
+    
+    // === DETEKSI: Tombol Hapus Semua ===
+    const adalahHapusSemua = text.includes('hapus semua') ||
+                             text.includes('delete all') ||
+                             onclick.toLowerCase().includes('hapussemua') ||
+                             onclick.toLowerCase().includes('deleteall') ||
+                             onclick.toLowerCase().includes('hapus_semua');
+    
+    // === INTERCEPT: HAPUS PER-ITEM ===
+    if (adalahHapusItem) {
+      e.stopImmediatePropagation();
+      e.preventDefault();
+      e.stopPropagation();
+      
+      // Ekstrak ID file jika ada di onclick
+      let fileId = null;
+      if (matchDelete) {
+        fileId = matchDelete[1];
+      }
+      
+      bukaModal(
+        '🗑️ Hapus File',
+        'Yakin ingin menghapus file ini? Masukkan password untuk melanjutkan.',
+        function() {
+          // ⭐ PANGGIL LANGSUNG FUNGSI ASLI
+          if (fileId && typeof window.deleteFile === 'function') {
+            window.deleteFile(fileId);
+          } else {
+            // Fallback: klik ulang tombol dengan bypass
+            tombol.dataset.skipPwd = '1';
+            tombol.click();
+            setTimeout(() => delete tombol.dataset.skipPwd, 500);
+          }
+        }
+      );
+      return false;
+    }
+    
+    // === INTERCEPT: HAPUS SEMUA ===
+    if (adalahHapusSemua) {
+      e.stopImmediatePropagation();
+      e.preventDefault();
+      e.stopPropagation();
+      
+      bukaModal(
+        '⚠️ Hapus Semua File',
+        'PERINGATAN: Semua file akan dihapus permanen! Masukkan password untuk melanjutkan.',
+        function() {
+          // Cari fungsi hapus semua di window
+          const namaFungsi = ['hapusSemua', 'hapus_semua', 'deleteAll', 'deleteAllFiles', 'clearAllFiles'];
+          let fnDitemukan = null;
+          
+          for (const nama of namaFungsi) {
+            if (typeof window[nama] === 'function') {
+              fnDitemukan = window[nama];
+              break;
+            }
+          }
+          
+          if (fnDitemukan) {
+            fnDitemukan();
+          } else {
+            // Fallback: klik ulang
+            tombol.dataset.skipPwd = '1';
+            tombol.click();
+            setTimeout(() => delete tombol.dataset.skipPwd, 500);
+          }
+        }
+      );
+      return false;
+    }
+  }, true);
+
+  console.log('🔒 Sistem multi-password BK56 FINAL aktif');
+  console.log('🔑 Password terdaftar:', DAFTAR_PASSWORD.length);
+  console.log('🎯 Fungsi target: deleteFile()');
+})();
+</script>
+</body>
+</html>
