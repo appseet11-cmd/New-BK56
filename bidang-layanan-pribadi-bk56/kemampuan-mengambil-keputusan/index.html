@@ -599,5 +599,74 @@ if (link.getAttribute('href') === '#' + current) link.classList.add('active');
   console.log('[Patch] Instant Jump + Anti-Overlap aktif. Offset navbar:', getNavOffset() + 'px');
 })();
 </script>
+<!-- ============================================= -->
+<!-- 🔗 PATCH UNIVERSAL: TOMBOL MATERI PELENGKAP   -->
+<!-- ============================================= -->
+<style>
+  .nav-pelengkap {
+    background: transparent !important;
+    border: none !important;
+    color: inherit !important;
+    font: inherit !important;
+    padding: 8px 14px !important;
+    text-decoration: none !important;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.2s;
+  }
+  .nav-pelengkap:hover {
+    color: #e74c3c !important;
+  }
+</style>
+
+<script>
+(function() {
+  'use strict';
+
+  // ============================================
+  // ⚙️ KONFIGURASI — GANTI SESUAI KEBUTUHAN
+  // ============================================
+  const URL_TARGET   = 'materi-resources.html';  // URL file tujuan
+  const TEKS_TOMBOL  = 'Materi Pelengkap';       // Teks tombol
+  const TEKS_ANCHOR  = 'Materi Inti';            // Teks menu patokan (posisi kanan)
+  const TARGET_FRAME = '_self';                  // '_self' = tab sama, '_blank' = tab baru
+
+  // ============================================
+  // 🚀 INJECT TOMBOL
+  // ============================================
+  function injectTombol() {
+    // Cari link "Materi Inti" di navigasi
+    const anchor = Array.from(document.querySelectorAll('a, button, [role="button"]'))
+      .find(el => el.textContent.trim() === TEKS_ANCHOR);
+
+    if (!anchor) {
+      console.warn('⚠️ "' + TEKS_ANCHOR + '" tidak ditemukan di navigasi.');
+      return;
+    }
+
+    // Cegah duplikat
+    if (anchor.parentElement.querySelector('.nav-pelengkap')) return;
+
+    // Buat tombol link baru
+    const btn = document.createElement('a');
+    btn.className = 'nav-pelengkap';
+    btn.href = URL_TARGET;
+    btn.target = TARGET_FRAME;
+    btn.textContent = TEKS_TOMBOL;
+
+    // Sisipkan DI SEBELAH KANAN anchor
+    anchor.insertAdjacentElement('afterend', btn);
+
+    console.log('✅ Tombol "' + TEKS_TOMBOL + '" ditambahkan di sebelah "' + TEKS_ANCHOR + '"');
+  }
+
+  // Jalankan saat DOM ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', injectTombol);
+  } else {
+    injectTombol();
+  }
+})();
+</script>
 </body>
 </html>
