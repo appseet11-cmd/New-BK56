@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e74c3c">
+<title>Pola Hidup Sehat | BK SMPN 56 Jakarta — Bidang Pribadi</title>
+<meta name="description" content="Materi Bimbingan Konseling: Pola Hidup Sehat untuk siswa SMP. Membangun kebiasaan makan bergizi, olahraga, istirahat cukup, dan menjaga kesehatan mental.">
+<meta name="keywords" content="pola hidup sehat, gizi seimbang, olahraga, kesehatan mental, BK SMP, bimbingan pribadi, healthy lifestyle">
+<meta name="author" content="Tim BK SMP Negeri 56 Jakarta">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://smpn56jkt.sch.id/bimbingan-konseling/pribadi/pola-hidup-sehat.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+--primary: #1a5276;
+--secondary: #2980b9;
+--accent: #f39c12;
+--light: #ecf0f1;
+--dark: #2c3e50;
+--success: #27ae60;
+--white: #ffffff;
+--border: #e0e0e0;
+--pribadi: #e74c3c;
+--pribadi-dark: #c0392b;
+}
+html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+body {
+font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+line-height: 1.7;
+color: #333;
+background-color: #f5f6fa;
+-webkit-font-smoothing: antialiased;
+}
+.top-bar {
+background: linear-gradient(135deg, var(--pribadi), var(--pribadi-dark));
+color: #fff;
+padding: 10px 20px;
+font-size: 0.82rem;
+text-align: center;
+}
+.top-bar a { color: #ffd700; text-decoration: none; font-weight: 600; }
+.top-bar a:hover { text-decoration: underline; }
+.page-header {
+background: linear-gradient(135deg, var(--pribadi), var(--pribadi-dark));
+color: var(--white);
+padding: 50px 20px 40px;
+text-align: center;
+position: relative;
+overflow: hidden;
+}
+.page-header::before {
+content: '🥗';
+position: absolute;
+font-size: 15rem;
+opacity: 0.08;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+}
+.breadcrumb-materi {
+display: inline-flex;
+gap: 8px;
+align-items: center;
+background: rgba(255,255,255,0.15);
+padding: 6px 16px;
+border-radius: 20px;
+font-size: 0.82rem;
+margin-bottom: 20px;
+backdrop-filter: blur(10px);
+}
+.breadcrumb-materi a { color: #fff; text-decoration: none; }
+.breadcrumb-materi a:hover { text-decoration: underline; }
+.page-header h1 {
+font-size: 2.3rem;
+font-weight: 800;
+margin-bottom: 12px;
+position: relative;
+}
+.page-header .subtitle {
+font-size: 1.05rem;
+opacity: 0.95;
+max-width: 700px;
+margin: 0 auto;
+position: relative;
+}
+.badge-bidang {
+display: inline-block;
+background: rgba(255,255,255,0.2);
+padding: 5px 14px;
+border-radius: 15px;
+font-size: 0.78rem;
+font-weight: 600;
+margin-top: 15px;
+position: relative;
+}
+.internal-nav {
+background: var(--white);
+border-bottom: 2px solid var(--border);
+position: sticky;
+top: 0;
+z-index: 100;
+box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+overflow-x: auto;
+}
+.internal-nav ul {
+list-style: none;
+display: flex;
+justify-content: center;
+flex-wrap: nowrap;
+max-width: 1200px;
+margin: 0 auto;
+padding: 0 10px;
+}
+.internal-nav ul li a {
+color: var(--dark);
+text-decoration: none;
+padding: 14px 18px;
+display: block;
+font-size: 0.85rem;
+font-weight: 500;
+white-space: nowrap;
+border-bottom: 3px solid transparent;
+transition: all 0.3s;
+}
+.internal-nav ul li a:hover,
+.internal-nav ul li a.active {
+color: var(--pribadi);
+border-bottom-color: var(--pribadi);
+background: rgba(231, 76, 60, 0.05);
+}
+.container {
+max-width: 900px;
+margin: 0 auto;
+padding: 40px 20px;
+}
+.materi-section {
+background: var(--white);
+border-radius: 15px;
+padding: 35px;
+margin-bottom: 30px;
+box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+border-left: 5px solid var(--pribadi);
+}
+.materi-section h2 {
+color: var(--pribadi-dark);
+font-size: 1.5rem;
+margin-bottom: 18px;
+display: flex;
+align-items: center;
+gap: 10px;
+font-weight: 700;
+}
+.materi-section h2 .sec-icon {
+background: linear-gradient(135deg, var(--pribadi), var(--pribadi-dark));
+color: #fff;
+width: 40px;
+height: 40px;
+border-radius: 10px;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 1.2rem;
+flex-shrink: 0;
+}
+.materi-section p {
+color: #444;
+font-size: 0.95rem;
+margin-bottom: 12px;
+text-align: justify;
+}
+.materi-section ul, .materi-section ol {
+margin: 12px 0 12px 20px;
+color: #444;
+}
+.materi-section li {
+margin-bottom: 8px;
+font-size: 0.93rem;
+}
+.materi-section strong { color: var(--pribadi-dark); }
+.highlight-box {
+background: linear-gradient(135deg, #fdecea, #fbd5cf);
+border-left: 4px solid var(--pribadi);
+padding: 18px 22px;
+border-radius: 10px;
+margin: 18px 0;
+}
+.highlight-box h4 {
+color: var(--pribadi-dark);
+margin-bottom: 8px;
+font-size: 1rem;
+}
+.highlight-box p {
+font-size: 0.9rem;
+margin: 0;
+}
+.quote-box {
+background: linear-gradient(135deg, #fff3cd, #ffe69c);
+border-radius: 12px;
+padding: 25px 30px;
+margin: 25px 0;
+position: relative;
+font-style: italic;
+color: #6d4c00;
+text-align: center;
+font-size: 1.05rem;
+}
+.quote-box::before {
+content: '"';
+position: absolute;
+top: -10px;
+left: 15px;
+font-size: 4rem;
+color: var(--accent);
+opacity: 0.4;
+font-family: Georgia, serif;
+}
+.cta-box {
+background: linear-gradient(135deg, var(--pribadi), var(--pribadi-dark));
+color: #fff;
+padding: 30px;
+border-radius: 15px;
+text-align: center;
+margin: 30px 0;
+}
+.cta-box h3 {
+font-size: 1.3rem;
+margin-bottom: 10px;
+}
+.cta-box p {
+opacity: 0.95;
+margin-bottom: 18px;
+}
+.btn-cta {
+display: inline-block;
+background: var(--white);
+color: var(--pribadi-dark);
+padding: 12px 28px;
+border-radius: 25px;
+text-decoration: none;
+font-weight: 600;
+transition: all 0.3s;
+margin: 5px;
+}
+.btn-cta:hover {
+transform: translateY(-2px);
+box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+footer {
+background: var(--dark);
+color: #bbb;
+text-align: center;
+padding: 25px 20px;
+font-size: 0.85rem;
+}
+footer a { color: var(--accent); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+@media (max-width: 768px) {
+.page-header h1 { font-size: 1.7rem; }
+.materi-section { padding: 25px 20px; }
+.materi-section h2 { font-size: 1.25rem; }
+.internal-nav ul { justify-content: flex-start; }
+}
+.internal-nav ul {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: 12px;
+list-style: none;
+padding: 0;
+margin: 0;
+}
+.internal-nav ul li a {
+font-size: 16px;
+text-decoration: none;
+color: #333;
+display: inline-flex;
+align-items: center;
+}
+.internal-nav ul li a.btn-back {
+font-size: inherit;
+font-weight: normal;
+}
+.internal-nav ul li a:hover,
+.internal-nav ul li a.btn-back:hover {
+color: #0056b3;
+}
+</style>
+<!-- ========== PATCH UNIVERSAL: INSTANT JUMP + ANTI-OVERLAP ========== -->
+<style id="patch-instant-jump-css">
+  html {
+    scroll-behavior: auto !important;
+    scroll-padding-top: 120px !important; /* offset lebih besar dari tinggi navbar */
+  }
+  html, body, main, section, .container, .materi-section {
+    scroll-snap-type: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+  /* Pastikan section punya padding-top cukup agar tidak tertutup */
+  .materi-section {
+    scroll-margin-top: 120px !important;
+  }
+</style>
+</head>
+<body>
+<div class="top-bar">
+📚 Materi Bidang Pribadi |
+<a href="https://appseet11-cmd.github.io/New-BK56/" target="_self">🏠 BK SMPN 56</a> |
+<a href="evaluasi-proses.html" target="_self">📋 Evaluasi Proses</a> |
+<a href="evaluasi-hasil.html" target="_self">📊 Evaluasi Hasil</a> |
+<a href="materi-resources.html" target="_self">📎 Download Materi</a>
+</div>
+<header class="page-header">
+<div class="breadcrumb-materi">
+<a href="../index.html" target="_self">BK</a> ›
+<a href="../index.html#bidang-layanan" target="_self">Bidang Pribadi</a> ›
+<span>Pola Hidup Sehat</span>
+</div>
+<h1>🥗 Pola Hidup Sehat</h1>
+<p class="subtitle">Tubuh yang sehat adalah investasi terbaik untuk masa depan. Mari bangun kebiasaan hidup sehat mulai dari sekarang.</p>
+<span class="badge-bidang">Bidang Pribadi • Kelas VII - IX SMP</span>
+</header>
+<nav class="internal-nav" aria-label="Navigasi Materi">
+<ul>
+<li><a href="#pendahuluan" class="active">Pendahuluan</a></li>
+<li><a href="#pemahaman">Pemahaman</a></li>
+<li><a href="#materi-inti">Materi Inti</a></li>
+<li><a href="#permasalahan">Tantangan</a></li>
+<li><a href="#solusi">Solusi</a></li>
+<li><a href="#kesimpulan">Kesimpulan</a></li>
+<li><a href="https://appseet11-cmd.github.io/New-BK56/#bidang-layanan" class="btn-back">← Back</a></li>
+</ul>
+</nav>
+<main class="container">
+<section class="materi-section" id="pendahuluan">
+<h2><span class="sec-icon">1</span> Pendahuluan</h2>
+<p>Pernahkah kamu merasa <strong>cepat lelah, sulit konsentrasi, atau sering sakit</strong>? Bisa jadi itu tanda bahwa tubuhmu sedang "berteriak" meminta perhatian. Tubuh kita ibarat mesin canggih — jika dirawat dengan baik, ia akan bekerja optimal. Jika diabaikan, ia akan "mogok".</p>
+<p>Masa remaja (SMP) adalah fase pertumbuhan pesat. Tubuhmu sedang membangun tulang, otot, otak, dan sistem imun yang akan kamu pakai seumur hidup. <strong>Kebiasaan yang kamu tanam hari ini akan menentukan kualitas hidupmu di masa depan.</strong></p>
+<p>Materi ini akan membantumu memahami apa itu pola hidup sehat, mengapa penting, serta cara praktis menerapkannya di tengah kesibukan sekolah dan gempuran makanan cepat saji.</p>
+<div class="highlight-box">
+<h4>🎯 Tujuan Pembelajaran</h4>
+<p>Setelah mempelajari materi ini, siswa diharapkan mampu: (1) Menjelaskan pengertian dan pentingnya pola hidup sehat, (2) Mengidentifikasi 4 pilar utama hidup sehat (gizi, olahraga, istirahat, kesehatan mental), (3) Menganalisis dampak pola hidup tidak sehat, dan (4) Merancang jadwal hidup sehat pribadi yang realistis.</p>
+</div>
+</section>
+<section class="materi-section" id="pemahaman">
+<h2><span class="sec-icon">2</span> Pemahaman Konsep</h2>
+<h3 style="color:var(--pribadi-dark); margin: 18px 0 10px;">💚 Apa itu Pola Hidup Sehat?</h3>
+<p><strong>Pola hidup sehat</strong> (healthy lifestyle) adalah rangkaian kebiasaan sehari-hari yang mendukung kesehatan fisik, mental, dan sosial secara menyeluruh. Ini bukan sekadar "tidak sakit", tetapi kondisi sejahtera secara utuh (<em>well-being</em>).</p>
+<p>Menurut WHO, sehat adalah <strong>"keadaan sejahtera dari tubuh, jiwa, dan sosial yang memungkinkan setiap orang hidup produktif"</strong>.</p>
+<h3 style="color:var(--pribadi-dark); margin: 18px 0 10px;">🏛️ 4 Pilar Utama Pola Hidup Sehat</h3>
+<ol>
+<li><strong>🍎 Gizi Seimbang</strong> — mengonsumsi makanan bergizi lengkap dan seimbang sesuai kebutuhan tubuh</li>
+<li><strong>🏃 Aktivitas Fisik</strong> — olahraga rutin minimal 60 menit per hari untuk remaja</li>
+<li><strong>😴 Istirahat Cukup</strong> — tidur 8-10 jam per malam untuk usia remaja</li>
+<li><strong>🧘 Kesehatan Mental</strong> — mengelola stres, menjaga hubungan sosial, dan menghindari perilaku berisiko</li>
+</ol>
+<div class="quote-box">
+Kesehatan bukanlah segalanya,<br>
+tetapi tanpa kesehatan, segalanya terasa sia-sia.
+</div>
+<p>Keempat pilar ini saling menopang. Kamu tidak bisa sehat hanya dengan makan baik tapi kurang tidur. Atau rajin olahraga tapi sering stres. <strong>Keseimbangan adalah kunci.</strong></p>
+</section>
+<section class="materi-section" id="materi-inti">
+<h2><span class="sec-icon">3</span> Materi Inti</h2>
+<h3 style="color:var(--pribadi-dark); margin-bottom: 12px;">🌟 A. Pilar 1 — Gizi Seimbang</h3>
+<p>Prinsip gizi seimbang bisa diingat dengan rumus <strong>"Tumpeng Gizi Seimbang"</strong> atau <strong>"Isi Piringku"</strong>:</p>
+<ul>
+<li><strong>Makanan Pokok (50%)</strong> — nasi, roti, kentang, ubi, jagung</li>
+<li><strong>Sayur & Buah (50%)</strong> — minimal 5 porsi per hari, warna-warni</li>
+<li><strong>Protein</strong> — ikan, telur, tahu, tempe, daging (pilih yang rendah lemak)</li>
+<li><strong>Susu & Produk Olahan</strong> — sumber kalsium untuk tulang kuat</li>
+<li><strong>Air Putih</strong> — minimal 8 gelas (2 liter) per hari</li>
+<li><strong>Batasi</strong> — gula, garam, dan lemak (prinsip GGL)</li>
+</ul>
+<div class="highlight-box">
+<h4>💡 Rumus GGL Harian</h4>
+<p><strong>Gula:</strong> maksimal 4 sendok makan (50 gram)<br>
+<strong>Garam:</strong> maksimal 1 sendok teh (5 gram)<br>
+<strong>Lemak:</strong> maksimal 5 sendok makan (67 gram)</p>
+</div>
+<h3 style="color:var(--pribadi-dark); margin: 20px 0 12px;">🏃 B. Pilar 2 — Aktivitas Fisik</h3>
+<p>Remaja membutuhkan <strong>minimal 60 menit aktivitas fisik per hari</strong>. Tidak harus olahraga berat — yang penting rutin dan menyenangkan:</p>
+<ul>
+<li>Jalan kaki ke sekolah (jika memungkinkan)</li>
+<li>Bersepeda, jogging, atau berenang</li>
+<li>Bermain bola, basket, atau bulu tangkis</li>
+<li>Senam, yoga, atau zumba di rumah</li>
+<li>Naik-turun tangga (hindari lift untuk lantai rendah)</li>
+</ul>
+<p><strong>Manfaat olahraga rutin:</strong> meningkatkan konsentrasi belajar, memperbaiki mood, memperkuat tulang & otot, menjaga berat badan ideal, dan mencegah penyakit.</p>
+<h3 style="color:var(--pribadi-dark); margin: 20px 0 12px;">😴 C. Pilar 3 — Istirahat Cukup</h3>
+<p>Tidur bukan "buang-buang waktu". Saat tidur, tubuhmu melakukan:</p>
+<ul>
+<li><strong>Repair</strong> — memperbaiki sel-sel yang rusak</li>
+<li><strong>Grow</strong> — melepaskan hormon pertumbuhan (penting untuk tinggi badan!)</li>
+<li><strong>Consolidate</strong> — menyimpan memori belajar ke otak jangka panjang</li>
+<li><strong>Detox</strong> — otak membersihkan "sampah" metabolisme</li>
+</ul>
+<p>Kurang tidur = <strong>nilai turun, emosi labil, imun lemah, dan risiko obesitas meningkat</strong>.</p>
+<h3 style="color:var(--pribadi-dark); margin: 20px 0 12px;">🧘 D. Pilar 4 — Kesehatan Mental</h3>
+<p>Kesehatan mental sama pentingnya dengan kesehatan fisik. Tanda-tanda mental sehat:</p>
+<ul>
+<li>Mampu mengelola stres dengan baik</li>
+<li>Memiliki hubungan sosial yang positif</li>
+<li>Merasa berharga dan optimis</li>
+<li>Tidak bergantung pada rokok, alkohol, atau narkoba</li>
+<li>Mampu berkonsentrasi dan produktif</li>
+</ul>
+<p>Cara menjaga kesehatan mental: curhat pada orang terpercaya, menulis jurnal, meditasi/doa, batasi screen time, dan hindari pergaulan beracun.</p>
+<div class="highlight-box">
+<h4>💡 Tahukah Kamu?</h4>
+<p>Penelitian dari University of Cambridge menunjukkan bahwa remaja yang tidur kurang dari 7 jam memiliki risiko <strong>depresi 47% lebih tinggi</strong> dibanding yang tidur 8-10 jam. Tidur adalah "obat" gratis paling ampuh!</p>
+</div>
+</section>
+<section class="materi-section" id="permasalahan">
+<h2><span class="sec-icon">4</span> Tantangan yang Sering Muncul</h2>
+<p>Dalam menerapkan pola hidup sehat, siswa SMP sering menghadapi beberapa tantangan berikut:</p>
+<ol>
+<li>
+<strong>🍔 Godaan Junk Food</strong>
+<p>Makanan cepat saji, gorengan, minuman manis, dan snack kemasan sangat mudah ditemukan di kantin atau warung dekat sekolah. Rasanya enak, tapi miskin gizi dan tinggi gula/lemak.</p>
+</li>
+<li>
+<strong>📱 Kecanduan Gadget</strong>
+<p>Bermain game atau scrolling media sosial hingga larut malam membuat waktu tidur berkurang, mata lelah, dan aktivitas fisik nyaris nol.</p>
+</li>
+<li>
+<strong>📚 Beban Tugas Sekolah</strong>
+<p>Tugas yang menumpuk membuat siswa begadang, melewatkan waktu olahraga, dan makan seadanya — yang penting "kenyang".</p>
+</li>
+<li>
+<strong>🚬 Tekanan Teman Sebaya</strong>
+<p>Ajakan merokok, mencoba rokok elektrik (vape), atau minuman berenergi sering dianggap "keren" di kalangan remaja.</p>
+</li>
+<li>
+<strong>😓 Stres & Cemas</strong>
+<p>Tekanan akademik, konflik dengan teman, atau masalah keluarga membuat banyak siswa mengalami stres berkepanjangan tanpa tahu cara mengelolanya.</p>
+</li>
+<li>
+<strong>💤 Budaya Begadang</strong>
+<p>Merasa "malam adalah waktu bebas" sehingga begadang jadi kebiasaan. Padahal, tubuh remaja butuh tidur lebih banyak dari orang dewasa.</p>
+</li>
+<li>
+<strong>🏃 Malas Bergerak</strong>
+<p>Lebih memilih naik motor/ojek online meski jarak dekat, atau menghabiskan waktu libur hanya dengan rebahan dan HP.</p>
+</li>
+</ol>
+</section>
+<section class="materi-section" id="solusi">
+<h2><span class="sec-icon">5</span> Solusi & Strategi</h2>
+<h3 style="color:var(--pribadi-dark); margin: 15px 0 10px;">✅ 1. Bawa Bekal dari Rumah</h3>
+<p>Buat bekal sederhana: nasi, lauk protein, sayur, dan buah. Ini lebih sehat, hemat, dan kamu bisa kontrol gizinya. Ajak orang tuamu untuk menyiapkan bersama.</p>
+<h3 style="color:var(--pribadi-dark); margin: 15px 0 10px;">✅ 2. Terapkan "Aturan 20-20-20" untuk Mata</h3>
+<p>Setiap 20 menit menatap layar, istirahatkan mata 20 detik dengan melihat objek sejauh 20 kaki (6 meter). Ini mencegah mata lelah dan sakit kepala.</p>
+<h3 style="color:var(--pribadi-dark); margin: 15px 0 10px;">✅ 3. Buat "Jam Malam Digital"</h3>
+<p>Tetapkan batas waktu menggunakan gadget — misalnya, <strong>stop HP jam 9 malam</strong>. Simpan HP di luar kamar tidur agar tidak tergoda scroll saat mau tidur.</p>
+<h3 style="color:var(--pribadi-dark); margin: 15px 0 10px;">✅ 4. Olahraga yang Menyenangkan</h3>
+<p>Pilih aktivitas fisik yang kamu sukai — tidak harus "olahraga formal". Main bola bersama teman, jalan-jalan di taman, atau ikut kelas tari juga dihitung!</p>
+<h3 style="color:var(--pribadi-dark); margin: 15px 0 10px;">✅ 5. Belajar Teknik "Pomodoro"</h3>
+<p>Belajar 25 menit, istirahat 5 menit. Ulangi 4 kali, lalu istirahat panjang 15-30 menit. Ini mencegah burnout dan membuat belajar lebih efektif.</p>
+<h3 style="color:var(--pribadi-dark); margin: 15px 0 10px;">✅ 6. Berani Berkata "TIDAK"</h3>
+<p>Ketika diajak merokok, minum alkohol, atau coba narkoba, katakan tegas: <em>"Maaf, aku tidak mau. Aku sayang tubuhku."</em> Teman sejati akan menghargai keputusanmu.</p>
+<h3 style="color:var(--pribadi-dark); margin: 15px 0 10px;">✅ 7. Minum Air Putih yang Cukup</h3>
+<p>Bawa botol minum sendiri ke sekolah. Isi ulang setiap habis. Ganti minuman manis dengan air putih — tubuhmu akan terasa lebih segar dan fokus meningkat.</p>
+<h3 style="color:var(--pribadi-dark); margin: 15px 0 10px;">✅ 8. Buat "Jadwal Sehat Pribadi"</h3>
+<p>Tuliskan jadwal harianmu: jam bangun, jam belajar, jam olahraga, jam makan, jam tidur. Tempel di dinding kamar dan evaluasi setiap minggu.</p>
+<div class="quote-box">
+Tubuhmu adalah satu-satunya tempat tinggalmu<br>
+sepanjang hidup. Rawatlah dengan cinta.
+</div>
+</section>
+<section class="materi-section" id="kesimpulan">
+<h2><span class="sec-icon">6</span> Kesimpulan</h2>
+<p>Pola hidup sehat bukan beban, melainkan <strong>investasi</strong>. Apa yang kamu makan, gerakan, dan pikirkan hari ini akan menentukan kualitas hidupmu 10, 20, 30 tahun ke depan.</p>
+<p>Ingatlah tiga hal penting:</p>
+<ol>
+<li><strong>Sehat itu pilihan</strong> — setiap kali kamu memilih air putih daripada soda, atau tidur daripada begadang, kamu sedang memilih masa depan yang lebih baik</li>
+<li><strong>Mulai dari yang kecil</strong> — tidak perlu langsung sempurna. Tambah satu porsi sayur, kurangi satu jam screen time, tidur 30 menit lebih awal</li>
+<li><strong>Konsisten lebih penting daripada intensif</strong> — olahraga 15 menit setiap hari lebih baik daripada 2 jam tapi sebulan sekali</li>
+</ol>
+<div class="highlight-box">
+<h4>🌈 Pesan Penutup</h4>
+<p>Jadilah <strong>arsitek bagi kesehatanmu sendiri</strong>. Kamu punya kendali penuh atas apa yang masuk ke tubuhmu, bagaimana kamu menggerakkannya, dan bagaimana kamu menjaganya. Mulailah hari ini — satu langkah kecil, tapi konsisten. Tubuhmu akan berterima kasih di masa depan.</p>
+</div>
+<div class="cta-box">
+<h3>📝 Lanjutkan Evaluasi</h3>
+<p>Setelah mempelajari materi, lanjutkan dengan mengisi instrumen evaluasi untuk mengukur pemahamanmu.</p>
+<a href="evaluasi-hasil.html" target="_self" class="btn-cta">📊 Isi Evaluasi Hasil (Siswa)</a>
+<a href="evaluasi-proses.html" target="_self" class="btn-cta">📋 Evaluasi Proses (Guru BK)</a>
+<a href="materi-resources.html" target="_self" class="btn-cta">📂 Download Materi</a>
+<a href="../index.html#bidang-layanan" target="_self" class="btn-cta">🏠 Kembali ke Bidang Layanan</a>
+</div>
+</section>
+</main>
+<footer>
+<p>&copy; 2026 <strong>Unit BK SMP Negeri 56 Jakarta</strong> — Bidang Pribadi</p>
+<p style="margin-top:5px;">Bagian dari <a href="../index.html" target="_self">smpn56jkt.sch.id/bimbingan-konseling</a></p>
+</footer>
+<script>
+const navLinks = document.querySelectorAll('.internal-nav ul li a');
+const sections = document.querySelectorAll('.materi-section');
+window.addEventListener('scroll', () => {
+let current = '';
+sections.forEach(sec => {
+if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
+});
+navLinks.forEach(link => {
+link.classList.remove('active');
+if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+});
+}, { passive: true });
+</script>
+<!-- ========== PATCH UNIVERSAL: INSTANT JUMP + ANTI-OVERLAP (JS) ========== -->
+<script id="patch-instant-jump-js">
+(function () {
+  'use strict';
+
+  // Matikan smooth scroll
+  document.documentElement.style.scrollBehavior = 'auto';
+  document.body.style.scrollBehavior = 'auto';
+
+  /**
+   * Hitung offset navbar secara dinamis
+   * (tinggi navbar sticky + sedikit jarak napas)
+   */
+  function getNavOffset() {
+    const nav = document.querySelector('.internal-nav');
+    const topBar = document.querySelector('.top-bar');
+    let offset = 20; // jarak napas default
+
+    if (nav) {
+      offset += nav.offsetHeight;
+    }
+    if (topBar && window.getComputedStyle(topBar).position !== 'fixed') {
+      // topBar tidak fixed, jadi tidak perlu ditambah
+    }
+    return offset;
+  }
+
+  /**
+   * Fungsi instant jump ke elemen target
+   */
+  function instantJumpTo(selector) {
+    const el = document.querySelector(selector);
+    if (!el) return;
+
+    const offset = getNavOffset();
+    const elRect = el.getBoundingClientRect();
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    const targetTop = elRect.top + scrollTop - offset;
+
+    // Langsung lompat — tanpa animasi
+    window.scrollTo({ top: targetTop, behavior: 'auto' });
+
+    // Update URL hash tanpa trigger scroll ulang
+    if (history.replaceState) {
+      history.replaceState(null, '', selector);
+    } else {
+      location.hash = selector;
+    }
+
+    // Fokus untuk aksesibilitas (tanpa scroll)
+    el.setAttribute('tabindex', '-1');
+    el.focus({ preventScroll: true });
+  }
+
+  // Intersep SEMUA klik pada link internal & tombol navigasi
+  document.addEventListener('click', function (e) {
+    const target = e.target.closest('a[href^="#"], a[href*="#"]');
+    if (!target) return;
+
+    const href = target.getAttribute('href') || '';
+
+    // Jika anchor mengarah ke halaman lain (page.html#section)
+    if (href.includes('.html#') || href.includes('.htm#')) {
+      try { sessionStorage.setItem('instantJump', '1'); } catch (_) {}
+      return; // biarkan navigasi normal
+    }
+
+    // Anchor di halaman yang sama → instant jump
+    if (href.startsWith('#') && href.length > 1) {
+      e.preventDefault();
+      instantJumpTo(href);
+    }
+  }, true);
+
+  // Saat halaman dimuat dengan hash (dari link eksternal)
+  window.addEventListener('load', function () {
+    try { sessionStorage.removeItem('instantJump'); } catch (_) {}
+    if (location.hash && location.hash.length > 1) {
+      // Tunggu sebentar agar layout stabil
+      setTimeout(function () {
+        instantJumpTo(location.hash);
+      }, 50);
+    }
+  });
+
+  // Override scrollIntoView agar selalu instant + dengan offset
+  const originalScrollIntoView = Element.prototype.scrollIntoView;
+  Element.prototype.scrollIntoView = function (options) {
+    const offset = getNavOffset();
+    const elRect = this.getBoundingClientRect();
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    const targetTop = elRect.top + scrollTop - offset;
+    window.scrollTo({ top: targetTop, behavior: 'auto' });
+  };
+
+  console.log('[Patch] Instant Jump + Anti-Overlap aktif. Offset navbar:', getNavOffset() + 'px');
+})();
+</script>
+<!-- ============================================= -->
+<!-- 🔗 PATCH UNIVERSAL: TOMBOL MATERI PELENGKAP   -->
+<!-- ============================================= -->
+<style>
+  .nav-pelengkap {
+    background: transparent !important;
+    border: none !important;
+    color: inherit !important;
+    font: inherit !important;
+    padding: 8px 14px !important;
+    text-decoration: none !important;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.2s;
+  }
+  .nav-pelengkap:hover {
+    color: #e74c3c !important;
+  }
+</style>
+
+<script>
+(function() {
+  'use strict';
+
+  // ============================================
+  // ⚙️ KONFIGURASI — GANTI SESUAI KEBUTUHAN
+  // ============================================
+  const URL_TARGET   = 'materi-resources.html';  // URL file tujuan
+  const TEKS_TOMBOL  = 'Materi Pelengkap';       // Teks tombol
+  const TEKS_ANCHOR  = 'Materi Inti';            // Teks menu patokan (posisi kanan)
+  const TARGET_FRAME = '_self';                  // '_self' = tab sama, '_blank' = tab baru
+
+  // ============================================
+  // 🚀 INJECT TOMBOL
+  // ============================================
+  function injectTombol() {
+    // Cari link "Materi Inti" di navigasi
+    const anchor = Array.from(document.querySelectorAll('a, button, [role="button"]'))
+      .find(el => el.textContent.trim() === TEKS_ANCHOR);
+
+    if (!anchor) {
+      console.warn('⚠️ "' + TEKS_ANCHOR + '" tidak ditemukan di navigasi.');
+      return;
+    }
+
+    // Cegah duplikat
+    if (anchor.parentElement.querySelector('.nav-pelengkap')) return;
+
+    // Buat tombol link baru
+    const btn = document.createElement('a');
+    btn.className = 'nav-pelengkap';
+    btn.href = URL_TARGET;
+    btn.target = TARGET_FRAME;
+    btn.textContent = TEKS_TOMBOL;
+
+    // Sisipkan DI SEBELAH KANAN anchor
+    anchor.insertAdjacentElement('afterend', btn);
+
+    console.log('✅ Tombol "' + TEKS_TOMBOL + '" ditambahkan di sebelah "' + TEKS_ANCHOR + '"');
+  }
+
+  // Jalankan saat DOM ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', injectTombol);
+  } else {
+    injectTombol();
+  }
+})();
+</script>
+<!-- ========== PATCH: STICKY TOP-BAR, BREADCRUMB & INTERNAL NAV ========== -->
+<style id="patch-sticky-nav-css">
+/* Container untuk Top Bar & Breadcrumb yang akan di-sticky di paling atas */
+#sticky-top-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10002; /* Paling atas */
+  display: none; 
+  flex-direction: column;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+  background: #fff;
+}
+#sticky-top-container.active {
+  display: flex;
+}
+
+/* Styling Top Bar clone */
+#sticky-top-container .s-topbar {
+  background: linear-gradient(135deg, #e74c3c, #c0392b);
+  color: #fff;
+  padding: 8px 20px;
+  font-size: 0.82rem;
+  text-align: center;
+}
+#sticky-top-container .s-topbar a { color: #ffd700; text-decoration: none; font-weight: 600; }
+
+/* Styling Breadcrumb clone */
+#sticky-top-container .s-breadcrumb {
+  background: rgba(192, 57, 43, 0.95);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  padding: 8px 20px;
+  font-size: 0.82rem;
+  text-align: center;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0 auto;
+  width: fit-content;
+  border-radius: 0 0 15px 15px;
+}
+#sticky-top-container .s-breadcrumb a { color: #fff; text-decoration: none; }
+#sticky-top-container .s-breadcrumb a:hover { text-decoration: underline; }
+
+/* Update Internal Nav (Menu Sidebar) agar posisinya dinamis di bawah breadcrumb */
+.internal-nav {
+  top: var(--nav-sticky-top, 0px) !important;
+  z-index: 10001 !important; /* Di bawah sticky-top-container */
+  transition: top 0.2s ease-out;
+}
+</style>
+
+<script id="patch-sticky-nav-js">
+(function() {
+  'use strict';
+  
+  const topBar = document.querySelector('.top-bar');
+  const breadcrumb = document.querySelector('.breadcrumb-materi');
+  const internalNav = document.querySelector('.internal-nav');
+  const pageHeader = document.querySelector('.page-header');
+
+  if (!topBar || !breadcrumb || !internalNav || !pageHeader) return;
+
+  // 1. Buat container sticky
+  const stickyContainer = document.createElement('div');
+  stickyContainer.id = 'sticky-top-container';
+
+  // 2. Clone Top Bar
+  const sTopBar = topBar.cloneNode(true);
+  sTopBar.className = 's-topbar';
+  stickyContainer.appendChild(sTopBar);
+
+  // 3. Clone Breadcrumb
+  const sBreadcrumb = breadcrumb.cloneNode(true);
+  sBreadcrumb.className = 's-breadcrumb';
+  stickyContainer.appendChild(sBreadcrumb);
+
+  document.body.appendChild(stickyContainer);
+
+  // 4. Fungsi untuk mengecek posisi scroll dan mengatur posisi menu sidebar
+  function updateStickyState() {
+    const headerRect = pageHeader.getBoundingClientRect();
+    // Jika header asli sudah terlewati (keluar dari layar bagian atas)
+    const isScrolledPast = headerRect.bottom <= 0;
+
+    if (isScrolledPast) {
+      if (!stickyContainer.classList.contains('active')) {
+        stickyContainer.classList.add('active');
+        
+        // Hitung tinggi container yang baru muncul, lalu set ke CSS Variable
+        // Menu sidebar akan otomatis turun sejauh tinggi container ini
+        const containerHeight = stickyContainer.offsetHeight;
+        document.documentElement.style.setProperty('--nav-sticky-top', containerHeight + 'px');
+      }
+    } else {
+      if (stickyContainer.classList.contains('active')) {
+        stickyContainer.classList.remove('active');
+        // Kembalikan menu sidebar ke posisi top: 0
+        document.documentElement.style.setProperty('--nav-sticky-top', '0px');
+      }
+    }
+  }
+
+  // Jalankan saat scroll dan resize layar
+  window.addEventListener('scroll', updateStickyState, { passive: true });
+  window.addEventListener('resize', updateStickyState, { passive: true });
+
+  // Cek kondisi awal saat halaman dimuat
+  updateStickyState();
+
+  console.log('[Patch] Sticky Top & Nav aktif. Menu sidebar akan menempel di bawah breadcrumb.');
+})();
+</script>
+<!-- ========== PATCH: OFFSET JUMP + JARAK NAPAS JUDUL ========== -->
+<style id="patch-jump-offset-css">
+/* Tambah scroll-margin-top lebih besar agar judul tidak mepet navbar */
+.materi-section {
+  scroll-margin-top: 180px !important;
+}
+
+/* Spacer virtual di atas setiap section — memberi "ruang napas" visual */
+.materi-section::before {
+  content: '';
+  display: block;
+  height: 15px; /* jarak napas tambahan di atas judul */
+}
+</style>
+
+<script id="patch-jump-offset-js">
+(function () {
+  'use strict';
+
+  /**
+   * Hitung tinggi total semua elemen sticky di atas konten:
+   *   top-bar (jika sticky) + breadcrumb (jika sticky) + internal-nav
+   */
+  function getTotalStickyHeight() {
+    let total = 0;
+
+    // 1. Sticky top container (clone top-bar + breadcrumb)
+    const stickyTop = document.getElementById('sticky-top-container');
+    if (stickyTop && stickyTop.classList.contains('active')) {
+      total += stickyTop.offsetHeight;
+    }
+
+    // 2. Internal nav
+    const nav = document.querySelector('.internal-nav');
+    if (nav) {
+      const navStyle = window.getComputedStyle(nav);
+      if (navStyle.position === 'sticky' || navStyle.position === 'fixed') {
+        total += nav.offsetHeight;
+      }
+    }
+
+    return total;
+  }
+
+  /**
+   * Override instantJumpTo dari patch lama — tambah offset dinamis
+   * + jarak napas agar judul section benar-benar terlihat utuh.
+   */
+  const originalInstantJumpTo = window.instantJumpTo;
+
+  // Patch lama menyimpan instantJumpTo di dalam IIFE, jadi kita
+  // intersep via click handler yang terdaftar SETELAH patch lama.
+  // Kita gunakan MutationObserver-free approach: override scrollTo.
+
+  const originalScrollTo = window.scrollTo;
+  let jumpExtraOffset = 0;
+
+  window.scrollTo = function (options) {
+    // Jika dipanggil dengan object { top, behavior } dan ada extra offset
+    if (options && typeof options === 'object' && options.top !== undefined) {
+      options = Object.assign({}, options);
+      options.top = (options.top || 0) - jumpExtraOffset;
+    }
+    return originalScrollTo.apply(this, arguments);
+  };
+
+  // Deteksi klik link anchor → hitung extra offset sebelum jump
+  document.addEventListener('click', function (e) {
+    const target = e.target.closest('a[href^="#"]');
+    if (!target) return;
+
+    const href = target.getAttribute('href') || '';
+    if (!href.startsWith('#') || href.length < 2) return;
+    if (href.includes('.html')) return; // link antar halaman
+
+    const el = document.querySelector(href);
+    if (!el) return;
+
+    // Hitung tambahan offset = tinggi sticky elements + jarak napas
+    const stickyH = getTotalStickyHeight();
+    const navH = (document.querySelector('.internal-nav') || {}).offsetHeight || 0;
+    // Jarak napas: biar judul tidak mepet, tambah 25px
+    jumpExtraOffset = stickyH + 25;
+
+    // Reset setelah jump selesai
+    setTimeout(() => { jumpExtraOffset = 0; }, 300);
+  }, true);
+
+  // Juga handle saat halaman dimuat dengan hash
+  window.addEventListener('load', function () {
+    if (location.hash && location.hash.length > 1) {
+      setTimeout(() => {
+        const stickyH = getTotalStickyHeight();
+        jumpExtraOffset = stickyH + 25;
+        setTimeout(() => { jumpExtraOffset = 0; }, 500);
+      }, 100);
+    }
+  });
+
+  console.log('[Patch] Jump Offset aktif. Extra offset dinamis berdasarkan tinggi sticky elements.');
+})();
+</script>
+</body>
+</html>
