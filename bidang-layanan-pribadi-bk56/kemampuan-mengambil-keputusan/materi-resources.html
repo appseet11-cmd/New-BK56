@@ -10,13 +10,13 @@ body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #fdf5f5; color: 
 
 /* === TEMA MAJESTIC RED UL 103 === */
 :root {
-  --primary: #C8102E;        /* Majestic Red UL 103 */
-  --primary-dark: #8B0A1E;   /* Darker red for depth */
-  --primary-darker: #6B0815; /* Darkest red */
-  --primary-light: #E63946;  /* Brighter red for hover */
-  --primary-bg: #FDE8E8;     /* Very light red for backgrounds */
-  --primary-bg-soft: #FFF0F0;/* Softest red tint */
-  --primary-border: #F5C6CB; /* Soft red border */
+  --primary: #C8102E;
+  --primary-dark: #8B0A1E;
+  --primary-darker: #6B0815;
+  --primary-light: #E63946;
+  --primary-bg: #FDE8E8;
+  --primary-bg-soft: #FFF0F0;
+  --primary-border: #F5C6CB;
 }
 
 .header { background: linear-gradient(135deg, var(--primary-darker), var(--primary)); color: #fff; padding: 20px; text-align: center; }
@@ -106,7 +106,6 @@ body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #fdf5f5; color: 
 .footer a { color: var(--primary); text-decoration: none; font-weight: 600; }
 .footer a:hover { color: var(--primary-dark); }
 
-/* Status Panel */
 .status-panel {
   position: fixed; bottom: 10px; left: 10px; background: var(--primary-darker); color: #ffd6d6;
   padding: 12px; border-radius: 8px; font-family: monospace; font-size: 0.72em;
@@ -168,12 +167,9 @@ body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #fdf5f5; color: 
 <h1>📎 Materi Pendukung</h1>
 <div class="subtitle">Kemampuan Mengambil Keputusan — BK SMPN 56</div>
 <div class="header-nav">
-<a href="index.html">📚 Materi</a>
+<a href="index.html">📚 Materi Bidang Pribadi</a>
 <a href="https://appseet11-cmd.github.io/New-BK56/">🏠 BK SMPN 56</a>
-<!-- Tombol Ke Halaman Utama -->
-<a href="index.html" class="btn-home-universal">
-  🏠 Ke Halaman Utama
-</a>
+<a href="index.html" class="btn-home-transparent">🏠 Ke Halaman Materi</a>
 </div>
 </div>
 <div class="container">
@@ -249,238 +245,307 @@ body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #fdf5f5; color: 
 <script>
 (function() {
 'use strict';
-const URL_APPS_SCRIPT = 'https://script.google.com/macros/s/AKfycbwAr8eTsIdvmDgIY1SmL3Gx-WchPJnUmG0bjwvoWCplFGOaQarjeb1jxOmdhDRzWgTY/exec';
+const URL_APPS_SCRIPT = 'https://script.google.com/macros/s/AKfycbwlVhqfDAfwkcHz2Mb175LxB1i3pz8JCZzWW4X6RqkJog5aConkDTDQXQWPZQ8mzbdT/exec';
 const DAFTAR_PASSWORD = ['guru123', 'adminBK56', 'bk56jkt', 'rahasia456'];
 const STORAGE_KEY = 'materiFilesBK56';
 
 const statusPanel = document.getElementById('statusPanel');
 const btnStatus = document.getElementById('btnStatus');
 btnStatus.addEventListener('click', function() {
-statusPanel.classList.toggle('show');
+  statusPanel.classList.toggle('show');
 });
 function logStatus(pesan, tipe) {
-const waktu = new Date().toLocaleTimeString();
-const kelas = tipe === 'ok' ? 'log-ok' : tipe === 'err' ? 'log-err' : tipe === 'warn' ? 'log-warn' : 'log-info';
-const icon = tipe === 'ok' ? '✅' : tipe === 'err' ? '❌' : tipe === 'warn' ? '⚠️' : 'ℹ️';
-const line = document.createElement('div');
-line.className = 'log-line ' + kelas;
-line.textContent = '[' + waktu + '] ' + icon + ' ' + pesan;
-statusPanel.appendChild(line);
-statusPanel.scrollTop = statusPanel.scrollHeight;
-console.log('[' + tipe + '] ' + pesan);
+  const waktu = new Date().toLocaleTimeString();
+  const kelas = tipe === 'ok' ? 'log-ok' : tipe === 'err' ? 'log-err' : tipe === 'warn' ? 'log-warn' : 'log-info';
+  const icon = tipe === 'ok' ? '✅' : tipe === 'err' ? '❌' : tipe === 'warn' ? '⚠️' : 'ℹ️';
+  const line = document.createElement('div');
+  line.className = 'log-line ' + kelas;
+  line.textContent = '[' + waktu + '] ' + icon + ' ' + pesan;
+  statusPanel.appendChild(line);
+  statusPanel.scrollTop = statusPanel.scrollHeight;
+  console.log('[' + tipe + '] ' + pesan);
 }
 logStatus('Aplikasi dimuat', 'info');
 logStatus('URL: ' + URL_APPS_SCRIPT, 'info');
 
 function showToast(pesan, tipe) {
-const toast = document.getElementById('toast');
-if (!toast) return;
-toast.textContent = pesan;
-toast.className = 'toast ' + (tipe || 'info') + ' show';
-setTimeout(function() { toast.classList.remove('show'); }, 3500);
+  const toast = document.getElementById('toast');
+  if (!toast) return;
+  toast.textContent = pesan;
+  toast.className = 'toast ' + (tipe || 'info') + ' show';
+  setTimeout(function() { toast.classList.remove('show'); }, 3500);
 }
 
 function getFiles() {
-try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
-catch(e) { return []; }
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+  catch(e) { return []; }
 }
 function saveFiles(files) {
-localStorage.setItem(STORAGE_KEY, JSON.stringify(files));
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(files));
 }
 function getIcon(jenis) {
-const icons = { 'PPT': '📊', 'PDF': '📄', 'DOC': '📝', 'Video': '🎥' };
-return icons[jenis] || '📁';
+  const icons = { 'PPT': '📊', 'PDF': '📄', 'DOC': '📝', 'Video': '🎥' };
+  return icons[jenis] || '📁';
 }
 function escapeHtml(str) {
-if (!str) return '';
-return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  if (!str) return '';
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ============================================================
+// 🔧 PERBAIKAN #1: Normalisasi data dari server
+// Backend bisa kirim array ATAU object {files:[...]}
+// Key bisa: judul/Judul/title, jenis/Kategori/category
+// ============================================================
+function normalizeFile(raw) {
+  return {
+    id:       raw.id || raw.ID || raw.fileId || ('file_' + Date.now()),
+    judul:    raw.judul || raw.Judul || raw.title || raw.Title || 'Tanpa Judul',
+    jenis:    raw.jenis || raw.Jenis || raw.Kategori || raw.category || raw.Category || 'Lainnya',
+    url:      raw.url || raw.URL || raw.link || '',
+    tanggal:  raw.tanggal || raw.CreatedAt || raw.createdAt || new Date().toISOString()
+  };
+}
+
+function normalizeResponse(raw) {
+  // Jika array langsung
+  if (Array.isArray(raw)) {
+    return raw.map(normalizeFile).filter(function(f) { return f.url; });
+  }
+  // Jika object dengan property files/data
+  if (raw && typeof raw === 'object') {
+    var arr = raw.files || raw.data || raw.result || [];
+    if (Array.isArray(arr)) {
+      return arr.map(normalizeFile).filter(function(f) { return f.url; });
+    }
+    // Jika object tunggal (error response)
+    if (raw.error || raw.message) {
+      throw new Error(raw.error || raw.message);
+    }
+  }
+  throw new Error('Format data tidak dikenali');
 }
 
 let filterAktif = 'semua';
+
+// ============================================================
+// 🔧 PERBAIKAN #2: renderFiles() handle normalisasi jenis
+// ============================================================
 function renderFiles() {
-const files = getFiles();
-const list = document.getElementById('fileList');
-const jumlah = document.getElementById('jumlahFile');
-if (!list) return;
-const filtered = filterAktif === 'semua'
-? files
-: files.filter(function(f) { return f.jenis === filterAktif; });
-if (jumlah) jumlah.textContent = '(' + files.length + ')';
-if (filtered.length === 0) {
-list.innerHTML =
-'<li class="empty-state">' +
-'<div class="icon">📭</div>' +
-'<div><strong>Belum Ada File</strong></div>' +
-'<div style="font-size:0.88em;margin-top:6px;">Gunakan form di atas untuk menambahkan file.</div>' +
-'</li>';
-return;
-}
-let html = '';
-filtered.forEach(function(file) {
-html +=
-'<li class="file-item" data-id="' + file.id + '">' +
-'<span class="file-icon">' + getIcon(file.jenis) + '</span>' +
-'<div class="file-info">' +
-'<span class="judul">' + escapeHtml(file.judul) + '</span>' +
-'<span class="meta">' + escapeHtml(file.jenis) + ' • <a href="' + escapeHtml(file.url) + '" target="_blank" rel="noopener">🔗 Buka</a></span>' +
-'</div>' +
-'<button class="btn-hapus-item" onclick="window.hapusFile(\'' + file.id + '\')">🗑️</button>' +
-'</li>';
-});
-list.innerHTML = html;
+  const files = getFiles();
+  const list = document.getElementById('fileList');
+  const jumlah = document.getElementById('jumlahFile');
+  if (!list) return;
+  const filtered = filterAktif === 'semua'
+    ? files
+    : files.filter(function(f) {
+        var j = (f.jenis || '').toUpperCase();
+        var f2 = filterAktif.toUpperCase();
+        return j === f2 || j.includes(f2) || f2.includes(j);
+      });
+  if (jumlah) jumlah.textContent = '(' + files.length + ')';
+  if (filtered.length === 0) {
+    list.innerHTML =
+      '<li class="empty-state">' +
+      '<div class="icon">📭</div>' +
+      '<div><strong>Belum Ada File</strong></div>' +
+      '<div style="font-size:0.88em;margin-top:6px;">Gunakan form di atas untuk menambahkan file.</div>' +
+      '</li>';
+    return;
+  }
+  let html = '';
+  filtered.forEach(function(file) {
+    html +=
+      '<li class="file-item" data-id="' + escapeHtml(file.id) + '">' +
+      '<span class="file-icon">' + getIcon(file.jenis) + '</span>' +
+      '<div class="file-info">' +
+      '<span class="judul">' + escapeHtml(file.judul) + '</span>' +
+      '<span class="meta">' + escapeHtml(file.jenis) + ' • <a href="' + escapeHtml(file.url) + '" target="_blank" rel="noopener">🔗 Buka</a></span>' +
+      '</div>' +
+      '<button class="btn-hapus-item" onclick="window.hapusFile(\'' + escapeHtml(file.id) + '\')">🗑️</button>' +
+      '</li>';
+  });
+  list.innerHTML = html;
 }
 
 async function simpanFile(e) {
-if (e) e.preventDefault();
-const judul = document.getElementById('inputJudul').value.trim();
-const jenis = document.getElementById('inputJenis').value;
-const url   = document.getElementById('inputUrl').value.trim();
-if (!judul || !jenis || !url) {
-showToast('⚠️ Harap isi semua field!', 'error');
-return false;
-}
-const btnSimpan = document.getElementById('btnSimpan');
-const htmlAsli = btnSimpan ? btnSimpan.innerHTML : '';
-if (btnSimpan) {
-btnSimpan.innerHTML = '<span class="spinner"></span>Menyimpan...';
-btnSimpan.disabled = true;
-}
-const fileId = 'file_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6);
-const fileData = {
-id: fileId,
-judul: judul,
-jenis: jenis,
-url: url,
-tanggal: new Date().toISOString()
-};
-logStatus('Mulai simpan: ' + judul, 'info');
-try {
-const files = getFiles();
-files.push(fileData);
-saveFiles(files);
-renderFiles();
-logStatus('LocalStorage updated (' + files.length + ' file)', 'ok');
-logStatus('Mengirim ke server...', 'info');
-const response = await fetch(URL_APPS_SCRIPT, {
-method: 'POST',
-mode: 'no-cors',
-headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-body: JSON.stringify({
-action: 'add',
-id: fileId,
-judul: judul,
-jenis: jenis,
-url: url,
-tanggal: fileData.tanggal
-})
-});
-logStatus('Response type: ' + response.type, 'info');
-logStatus('Data terkirim ke server', 'ok');
-const form = document.getElementById('formFile');
-if (form) form.reset();
-showToast('✅ File "' + judul + '" berhasil disimpan!', 'success');
-logStatus('File tersimpan: ' + judul, 'ok');
-} catch (err) {
-logStatus('Error: ' + err.message, 'err');
-showToast('❌ Gagal: ' + err.message, 'error');
-} finally {
-if (btnSimpan) {
-btnSimpan.innerHTML = htmlAsli;
-btnSimpan.disabled = false;
-}
-}
-return false;
+  if (e) e.preventDefault();
+  const judul = document.getElementById('inputJudul').value.trim();
+  const jenis = document.getElementById('inputJenis').value;
+  const url   = document.getElementById('inputUrl').value.trim();
+  if (!judul || !jenis || !url) {
+    showToast('⚠️ Harap isi semua field!', 'error');
+    return false;
+  }
+  const btnSimpan = document.getElementById('btnSimpan');
+  const htmlAsli = btnSimpan ? btnSimpan.innerHTML : '';
+  if (btnSimpan) {
+    btnSimpan.innerHTML = '<span class="spinner"></span>Menyimpan...';
+    btnSimpan.disabled = true;
+  }
+  const fileId = 'file_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6);
+  const fileData = {
+    id: fileId,
+    judul: judul,
+    jenis: jenis,
+    url: url,
+    tanggal: new Date().toISOString()
+  };
+  logStatus('Mulai simpan: ' + judul, 'info');
+  try {
+    const files = getFiles();
+    files.push(fileData);
+    saveFiles(files);
+    renderFiles();
+    logStatus('LocalStorage updated (' + files.length + ' file)', 'ok');
+    logStatus('Mengirim ke server...', 'info');
+    const response = await fetch(URL_APPS_SCRIPT, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: 'add',
+        id: fileId,
+        judul: judul,
+        jenis: jenis,
+        url: url,
+        tanggal: fileData.tanggal
+      })
+    });
+    logStatus('Response type: ' + response.type, 'info');
+    logStatus('Data terkirim ke server', 'ok');
+    const form = document.getElementById('formFile');
+    if (form) form.reset();
+    showToast('✅ File "' + judul + '" berhasil disimpan!', 'success');
+    logStatus('File tersimpan: ' + judul, 'ok');
+  } catch (err) {
+    logStatus('Error: ' + err.message, 'err');
+    showToast('❌ Gagal: ' + err.message, 'error');
+  } finally {
+    if (btnSimpan) {
+      btnSimpan.innerHTML = htmlAsli;
+      btnSimpan.disabled = false;
+    }
+  }
+  return false;
 }
 
+// ============================================================
+// 🔧 PERBAIKAN #3: syncFiles() — handle berbagai format response
+// + cache fallback saat server error
+// ============================================================
 async function syncFiles() {
-const btnSync = document.getElementById('btnSync');
-const htmlAsli = btnSync ? btnSync.innerHTML : '';
-if (btnSync) {
-btnSync.innerHTML = '<span class="spinner"></span>Syncing...';
-btnSync.disabled = true;
-}
-try {
-const response = await fetch(URL_APPS_SCRIPT, { method: 'GET' });
-const contentType = response.headers.get("content-type");
-if (contentType && contentType.indexOf("application/json") !== -1) {
-var dataFromSheet = await response.json();
-} else {
-const textResponse = await response.text();
-if (textResponse.includes('<!DOCTYPE html>') || textResponse.includes('<html')) {
-throw new Error('URL SALAH! Server mengembalikan halaman HTML, bukan data Spreadsheet. Cek URL_APPS_SCRIPT!');
-}
-throw new Error('Format response tidak valid: ' + contentType);
-}
-if (Array.isArray(dataFromSheet)) {
-saveFiles(dataFromSheet);
-renderFiles();
-showToast('✅ Sync berhasil! ' + dataFromSheet.length + ' file.', 'success');
-console.log('✅ Sync:', dataFromSheet.length, 'file');
-} else {
-throw new Error('Data dari server bukan Array.');
-}
-} catch (err) {
-console.error('❌ Sync error:', err);
-showToast('❌ Gagal sync: ' + err.message, 'error');
-} finally {
-if (btnSync) {
-btnSync.innerHTML = htmlAsli;
-btnSync.disabled = false;
-}
-}
+  const btnSync = document.getElementById('btnSync');
+  const htmlAsli = btnSync ? btnSync.innerHTML : '';
+  if (btnSync) {
+    btnSync.innerHTML = '<span class="spinner"></span>Syncing...';
+    btnSync.disabled = true;
+  }
+  logStatus('Mulai sync dari server...', 'info');
+  try {
+    const response = await fetch(URL_APPS_SCRIPT, { method: 'GET' });
+    const contentType = response.headers.get("content-type") || '';
+    logStatus('Response type: ' + response.type + ' | CT: ' + contentType, 'info');
+
+    let rawData;
+    // Coba parse JSON
+    const textResponse = await response.text();
+    logStatus('Response length: ' + textResponse.length + ' chars', 'info');
+
+    // Cek apakah HTML (URL salah)
+    if (textResponse.includes('<!DOCTYPE html>') || textResponse.includes('<html')) {
+      throw new Error('URL SALAH! Server mengembalikan halaman HTML. Cek URL_APPS_SCRIPT!');
+    }
+
+    try {
+      rawData = JSON.parse(textResponse);
+    } catch (parseErr) {
+      logStatus('JSON parse error: ' + parseErr.message, 'warn');
+      throw new Error('Response bukan JSON valid. Pastikan Apps Script deploy sebagai Web App.');
+    }
+
+    logStatus('Raw data type: ' + (Array.isArray(rawData) ? 'Array' : typeof rawData), 'info');
+
+    // Normalisasi (terima array ATAU object {files:[...]})
+    const normalized = normalizeResponse(rawData);
+    logStatus('Normalized: ' + normalized.length + ' file valid', 'ok');
+
+    // Simpan ke localStorage & render
+    saveFiles(normalized);
+    renderFiles();
+
+    showToast('✅ Sync berhasil! ' + normalized.length + ' file dimuat.', 'success');
+    logStatus('Sync selesai: ' + normalized.length + ' file', 'ok');
+
+  } catch (err) {
+    logStatus('Sync error: ' + err.message, 'err');
+    // Fallback: pakai cache localStorage jika ada
+    const cached = getFiles();
+    if (cached.length > 0) {
+      logStatus('Pakai cache lokal (' + cached.length + ' file)', 'warn');
+      showToast('⚠️ Sync gagal, pakai data cache.', 'info');
+    } else {
+      showToast('❌ Gagal sync: ' + err.message, 'error');
+    }
+  } finally {
+    if (btnSync) {
+      btnSync.innerHTML = htmlAsli;
+      btnSync.disabled = false;
+    }
+  }
 }
 
 window.hapusFile = function(fileId) {
-const files = getFiles();
-const file = files.find(function(f) { return f.id === fileId; });
-if (!file) return;
-bukaModal(
-'🗑️ Hapus File',
-'Yakin hapus "' + file.judul + '"? Masukkan password.',
-function() {
-const filesUpdated = files.filter(function(f) { return f.id !== fileId; });
-saveFiles(filesUpdated);
-renderFiles();
-fetch(URL_APPS_SCRIPT, {
-method: 'POST',
-mode: 'no-cors',
-headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-body: JSON.stringify({ action: 'delete', fileId: fileId })
-}).then(function() {
-logStatus('Hapus dari server: ' + fileId, 'ok');
-}).catch(function(err) {
-logStatus('Gagal hapus dari server: ' + err.message, 'err');
-});
-showToast('✅ File "' + file.judul + '" dihapus!', 'success');
-}
-);
+  const files = getFiles();
+  const file = files.find(function(f) { return f.id === fileId; });
+  if (!file) return;
+  bukaModal(
+    '🗑️ Hapus File',
+    'Yakin hapus "' + file.judul + '"? Masukkan password.',
+    function() {
+      const filesUpdated = files.filter(function(f) { return f.id !== fileId; });
+      saveFiles(filesUpdated);
+      renderFiles();
+      fetch(URL_APPS_SCRIPT, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'delete', fileId: fileId })
+      }).then(function() {
+        logStatus('Hapus dari server: ' + fileId, 'ok');
+      }).catch(function(err) {
+        logStatus('Gagal hapus dari server: ' + err.message, 'err');
+      });
+      showToast('✅ File "' + file.judul + '" dihapus!', 'success');
+    }
+  );
 };
 
 function hapusSemua() {
-const files = getFiles();
-if (files.length === 0) {
-showToast('📭 Tidak ada file.', 'info');
-return;
-}
-bukaModal(
-'⚠️ Hapus Semua',
-files.length + ' file akan dihapus! Masukkan password.',
-function() {
-saveFiles([]);
-renderFiles();
-fetch(URL_APPS_SCRIPT, {
-method: 'POST',
-mode: 'no-cors',
-headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-body: JSON.stringify({ action: 'deleteAll' })
-}).then(function() {
-logStatus('Hapus semua dari server', 'ok');
-}).catch(function(err) {
-logStatus('Gagal hapus semua: ' + err.message, 'err');
-});
-showToast('✅ Semua file dihapus!', 'success');
-}
-);
+  const files = getFiles();
+  if (files.length === 0) {
+    showToast('📭 Tidak ada file.', 'info');
+    return;
+  }
+  bukaModal(
+    '⚠️ Hapus Semua',
+    files.length + ' file akan dihapus! Masukkan password.',
+    function() {
+      saveFiles([]);
+      renderFiles();
+      fetch(URL_APPS_SCRIPT, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'deleteAll' })
+      }).then(function() {
+        logStatus('Hapus semua dari server', 'ok');
+      }).catch(function(err) {
+        logStatus('Gagal hapus semua: ' + err.message, 'err');
+      });
+      showToast('✅ Semua file dihapus!', 'success');
+    }
+  );
 }
 
 const modal = document.getElementById('modalPwd');
@@ -492,49 +557,49 @@ const mBatal = document.getElementById('mBatal');
 const mOk = document.getElementById('mOk');
 let aksiTertunda = null;
 function bukaModal(judul, deskripsi, fungsiAksi) {
-mJudul.textContent = judul;
-mDesk.textContent = deskripsi;
-mInput.value = '';
-mErr.style.display = 'none';
-modal.style.display = 'flex';
-aksiTertunda = fungsiAksi;
-setTimeout(function() { mInput.focus(); }, 100);
+  mJudul.textContent = judul;
+  mDesk.textContent = deskripsi;
+  mInput.value = '';
+  mErr.style.display = 'none';
+  modal.style.display = 'flex';
+  aksiTertunda = fungsiAksi;
+  setTimeout(function() { mInput.focus(); }, 100);
 }
 function tutupModal() {
-modal.style.display = 'none';
-mInput.value = '';
-mErr.style.display = 'none';
+  modal.style.display = 'none';
+  mInput.value = '';
+  mErr.style.display = 'none';
 }
 mBatal.addEventListener('click', function() { tutupModal(); aksiTertunda = null; });
 mOk.addEventListener('click', function() {
-const pwd = mInput.value.trim();
-if (DAFTAR_PASSWORD.includes(pwd)) {
-const aksi = aksiTertunda;
-tutupModal();
-aksiTertunda = null;
-if (typeof aksi === 'function') {
-try { aksi(); } catch(err) { logStatus('Error: ' + err.message, 'err'); }
-}
-} else {
-mErr.style.display = 'block';
-mInput.value = '';
-mInput.focus();
-}
+  const pwd = mInput.value.trim();
+  if (DAFTAR_PASSWORD.includes(pwd)) {
+    const aksi = aksiTertunda;
+    tutupModal();
+    aksiTertunda = null;
+    if (typeof aksi === 'function') {
+      try { aksi(); } catch(err) { logStatus('Error: ' + err.message, 'err'); }
+    }
+  } else {
+    mErr.style.display = 'block';
+    mInput.value = '';
+    mInput.focus();
+  }
 });
 mInput.addEventListener('keydown', function(e) {
-if (e.key === 'Enter') mOk.click();
-if (e.key === 'Escape') mBatal.click();
+  if (e.key === 'Enter') mOk.click();
+  if (e.key === 'Escape') mBatal.click();
 });
 modal.addEventListener('click', function(e) {
-if (e.target === modal) mBatal.click();
+  if (e.target === modal) mBatal.click();
 });
 
 const form = document.getElementById('formFile');
 if (form) form.addEventListener('submit', simpanFile);
 const btnReset = document.getElementById('btnReset');
 if (btnReset) btnReset.addEventListener('click', function() {
-if (form) form.reset();
-showToast('🔄 Form direset.', 'info');
+  if (form) form.reset();
+  showToast('🔄 Form direset.', 'info');
 });
 const btnSyncEl = document.getElementById('btnSync');
 if (btnSyncEl) btnSyncEl.addEventListener('click', syncFiles);
@@ -542,14 +607,14 @@ const btnHapusSemua = document.getElementById('btnHapusSemua');
 if (btnHapusSemua) btnHapusSemua.addEventListener('click', hapusSemua);
 const filterRow = document.getElementById('filterRow');
 if (filterRow) {
-filterRow.addEventListener('click', function(e) {
-const btn = e.target.closest('.filter-btn');
-if (!btn) return;
-document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
-btn.classList.add('active');
-filterAktif = btn.getAttribute('data-filter');
-renderFiles();
-});
+  filterRow.addEventListener('click', function(e) {
+    const btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    filterAktif = btn.getAttribute('data-filter');
+    renderFiles();
+  });
 }
 
 renderFiles();
