@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#177245">
+<title>Penyelesaian Konflik | BK SMPN 56 Jakarta — Bidang Sosial</title>
+<meta name="description" content="Materi Bimbingan Konseling: Penyelesaian Konflik untuk siswa SMP. Membangun keterampilan resolusi konflik, mediasi, dan win-win solution.">
+<meta name="keywords" content="penyelesaian konflik, resolusi konflik, mediasi, win-win solution, BK SMP, bimbingan sosial, conflict resolution">
+<meta name="author" content="Tim BK SMP Negeri 56 Jakarta">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://smpn56jkt.sch.id/bimbingan-konseling/sosial/penyelesaian-konflik.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+--primary: #177245;
+--primary-dark: #0f5230;
+--secondary: #2e8b57;
+--accent: #d4a017;
+--light: #ecf0f1;
+--dark: #2c3e50;
+--success: #27ae60;
+--white: #ffffff;
+--border: #e0e0e0;
+--sosial: #177245;
+--sosial-dark: #0f5230;
+}
+html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+body {
+font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+line-height: 1.7;
+color: #333;
+background-color: #f5f6fa;
+-webkit-font-smoothing: antialiased;
+}
+.top-bar {
+background: linear-gradient(135deg, var(--sosial), var(--sosial-dark));
+color: #fff;
+padding: 10px 20px;
+font-size: 0.82rem;
+text-align: center;
+}
+.top-bar a { color: #ffd700; text-decoration: none; font-weight: 600; }
+.top-bar a:hover { text-decoration: underline; }
+.page-header {
+background: linear-gradient(135deg, var(--sosial), var(--sosial-dark));
+color: var(--white);
+padding: 50px 20px 40px;
+text-align: center;
+position: relative;
+overflow: hidden;
+}
+.page-header::before {
+content: '⚖️';
+position: absolute;
+font-size: 15rem;
+opacity: 0.08;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+}
+.breadcrumb-materi {
+display: inline-flex;
+gap: 8px;
+align-items: center;
+background: rgba(255,255,255,0.15);
+padding: 6px 16px;
+border-radius: 20px;
+font-size: 0.82rem;
+margin-bottom: 20px;
+backdrop-filter: blur(10px);
+}
+.breadcrumb-materi a { color: #fff; text-decoration: none; }
+.breadcrumb-materi a:hover { text-decoration: underline; }
+.page-header h1 {
+font-size: 2.3rem;
+font-weight: 800;
+margin-bottom: 12px;
+position: relative;
+}
+.page-header .subtitle {
+font-size: 1.05rem;
+opacity: 0.95;
+max-width: 700px;
+margin: 0 auto;
+position: relative;
+}
+.badge-bidang {
+display: inline-block;
+background: rgba(255,255,255,0.2);
+padding: 5px 14px;
+border-radius: 15px;
+font-size: 0.78rem;
+font-weight: 600;
+margin-top: 15px;
+position: relative;
+}
+.internal-nav {
+background: var(--white);
+border-bottom: 2px solid var(--border);
+position: sticky;
+top: 0;
+z-index: 100;
+box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+overflow-x: auto;
+}
+.internal-nav ul {
+list-style: none;
+display: flex;
+justify-content: center;
+flex-wrap: nowrap;
+max-width: 1200px;
+margin: 0 auto;
+padding: 0 10px;
+}
+.internal-nav ul li a {
+color: var(--dark);
+text-decoration: none;
+padding: 14px 18px;
+display: block;
+font-size: 0.85rem;
+font-weight: 500;
+white-space: nowrap;
+border-bottom: 3px solid transparent;
+transition: all 0.3s;
+}
+.internal-nav ul li a:hover,
+.internal-nav ul li a.active {
+color: var(--sosial);
+border-bottom-color: var(--sosial);
+background: rgba(23, 114, 69, 0.05);
+}
+.container {
+max-width: 900px;
+margin: 0 auto;
+padding: 40px 20px;
+}
+.materi-section {
+background: var(--white);
+border-radius: 15px;
+padding: 35px;
+margin-bottom: 30px;
+box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+border-left: 5px solid var(--sosial);
+}
+.materi-section h2 {
+color: var(--sosial-dark);
+font-size: 1.5rem;
+margin-bottom: 18px;
+display: flex;
+align-items: center;
+gap: 10px;
+font-weight: 700;
+}
+.materi-section h2 .sec-icon {
+background: linear-gradient(135deg, var(--sosial), var(--sosial-dark));
+color: #fff;
+width: 40px;
+height: 40px;
+border-radius: 10px;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 1.2rem;
+flex-shrink: 0;
+}
+.materi-section p {
+color: #444;
+font-size: 0.95rem;
+margin-bottom: 12px;
+text-align: justify;
+}
+.materi-section ul, .materi-section ol {
+margin: 12px 0 12px 20px;
+color: #444;
+}
+.materi-section li {
+margin-bottom: 8px;
+font-size: 0.93rem;
+}
+.materi-section strong { color: var(--sosial-dark); }
+.highlight-box {
+background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+border-left: 4px solid var(--sosial);
+padding: 18px 22px;
+border-radius: 10px;
+margin: 18px 0;
+}
+.highlight-box h4 {
+color: var(--sosial-dark);
+margin-bottom: 8px;
+font-size: 1rem;
+}
+.highlight-box p {
+font-size: 0.9rem;
+margin: 0;
+}
+.quote-box {
+background: linear-gradient(135deg, #fff8e1, #ffecb3);
+border-radius: 12px;
+padding: 25px 30px;
+margin: 25px 0;
+position: relative;
+font-style: italic;
+color: #5d4037;
+text-align: center;
+font-size: 1.05rem;
+}
+.quote-box::before {
+content: '"';
+position: absolute;
+top: -10px;
+left: 15px;
+font-size: 4rem;
+color: var(--accent);
+opacity: 0.4;
+font-family: Georgia, serif;
+}
+.cta-box {
+background: linear-gradient(135deg, var(--sosial), var(--sosial-dark));
+color: #fff;
+padding: 30px;
+border-radius: 15px;
+text-align: center;
+margin: 30px 0;
+}
+.cta-box h3 {
+font-size: 1.3rem;
+margin-bottom: 10px;
+}
+.cta-box p {
+opacity: 0.95;
+margin-bottom: 18px;
+}
+.btn-cta {
+display: inline-block;
+background: var(--white);
+color: var(--sosial-dark);
+padding: 12px 28px;
+border-radius: 25px;
+text-decoration: none;
+font-weight: 600;
+transition: all 0.3s;
+margin: 5px;
+}
+.btn-cta:hover {
+transform: translateY(-2px);
+box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+footer {
+background: var(--dark);
+color: #bbb;
+text-align: center;
+padding: 25px 20px;
+font-size: 0.85rem;
+}
+footer a { color: var(--accent); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+@media (max-width: 768px) {
+.page-header h1 { font-size: 1.7rem; }
+.materi-section { padding: 25px 20px; }
+.materi-section h2 { font-size: 1.25rem; }
+.internal-nav ul { justify-content: flex-start; }
+}
+.internal-nav ul {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: 12px;
+list-style: none;
+padding: 0;
+margin: 0;
+}
+.internal-nav ul li a {
+font-size: 16px;
+text-decoration: none;
+color: #333;
+display: inline-flex;
+align-items: center;
+}
+.internal-nav ul li a.btn-back {
+font-size: inherit;
+font-weight: normal;
+}
+.internal-nav ul li a:hover,
+.internal-nav ul li a.btn-back:hover {
+color: #0f5230;
+}
+</style>
+<!-- ========== PATCH UNIVERSAL: INSTANT JUMP + ANTI-OVERLAP ========== -->
+<style id="patch-instant-jump-css">
+  html {
+    scroll-behavior: auto !important;
+    scroll-padding-top: 120px !important; /* offset lebih besar dari tinggi navbar */
+  }
+  html, body, main, section, .container, .materi-section {
+    scroll-snap-type: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+  /* Pastikan section punya padding-top cukup agar tidak tertutup */
+  .materi-section {
+    scroll-margin-top: 120px !important;
+  }
+</style>
+</head>
+<body>
+<div class="top-bar">
+📚 Materi Bidang Sosial |
+<a href="https://appseet11-cmd.github.io/New-BK56/" target="_self">🏠 BK SMPN 56</a> |
+<a href="evaluasi-proses.html" target="_self">📋 Evaluasi Proses</a> |
+<a href="evaluasi-hasil.html" target="_self">📊 Evaluasi Hasil</a> |
+<a href="materi-resources.html" target="_self">📎 Download Materi</a>
+</div>
+<header class="page-header">
+<div class="breadcrumb-materi">
+<a href="../index.html" target="_self">BK</a> ›
+<a href="../index.html#bidang-layanan" target="_self">Bidang Sosial</a> ›
+<span>Penyelesaian Konflik</span>
+</div>
+<h1>⚖️ Penyelesaian Konflik</h1>
+<p class="subtitle">Konflik bukan musuh — ia adalah peluang untuk tumbuh. Belajar menyelesaikan perbedaan dengan bijak, adil, dan saling menghargai.</p>
+<span class="badge-bidang">Bidang Sosial • Kelas VII - IX SMP</span>
+</header>
+<nav class="internal-nav" aria-label="Navigasi Materi">
+<ul>
+<li><a href="#pendahuluan" class="active">Pendahuluan</a></li>
+<li><a href="#pemahaman">Pemahaman</a></li>
+<li><a href="#materi-inti">Materi Inti</a></li>
+<li><a href="#permasalahan">Tantangan</a></li>
+<li><a href="#solusi">Solusi</a></li>
+<li><a href="#kesimpulan">Kesimpulan</a></li>
+<li><a href="https://appseet11-cmd.github.io/New-BK56/#bidang-layanan" class="btn-back">← Back</a></li>
+</ul>
+</nav>
+<main class="container">
+<section class="materi-section" id="pendahuluan">
+<h2><span class="sec-icon">1</span> Pendahuluan</h2>
+<p>Pernahkah kamu bertengkar dengan teman karena salah paham? Atau melihat dua sahabat yang tiba-tiba tidak saling bicara hanya karena masalah sepele? Jika pernah, kamu tidak sendirian — <strong>konflik adalah bagian alami dari kehidupan manusia</strong>.</p>
+<p>Banyak orang berpikir bahwa konflik selalu buruk dan harus dihindari. Padahal, <strong>konflik yang diselesaikan dengan baik justru memperkuat hubungan</strong> dan menciptakan pemahaman yang lebih dalam. Yang berbahaya bukan konfliknya, melainkan <strong>cara kita menyikapinya</strong>.</p>
+<p>Materi ini akan membantumu memahami apa itu konflik, mengenali berbagai gaya penyelesaian konflik, serta menguasai teknik-teknik praktis seperti <em>win-win solution</em>, <em>active listening</em>, dan mediasi — keterampilan yang akan berguna seumur hidupmu.</p>
+<div class="highlight-box">
+<h4>🎯 Tujuan Pembelajaran</h4>
+<p>Setelah mempelajari materi ini, siswa diharapkan mampu: (1) Menjelaskan pengertian dan jenis-jenis konflik, (2) Mengidentifikasi 5 gaya penyelesaian konflik (Thomas-Kilmann), (3) Menerapkan teknik win-win solution dan I-Message, dan (4) Berperan sebagai mediator sebaya (peer mediator) dalam menyelesaikan konflik di lingkungan sekolah.</p>
+</div>
+</section>
+<section class="materi-section" id="pemahaman">
+<h2><span class="sec-icon">2</span> Pemahaman Konsep</h2>
+<h3 style="color:var(--sosial-dark); margin: 18px 0 10px;">⚔️ Apa itu Konflik?</h3>
+<p><strong>Konflik</strong> adalah situasi di mana terjadi ketidaksesuaian antara kebutuhan, kepentingan, nilai, atau tujuan antara dua pihak atau lebih. Konflik bisa terjadi antara individu, kelompok, atau bahkan dalam diri sendiri.</p>
+<h3 style="color:var(--sosial-dark); margin: 18px 0 10px;">📋 Jenis-Jenis Konflik</h3>
+<ol>
+<li><strong>🧠 Konflik Intrapersonal</strong> — konflik dalam diri sendiri (contoh: bingung memilih antara ikut ekskul atau les tambahan)</li>
+<li><strong>👥 Konflik Interpersonal</strong> — konflik antara dua orang (contoh: pertengkaran dengan sahabat)</li>
+<li><strong>👨‍👩‍👧 Konflik Kelompok</strong> — konflik antar kelompok (contoh: rivalitas antar kelas, tawuran)</li>
+<li><strong>🏠 Konflik Keluarga</strong> — konflik dengan orang tua atau saudara</li>
+<li><strong>📱 Konflik Digital</strong> — konflik yang dipicu atau diperparah oleh media sosial</li>
+</ol>
+<h3 style="color:var(--sosial-dark); margin: 18px 0 10px;">💡 Konflik: Musuh atau Peluang?</h3>
+<ul>
+<li><strong>Sisi Negatif:</strong> Jika ditangani buruk, konflik bisa merusak hubungan, memicu kekerasan, dan menciptakan trauma</li>
+<li><strong>Sisi Positif:</strong> Jika ditangani baik, konflik bisa:
+<ul>
+<li>Memperkuat hubungan melalui pemahaman yang lebih dalam</li>
+<li>Memicu inovasi dan kreativitas</li>
+<li>Mengungkap masalah yang tersembunyi</li>
+<li>Mematangkan karakter dan kedewasaan</li>
+</ul>
+</li>
+</ul>
+<div class="quote-box">
+Konflik adalah api —<br>
+di tangan yang salah, ia membakar segalanya.<br>
+Di tangan yang bijak, ia menerangi jalan menuju pemahaman.
+</div>
+<p>Kunci utama: <strong>bukan menghindari konflik, tetapi mengelolanya dengan bijak</strong>. Itulah yang membedakan orang dewasa secara emosional dari yang belum.</p>
+</section>
+<section class="materi-section" id="materi-inti">
+<h2><span class="sec-icon">3</span> Materi Inti</h2>
+<h3 style="color:var(--sosial-dark); margin-bottom: 12px;">🌟 A. Ciri Siswa yang Mampu Menyelesaikan Konflik dengan Baik</h3>
+<ol>
+<li><strong>Tetap tenang di tengah ketegangan</strong> — tidak meledak-ledak atau panik</li>
+<li><strong>Mendengar sebelum berbicara</strong> — memahami sudut pandang lawan</li>
+<li><strong>Fokus pada masalah, bukan menyerang pribadi</strong> — tidak menghina atau merendahkan</li>
+<li><strong>Berani meminta maaf</strong> — ketika menyadari dirinya salah</li>
+<li><strong>Mencari solusi bersama</strong> — bukan menang-kalah, tapi win-win</li>
+<li><strong>Tahu kapan harus melibatkan orang dewasa</strong> — tidak memendam masalah yang terlalu berat</li>
+<li><strong>Mampu menjadi penengah</strong> — membantu teman yang sedang berkonflik</li>
+</ol>
+<h3 style="color:var(--sosial-dark); margin: 20px 0 12px;">🎭 B. 5 Gaya Penyelesaian Konflik (Thomas-Kilmann)</h3>
+<p>Menurut psikolog Kenneth Thomas dan Ralph Kilmann, ada 5 gaya utama yang digunakan orang dalam menghadapi konflik:</p>
+<ol>
+<li><strong>🦁 Competing (Kompetisi/Memaksa)</strong>
+<ul>
+<li><em>"Aku harus menang, kamu harus kalah!"</em></li>
+<li>Cocok untuk: situasi darurat, keputusan kritis</li>
+<li>Bahaya jika: digunakan terus-menerus, merusak hubungan</li>
+</ul>
+</li>
+<li><strong>🐢 Avoiding (Menghindar)</strong>
+<ul>
+<li><em>"Aku tidak mau tahu, biar saja."</em></li>
+<li>Cocok untuk: masalah sepele, butuh pendinginan emosi</li>
+<li>Bahaya jika: masalah tidak pernah selesai, menumpuk</li>
+</ul>
+</li>
+<li><strong>🐑 Accommodating (Mengalah)</strong>
+<ul>
+<li><em>"Ya sudah, terserah kamu."</em></li>
+<li>Cocok untuk: saat kamu menyadari dirimu salah, menjaga hubungan</li>
+<li>Bahaya jika: terus-menerus, membuatmu kehilangan harga diri</li>
+</ul>
+</li>
+<li><strong>🤝 Compromising (Kompromi)</strong>
+<ul>
+<li><em>"Kita sama-sama mengalah sedikit ya."</em></li>
+<li>Cocok untuk: waktu terbatas, kedua pihak punya kekuatan setara</li>
+<li>Bahaya jika: tidak ada yang benar-benar puas</li>
+</ul>
+</li>
+<li><strong>🌟 Collaborating (Kolaborasi)</strong>
+<ul>
+<li><em>"Mari kita cari solusi yang memuaskan kita berdua."</em></li>
+<li>Cocok untuk: masalah penting, hubungan jangka panjang</li>
+<li>Ini adalah <strong>gaya paling ideal</strong> — menghasilkan win-win solution</li>
+</ul>
+</li>
+</ol>
+<div class="highlight-box">
+<h4>💡 Gaya Mana yang Paling Sering Kamu Gunakan?</h4>
+<p>Setiap gaya punya tempatnya masing-masing. Tapi untuk konflik penting dengan orang yang kamu sayangi, <strong>kolaborasi adalah pilihan terbaik</strong>. Ia membutuhkan waktu dan kesabaran, tapi hasilnya paling langgeng.</p>
+</div>
+<h3 style="color:var(--sosial-dark); margin: 20px 0 12px;">🛠️ C. Teknik Praktis: 6 Langkah Resolusi Konflik</h3>
+<ol>
+<li><strong>🛑 STOP & Dinginkan Emosi</strong> — jangan bertindak saat marah. Tarik napas, hitung sampai 10, atau tinggalkan situasi sementara</li>
+<li><strong>👂 Dengarkan dengan Aktif</strong> — biarkan lawan bicara menyampaikan seluruh pandangannya tanpa memotong</li>
+<li><strong>🔄 Gunakan I-Message</strong> — sampaikan perasaanmu tanpa menyalahkan: <em>"Aku merasa... ketika... karena..."</em></li>
+<li><strong>🎯 Identifikasi Akar Masalah</strong> — seringkali yang terlihat hanya gejala, bukan akar masalah sebenarnya</li>
+<li><strong>💡 Brainstorming Solusi</strong> — cari berbagai alternatif bersama, tanpa langsung menilai</li>
+<li><strong>🤝 Sepakati Solusi Win-Win</strong> — pilih solusi yang memuaskan kedua belah pihak, dan komitmen menjalankannya</li>
+</ol>
+<h3 style="color:var(--sosial-dark); margin: 20px 0 12px;">🕊️ D. Mediasi Sebaya (Peer Mediation)</h3>
+<p>Kadang konflik butuh pihak ketiga yang netral untuk menengahi. <strong>Mediasi sebaya</strong> adalah proses di mana siswa yang terlatih membantu teman-temannya menyelesaikan konflik.</p>
+<p>Peran mediator:</p>
+<ul>
+<li><strong>Netral</strong> — tidak memihak salah satu</li>
+<li><strong>Mendengarkan aktif</strong> — memastikan kedua pihak merasa didengar</li>
+<li><strong>Memfasilitasi dialog</strong> — bukan memberi solusi, tapi membantu mereka menemukan solusi sendiri</li>
+<li><strong>Menjaga kerahasiaan</strong> — kecuali ada bahaya fisik atau pelanggaran serius</li>
+</ul>
+<h3 style="color:var(--sosial-dark); margin: 20px 0 12px;">📿 E. Landasan Spiritual & Pancasila</h3>
+<p>Penyelesaian konflik yang bijak diajarkan oleh semua agama dan Pancasila:</p>
+<ul>
+<li><strong>Pancasila Sila ke-2:</strong> <em>"Kemanusiaan yang Adil dan Beradab"</em> — menyelesaikan konflik dengan adil dan beradab</li>
+<li><strong>Pancasila Sila ke-4:</strong> <em>"Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan"</em> — musyawarah untuk mufakat</li>
+<li><strong>Islam:</strong> <em>"Dan jika ada dua golongan dari mereka yang beriman itu berperang maka damaikanlah antara keduanya."</em> (QS. Al-Hujurat: 9)</li>
+<li><strong>Kristen:</strong> <em>"Berbahagialah orang yang membawa damai, karena mereka akan disebut anak-anak Allah."</em> (Matius 5:9)</li>
+<li><strong>Buddha:</strong> <em>"Kebencian tidak pernah padam oleh kebencian, hanya oleh cinta kasih."</em></li>
+</ul>
+<div class="highlight-box">
+<h4>💡 Tahukah Kamu?</h4>
+<p>Menurut penelitian dari Conflict Research Consortium (University of Massachusetts), <strong>90% konflik di sekolah bisa diselesaikan oleh siswa sendiri</strong> jika mereka memiliki keterampilan yang tepat. Artinya, kamu bisa menjadi "pahlawan perdamaian" di lingkunganmu!</p>
+</div>
+</section>
+<section class="materi-section" id="permasalahan">
+<h2><span class="sec-icon">4</span> Tantangan yang Sering Muncul</h2>
+<p>Dalam mempraktikkan penyelesaian konflik, siswa SMP sering menghadapi beberapa tantangan berikut:</p>
+<ol>
+<li>
+<strong>🔥 Emosi Meledak-ledak</strong>
+<p>Saat konflik muncul, emosi langsung memuncak — marah, tersinggung, ingin membalas. Otak rasional "mati" dan yang berkuasa adalah impuls. Akibatnya: keputusan yang disesali di kemudian hari.</p>
+</li>
+<li>
+<strong>😤 Ego & Ingin Menang Sendiri</strong>
+<p>Perasaan "aku pasti benar, dia pasti salah" membuat sulit melihat sudut pandang lain. Ego menjadi tembok yang menghalangi resolusi.</p>
+</li>
+<li>
+<strong>📱 Konflik yang Viral di Medsos</strong>
+<p>Pertengkaran pribadi dipamerkan di Instagram, TikTok, atau grup WhatsApp. Orang lain ikut campur, konflik membesar, dan jejak digital sulit dihapus.</p>
+</li>
+<li>
+<strong>👥 Pengaruh Geng & Kubu-kubuan</strong>
+<p>Konflik dua orang bisa menyeret seluruh kelompok pertemanan. Muncul kubu-kubuan yang saling serang, dan yang tidak ikut malah dikucilkan.</p>
+</li>
+<li>
+<strong>🤐 Budaya "Diam Lebih Aman"</strong>
+<p>Banyak siswa memilih diam atau menghindar karena takut konflik membesar atau takut dikucilkan. Padahal, masalah yang dipendam akan meledak di kemudian hari.</p>
+</li>
+<li>
+<strong>🎭 Gosip & Fitnah</strong>
+<p>Informasi yang tidak akurat disebarkan dari mulut ke mulut, memperkeruh situasi. Korban fitnah sulit membela diri.</p>
+</li>
+<li>
+<strong>👨‍👩‍👧 Tidak Mau Melibatkan Orang Dewasa</strong>
+<p>Merasa "ini masalah kami, tidak perlu orang tua/guru tahu". Padahal, beberapa konflik (terutama bullying atau kekerasan) membutuhkan intervensi orang dewasa.</p>
+</li>
+<li>
+<strong>💔 Dendam yang Dipelihara</strong>
+<p>Alih-alih menyelesaikan, beberapa siswa memilih memendam dendam dan menunggu waktu untuk "membalas". Ini racun yang merusak diri sendiri.</p>
+</li>
+</ol>
+</section>
+<section class="materi-section" id="solusi">
+<h2><span class="sec-icon">5</span> Solusi & Strategi</h2>
+<h3 style="color:var(--sosial-dark); margin: 15px 0 10px;">✅ 1. Terapkan "Aturan 24 Jam" untuk Konflik Emosional</h3>
+<p>Jika kamu sedang sangat marah, <strong>jangan ambil keputusan atau kirim pesan apapun selama 24 jam</strong>. Tidur semalam, bicara dengan orang terpercaya, baru bertindak setelah emosi mereda.</p>
+<h3 style="color:var(--sosial-dark); margin: 15px 0 10px;">✅ 2. Latih Active Listening Setiap Hari</h3>
+<p>Saat teman bercerita, letakkan HP-mu. Tatap matanya. Ulangi apa yang ia katakan: <em>"Jadi maksudmu...?"</em> Kebiasaan ini akan sangat berguna saat konflik terjadi.</p>
+<h3 style="color:var(--sosial-dark); margin: 15px 0 10px;">✅ 3. Gunakan I-Message, Bukan You-Message</h3>
+<p>Ubah kalimat menyalahkan menjadi ungkapan perasaan:</p>
+<ul>
+<li><strong>You-Message (salah):</strong> "Kamu selalu egois! Kamu tidak pernah memikirkan orang lain!"</li>
+<li><strong>I-Message (benar):</strong> "Aku merasa kecewa ketika kamu membatalkan janji mendadak, karena aku sudah menantikan. Aku berharap lain kali kamu kabari lebih awal."</li>
+</ul>
+<h3 style="color:var(--sosial-dark); margin: 15px 0 10px;">✅ 4. Pisahkan Orang dari Masalah</h3>
+<p>Serang <strong>masalahnya</strong>, bukan <strong>orangnya</strong>. Katakan: <em>"Masalahnya adalah pembagian tugas yang tidak adil"</em>, bukan <em>"Kamu pemalas!"</em></p>
+<h3 style="color:var(--sosial-dark); margin: 15px 0 10px;">✅ 5. Jangan Bawa Konflik ke Media Sosial</h3>
+<p>Aturan emas: <strong>jika kamu tidak berani mengucapkannya langsung di depan orangnya, jangan ketik di media sosial</strong>. Jejak digital abadi — apa yang kamu tulis hari ini bisa menghantui kamu 10 tahun lagi.</p>
+<h3 style="color:var(--sosial-dark); margin: 15px 0 10px;">✅ 6. Cari "Win-Win Solution"</h3>
+<p>Tanyakan pada dirimu dan lawan: <em>"Apa yang sebenarnya kamu butuhkan dari situasi ini?"</em> Seringkali, kebutuhan di balik posisi bisa ditemukan jalan tengahnya.</p>
+<h3 style="color:var(--sosial-dark); margin: 15px 0 10px;">✅ 7. Berani Meminta Maaf dengan Tulus</h3>
+<p>Permintaan maaf yang tulus memiliki 3 bagian:</p>
+<ul>
+<li><strong>Acknowledge:</strong> "Aku mengakui bahwa aku..."</li>
+<li><strong>Remorse:</strong> "Aku menyesal karena..."</li>
+<li><strong>Repair:</strong> "Aku akan memperbaiki dengan cara..."</li>
+</ul>
+<h3 style="color:var(--sosial-dark); margin: 15px 0 10px;">✅ 8. Tahu Kapan Harus Melapor</h3>
+<p>Tidak semua konflik bisa diselesaikan sendiri. <strong>Laporkan ke guru BK atau orang tua</strong> jika:</p>
+<ul>
+<li>Ada ancaman kekerasan fisik</li>
+<li>Terjadi bullying berulang</li>
+<li>Ada unsur SARA yang sensitif</li>
+<li>Kamu merasa tidak aman</li>
+<li>Konflik sudah berlangsung lama dan tidak membaik</li>
+</ul>
+<div class="quote-box">
+Orang lemah membalas.<br>
+Orang kuat memaafkan.<br>
+Orang bijak memahami.
+</div>
+</section>
+<section class="materi-section" id="kesimpulan">
+<h2><span class="sec-icon">6</span> Kesimpulan</h2>
+<p>Penyelesaian konflik adalah <strong>keterampilan hidup paling berharga</strong> yang akan kamu pakai di sekolah, di tempat kerja, di keluarga, dan di masyarakat. Kabar baiknya: ini adalah keterampilan yang bisa dilatih.</p>
+<p>Ingatlah tiga hal penting:</p>
+<ol>
+<li><strong>Konflik itu wajar, kekerasan itu pilihan</strong> — kamu selalu punya pilihan untuk merespons dengan bijak</li>
+<li><strong>Dengarkan dulu, baru bicara</strong> — 90% konflik bisa dicegah jika kedua pihak merasa didengar</li>
+<li><strong>Win-win adalah tujuan</strong> — dalam hubungan yang sehat, tidak ada yang perlu "kalah"</li>
+</ol>
+<div class="highlight-box">
+<h4>🌈 Pesan Penutup</h4>
+<p>Jadilah <strong>arsitek perdamaian</strong> di lingkunganmu. Ketika melihat konflik, jangan hanya jadi penonton — jadilah penengah. Ketika kamu sendiri berkonflik, jangan lari — hadapi dengan kepala dingin dan hati terbuka. Karena pada akhirnya, <strong>yang membuatmu dewasa bukanlah menghindari konflik, melainkan keberanian untuk menyelesaikannya dengan bijak</strong>. Mulailah hari ini — dengan satu permintaan maaf yang tulus, satu percakapan yang jujur, atau satu tangan yang terulur untuk berdamai.</p>
+</div>
+<div class="cta-box">
+<h3>📝 Lanjutkan Evaluasi</h3>
+<p>Setelah mempelajari materi, lanjutkan dengan mengisi instrumen evaluasi untuk mengukur pemahamanmu.</p>
+<a href="evaluasi-hasil.html" target="_self" class="btn-cta">📊 Isi Evaluasi Hasil (Siswa)</a>
+<a href="evaluasi-proses.html" target="_self" class="btn-cta">📋 Evaluasi Proses (Guru BK)</a>
+<a href="materi-resources.html" target="_self" class="btn-cta">📂 Download Materi</a>
+<a href="../index.html#bidang-layanan" target="_self" class="btn-cta">🏠 Kembali ke Bidang Layanan</a>
+</div>
+</section>
+</main>
+<footer>
+<p>&copy; 2026 <strong>Unit BK SMP Negeri 56 Jakarta</strong> — Bidang Sosial</p>
+<p style="margin-top:5px;">Bagian dari <a href="../index.html" target="_self">smpn56jkt.sch.id/bimbingan-konseling</a></p>
+</footer>
+<script>
+const navLinks = document.querySelectorAll('.internal-nav ul li a');
+const sections = document.querySelectorAll('.materi-section');
+window.addEventListener('scroll', () => {
+let current = '';
+sections.forEach(sec => {
+if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
+});
+navLinks.forEach(link => {
+link.classList.remove('active');
+if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+});
+}, { passive: true });
+</script>
+<!-- ========== PATCH UNIVERSAL: INSTANT JUMP + ANTI-OVERLAP (JS) ========== -->
+<script id="patch-instant-jump-js">
+(function () {
+  'use strict';
+
+  // Matikan smooth scroll
+  document.documentElement.style.scrollBehavior = 'auto';
+  document.body.style.scrollBehavior = 'auto';
+
+  /**
+   * Hitung offset navbar secara dinamis
+   * (tinggi navbar sticky + sedikit jarak napas)
+   */
+  function getNavOffset() {
+    const nav = document.querySelector('.internal-nav');
+    const topBar = document.querySelector('.top-bar');
+    let offset = 20; // jarak napas default
+
+    if (nav) {
+      offset += nav.offsetHeight;
+    }
+    if (topBar && window.getComputedStyle(topBar).position !== 'fixed') {
+      // topBar tidak fixed, jadi tidak perlu ditambah
+    }
+    return offset;
+  }
+
+  /**
+   * Fungsi instant jump ke elemen target
+   */
+  function instantJumpTo(selector) {
+    const el = document.querySelector(selector);
+    if (!el) return;
+
+    const offset = getNavOffset();
+    const elRect = el.getBoundingClientRect();
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    const targetTop = elRect.top + scrollTop - offset;
+
+    // Langsung lompat — tanpa animasi
+    window.scrollTo({ top: targetTop, behavior: 'auto' });
+
+    // Update URL hash tanpa trigger scroll ulang
+    if (history.replaceState) {
+      history.replaceState(null, '', selector);
+    } else {
+      location.hash = selector;
+    }
+
+    // Fokus untuk aksesibilitas (tanpa scroll)
+    el.setAttribute('tabindex', '-1');
+    el.focus({ preventScroll: true });
+  }
+
+  // Intersep SEMUA klik pada link internal & tombol navigasi
+  document.addEventListener('click', function (e) {
+    const target = e.target.closest('a[href^="#"], a[href*="#"]');
+    if (!target) return;
+
+    const href = target.getAttribute('href') || '';
+
+    // Jika anchor mengarah ke halaman lain (page.html#section)
+    if (href.includes('.html#') || href.includes('.htm#')) {
+      try { sessionStorage.setItem('instantJump', '1'); } catch (_) {}
+      return; // biarkan navigasi normal
+    }
+
+    // Anchor di halaman yang sama → instant jump
+    if (href.startsWith('#') && href.length > 1) {
+      e.preventDefault();
+      instantJumpTo(href);
+    }
+  }, true);
+
+  // Saat halaman dimuat dengan hash (dari link eksternal)
+  window.addEventListener('load', function () {
+    try { sessionStorage.removeItem('instantJump'); } catch (_) {}
+    if (location.hash && location.hash.length > 1) {
+      // Tunggu sebentar agar layout stabil
+      setTimeout(function () {
+        instantJumpTo(location.hash);
+      }, 50);
+    }
+  });
+
+  // Override scrollIntoView agar selalu instant + dengan offset
+  const originalScrollIntoView = Element.prototype.scrollIntoView;
+  Element.prototype.scrollIntoView = function (options) {
+    const offset = getNavOffset();
+    const elRect = this.getBoundingClientRect();
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    const targetTop = elRect.top + scrollTop - offset;
+    window.scrollTo({ top: targetTop, behavior: 'auto' });
+  };
+
+  console.log('[Patch] Instant Jump + Anti-Overlap aktif. Offset navbar:', getNavOffset() + 'px');
+})();
+</script>
+<!-- ============================================= -->
+<!-- 🌿 PATCH UNIVERSAL: TEMA ULTRA CANDU GREEN    -->
+<!--    UCT06 — Hijau Neon "Candu"                 -->
+<!-- ============================================= -->
+<style>
+.nav-pelengkap {
+  background: transparent !important;
+  border: none !important;
+  color: inherit !important;
+  font: inherit !important;
+  padding: 8px 14px !important;
+  text-decoration: none !important;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+.nav-pelengkap:hover {
+  color: #00FFA3 !important;
+  text-shadow: 0 0 8px rgba(0, 255, 163, 0.6);
+}
+</style>
+
+<script>
+(function() {
+  'use strict';
+  const URL_TARGET   = 'materi-resources.html';
+  const TEKS_TOMBOL  = 'Materi Pelengkap';
+  const TEKS_ANCHOR  = 'Materi Inti';
+  const TARGET_FRAME = '_self';
+
+  function injectTombol() {
+    const anchor = Array.from(document.querySelectorAll('a, button, [role="button"]'))
+      .find(el => el.textContent.trim() === TEKS_ANCHOR);
+    if (!anchor) {
+      console.warn('⚠️ "' + TEKS_ANCHOR + '" tidak ditemukan di navigasi.');
+      return;
+    }
+    if (anchor.parentElement.querySelector('.nav-pelengkap')) return;
+
+    const btn = document.createElement('a');
+    btn.className = 'nav-pelengkap';
+    btn.href = URL_TARGET;
+    btn.target = TARGET_FRAME;
+    btn.textContent = TEKS_TOMBOL;
+    anchor.insertAdjacentElement('afterend', btn);
+    console.log('✅ Tombol "' + TEKS_TOMBOL + '" ditambahkan (Tema UCT06)');
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', injectTombol);
+  } else {
+    injectTombol();
+  }
+})();
+</script>
+
+<!-- ========== PATCH: STICKY TOP-BAR, BREADCRUMB & INTERNAL NAV (UCT06) ========== -->
+<style id="patch-sticky-nav-css">
+:root {
+  --uct06-primary:   #00E676;
+  --uct06-deep:      #004D40;
+  --uct06-accent:    #00FFA3;
+  --uct06-lime:      #B2FF59;
+  --uct06-dark:      #0A2E1F;
+  --uct06-glow:      rgba(0, 230, 118, 0.45);
+}
+
+#sticky-top-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10002;
+  display: none;
+  flex-direction: column;
+  box-shadow: 0 4px 20px rgba(0, 230, 118, 0.25);
+  background: #fff;
+}
+#sticky-top-container.active {
+  display: flex;
+}
+
+/* Top Bar — Gradient Hijau Neon */
+#sticky-top-container .s-topbar {
+  background: linear-gradient(135deg, #00E676 0%, #004D40 100%);
+  color: #fff;
+  padding: 8px 20px;
+  font-size: 0.82rem;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+#sticky-top-container .s-topbar a {
+  color: #B2FF59;
+  text-decoration: none;
+  font-weight: 700;
+  transition: all 0.3s ease;
+}
+#sticky-top-container .s-topbar a:hover {
+  color: #fff;
+  text-shadow: 0 0 10px rgba(0, 255, 163, 0.8);
+}
+
+/* Breadcrumb — Deep Green Transparan */
+#sticky-top-container .s-breadcrumb {
+  background: rgba(0, 77, 64, 0.95);
+  backdrop-filter: blur(10px) saturate(150%);
+  color: #fff;
+  padding: 8px 20px;
+  font-size: 0.82rem;
+  text-align: center;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0 auto;
+  width: fit-content;
+  border-radius: 0 0 15px 15px;
+  border: 1px solid rgba(0, 230, 118, 0.2);
+}
+#sticky-top-container .s-breadcrumb a {
+  color: #00FFA3;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+#sticky-top-container .s-breadcrumb a:hover {
+  color: #B2FF59;
+  text-shadow: 0 0 6px rgba(0, 255, 163, 0.6);
+}
+
+/* Glow Line "Candu" — efek neon berdenyut di bawah container */
+#sticky-top-container.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg,
+    transparent,
+    #00FFA3,
+    #00E676,
+    #00FFA3,
+    transparent
+  );
+  animation: uct06-glow-pulse 2.5s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes uct06-glow-pulse {
+  0%, 100% { opacity: 0.5; box-shadow: 0 0 6px #00E676; }
+  50%      { opacity: 1;   box-shadow: 0 0 14px #00FFA3; }
+}
+
+/* Internal Nav (Menu Sidebar) */
+.internal-nav {
+  top: var(--nav-sticky-top, 0px) !important;
+  z-index: 10001 !important;
+  transition: top 0.2s ease-out;
+}
+
+/* Accessibility: matikan animasi jika user prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  #sticky-top-container.active::after {
+    animation: none;
+  }
+}
+</style>
+
+<script id="patch-sticky-nav-js">
+(function() {
+  'use strict';
+  const topBar      = document.querySelector('.top-bar');
+  const breadcrumb  = document.querySelector('.breadcrumb-materi');
+  const internalNav = document.querySelector('.internal-nav');
+  const pageHeader  = document.querySelector('.page-header');
+  if (!topBar || !breadcrumb || !internalNav || !pageHeader) return;
+
+  const stickyContainer = document.createElement('div');
+  stickyContainer.id = 'sticky-top-container';
+
+  const sTopBar = topBar.cloneNode(true);
+  sTopBar.className = 's-topbar';
+  stickyContainer.appendChild(sTopBar);
+
+  const sBreadcrumb = breadcrumb.cloneNode(true);
+  sBreadcrumb.className = 's-breadcrumb';
+  stickyContainer.appendChild(sBreadcrumb);
+
+  document.body.appendChild(stickyContainer);
+
+  function updateStickyState() {
+    const headerRect = pageHeader.getBoundingClientRect();
+    const isScrolledPast = headerRect.bottom <= 0;
+    if (isScrolledPast) {
+      if (!stickyContainer.classList.contains('active')) {
+        stickyContainer.classList.add('active');
+        const containerHeight = stickyContainer.offsetHeight;
+        document.documentElement.style.setProperty('--nav-sticky-top', containerHeight + 'px');
+      }
+    } else {
+      if (stickyContainer.classList.contains('active')) {
+        stickyContainer.classList.remove('active');
+        document.documentElement.style.setProperty('--nav-sticky-top', '0px');
+      }
+    }
+  }
+
+  window.addEventListener('scroll', updateStickyState, { passive: true });
+  window.addEventListener('resize', updateStickyState, { passive: true });
+  updateStickyState();
+  console.log('[Patch UCT06] Sticky Top & Nav aktif — tema Ultra Candu Green');
+})();
+</script>
+
+<!-- ========== PATCH: OFFSET JUMP + JARAK NAPAS JUDUL ========== -->
+<style id="patch-jump-offset-css">
+.materi-section {
+  scroll-margin-top: 180px !important;
+}
+.materi-section::before {
+  content: '';
+  display: block;
+  height: 15px;
+}
+</style>
+
+<script id="patch-jump-offset-js">
+(function () {
+  'use strict';
+  function getTotalStickyHeight() {
+    let total = 0;
+    const stickyTop = document.getElementById('sticky-top-container');
+    if (stickyTop && stickyTop.classList.contains('active')) {
+      total += stickyTop.offsetHeight;
+    }
+    const nav = document.querySelector('.internal-nav');
+    if (nav) {
+      const navStyle = window.getComputedStyle(nav);
+      if (navStyle.position === 'sticky' || navStyle.position === 'fixed') {
+        total += nav.offsetHeight;
+      }
+    }
+    return total;
+  }
+
+  const originalScrollTo = window.scrollTo;
+  let jumpExtraOffset = 0;
+  window.scrollTo = function (options) {
+    if (options && typeof options === 'object' && options.top !== undefined) {
+      options = Object.assign({}, options);
+      options.top = (options.top || 0) - jumpExtraOffset;
+    }
+    return originalScrollTo.apply(this, arguments);
+  };
+
+  document.addEventListener('click', function (e) {
+    const target = e.target.closest('a[href^="#"]');
+    if (!target) return;
+    const href = target.getAttribute('href') || '';
+    if (!href.startsWith('#') || href.length < 2) return;
+    if (href.includes('.html')) return;
+    const el = document.querySelector(href);
+    if (!el) return;
+    const stickyH = getTotalStickyHeight();
+    jumpExtraOffset = stickyH + 25;
+    setTimeout(() => { jumpExtraOffset = 0; }, 300);
+  }, true);
+
+  window.addEventListener('load', function () {
+    if (location.hash && location.hash.length > 1) {
+      setTimeout(() => {
+        const stickyH = getTotalStickyHeight();
+        jumpExtraOffset = stickyH + 25;
+        setTimeout(() => { jumpExtraOffset = 0; }, 500);
+      }, 100);
+    }
+  });
+  console.log('[Patch UCT06] Jump Offset aktif.');
+})();
+</script>
+</body>
+</html>
