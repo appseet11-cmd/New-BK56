@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#4682B4">
+<title>Minat & Kegemaran Belajar | BK SMPN 56 Jakarta — Bidang Belajar</title>
+<meta name="description" content="Materi Bimbingan Konseling: Minat & Kegemaran Belajar untuk siswa SMP. Menemukan passion belajar, mengeksplorasi kegemaran, dan membangun kebiasaan belajar yang menyenangkan.">
+<meta name="keywords" content="minat belajar, kegemaran, passion, Holland RIASEC, eksplorasi minat, BK SMP, bimbingan belajar, interest and hobby">
+<meta name="author" content="Tim BK SMP Negeri 56 Jakarta">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://smpn56jkt.sch.id/bimbingan-konseling/belajar/minat-kegemaran-belajar.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+--primary: #4682B4;
+--primary-dark: #36648B;
+--secondary: #5F9EA0;
+--accent: #f39c12;
+--light: #ecf0f1;
+--dark: #2c3e50;
+--success: #27ae60;
+--white: #ffffff;
+--border: #e0e0e0;
+--belajar: #4682B4;
+--belajar-dark: #36648B;
+}
+html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+body {
+font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+line-height: 1.7;
+color: #333;
+background-color: #f5f6fa;
+-webkit-font-smoothing: antialiased;
+}
+.top-bar {
+background: linear-gradient(135deg, var(--belajar), var(--belajar-dark));
+color: #fff;
+padding: 10px 20px;
+font-size: 0.82rem;
+text-align: center;
+}
+.top-bar a { color: #ffd700; text-decoration: none; font-weight: 600; }
+.top-bar a:hover { text-decoration: underline; }
+.page-header {
+background: linear-gradient(135deg, var(--belajar), var(--belajar-dark));
+color: var(--white);
+padding: 50px 20px 40px;
+text-align: center;
+position: relative;
+overflow: hidden;
+}
+.page-header::before {
+content: '🎨';
+position: absolute;
+font-size: 15rem;
+opacity: 0.08;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+}
+.breadcrumb-materi {
+display: inline-flex;
+gap: 8px;
+align-items: center;
+background: rgba(255,255,255,0.15);
+padding: 6px 16px;
+border-radius: 20px;
+font-size: 0.82rem;
+margin-bottom: 20px;
+backdrop-filter: blur(10px);
+}
+.breadcrumb-materi a { color: #fff; text-decoration: none; }
+.breadcrumb-materi a:hover { text-decoration: underline; }
+.page-header h1 {
+font-size: 2.3rem;
+font-weight: 800;
+margin-bottom: 12px;
+position: relative;
+}
+.page-header .subtitle {
+font-size: 1.05rem;
+opacity: 0.95;
+max-width: 700px;
+margin: 0 auto;
+position: relative;
+}
+.badge-bidang {
+display: inline-block;
+background: rgba(255,255,255,0.2);
+padding: 5px 14px;
+border-radius: 15px;
+font-size: 0.78rem;
+font-weight: 600;
+margin-top: 15px;
+position: relative;
+}
+.internal-nav {
+background: var(--white);
+border-bottom: 2px solid var(--border);
+position: sticky;
+top: 0;
+z-index: 100;
+box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+overflow-x: auto;
+}
+.internal-nav ul {
+list-style: none;
+display: flex;
+justify-content: center;
+flex-wrap: nowrap;
+max-width: 1200px;
+margin: 0 auto;
+padding: 0 10px;
+}
+.internal-nav ul li a {
+color: var(--dark);
+text-decoration: none;
+padding: 14px 18px;
+display: block;
+font-size: 0.85rem;
+font-weight: 500;
+white-space: nowrap;
+border-bottom: 3px solid transparent;
+transition: all 0.3s;
+}
+.internal-nav ul li a:hover,
+.internal-nav ul li a.active {
+color: var(--belajar);
+border-bottom-color: var(--belajar);
+background: rgba(70, 130, 180, 0.05);
+}
+.container {
+max-width: 900px;
+margin: 0 auto;
+padding: 40px 20px;
+}
+.materi-section {
+background: var(--white);
+border-radius: 15px;
+padding: 35px;
+margin-bottom: 30px;
+box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+border-left: 5px solid var(--belajar);
+}
+.materi-section h2 {
+color: var(--belajar-dark);
+font-size: 1.5rem;
+margin-bottom: 18px;
+display: flex;
+align-items: center;
+gap: 10px;
+font-weight: 700;
+}
+.materi-section h2 .sec-icon {
+background: linear-gradient(135deg, var(--belajar), var(--belajar-dark));
+color: #fff;
+width: 40px;
+height: 40px;
+border-radius: 10px;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 1.2rem;
+flex-shrink: 0;
+}
+.materi-section p {
+color: #444;
+font-size: 0.95rem;
+margin-bottom: 12px;
+text-align: justify;
+}
+.materi-section ul, .materi-section ol {
+margin: 12px 0 12px 20px;
+color: #444;
+}
+.materi-section li {
+margin-bottom: 8px;
+font-size: 0.93rem;
+}
+.materi-section strong { color: var(--belajar-dark); }
+.highlight-box {
+background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+border-left: 4px solid var(--belajar);
+padding: 18px 22px;
+border-radius: 10px;
+margin: 18px 0;
+}
+.highlight-box h4 {
+color: var(--belajar-dark);
+margin-bottom: 8px;
+font-size: 1rem;
+}
+.highlight-box p {
+font-size: 0.9rem;
+margin: 0;
+}
+.quote-box {
+background: linear-gradient(135deg, #fff8e1, #ffecb3);
+border-radius: 12px;
+padding: 25px 30px;
+margin: 25px 0;
+position: relative;
+font-style: italic;
+color: #5d4037;
+text-align: center;
+font-size: 1.05rem;
+}
+.quote-box::before {
+content: '"';
+position: absolute;
+top: -10px;
+left: 15px;
+font-size: 4rem;
+color: var(--accent);
+opacity: 0.4;
+font-family: Georgia, serif;
+}
+.cta-box {
+background: linear-gradient(135deg, var(--belajar), var(--belajar-dark));
+color: #fff;
+padding: 30px;
+border-radius: 15px;
+text-align: center;
+margin: 30px 0;
+}
+.cta-box h3 {
+font-size: 1.3rem;
+margin-bottom: 10px;
+}
+.cta-box p {
+opacity: 0.95;
+margin-bottom: 18px;
+}
+.btn-cta {
+display: inline-block;
+background: var(--white);
+color: var(--belajar-dark);
+padding: 12px 28px;
+border-radius: 25px;
+text-decoration: none;
+font-weight: 600;
+transition: all 0.3s;
+margin: 5px;
+}
+.btn-cta:hover {
+transform: translateY(-2px);
+box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+footer {
+background: var(--dark);
+color: #bbb;
+text-align: center;
+padding: 25px 20px;
+font-size: 0.85rem;
+}
+footer a { color: var(--accent); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+@media (max-width: 768px) {
+.page-header h1 { font-size: 1.7rem; }
+.materi-section { padding: 25px 20px; }
+.materi-section h2 { font-size: 1.25rem; }
+.internal-nav ul { justify-content: flex-start; }
+}
+.internal-nav ul {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: 12px;
+list-style: none;
+padding: 0;
+margin: 0;
+}
+.internal-nav ul li a {
+font-size: 16px;
+text-decoration: none;
+color: #333;
+display: inline-flex;
+align-items: center;
+}
+.internal-nav ul li a.btn-back {
+font-size: inherit;
+font-weight: normal;
+}
+.internal-nav ul li a:hover,
+.internal-nav ul li a.btn-back:hover {
+color: #36648B;
+}
+</style>
+<!-- ========== PATCH UNIVERSAL: INSTANT JUMP + ANTI-OVERLAP ========== -->
+<style id="patch-instant-jump-css">
+  html {
+    scroll-behavior: auto !important;
+    scroll-padding-top: 120px !important; /* offset lebih besar dari tinggi navbar */
+  }
+  html, body, main, section, .container, .materi-section {
+    scroll-snap-type: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+  /* Pastikan section punya padding-top cukup agar tidak tertutup */
+  .materi-section {
+    scroll-margin-top: 120px !important;
+  }
+</style>
+</head>
+<body>
+<div class="top-bar">
+📚 Materi Bidang Belajar |
+<a href="https://appseet11-cmd.github.io/New-BK56/" target="_self">🏠 BK SMPN 56</a> |
+<a href="evaluasi-proses.html" target="_self">📋 Evaluasi Proses</a> |
+<a href="evaluasi-hasil.html" target="_self">📊 Evaluasi Hasil</a> |
+<a href="materi-resources.html" target="_self">📎 Download Materi</a>
+</div>
+<header class="page-header">
+<div class="breadcrumb-materi">
+<a href="../index.html" target="_self">BK</a> ›
+<a href="../index.html#bidang-layanan" target="_self">Bidang Belajar</a> ›
+<span>Minat & Kegemaran Belajar</span>
+</div>
+<h1>🎨 Minat & Kegemaran Belajar</h1>
+<p class="subtitle">Temukan apa yang membuat matamu berbinar. Karena belajar paling nikmat adalah saat kamu melakukannya dengan hati yang gembira.</p>
+<span class="badge-bidang">Bidang Belajar • Kelas VII - IX SMP</span>
+</header>
+<nav class="internal-nav" aria-label="Navigasi Materi">
+<ul>
+<li><a href="#pendahuluan" class="active">Pendahuluan</a></li>
+<li><a href="#pemahaman">Pemahaman</a></li>
+<li><a href="#materi-inti">Materi Inti</a></li>
+<li><a href="#permasalahan">Tantangan</a></li>
+<li><a href="#solusi">Solusi</a></li>
+<li><a href="#kesimpulan">Kesimpulan</a></li>
+<li><a href="https://appseet11-cmd.github.io/New-BK56/#bidang-layanan" class="btn-back">← Back</a></li>
+</ul>
+</nav>
+<main class="container">
+<section class="materi-section" id="pendahuluan">
+<h2><span class="sec-icon">1</span> Pendahuluan</h2>
+<p>Pernahkah kamu asyik membaca buku tentang luar angkasa sampai lupa waktu? Atau tidak sabar menunggu jam praktikum IPA karena kamu suka bereksperimen? Atau justru kamu lebih suka menggambar, menulis cerita, atau membuat video?</p>
+<p>Itulah <strong>minat dan kegemaran</strong> — sesuatu yang membuat hatimu "hidup" saat melakukannya. Ketika kamu belajar sesuatu yang kamu minati, otakmu bekerja lebih optimal, ingatan lebih kuat, dan prosesnya terasa menyenangkan — bukan seperti beban.</p>
+<p>Masalahnya, banyak siswa SMP yang <strong>belum tahu apa yang sebenarnya mereka minati</strong>. Mereka belajar hanya karena "disuruh" atau "harus", tanpa pernah bertanya pada diri sendiri: <em>"Sebenarnya, apa yang membuatku bersemangat?"</em></p>
+<p>Materi ini akan membantumu <strong>menjelajahi dunia minat dan kegemaran</strong>, mengenal berbagai tipe minat belajar (melalui teori Holland), serta menemukan "passion" belajarmu sendiri — yang akan menjadi kompas untuk pilihan ekskul, jurusan SMA, hingga karir di masa depan.</p>
+<div class="highlight-box">
+<h4>🎯 Tujuan Pembelajaran</h4>
+<p>Setelah mempelajari materi ini, siswa diharapkan mampu: (1) Membedakan minat, kegemaran, dan bakat, (2) Mengidentifikasi tipe minat belajarnya melalui teori Holland RIASEC, (3) Mengeksplorasi berbagai kegemaran belajar yang sesuai dengan kepribadian, dan (4) Merancang rencana pengembangan minat dan kegemaran pribadi.</p>
+</div>
+</section>
+<section class="materi-section" id="pemahaman">
+<h2><span class="sec-icon">2</span> Pemahaman Konsep</h2>
+<h3 style="color:var(--belajar-dark); margin: 18px 0 10px;">🔍 Apa itu Minat?</h3>
+<p><strong>Minat</strong> (interest) adalah <strong>kecenderungan hati yang tinggi</strong> terhadap sesuatu — aktivitas, mata pelajaran, topik, atau bidang tertentu. Minat ditandai dengan:</p>
+<ul>
+<li>Rasa <strong>senang</strong> saat melakukannya</li>
+<li>Kecenderungan untuk <strong>melakukan secara sukarela</strong>, tanpa disuruh</li>
+<li>Perasaan <strong>penasaran</strong> dan ingin tahu lebih dalam</li>
+<li><strong>Perhatian yang fokus</strong> — waktu terasa cepat berlalu saat melakukannya</li>
+</ul>
+<h3 style="color:var(--belajar-dark); margin: 18px 0 10px;">🎯 Apa itu Kegemaran?</h3>
+<p><strong>Kegemaran</strong> (hobby) adalah <strong>aktivitas yang dilakukan secara rutin</strong> di waktu luang karena menyenangkan. Kegemaran adalah <strong>wujud nyata dari minat</strong> — ketika minat dipraktikkan secara konsisten.</p>
+<h3 style="color:var(--belajar-dark); margin: 18px 0 10px;">💎 Apa itu Bakat?</h3>
+<p><strong>Bakat</strong> (aptitude) adalah <strong>potensi alami</strong> yang dimiliki seseorang untuk menguasai suatu bidang dengan lebih cepat. Bakat adalah "modal awal" — tapi tanpa latihan, bakat tidak akan berkembang.</p>
+<h3 style="color:var(--belajar-dark); margin: 18px 0 10px;">🔗 Hubungan Minat, Kegemaran, & Bakat</h3>
+<div class="highlight-box">
+<h4>📝 Rumus Kesuksesan</h4>
+<p><strong>Bakat × Minat × Latihan = Keahlian</strong></p>
+<p>Kamu mungkin punya bakat musik (potensi), tapi jika tidak berminat dan tidak latihan, kamu tidak akan jadi musisi. Sebaliknya, meskipun bakatmu biasa saja, jika kamu <strong>sangat berminat dan rajin latihan</strong>, kamu bisa mengungguli yang berbakat tapi malas.</p>
+</div>
+<div class="quote-box">
+Genius is 1% inspiration and 99% perspiration.<br>
+— Thomas Alva Edison
+</div>
+<h3 style="color:var(--belajar-dark); margin: 18px 0 10px;">🎨 Mengapa Minat Belajar Penting?</h3>
+<ul>
+<li><strong>Meningkatkan motivasi intrinsik</strong> — belajar karena senang, bukan karena paksaan</li>
+<li><strong>Mempertajam fokus</strong> — otak lebih mudah konsentrasi pada hal yang diminati</li>
+<li><strong>Memperkuat ingatan</strong> — informasi yang dipelajari dengan minat lebih mudah diingat</li>
+<li><strong>Mengarahkan pilihan masa depan</strong> — minat SMP bisa jadi fondasi jurusan SMA dan karir</li>
+<li><strong>Meningkatkan kesejahteraan mental</strong> — melakukan hal yang disukai mengurangi stres</li>
+</ul>
+</section>
+<section class="materi-section" id="materi-inti">
+<h2><span class="sec-icon">3</span> Materi Inti</h2>
+<h3 style="color:var(--belajar-dark); margin-bottom: 12px;">🌟 A. Ciri Siswa yang Memiliki Minat & Kegemaran Belajar yang Jelas</h3>
+<ol>
+<li><strong>Punya "mata berbinar"</strong> saat membicarakan topik yang diminati</li>
+<li><strong>Sukarela mencari informasi</strong> — tidak menunggu disuruh guru atau orang tua</li>
+<li><strong>Punya koleksi</strong> — buku, video, alat, atau benda terkait minatnya</li>
+<li><strong>Bergaul dengan komunitas</strong> yang satu minat</li>
+<li><strong>Tidak cepat bosan</strong> — bisa berjam-jam menekuni hal yang diminati</li>
+<li><strong>Ingin berbagi</strong> — senang menceritakan atau mengajarkan minatnya pada orang lain</li>
+<li><strong>Punya impian</strong> — tahu arah ke mana minat ini bisa membawanya</li>
+</ol>
+<h3 style="color:var(--belajar-dark); margin: 20px 0 12px;">🧭 B. Teori Holland RIASEC — 6 Tipe Minat</h3>
+<p>Psikolog John Holland mengidentifikasi <strong>6 tipe kepribadian/minat</strong> yang dimiliki setiap orang. Kamu mungkin dominan di satu tipe, atau kombinasi beberapa:</p>
+<div class="highlight-box">
+<h4>🎯 6 Tipe Minat Holland (RIASEC)</h4>
+<p><strong>🔧 R — Realistic (Realistis)</strong><br>
+Suka bekerja dengan benda, alat, mesin, tanaman, atau hewan. Praktis dan suka hal konkret.<br>
+<em>Minat belajar: IPA terapan, teknologi, olahraga, pertukangan, berkebun</em><br>
+<em>Kegemaran: merakit robot, bersepeda, memancing, coding</em></p>
+<p><strong>🔬 I — Investigative (Penyelidik)</strong><br>
+Suka mengamati, menganalisis, meneliti, dan memecahkan masalah. Penasaran dan logis.<br>
+<em>Minat belajar: matematika, IPA, sains, riset</em><br>
+<em>Kegemaran: eksperimen, teka-teki, catur, membaca buku sains</em></p>
+<p><strong>🎨 A — Artistic (Artistik)</strong><br>
+Suka berkreasi, berimajinasi, dan mengekspresikan diri. Kreatif dan orisinal.<br>
+<em>Minat belajar: seni rupa, musik, tari, sastra, bahasa</em><br>
+<em>Kegemaran: menggambar, menulis, bermain musik, fotografi, membuat video</em></p>
+<p><strong>🤝 S — Social (Sosial)</strong><br>
+Suka membantu, mengajar, merawat, dan bekerja dengan orang lain. Empatik dan peduli.<br>
+<em>Minat belajar: IPS, bahasa, bimbingan sebaya, psikologi</em><br>
+<em>Kegemaran: jadi tutor sebaya, volunteering, diskusi, public speaking</em></p>
+<p><strong>💼 E — Enterprising (Wiraswasta)</strong><br>
+Suka memimpin, memengaruhi, dan mengelola. Percaya diri dan berorientasi tujuan.<br>
+<em>Minat belajar: ekonomi, kewirausahaan, organisasi</em><br>
+<em>Kegemaran: jadi ketua OSIS, bisnis kecil, debat, marketing</em></p>
+<p><strong>📊 C — Conventional (Konvensional)</strong><br>
+Suka bekerja dengan data, detail, dan prosedur. Terorganisir dan teliti.<br>
+<em>Minat belajar: matematika, akuntansi, administrasi</em><br>
+<em>Kegemaran: mengoleksi, mengarsip, membuat jadwal, budgeting</em></p>
+</div>
+<p>💡 <strong>Tips:</strong> Kebanyakan orang adalah kombinasi 2-3 tipe. Misalnya kamu mungkin <strong>Artistic-Social</strong> (suka seni dan membantu orang) atau <strong>Investigative-Realistic</strong> (suka riset dan hal praktis).</p>
+<h3 style="color:var(--belajar-dark); margin: 20px 0 12px;">🔎 C. Cara Menemukan Minat & Kegemaranmu</h3>
+<ol>
+<li><strong>📝 Tulis "Daftar Hal yang Membuatmu Berbinar"</strong> — apa saja yang membuatmu lupa waktu? Baca, gambar, hitung, olahraga, mengajar teman? Tuliskan semuanya.</li>
+<li><strong>🧪 Coba Banyak Hal</strong> — ikuti berbagai ekskul, lomba, workshop. Kamu tidak akan tahu suka sesuatu sebelum mencobanya.</li>
+<li><strong>👀 Perhatikan "Flow"</strong> — kapan kamu merasa benar-benar tenggelam dalam aktivitas? Itu tanda minat kuat.</li>
+<li><strong>💬 Tanya Orang Terdekat</strong> — "Menurutmu, aku paling senang ngapain?" Teman dan keluarga sering melihat minatmu lebih jelas daripada dirimu sendiri.</li>
+<li><strong>📚 Ikuti Tes Minat Bakat</strong> — manfaatkan layanan asesmen dari guru BK untuk pemetaan yang lebih objektif.</li>
+<li><strong>🌱 Beri Waktu</strong> — minat bisa berkembang. Jangan buru-buru memutuskan. Eksplorasi adalah kunci.</li>
+</ol>
+<h3 style="color:var(--belajar-dark); margin: 20px 0 12px;">💡 D. Mengubah Minat Menjadi Kegemaran Belajar</h3>
+<p>Minat saja tidak cukup — ia harus dipraktikkan agar menjadi kegemaran yang bermakna:</p>
+<ul>
+<li><strong>📅 Jadwalkan waktu khusus</strong> — misal: setiap Sabtu pagi = waktu menggambar, setiap Selasa sore = waktu coding</li>
+<li><strong>🎯 Tetapkan target kecil</strong> — "Bulan ini aku ingin selesai baca 2 buku novel favorit"</li>
+<li><strong>📓 Dokumentasikan progres</strong> — jurnal, portofolio, atau koleksi karya</li>
+<li><strong>👥 Cari komunitas</strong> — bergabung dengan klub, forum, atau grup yang satu minat</li>
+<li><strong>🏆 Ikuti kompetisi atau pameran</strong> — tantangan eksternal memotivasi perkembangan</li>
+<li><strong>🎓 Hubungkan dengan pelajaran sekolah</strong> — jika kamu suka game, pelajari logika matematika di baliknya; jika suka musik, pelajari fisika suara</li>
+</ul>
+<h3 style="color:var(--belajar-dark); margin: 20px 0 12px;">📿 E. Landasan Spiritual & Nilai Luhur</h3>
+<p>Menemukan dan mengembangkan minat adalah bagian dari <strong>mensyukuri anugerah Tuhan</strong>:</p>
+<ul>
+<li><strong>Islam:</strong> <em>"Dan tidak ada suatu pun melainkan ada sisi kepunyaan Allah."</em> (QS. Al-Hijr: 21) — setiap minat adalah anugerah yang harus dikembangkan</li>
+<li><strong>Kristen:</strong> <em>"Setiap orang mempunyai karunia yang berbeda-beda..."</em> (Roma 12:6) — mengembangkan minat adalah mengembangkan talenta dari Tuhan</li>
+<li><strong>Buddha:</strong> <em>"Pikiran adalah pelukis kehidupan."</em> — dengan minat yang positif, kita melukis masa depan yang indah</li>
+<li><strong>Pancasila Sila ke-5:</strong> setiap anak berhak mengembangkan potensinya secara optimal</li>
+</ul>
+<div class="highlight-box">
+<h4>💡 Tahukah Kamu?</h4>
+<p>Menurut penelitian dari University of Chicago, siswa yang belajar sesuai minatnya memiliki <strong>tingkat retensi memori 70% lebih tinggi</strong> dan <strong>motivasi belajar 3x lebih kuat</strong> dibanding yang belajar tanpa minat. Artinya, menemukan minat bukan sekadar "hobi" — ia adalah <strong>strategi belajar paling efektif</strong>!</p>
+</div>
+</section>
+<section class="materi-section" id="permasalahan">
+<h2><span class="sec-icon">4</span> Tantangan yang Sering Muncul</h2>
+<p>Dalam menemukan dan mengembangkan minat & kegemaran belajar, siswa SMP sering menghadapi beberapa tantangan berikut:</p>
+<ol>
+<li>
+<strong>🤷 "Aku Tidak Tahu Apa Minatku"</strong>
+<p>Banyak siswa merasa "kosong" — tidak punya minat khusus. Ini wajar di usia SMP, tapi bisa membuat cemas jika terus dibiarkan tanpa eksplorasi.</p>
+</li>
+<li>
+<strong>👨‍👩‍👧 Tekanan Orang Tua</strong>
+<p>Orang tua memaksa anak mengambil ekskul atau les yang tidak diminati — misal: harus les matematika padahal anak lebih suka seni. Akibatnya: minat alami terpendam.</p>
+</li>
+<li>
+<strong>📱 Minat yang Terlalu Banyak (atau Terlalu Cepat Berubah)</strong>
+<p>Minggu ini suka K-Pop, minggu depan suka basket, lalu tiba-tiba ingin jadi YouTuber. Minat yang berganti-ganti membuat tidak ada yang benar-benar mendalam.</p>
+</li>
+<li>
+<strong>😒 Minat Dianggap "Tidak Berguna"</strong>
+<p>"Ngapain belajar menggambar? Nanti juga nggak jadi pelukis!" Pandangan sempit ini membunuh kreativitas dan passion anak.</p>
+</li>
+<li>
+<strong>🎭 Ikut-ikutan Teman</strong>
+<p>Mengikuti minat teman agar tidak dikucilkan, padahal hati tidak benar-benar tertarik. Akibatnya: kehilangan jati diri.</p>
+</li>
+<li>
+<strong>💸 Keterbatasan Akses</strong>
+<p>Tidak punya alat, biaya, atau fasilitas untuk mengembangkan minat. Misal: suka musik tapi tidak punya instrumen; suka coding tapi tidak punya laptop.</p>
+</li>
+<li>
+<strong>📚 Beban Akademik Mengalahkan Minat</strong>
+<p>PR dan les menumpuk, tidak ada waktu lagi untuk mengembangkan kegemaran. Akibatnya: hidup terasa hambar dan burnout.</p>
+</li>
+<li>
+<strong>🏫 Sekolah Tidak Mendukung</strong>
+<p>Kurikulum kaku, tidak ada ekskul yang sesuai, atau guru yang meremehkan minat non-akademik siswa.</p>
+</li>
+</ol>
+</section>
+<section class="materi-section" id="solusi">
+<h2><span class="sec-icon">5</span> Solusi & Strategi</h2>
+<h3 style="color:var(--belajar-dark); margin: 15px 0 10px;">✅ 1. Lakukan "Eksplorasi 30 Hari"</h3>
+<p>Pilih satu aktivitas baru yang belum pernah kamu coba. Lakukan selama 30 hari berturut-turut, minimal 15 menit/hari. Setelah 30 hari, evaluasi: <em>"Apakah aku masih tertarik? Atau sudah bosan?"</em> Jika masih tertarik — itu mungkin minat sejatimu.</p>
+<h3 style="color:var(--belajar-dark); margin: 15px 0 10px;">✅ 2. Buat "Jurnal Minat"</h3>
+<p>Setiap minggu, tuliskan: apa yang membuatmu bersemangat minggu ini? Topik apa yang kamu baca tanpa disuruh? Video apa yang kamu tonton sampai habis? Setelah 3 bulan, kamu akan melihat <strong>pola minatmu</strong>.</p>
+<h3 style="color:var(--belajar-dark); margin: 15px 0 10px;">✅ 3. Ikuti Tes RIASEC Sederhana</h3>
+<p>Banyak tes minat bakat gratis di internet. Atau minta guru BK-mu untuk melakukan asesmen. Hasilnya bukan vonis, tapi <strong>peta awal</strong> untuk eksplorasi lebih lanjut.</p>
+<h3 style="color:var(--belajar-dark); margin: 15px 0 10px;">✅ 4. Bicara Jujur dengan Orang Tua</h3>
+<p>Sampaikan dengan sopan: <em>"Aku ingin mencoba ekskul X karena aku tertarik di bidang ini. Bolehkah aku mencobanya selama satu semester?"</em> Berikan alasan logis — orang tua biasanya lebih menerima jika kamu serius.</p>
+<h3 style="color:var(--belajar-dark); margin: 15px 0 10px;">✅ 5. Hubungkan Minat dengan Pelajaran Sekolah</h3>
+<p>Contoh:</p>
+<ul>
+<li>Suka game → pelajari logika matematika & bahasa Inggris</li>
+<li>Suka masak → pelajari kimia (reaksi makanan) & biologi (nutrisi)</li>
+<li>Suka film → pelajari bahasa Indonesia (menulis skenario) & seni budaya</li>
+<li>Suka olahraga → pelajari biologi (anatomi tubuh) & fisika (gerak)</li>
+</ul>
+<p>Dengan begini, pelajaran sekolah terasa <strong>relevan</strong> dengan minatmu.</p>
+<h3 style="color:var(--belajar-dark); margin: 15px 0 10px;">✅ 6. Cari Role Model</h3>
+<p>Ikuti tokoh-tokoh yang sukses di bidang yang kamu minati. Baca biografi mereka, tonton wawancara, pelajari perjalanan mereka. Kamu akan terinspirasi dan tahu <strong>seperti apa masa depan yang mungkin kamu raih</strong>.</p>
+<h3 style="color:var(--belajar-dark); margin: 15px 0 10px;">✅ 7. Manfaatkan Sumber Gratis di Internet</h3>
+<p>Keterbatasan akses bukan alasan. Ada ribuan sumber belajar gratis:</p>
+<ul>
+<li><strong>YouTube</strong> — tutorial apapun (Kok Bisa?, SainsPopuler, Khan Academy)</li>
+<li><strong>Perpustakaan digital</strong> — iPusnas, Google Books</li>
+<li><strong>Kursus online gratis</strong> — Coursera, Ruangguru (beberapa gratis), Dicoding</li>
+<li><strong>Komunitas online</strong> — forum Reddit, Discord, grup Facebook sesuai minat</li>
+</ul>
+<h3 style="color:var(--belajar-dark); margin: 15px 0 10px;">✅ 8. Seimbangkan Akademik & Kegemaran</h3>
+<p>Gunakan prinsip <strong>80/20</strong>: 80% waktu untuk kewajiban akademik, 20% untuk mengembangkan kegemaran. Jangan korbankan salah satunya — keduanya penting untuk pertumbuhan utuh.</p>
+<h3 style="color:var(--belajar-dark); margin: 15px 0 10px;">✅ 9. Jangan Takut Berubah</h3>
+<p>Minat boleh berubah — itu tanda kamu sedang <strong>tumbuh dan mengeksplorasi</strong>. Yang penting: setiap minat yang kamu coba meninggalkan <strong>pelajaran dan keterampilan</strong> yang bermanfaat.</p>
+<div class="quote-box">
+Jangan tanya apa yang dunia butuhkan.<br>
+Tanya apa yang membuat jiwamu hidup,<br>
+lalu lakukan itu.<br>
+Karena dunia butuh orang yang hidup.
+</div>
+</section>
+<section class="materi-section" id="kesimpulan">
+<h2><span class="sec-icon">6</span> Kesimpulan</h2>
+<p>Minat dan kegemaran belajar adalah <strong>kompass</strong> yang akan membimbingmu menuju versi terbaik dirimu. Mereka bukan kemewahan — mereka adalah <strong>kebutuhan</strong> untuk hidup yang bermakna dan prestasi yang optimal.</p>
+<p>Ingatlah tiga hal penting:</p>
+<ol>
+<li><strong>Setiap orang punya minat unik</strong> — tidak ada yang "lebih baik" atau "lebih buruk". Yang penting adalah kejujuran pada diri sendiri</li>
+<li><strong>Minat harus dipraktikkan</strong> — minat yang hanya disimpan di hati tidak akan berkembang. Luangkan waktu, tenaga, dan pikiran untuk menghidupkannya</li>
+<li><strong>Perjalanan menemukan minat adalah proses</strong> — tidak perlu buru-buru. Nikmati proses eksplorasinya, dan percayalah bahwa kamu akan menemukan apa yang membuat hatimu berbinar</li>
+</ol>
+<div class="highlight-box">
+<h4>🌈 Pesan Penutup</h4>
+<p>Kamu adalah <strong>karya seni yang unik</strong> — tidak ada satu pun orang di dunia ini yang memiliki kombinasi minat, kegemaran, dan kepribadian persis sepertimu. Itu adalah kekuatan, bukan kelemahan. Mulailah hari ini — dengan satu pertanyaan sederhana: <em>"Apa yang membuatku bersemangat?"</em> Lalu kejar jawaban itu dengan sepenuh hati. Karena pada akhirnya, <strong>hidup yang bermakna adalah hidup yang dijalani dengan minat dan kegemaran yang membuat jiwamu bernyanyi</strong>.</p>
+</div>
+<div class="cta-box">
+<h3>📝 Lanjutkan Evaluasi</h3>
+<p>Setelah mempelajari materi, lanjutkan dengan mengisi instrumen evaluasi untuk mengukur pemahamanmu.</p>
+<a href="evaluasi-hasil.html" target="_self" class="btn-cta">📊 Isi Evaluasi Hasil (Siswa)</a>
+<a href="evaluasi-proses.html" target="_self" class="btn-cta">📋 Evaluasi Proses (Guru BK)</a>
+<a href="materi-resources.html" target="_self" class="btn-cta">📂 Download Materi</a>
+<a href="../index.html#bidang-layanan" target="_self" class="btn-cta">🏠 Kembali ke Bidang Layanan</a>
+</div>
+</section>
+</main>
+<footer>
+<p>&copy; 2026 <strong>Unit BK SMP Negeri 56 Jakarta</strong> — Bidang Belajar</p>
+<p style="margin-top:5px;">Bagian dari <a href="../index.html" target="_self">smpn56jkt.sch.id/bimbingan-konseling</a></p>
+</footer>
+<script>
+const navLinks = document.querySelectorAll('.internal-nav ul li a');
+const sections = document.querySelectorAll('.materi-section');
+window.addEventListener('scroll', () => {
+let current = '';
+sections.forEach(sec => {
+if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
+});
+navLinks.forEach(link => {
+link.classList.remove('active');
+if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+});
+}, { passive: true });
+</script>
+<!-- ========== PATCH UNIVERSAL: INSTANT JUMP + ANTI-OVERLAP (JS) ========== -->
+<script id="patch-instant-jump-js">
+(function () {
+  'use strict';
+
+  // Matikan smooth scroll
+  document.documentElement.style.scrollBehavior = 'auto';
+  document.body.style.scrollBehavior = 'auto';
+
+  /**
+   * Hitung offset navbar secara dinamis
+   * (tinggi navbar sticky + sedikit jarak napas)
+   */
+  function getNavOffset() {
+    const nav = document.querySelector('.internal-nav');
+    const topBar = document.querySelector('.top-bar');
+    let offset = 20; // jarak napas default
+
+    if (nav) {
+      offset += nav.offsetHeight;
+    }
+    if (topBar && window.getComputedStyle(topBar).position !== 'fixed') {
+      // topBar tidak fixed, jadi tidak perlu ditambah
+    }
+    return offset;
+  }
+
+  /**
+   * Fungsi instant jump ke elemen target
+   */
+  function instantJumpTo(selector) {
+    const el = document.querySelector(selector);
+    if (!el) return;
+
+    const offset = getNavOffset();
+    const elRect = el.getBoundingClientRect();
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    const targetTop = elRect.top + scrollTop - offset;
+
+    // Langsung lompat — tanpa animasi
+    window.scrollTo({ top: targetTop, behavior: 'auto' });
+
+    // Update URL hash tanpa trigger scroll ulang
+    if (history.replaceState) {
+      history.replaceState(null, '', selector);
+    } else {
+      location.hash = selector;
+    }
+
+    // Fokus untuk aksesibilitas (tanpa scroll)
+    el.setAttribute('tabindex', '-1');
+    el.focus({ preventScroll: true });
+  }
+
+  // Intersep SEMUA klik pada link internal & tombol navigasi
+  document.addEventListener('click', function (e) {
+    const target = e.target.closest('a[href^="#"], a[href*="#"]');
+    if (!target) return;
+
+    const href = target.getAttribute('href') || '';
+
+    // Jika anchor mengarah ke halaman lain (page.html#section)
+    if (href.includes('.html#') || href.includes('.htm#')) {
+      try { sessionStorage.setItem('instantJump', '1'); } catch (_) {}
+      return; // biarkan navigasi normal
+    }
+
+    // Anchor di halaman yang sama → instant jump
+    if (href.startsWith('#') && href.length > 1) {
+      e.preventDefault();
+      instantJumpTo(href);
+    }
+  }, true);
+
+  // Saat halaman dimuat dengan hash (dari link eksternal)
+  window.addEventListener('load', function () {
+    try { sessionStorage.removeItem('instantJump'); } catch (_) {}
+    if (location.hash && location.hash.length > 1) {
+      // Tunggu sebentar agar layout stabil
+      setTimeout(function () {
+        instantJumpTo(location.hash);
+      }, 50);
+    }
+  });
+
+  // Override scrollIntoView agar selalu instant + dengan offset
+  const originalScrollIntoView = Element.prototype.scrollIntoView;
+  Element.prototype.scrollIntoView = function (options) {
+    const offset = getNavOffset();
+    const elRect = this.getBoundingClientRect();
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    const targetTop = elRect.top + scrollTop - offset;
+    window.scrollTo({ top: targetTop, behavior: 'auto' });
+  };
+
+  console.log('[Patch] Instant Jump + Anti-Overlap aktif. Offset navbar:', getNavOffset() + 'px');
+})();
+</script>
+<!-- ============================================= -->
+<!-- 💙 PATCH UNIVERSAL: TEMA ULTRA CANDY BLUE     -->
+<!--    UCT04 — Biru Neon "Candy"                  -->
+<!-- ============================================= -->
+<style>
+.nav-pelengkap {
+  background: transparent !important;
+  border: none !important;
+  color: inherit !important;
+  font: inherit !important;
+  padding: 8px 14px !important;
+  text-decoration: none !important;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+.nav-pelengkap:hover {
+  color: #00E5FF !important;
+  text-shadow: 0 0 8px rgba(0, 229, 255, 0.6);
+}
+</style>
+
+<script>
+(function() {
+  'use strict';
+  // ============================================
+  // ⚙️ KONFIGURASI — GANTI SESUAI KEBUTUHAN
+  // ============================================
+  const URL_TARGET   = 'materi-resources.html';
+  const TEKS_TOMBOL  = 'Materi Pelengkap';
+  const TEKS_ANCHOR  = 'Materi Inti';
+  const TARGET_FRAME = '_self';
+
+  function injectTombol() {
+    const anchor = Array.from(document.querySelectorAll('a, button, [role="button"]'))
+      .find(el => el.textContent.trim() === TEKS_ANCHOR);
+    if (!anchor) {
+      console.warn('⚠️ "' + TEKS_ANCHOR + '" tidak ditemukan di navigasi.');
+      return;
+    }
+    if (anchor.parentElement.querySelector('.nav-pelengkap')) return;
+
+    const btn = document.createElement('a');
+    btn.className = 'nav-pelengkap';
+    btn.href = URL_TARGET;
+    btn.target = TARGET_FRAME;
+    btn.textContent = TEKS_TOMBOL;
+    anchor.insertAdjacentElement('afterend', btn);
+    console.log('✅ Tombol "' + TEKS_TOMBOL + '" ditambahkan (Tema UCT04)');
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', injectTombol);
+  } else {
+    injectTombol();
+  }
+})();
+</script>
+
+<!-- ========== PATCH: STICKY TOP-BAR, BREADCRUMB & INTERNAL NAV (UCT04) ========== -->
+<style id="patch-sticky-nav-css">
+:root {
+  --uct04-primary:   #2196F3;
+  --uct04-deep:      #0D47A1;
+  --uct04-accent:    #00E5FF;
+  --uct04-sky:       #80D8FF;
+  --uct04-dark:      #0A1929;
+  --uct04-candy:     #FF4081;
+  --uct04-glow:      rgba(33, 150, 243, 0.45);
+}
+
+#sticky-top-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10002;
+  display: none;
+  flex-direction: column;
+  box-shadow: 0 4px 20px rgba(33, 150, 243, 0.25);
+  background: #fff;
+}
+#sticky-top-container.active {
+  display: flex;
+}
+
+/* Top Bar — Gradient Biru Candy */
+#sticky-top-container .s-topbar {
+  background: linear-gradient(135deg, #2196F3 0%, #0D47A1 100%);
+  color: #fff;
+  padding: 8px 20px;
+  font-size: 0.82rem;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+#sticky-top-container .s-topbar a {
+  color: #80D8FF;
+  text-decoration: none;
+  font-weight: 700;
+  transition: all 0.3s ease;
+}
+#sticky-top-container .s-topbar a:hover {
+  color: #fff;
+  text-shadow: 0 0 10px rgba(0, 229, 255, 0.8);
+}
+
+/* Breadcrumb — Deep Blue Transparan */
+#sticky-top-container .s-breadcrumb {
+  background: rgba(13, 71, 161, 0.95);
+  backdrop-filter: blur(10px) saturate(150%);
+  color: #fff;
+  padding: 8px 20px;
+  font-size: 0.82rem;
+  text-align: center;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0 auto;
+  width: fit-content;
+  border-radius: 0 0 15px 15px;
+  border: 1px solid rgba(0, 229, 255, 0.2);
+}
+#sticky-top-container .s-breadcrumb a {
+  color: #00E5FF;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+#sticky-top-container .s-breadcrumb a:hover {
+  color: #80D8FF;
+  text-shadow: 0 0 6px rgba(0, 229, 255, 0.6);
+}
+
+/* Glow Line "Candy" — efek neon berdenyut di bawah container */
+#sticky-top-container.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg,
+    transparent,
+    #00E5FF,
+    #2196F3,
+    #FF4081,
+    #2196F3,
+    #00E5FF,
+    transparent
+  );
+  animation: uct04-candy-pulse 3s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes uct04-candy-pulse {
+  0%, 100% { opacity: 0.5; box-shadow: 0 0 6px #2196F3; }
+  50%      { opacity: 1;   box-shadow: 0 0 14px #00E5FF; }
+}
+
+/* Internal Nav (Menu Sidebar) */
+.internal-nav {
+  top: var(--nav-sticky-top, 0px) !important;
+  z-index: 10001 !important;
+  transition: top 0.2s ease-out;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  #sticky-top-container.active::after {
+    animation: none;
+  }
+}
+</style>
+
+<script id="patch-sticky-nav-js">
+(function() {
+  'use strict';
+  const topBar      = document.querySelector('.top-bar');
+  const breadcrumb  = document.querySelector('.breadcrumb-materi');
+  const internalNav = document.querySelector('.internal-nav');
+  const pageHeader  = document.querySelector('.page-header');
+  if (!topBar || !breadcrumb || !internalNav || !pageHeader) return;
+
+  const stickyContainer = document.createElement('div');
+  stickyContainer.id = 'sticky-top-container';
+
+  const sTopBar = topBar.cloneNode(true);
+  sTopBar.className = 's-topbar';
+  stickyContainer.appendChild(sTopBar);
+
+  const sBreadcrumb = breadcrumb.cloneNode(true);
+  sBreadcrumb.className = 's-breadcrumb';
+  stickyContainer.appendChild(sBreadcrumb);
+
+  document.body.appendChild(stickyContainer);
+
+  function updateStickyState() {
+    const headerRect = pageHeader.getBoundingClientRect();
+    const isScrolledPast = headerRect.bottom <= 0;
+    if (isScrolledPast) {
+      if (!stickyContainer.classList.contains('active')) {
+        stickyContainer.classList.add('active');
+        const containerHeight = stickyContainer.offsetHeight;
+        document.documentElement.style.setProperty('--nav-sticky-top', containerHeight + 'px');
+      }
+    } else {
+      if (stickyContainer.classList.contains('active')) {
+        stickyContainer.classList.remove('active');
+        document.documentElement.style.setProperty('--nav-sticky-top', '0px');
+      }
+    }
+  }
+
+  window.addEventListener('scroll', updateStickyState, { passive: true });
+  window.addEventListener('resize', updateStickyState, { passive: true });
+  updateStickyState();
+  console.log('[Patch UCT04] Sticky Top & Nav aktif — tema Ultra Candy Blue');
+})();
+</script>
+
+<!-- ========== PATCH: OFFSET JUMP + JARAK NAPAS JUDUL ========== -->
+<style id="patch-jump-offset-css">
+.materi-section {
+  scroll-margin-top: 180px !important;
+}
+.materi-section::before {
+  content: '';
+  display: block;
+  height: 15px;
+}
+</style>
+
+<script id="patch-jump-offset-js">
+(function () {
+  'use strict';
+  function getTotalStickyHeight() {
+    let total = 0;
+    const stickyTop = document.getElementById('sticky-top-container');
+    if (stickyTop && stickyTop.classList.contains('active')) {
+      total += stickyTop.offsetHeight;
+    }
+    const nav = document.querySelector('.internal-nav');
+    if (nav) {
+      const navStyle = window.getComputedStyle(nav);
+      if (navStyle.position === 'sticky' || navStyle.position === 'fixed') {
+        total += nav.offsetHeight;
+      }
+    }
+    return total;
+  }
+
+  const originalScrollTo = window.scrollTo;
+  let jumpExtraOffset = 0;
+  window.scrollTo = function (options) {
+    if (options && typeof options === 'object' && options.top !== undefined) {
+      options = Object.assign({}, options);
+      options.top = (options.top || 0) - jumpExtraOffset;
+    }
+    return originalScrollTo.apply(this, arguments);
+  };
+
+  document.addEventListener('click', function (e) {
+    const target = e.target.closest('a[href^="#"]');
+    if (!target) return;
+    const href = target.getAttribute('href') || '';
+    if (!href.startsWith('#') || href.length < 2) return;
+    if (href.includes('.html')) return;
+    const el = document.querySelector(href);
+    if (!el) return;
+    const stickyH = getTotalStickyHeight();
+    jumpExtraOffset = stickyH + 25;
+    setTimeout(() => { jumpExtraOffset = 0; }, 300);
+  }, true);
+
+  window.addEventListener('load', function () {
+    if (location.hash && location.hash.length > 1) {
+      setTimeout(() => {
+        const stickyH = getTotalStickyHeight();
+        jumpExtraOffset = stickyH + 25;
+        setTimeout(() => { jumpExtraOffset = 0; }, 500);
+      }, 100);
+    }
+  });
+  console.log('[Patch UCT04] Jump Offset aktif.');
+})();
+</script>
+</body>
+</html>
