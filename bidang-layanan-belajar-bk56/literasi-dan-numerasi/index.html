@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#4682B4">
+<title>Literasi & Numerasi | BK SMPN 56 Jakarta — Bidang Belajar</title>
+<meta name="description" content="Materi Bimbingan Konseling: Literasi & Numerasi untuk siswa SMP. Membangun kemampuan membaca kritis, memahami informasi, dan menerapkan matematika dalam kehidupan nyata.">
+<meta name="keywords" content="literasi, numerasi, membaca kritis, matematika kehidupan, PISA, BK SMP, bimbingan belajar, literacy, numeracy">
+<meta name="author" content="Tim BK SMP Negeri 56 Jakarta">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://smpn56jkt.sch.id/bimbingan-konseling/belajar/literasi-numerasi.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+--primary: #4682B4;
+--primary-dark: #36648B;
+--secondary: #5F9EA0;
+--accent: #f39c12;
+--light: #ecf0f1;
+--dark: #2c3e50;
+--success: #27ae60;
+--white: #ffffff;
+--border: #e0e0e0;
+--belajar: #4682B4;
+--belajar-dark: #36648B;
+}
+html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+body {
+font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+line-height: 1.7;
+color: #333;
+background-color: #f5f6fa;
+-webkit-font-smoothing: antialiased;
+}
+.top-bar {
+background: linear-gradient(135deg, var(--belajar), var(--belajar-dark));
+color: #fff;
+padding: 10px 20px;
+font-size: 0.82rem;
+text-align: center;
+}
+.top-bar a { color: #ffd700; text-decoration: none; font-weight: 600; }
+.top-bar a:hover { text-decoration: underline; }
+.page-header {
+background: linear-gradient(135deg, var(--belajar), var(--belajar-dark));
+color: var(--white);
+padding: 50px 20px 40px;
+text-align: center;
+position: relative;
+overflow: hidden;
+}
+.page-header::before {
+content: '📖';
+position: absolute;
+font-size: 15rem;
+opacity: 0.08;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+}
+.breadcrumb-materi {
+display: inline-flex;
+gap: 8px;
+align-items: center;
+background: rgba(255,255,255,0.15);
+padding: 6px 16px;
+border-radius: 20px;
+font-size: 0.82rem;
+margin-bottom: 20px;
+backdrop-filter: blur(10px);
+}
+.breadcrumb-materi a { color: #fff; text-decoration: none; }
+.breadcrumb-materi a:hover { text-decoration: underline; }
+.page-header h1 {
+font-size: 2.3rem;
+font-weight: 800;
+margin-bottom: 12px;
+position: relative;
+}
+.page-header .subtitle {
+font-size: 1.05rem;
+opacity: 0.95;
+max-width: 700px;
+margin: 0 auto;
+position: relative;
+}
+.badge-bidang {
+display: inline-block;
+background: rgba(255,255,255,0.2);
+padding: 5px 14px;
+border-radius: 15px;
+font-size: 0.78rem;
+font-weight: 600;
+margin-top: 15px;
+position: relative;
+}
+.internal-nav {
+background: var(--white);
+border-bottom: 2px solid var(--border);
+position: sticky;
+top: 0;
+z-index: 100;
+box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+overflow-x: auto;
+}
+.internal-nav ul {
+list-style: none;
+display: flex;
+justify-content: center;
+flex-wrap: nowrap;
+max-width: 1200px;
+margin: 0 auto;
+padding: 0 10px;
+}
+.internal-nav ul li a {
+color: var(--dark);
+text-decoration: none;
+padding: 14px 18px;
+display: block;
+font-size: 0.85rem;
+font-weight: 500;
+white-space: nowrap;
+border-bottom: 3px solid transparent;
+transition: all 0.3s;
+}
+.internal-nav ul li a:hover,
+.internal-nav ul li a.active {
+color: var(--belajar);
+border-bottom-color: var(--belajar);
+background: rgba(70, 130, 180, 0.05);
+}
+.container {
+max-width: 900px;
+margin: 0 auto;
+padding: 40px 20px;
+}
+.materi-section {
+background: var(--white);
+border-radius: 15px;
+padding: 35px;
+margin-bottom: 30px;
+box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+border-left: 5px solid var(--belajar);
+}
+.materi-section h2 {
+color: var(--belajar-dark);
+font-size: 1.5rem;
+margin-bottom: 18px;
+display: flex;
+align-items: center;
+gap: 10px;
+font-weight: 700;
+}
+.materi-section h2 .sec-icon {
+background: linear-gradient(135deg, var(--belajar), var(--belajar-dark));
+color: #fff;
+width: 40px;
+height: 40px;
+border-radius: 10px;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 1.2rem;
+flex-shrink: 0;
+}
+.materi-section p {
+color: #444;
+font-size: 0.95rem;
+margin-bottom: 12px;
+text-align: justify;
+}
+.materi-section ul, .materi-section ol {
+margin: 12px 0 12px 20px;
+color: #444;
+}
+.materi-section li {
+margin-bottom: 8px;
+font-size: 0.93rem;
+}
+.materi-section strong { color: var(--belajar-dark); }
+.highlight-box {
+background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+border-left: 4px solid var(--belajar);
+padding: 18px 22px;
+border-radius: 10px;
+margin: 18px 0;
+}
+.highlight-box h4 {
+color: var(--belajar-dark);
+margin-bottom: 8px;
+font-size: 1rem;
+}
+.highlight-box p {
+font-size: 0.9rem;
+margin: 0;
+}
+.quote-box {
+background: linear-gradient(135deg, #fff8e1, #ffecb3);
+border-radius: 12px;
+padding: 25px 30px;
+margin: 25px 0;
+position: relative;
+font-style: italic;
+color: #5d4037;
+text-align: center;
+font-size: 1.05rem;
+}
+.quote-box::before {
+content: '"';
+position: absolute;
+top: -10px;
+left: 15px;
+font-size: 4rem;
+color: var(--accent);
+opacity: 0.4;
+font-family: Georgia, serif;
+}
+.cta-box {
+background: linear-gradient(135deg, var(--belajar), var(--belajar-dark));
+color: #fff;
+padding: 30px;
+border-radius: 15px;
+text-align: center;
+margin: 30px 0;
+}
+.cta-box h3 {
+font-size: 1.3rem;
+margin-bottom: 10px;
+}
+.cta-box p {
+opacity: 0.95;
+margin-bottom: 18px;
+}
+.btn-cta {
+display: inline-block;
+background: var(--white);
+color: var(--belajar-dark);
+padding: 12px 28px;
+border-radius: 25px;
+text-decoration: none;
+font-weight: 600;
+transition: all 0.3s;
+margin: 5px;
+}
+.btn-cta:hover {
+transform: translateY(-2px);
+box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+footer {
+background: var(--dark);
+color: #bbb;
+text-align: center;
+padding: 25px 20px;
+font-size: 0.85rem;
+}
+footer a { color: var(--accent); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+@media (max-width: 768px) {
+.page-header h1 { font-size: 1.7rem; }
+.materi-section { padding: 25px 20px; }
+.materi-section h2 { font-size: 1.25rem; }
+.internal-nav ul { justify-content: flex-start; }
+}
+.internal-nav ul {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: 12px;
+list-style: none;
+padding: 0;
+margin: 0;
+}
+.internal-nav ul li a {
+font-size: 16px;
+text-decoration: none;
+color: #333;
+display: inline-flex;
+align-items: center;
+}
+.internal-nav ul li a.btn-back {
+font-size: inherit;
+font-weight: normal;
+}
+.internal-nav ul li a:hover,
+.internal-nav ul li a.btn-back:hover {
+color: #36648B;
+}
+</style>
+<!-- ========== PATCH UNIVERSAL: INSTANT JUMP + ANTI-OVERLAP ========== -->
+<style id="patch-instant-jump-css">
+  html {
+    scroll-behavior: auto !important;
+    scroll-padding-top: 120px !important; /* offset lebih besar dari tinggi navbar */
+  }
+  html, body, main, section, .container, .materi-section {
+    scroll-snap-type: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+  /* Pastikan section punya padding-top cukup agar tidak tertutup */
+  .materi-section {
+    scroll-margin-top: 120px !important;
+  }
+</style>
+</head>
+<body>
+<div class="top-bar">
+📚 Materi Bidang Belajar |
+<a href="https://appseet11-cmd.github.io/New-BK56/" target="_self">🏠 BK SMPN 56</a> |
+<a href="evaluasi-proses.html" target="_self">📋 Evaluasi Proses</a> |
+<a href="evaluasi-hasil.html" target="_self">📊 Evaluasi Hasil</a> |
+<a href="materi-resources.html" target="_self">📎 Download Materi</a>
+</div>
+<header class="page-header">
+<div class="breadcrumb-materi">
+<a href="../index.html" target="_self">BK</a> ›
+<a href="../index.html#bidang-layanan" target="_self">Bidang Belajar</a> ›
+<span>Literasi & Numerasi</span>
+</div>
+<h1>📖 Literasi & Numerasi</h1>
+<p class="subtitle">Dua sayap yang membuatmu terbang tinggi di abad 21. Membaca dunia dengan kritis, menghitung kehidupan dengan cerdas.</p>
+<span class="badge-bidang">Bidang Belajar • Kelas VII - IX SMP</span>
+</header>
+<nav class="internal-nav" aria-label="Navigasi Materi">
+<ul>
+<li><a href="#pendahuluan" class="active">Pendahuluan</a></li>
+<li><a href="#pemahaman">Pemahaman</a></li>
+<li><a href="#materi-inti">Materi Inti</a></li>
+<li><a href="#permasalahan">Tantangan</a></li>
+<li><a href="#solusi">Solusi</a></li>
+<li><a href="#kesimpulan">Kesimpulan</a></li>
+<li><a href="https://appseet11-cmd.github.io/New-BK56/#bidang-layanan" class="btn-back">← Back</a></li>
+</ul>
+</nav>
+<main class="container">
+<section class="materi-section" id="pendahuluan">
+<h2><span class="sec-icon">1</span> Pendahuluan</h2>
+<p>Pernahkah kamu membaca berita di media sosial lalu langsung mempercayainya tanpa mengecek kebenarannya? Atau pernahkah kamu bingung saat harus menghitung diskon belanja, membandingkan harga, atau memahami grafik di pelajaran IPA?</p>
+<p>Jika iya, kamu sedang menghadapi dua tantangan terbesar generasi muda di abad 21: <strong>literasi</strong> dan <strong>numerasi</strong>. Keduanya bukan sekadar "bisa membaca" atau "bisa berhitung" — melainkan kemampuan <strong>menggunakan informasi dan matematika dalam kehidupan nyata</strong>.</p>
+<p>Kabar kurang baiknya: menurut hasil <strong>PISA 2022</strong>, kemampuan literasi dan numerasi siswa Indonesia masih berada di peringkat bawah dunia. Kabar baiknya: <strong>kedua keterampilan ini bisa dilatih</strong>, dan kamu sedang memulai perjalanan itu sekarang.</p>
+<div class="highlight-box">
+<h4>🎯 Tujuan Pembelajaran</h4>
+<p>Setelah mempelajari materi ini, siswa diharapkan mampu: (1) Menjelaskan pengertian literasi dan numerasi dalam konteks kehidupan nyata, (2) Menerapkan teknik membaca kritis (SQ4R) dan berpikir numerik, (3) Mengidentifikasi hoaks dan informasi menyesatkan, serta (4) Menggunakan matematika sederhana untuk menyelesaikan masalah sehari-hari.</p>
+</div>
+</section>
+<section class="materi-section" id="pemahaman">
+<h2><span class="sec-icon">2</span> Pemahaman Konsep</h2>
+<h3 style="color:var(--belajar-dark); margin: 18px 0 10px;">📚 Apa itu Literasi?</h3>
+<p><strong>Literasi</strong> bukan sekadar kemampuan mengeja huruf. Menurut UNESCO, literasi adalah <strong>kemampuan untuk mengidentifikasi, memahami, menafsirkan, menciptakan, dan mengkomunikasikan informasi</strong> melalui bahan tertulis maupun digital.</p>
+<p>Di era digital, literasi mencakup:</p>
+<ul>
+<li><strong>Literasi Baca-Tulis</strong> — kemampuan membaca dan menulis dengan pemahaman</li>
+<li><strong>Literasi Digital</strong> — kemampuan menggunakan teknologi secara bijak dan aman</li>
+<li><strong>Literasi Informasi</strong> — kemampuan membedakan fakta, opini, dan hoaks</li>
+<li><strong>Literasi Kritis</strong> — kemampuan menganalisis dan mengevaluasi informasi</li>
+</ul>
+<h3 style="color:var(--belajar-dark); margin: 18px 0 10px;">🔢 Apa itu Numerasi?</h3>
+<p><strong>Numerasi</strong> BUKAN sama dengan matematika. Numerasi adalah <strong>kemampuan menerapkan konsep matematika dalam kehidupan nyata</strong> untuk menyelesaikan masalah, membuat keputusan, dan memahami dunia di sekitar.</p>
+<p>Contoh sederhana:</p>
+<ul>
+<li>Menghitung diskon saat belanja → <strong>numerasi</strong></li>
+<li>Memahami grafik kasus COVID-19 → <strong>numerasi</strong></li>
+<li>Membandingkan harga terbaik → <strong>numerasi</strong></li>
+<li>Mengatur uang saku bulanan → <strong>numerasi</strong></li>
+</ul>
+<div class="quote-box">
+Matematika adalah bahasa alam semesta.<br>
+Literasi adalah kunci untuk membacanya.<br>
+Numerasi adalah kemampuan berbicara dengannya.
+</div>
+<h3 style="color:var(--belajar-dark); margin: 18px 0 10px;">🌍 Mengapa Keduanya Penting?</h3>
+<p>Literasi dan numerasi adalah <strong>"life skills" dasar</strong> yang dibutuhkan di semua aspek kehidupan:</p>
+<ul>
+<li><strong>Di sekolah</strong> — memahami soal cerita, menganalisis teks sejarah, menginterpretasi data IPA</li>
+<li><strong>Di rumah</strong> — membaca label makanan, menghitung anggaran, memahami berita</li>
+<li><strong>Di masyarakat</strong> — memilih pemimpin berdasarkan visi yang jelas, tidak termakan hoaks</li>
+<li><strong>Di dunia kerja</strong> — hampir semua pekerjaan modern membutuhkan keduanya</li>
+</ul>
+<p>Menurut <strong>World Economic Forum</strong>, literasi dan numerasi adalah 2 dari 10 keterampilan paling penting untuk masa depan. Tanpa keduanya, kamu akan kesulitan bersaing di era informasi.</p>
+</section>
+<section class="materi-section" id="materi-inti">
+<h2><span class="sec-icon">3</span> Materi Inti</h2>
+<h3 style="color:var(--belajar-dark); margin-bottom: 12px;">🌟 A. Ciri Siswa yang Melek Literasi & Numerasi</h3>
+<ol>
+<li><strong>Rajin membaca</strong> — bukan hanya buku pelajaran, tapi juga artikel, berita, dan buku non-fiksi</li>
+<li><strong>Kritis terhadap informasi</strong> — tidak mudah percaya, selalu cek sumber</li>
+<li><strong>Mampu merangkum</strong> — bisa menyampaikan inti bacaan dengan bahasanya sendiri</li>
+<li><strong>Tidak takut angka</strong> — melihat matematika sebagai alat, bukan musuh</li>
+<li><strong>Menerapkan matematika di kehidupan</strong> — menghitung diskon, membandingkan harga, mengatur budget</li>
+<li><strong>Bisa membedakan fakta dan opini</strong> — tahu mana informasi yang valid dan mana yang manipulatif</li>
+<li><strong>Penasaran</strong> — selalu bertanya "mengapa" dan "bagaimana"</li>
+</ol>
+<h3 style="color:var(--belajar-dark); margin: 20px 0 12px;">📖 B. Teknik Membaca Kritis: SQ4R</h3>
+<p>SQ4R adalah pengembangan dari SQ3R yang lebih komprehensif:</p>
+<ol>
+<li><strong>S — Survey (Survei)</strong> — baca judul, sub-judul, gambar, ringkasan. Dapatkan gambaran umum</li>
+<li><strong>Q — Question (Bertanya)</strong> — ubah sub-judul jadi pertanyaan yang ingin kamu jawab</li>
+<li><strong>R1 — Read (Membaca)</strong> — baca aktif untuk menjawab pertanyaan</li>
+<li><strong>R2 — Record (Mencatat)</strong> — catat poin penting dengan bahasamu sendiri</li>
+<li><strong>R3 — Recite (Menyebutkan)</strong> — coba jelaskan kembali tanpa melihat teks</li>
+<li><strong>R4 — Reflect (Merefleksikan)</strong> — hubungkan dengan pengetahuanmu, pikirkan implikasinya</li>
+</ol>
+<h3 style="color:var(--belajar-dark); margin: 20px 0 12px;">🔍 C. Teknik Mendeteksi Hoaks (Saring Sebelum Sharing)</h3>
+<p>Gunakan prinsip <strong>Cek-3S</strong>:</p>
+<ul>
+<li><strong>S — Sumber</strong> — dari mana informasi ini? Apakah sumbernya terpercaya?</li>
+<li><strong>S — Substansi</strong> — apakah isinya logis? Apakah ada bukti yang mendukung?</li>
+<li><strong>S — Tanggal</strong> — kapan informasi ini dibuat? Masih relevan atau sudah kedaluwarsa?</li>
+</ul>
+<p>Ciri-ciri hoaks:</p>
+<ul>
+<li>Judul provokatif dan sensasional</li>
+<li>Memanfaatkan emosi (marah, takut, sedih)</li>
+<li>Tidak mencantumkan sumber jelas</li>
+<li>Minta untuk disebarluaskan ("share jika peduli")</li>
+<li>Bahasa berlebihan dan tidak netral</li>
+</ul>
+<h3 style="color:var(--belajar-dark); margin: 20px 0 12px;">🔢 D. Numerasi dalam Kehidupan Sehari-hari</h3>
+<p>Numerasi bukan hanya soal rumus. Ia ada di mana-mana:</p>
+<div class="highlight-box">
+<h4>📊 Contoh Penerapan Numerasi</h4>
+<p><strong>🛒 Belanja:</strong> "Diskon 30% + 20%" — mana yang lebih murah? Hitung: 30% dari Rp100.000 = Rp30.000, jadi bayar Rp70.000. Bandingkan dengan toko lain.</p>
+<p><strong>🍕 Memasak:</strong> Resep untuk 4 orang, tapi kamu mau masak untuk 6. Kalikan semua bahan dengan 6/4 = 1,5.</p>
+<p><strong>💰 Menabung:</strong> Uang saku Rp500.000/bulan. Jika kamu menabung 20%, berapa yang terkumpul dalam 1 tahun? Rp100.000 × 12 = Rp1.200.000.</p>
+<p><strong>📱 Kuota Internet:</strong> Paket 10GB untuk 30 hari. Berapa GB per hari? 10/30 = 0,33 GB/hari. Cukup tidak untuk kebutuhanmu?</p>
+</div>
+<h3 style="color:var(--belajar-dark); margin: 20px 0 12px;">📈 E. Membaca Grafik & Data</h3>
+<p>Kemampuan membaca grafik sangat penting di era informasi. Saat melihat grafik:</p>
+<ol>
+<li><strong>Baca judul</strong> — grafik ini tentang apa?</li>
+<li><strong>Periksa sumbu</strong> — apa yang diukur di sumbu X dan Y?</li>
+<li><strong>Perhatikan skala</strong> — apakah skala dimulai dari 0? Jika tidak, grafik bisa menyesatkan</li>
+<li><strong>Lihat tren</strong> — naik, turun, atau stabil?</li>
+<li><strong>Tarik kesimpulan</strong> — apa makna data ini?</li>
+</ol>
+<h3 style="color:var(--belajar-dark); margin: 20px 0 12px;">📿 F. Landasan Spiritual & Pancasila</h3>
+<p>Semua agama dan Pancasila mendorong umatnya untuk berilmu:</p>
+<ul>
+<li><strong>Islam:</strong> <em>"Iqra'"</em> (bacalah) — wahyu pertama yang turun kepada Nabi Muhammad SAW</li>
+<li><strong>Kristen:</strong> <em>"Kebenaran akan membuatmu merdeka"</em> (Yohanes 8:32) — literasi membebaskan dari kebodohan</li>
+<li><strong>Buddha:</strong> <em>"Jangan percaya sesuatu hanya karena dikatakan, tapi ujilah dengan akal sehat"</em> — literasi kritis</li>
+<li><strong>Pancasila Sila ke-2:</strong> <em>"Kemanusiaan yang Adil dan Beradab"</em> — masyarakat beradab adalah masyarakat yang melek informasi</li>
+</ul>
+<div class="highlight-box">
+<h4>💡 Tahukah Kamu?</h4>
+<p>Menurut studi OECD (PISA 2022), negara dengan tingkat literasi dan numerasi tinggi (Finlandia, Singapura, Jepang) juga memiliki <strong>tingkat kesejahteraan, inovasi, dan pertumbuhan ekonomi yang lebih tinggi</strong>. Artinya, kemampuan ini bukan hanya penting untuk individu — tapi juga untuk kemajuan bangsa!</p>
+</div>
+</section>
+<section class="materi-section" id="permasalahan">
+<h2><span class="sec-icon">4</span> Tantangan yang Sering Muncul</h2>
+<p>Dalam membangun kemampuan literasi dan numerasi, siswa SMP sering menghadapi beberapa tantangan berikut:</p>
+<ol>
+<li>
+<strong>📱 Rendahnya Minat Baca</strong>
+<p>Rata-rata siswa Indonesia membaca hanya <strong>3-4 buku per tahun</strong>, jauh di bawah rata-rata dunia yang 10-15 buku. Lebih banyak scrolling media sosial daripada membaca buku bermutu.</p>
+</li>
+<li>
+<strong>🧠 Math Anxiety (Ketakutan Matematika)</strong>
+<p>Banyak siswa merasa cemas, takut, atau bahkan benci matematika karena pengalaman buruk di masa lalu. Akibatnya, mereka menghindari segala hal yang berbau angka.</p>
+</li>
+<li>
+<strong>📰 Banjir Informasi & Hoaks</strong>
+<p>Setiap hari kita dibanjiri ribuan informasi. Tanpa kemampuan literasi kritis, mudah sekali termakan hoaks, konspirasi, atau informasi menyesatkan.</p>
+</li>
+<li>
+<strong>🎯 Matematika Terasa Tidak Relevan</strong>
+<p>"Untuk apa belajar aljabar? Toh nanti juga tidak dipakai." Pikiran ini mengikis motivasi untuk menguasai numerasi.</p>
+</li>
+<li>
+<strong>📖 Membaca Tanpa Memahami</strong>
+<p>Mata bergerak, halaman berganti, tapi otak tidak memproses. Ini disebut <em>"passive reading"</em> — membaca tanpa pemahaman mendalam.</p>
+</li>
+<li>
+<strong>⚡ Budaya Instan</strong>
+<p>Mau jawaban cepat tanpa proses. Lebih memilih menonton ringkasan video 1 menit daripada membaca buku utuh. Akibatnya, kemampuan berpikir mendalam tergerus.</p>
+</li>
+<li>
+<strong>🎮 Distraksi Digital</strong>
+<p>Notifikasi game, media sosial, dan video pendek memecah konsentrasi. Sulit fokus membaca teks panjang lebih dari 5 menit.</p>
+</li>
+<li>
+<strong>🏫 Metode Pembelajaran Membosankan</strong>
+<p>Pengajaran yang terlalu teoritis, tanpa koneksi ke kehidupan nyata, membuat literasi dan numerasi terasa seperti "beban akademik" semata.</p>
+</li>
+</ol>
+</section>
+<section class="materi-section" id="solusi">
+<h2><span class="sec-icon">5</span> Solusi & Strategi</h2>
+<h3 style="color:var(--belajar-dark); margin: 15px 0 10px;">✅ 1. Bangun Kebiasaan Membaca 15 Menit/Hari</h3>
+<p>Tidak perlu langsung baca buku tebal. Mulailah dari:</p>
+<ul>
+<li>Artikel berita terpercaya (Kompas, Tempo, BBC Indonesia)</li>
+<li>Cerpen atau puisi</li>
+<li>Thread edukatif di media sosial</li>
+<li>Kutipan inspiratif</li>
+</ul>
+<p>Konsistensi 15 menit/hari selama 1 tahun = <strong>90 jam membaca</strong> = sekitar 15-20 buku!</p>
+<h3 style="color:var(--belajar-dark); margin: 15px 0 10px;">✅ 2. Terapkan "Saring Sebelum Sharing"</h3>
+<p>Sebagi membagikan informasi di media sosial, tanyakan:</p>
+<ul>
+<li>Apakah ini benar? (cek faktanya)</li>
+<li>Apakah ini bermanfaat? (ada nilai positifnya?)</li>
+<li>Apakah ini perlu? (orang lain butuh tahu?)</li>
+</ul>
+<p>Jika tidak memenuhi ketiga kriteria, <strong>jangan share</strong>.</p>
+<h3 style="color:var(--belajar-dark); margin: 15px 0 10px;">✅ 3. Ubah Mindset tentang Matematika</h3>
+<p>Dari: <em>"Aku tidak bakat matematika"</em><br>
+Menjadi: <em>"Aku belum menguasai matematika — tapi aku bisa belajar dengan cara yang tepat"</em></p>
+<p>Ingat: <strong>matematika adalah keterampilan, bukan bakat</strong>. Semua orang bisa menguasainya dengan latihan yang cukup.</p>
+<h3 style="color:var(--belajar-dark); margin: 15px 0 10px;">✅ 4. Cari Matematika di Sekitarmu</h3>
+<p>Setiap hari, temukan 1 situasi yang melibatkan matematika:</p>
+<ul>
+<li>Hitung persentase baterai HP yang tersisa</li>
+<li>Bandingkan harga 2 produk di minimarket</li>
+<li>Hitung berapa langkah yang kamu ambil hari ini</li>
+<li>Estimasi berapa lama kamu menghabiskan waktu di media sosial</li>
+</ul>
+<p>Semakin sering kamu "melihat" matematika, semakin tidak menakutkan ia terasa.</p>
+<h3 style="color:var(--belajar-dark); margin: 15px 0 10px;">✅ 5. Gunakan Teknik Feynman untuk Literasi</h3>
+<p>Setelah membaca sesuatu, coba jelaskan kembali dengan bahasamu sendiri seolah-olah kamu mengajarkannya pada anak SD. Jika kamu tidak bisa menyederhanakannya, berarti kamu belum benar-benar paham.</p>
+<h3 style="color:var(--belajar-dark); margin: 15px 0 10px;">✅ 6. Ikuti Akun-Akun Edukatif</h3>
+<p>Media sosial tidak selalu buruk. Ikuti akun-akun yang:</p>
+<ul>
+<li>Membahas sains dengan cara menarik (sainspopuler, kokobisa)</li>
+<li>Memberikan tips literasi keuangan (zapfinance)</li>
+<li>Mengajarkan matematika dengan visual (mathgaming, kokbisa)</li>
+<li>Berita terpercaya dengan analisis mendalam</li>
+</ul>
+<h3 style="color:var(--belajar-dark); margin: 15px 0 10px;">✅ 7. Tulis Jurnal Bacaan</h3>
+<p>Setiap selesai membaca buku atau artikel, tuliskan:</p>
+<ul>
+<li>Judul dan penulisnya</li>
+<li>3 poin utama yang kamu pelajari</li>
+<li>1 pertanyaan yang masih kamu miliki</li>
+<li>Bagaimana ini berhubungan dengan hidupmu</li>
+</ul>
+<p>Kebiasaan ini melatih <strong>literasi kritis dan reflektif</strong>.</p>
+<h3 style="color:var(--belajar-dark); margin: 15px 0 10px;">✅ 8. Main Game yang Mengasah Logika</h3>
+<p>Tidak semua game buruk. Beberapa game justru melatih numerasi dan logika:</p>
+<ul>
+<li>Sudoku, catur, teka-teki silang</li>
+<li>Game strategi (Civilization, SimCity)</li>
+<li>Game matematika (Prodigy, DragonBox)</li>
+</ul>
+<h3 style="color:var(--belajar-dark); margin: 15px 0 10px;">✅ 9. Diskusi dengan Teman</h3>
+<p>Bergabunglah dengan klub buku atau diskusi. Berbagi perspektif tentang bacaan akan memperdalam pemahamanmu dan melatih kemampuan argumentasi.</p>
+<div class="quote-box">
+Investasi terbaik yang bisa kamu lakukan<br>
+adalah investasi pada pengetahuanmu sendiri.<br>
+— Benjamin Franklin
+</div>
+</section>
+<section class="materi-section" id="kesimpulan">
+<h2><span class="sec-icon">6</span> Kesimpulan</h2>
+<p>Literasi dan numerasi bukan sekadar mata pelajaran di sekolah — mereka adalah <strong>keterampilan hidup fundamental</strong> yang akan menemanimu seumur hidup. Di era informasi yang membanjir, kemampuan untuk membaca dengan kritis dan berpikir dengan angka adalah <strong>superpower</strong> yang akan membuatmu unggul.</p>
+<p>Ingatlah tiga hal penting:</p>
+<ol>
+<li><strong>Literasi dan numerasi bisa dilatih</strong> — tidak ada yang terlahir jago. Semua butuh proses dan latihan konsisten</li>
+<li><strong>Kecil tapi rutin > besar tapi sesekali</strong> — membaca 15 menit setiap hari lebih baik daripada 5 jam sebulan sekali</li>
+<li><strong>Koneksi ke kehidupan nyata</strong> — semakin sering kamu melihat relevansi literasi dan numerasi dalam hidupmu, semakin termotivasi kamu menguasainya</li>
+</ol>
+<div class="highlight-box">
+<h4>🌈 Pesan Penutup</h4>
+<p>Kamu hidup di era di mana informasi adalah kekuatan. Tapi informasi tanpa kemampuan literasi adalah <strong>racun</strong>, dan angka tanpa kemampuan numerasi adalah <strong>teka-teki yang membingungkan</strong>. Jadilah generasi yang tidak hanya mengonsumsi informasi, tapi <strong>memahaminya, mengevaluasinya, dan menggunakannya untuk kebaikan</strong>. Mulailah hari ini — dengan satu buku yang kamu baca, satu berita yang kamu cek kebenarannya, satu perhitungan sederhana yang kamu lakukan sendiri. Karena pada akhirnya, <strong>yang membuatmu cerdas bukanlah apa yang kamu tahu, melainkan bagaimana kamu menggunakan apa yang kamu tahu</strong>.</p>
+</div>
+<div class="cta-box">
+<h3>📝 Lanjutkan Evaluasi</h3>
+<p>Setelah mempelajari materi, lanjutkan dengan mengisi instrumen evaluasi untuk mengukur pemahamanmu.</p>
+<a href="evaluasi-hasil.html" target="_self" class="btn-cta">📊 Isi Evaluasi Hasil (Siswa)</a>
+<a href="evaluasi-proses.html" target="_self" class="btn-cta">📋 Evaluasi Proses (Guru BK)</a>
+<a href="materi-resources.html" target="_self" class="btn-cta">📂 Download Materi</a>
+<a href="../index.html#bidang-layanan" target="_self" class="btn-cta">🏠 Kembali ke Bidang Layanan</a>
+</div>
+</section>
+</main>
+<footer>
+<p>&copy; 2026 <strong>Unit BK SMP Negeri 56 Jakarta</strong> — Bidang Belajar</p>
+<p style="margin-top:5px;">Bagian dari <a href="../index.html" target="_self">smpn56jkt.sch.id/bimbingan-konseling</a></p>
+</footer>
+<script>
+const navLinks = document.querySelectorAll('.internal-nav ul li a');
+const sections = document.querySelectorAll('.materi-section');
+window.addEventListener('scroll', () => {
+let current = '';
+sections.forEach(sec => {
+if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
+});
+navLinks.forEach(link => {
+link.classList.remove('active');
+if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+});
+}, { passive: true });
+</script>
+<!-- ========== PATCH UNIVERSAL: INSTANT JUMP + ANTI-OVERLAP (JS) ========== -->
+<script id="patch-instant-jump-js">
+(function () {
+  'use strict';
+
+  // Matikan smooth scroll
+  document.documentElement.style.scrollBehavior = 'auto';
+  document.body.style.scrollBehavior = 'auto';
+
+  /**
+   * Hitung offset navbar secara dinamis
+   * (tinggi navbar sticky + sedikit jarak napas)
+   */
+  function getNavOffset() {
+    const nav = document.querySelector('.internal-nav');
+    const topBar = document.querySelector('.top-bar');
+    let offset = 20; // jarak napas default
+
+    if (nav) {
+      offset += nav.offsetHeight;
+    }
+    if (topBar && window.getComputedStyle(topBar).position !== 'fixed') {
+      // topBar tidak fixed, jadi tidak perlu ditambah
+    }
+    return offset;
+  }
+
+  /**
+   * Fungsi instant jump ke elemen target
+   */
+  function instantJumpTo(selector) {
+    const el = document.querySelector(selector);
+    if (!el) return;
+
+    const offset = getNavOffset();
+    const elRect = el.getBoundingClientRect();
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    const targetTop = elRect.top + scrollTop - offset;
+
+    // Langsung lompat — tanpa animasi
+    window.scrollTo({ top: targetTop, behavior: 'auto' });
+
+    // Update URL hash tanpa trigger scroll ulang
+    if (history.replaceState) {
+      history.replaceState(null, '', selector);
+    } else {
+      location.hash = selector;
+    }
+
+    // Fokus untuk aksesibilitas (tanpa scroll)
+    el.setAttribute('tabindex', '-1');
+    el.focus({ preventScroll: true });
+  }
+
+  // Intersep SEMUA klik pada link internal & tombol navigasi
+  document.addEventListener('click', function (e) {
+    const target = e.target.closest('a[href^="#"], a[href*="#"]');
+    if (!target) return;
+
+    const href = target.getAttribute('href') || '';
+
+    // Jika anchor mengarah ke halaman lain (page.html#section)
+    if (href.includes('.html#') || href.includes('.htm#')) {
+      try { sessionStorage.setItem('instantJump', '1'); } catch (_) {}
+      return; // biarkan navigasi normal
+    }
+
+    // Anchor di halaman yang sama → instant jump
+    if (href.startsWith('#') && href.length > 1) {
+      e.preventDefault();
+      instantJumpTo(href);
+    }
+  }, true);
+
+  // Saat halaman dimuat dengan hash (dari link eksternal)
+  window.addEventListener('load', function () {
+    try { sessionStorage.removeItem('instantJump'); } catch (_) {}
+    if (location.hash && location.hash.length > 1) {
+      // Tunggu sebentar agar layout stabil
+      setTimeout(function () {
+        instantJumpTo(location.hash);
+      }, 50);
+    }
+  });
+
+  // Override scrollIntoView agar selalu instant + dengan offset
+  const originalScrollIntoView = Element.prototype.scrollIntoView;
+  Element.prototype.scrollIntoView = function (options) {
+    const offset = getNavOffset();
+    const elRect = this.getBoundingClientRect();
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    const targetTop = elRect.top + scrollTop - offset;
+    window.scrollTo({ top: targetTop, behavior: 'auto' });
+  };
+
+  console.log('[Patch] Instant Jump + Anti-Overlap aktif. Offset navbar:', getNavOffset() + 'px');
+})();
+</script>
+<!-- ============================================= -->
+<!-- 💙 PATCH UNIVERSAL: TEMA ULTRA CANDY BLUE     -->
+<!--    UCT04 — Biru Neon "Candy"                  -->
+<!-- ============================================= -->
+<style>
+.nav-pelengkap {
+  background: transparent !important;
+  border: none !important;
+  color: inherit !important;
+  font: inherit !important;
+  padding: 8px 14px !important;
+  text-decoration: none !important;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+.nav-pelengkap:hover {
+  color: #00E5FF !important;
+  text-shadow: 0 0 8px rgba(0, 229, 255, 0.6);
+}
+</style>
+
+<script>
+(function() {
+  'use strict';
+  // ============================================
+  // ⚙️ KONFIGURASI — GANTI SESUAI KEBUTUHAN
+  // ============================================
+  const URL_TARGET   = 'materi-resources.html';
+  const TEKS_TOMBOL  = 'Materi Pelengkap';
+  const TEKS_ANCHOR  = 'Materi Inti';
+  const TARGET_FRAME = '_self';
+
+  function injectTombol() {
+    const anchor = Array.from(document.querySelectorAll('a, button, [role="button"]'))
+      .find(el => el.textContent.trim() === TEKS_ANCHOR);
+    if (!anchor) {
+      console.warn('⚠️ "' + TEKS_ANCHOR + '" tidak ditemukan di navigasi.');
+      return;
+    }
+    if (anchor.parentElement.querySelector('.nav-pelengkap')) return;
+
+    const btn = document.createElement('a');
+    btn.className = 'nav-pelengkap';
+    btn.href = URL_TARGET;
+    btn.target = TARGET_FRAME;
+    btn.textContent = TEKS_TOMBOL;
+    anchor.insertAdjacentElement('afterend', btn);
+    console.log('✅ Tombol "' + TEKS_TOMBOL + '" ditambahkan (Tema UCT04)');
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', injectTombol);
+  } else {
+    injectTombol();
+  }
+})();
+</script>
+
+<!-- ========== PATCH: STICKY TOP-BAR, BREADCRUMB & INTERNAL NAV (UCT04) ========== -->
+<style id="patch-sticky-nav-css">
+:root {
+  --uct04-primary:   #2196F3;
+  --uct04-deep:      #0D47A1;
+  --uct04-accent:    #00E5FF;
+  --uct04-sky:       #80D8FF;
+  --uct04-dark:      #0A1929;
+  --uct04-candy:     #FF4081;
+  --uct04-glow:      rgba(33, 150, 243, 0.45);
+}
+
+#sticky-top-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10002;
+  display: none;
+  flex-direction: column;
+  box-shadow: 0 4px 20px rgba(33, 150, 243, 0.25);
+  background: #fff;
+}
+#sticky-top-container.active {
+  display: flex;
+}
+
+/* Top Bar — Gradient Biru Candy */
+#sticky-top-container .s-topbar {
+  background: linear-gradient(135deg, #2196F3 0%, #0D47A1 100%);
+  color: #fff;
+  padding: 8px 20px;
+  font-size: 0.82rem;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+#sticky-top-container .s-topbar a {
+  color: #80D8FF;
+  text-decoration: none;
+  font-weight: 700;
+  transition: all 0.3s ease;
+}
+#sticky-top-container .s-topbar a:hover {
+  color: #fff;
+  text-shadow: 0 0 10px rgba(0, 229, 255, 0.8);
+}
+
+/* Breadcrumb — Deep Blue Transparan */
+#sticky-top-container .s-breadcrumb {
+  background: rgba(13, 71, 161, 0.95);
+  backdrop-filter: blur(10px) saturate(150%);
+  color: #fff;
+  padding: 8px 20px;
+  font-size: 0.82rem;
+  text-align: center;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0 auto;
+  width: fit-content;
+  border-radius: 0 0 15px 15px;
+  border: 1px solid rgba(0, 229, 255, 0.2);
+}
+#sticky-top-container .s-breadcrumb a {
+  color: #00E5FF;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+#sticky-top-container .s-breadcrumb a:hover {
+  color: #80D8FF;
+  text-shadow: 0 0 6px rgba(0, 229, 255, 0.6);
+}
+
+/* Glow Line "Candy" — efek neon berdenyut di bawah container */
+#sticky-top-container.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg,
+    transparent,
+    #00E5FF,
+    #2196F3,
+    #FF4081,
+    #2196F3,
+    #00E5FF,
+    transparent
+  );
+  animation: uct04-candy-pulse 3s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes uct04-candy-pulse {
+  0%, 100% { opacity: 0.5; box-shadow: 0 0 6px #2196F3; }
+  50%      { opacity: 1;   box-shadow: 0 0 14px #00E5FF; }
+}
+
+/* Internal Nav (Menu Sidebar) */
+.internal-nav {
+  top: var(--nav-sticky-top, 0px) !important;
+  z-index: 10001 !important;
+  transition: top 0.2s ease-out;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  #sticky-top-container.active::after {
+    animation: none;
+  }
+}
+</style>
+
+<script id="patch-sticky-nav-js">
+(function() {
+  'use strict';
+  const topBar      = document.querySelector('.top-bar');
+  const breadcrumb  = document.querySelector('.breadcrumb-materi');
+  const internalNav = document.querySelector('.internal-nav');
+  const pageHeader  = document.querySelector('.page-header');
+  if (!topBar || !breadcrumb || !internalNav || !pageHeader) return;
+
+  const stickyContainer = document.createElement('div');
+  stickyContainer.id = 'sticky-top-container';
+
+  const sTopBar = topBar.cloneNode(true);
+  sTopBar.className = 's-topbar';
+  stickyContainer.appendChild(sTopBar);
+
+  const sBreadcrumb = breadcrumb.cloneNode(true);
+  sBreadcrumb.className = 's-breadcrumb';
+  stickyContainer.appendChild(sBreadcrumb);
+
+  document.body.appendChild(stickyContainer);
+
+  function updateStickyState() {
+    const headerRect = pageHeader.getBoundingClientRect();
+    const isScrolledPast = headerRect.bottom <= 0;
+    if (isScrolledPast) {
+      if (!stickyContainer.classList.contains('active')) {
+        stickyContainer.classList.add('active');
+        const containerHeight = stickyContainer.offsetHeight;
+        document.documentElement.style.setProperty('--nav-sticky-top', containerHeight + 'px');
+      }
+    } else {
+      if (stickyContainer.classList.contains('active')) {
+        stickyContainer.classList.remove('active');
+        document.documentElement.style.setProperty('--nav-sticky-top', '0px');
+      }
+    }
+  }
+
+  window.addEventListener('scroll', updateStickyState, { passive: true });
+  window.addEventListener('resize', updateStickyState, { passive: true });
+  updateStickyState();
+  console.log('[Patch UCT04] Sticky Top & Nav aktif — tema Ultra Candy Blue');
+})();
+</script>
+
+<!-- ========== PATCH: OFFSET JUMP + JARAK NAPAS JUDUL ========== -->
+<style id="patch-jump-offset-css">
+.materi-section {
+  scroll-margin-top: 180px !important;
+}
+.materi-section::before {
+  content: '';
+  display: block;
+  height: 15px;
+}
+</style>
+
+<script id="patch-jump-offset-js">
+(function () {
+  'use strict';
+  function getTotalStickyHeight() {
+    let total = 0;
+    const stickyTop = document.getElementById('sticky-top-container');
+    if (stickyTop && stickyTop.classList.contains('active')) {
+      total += stickyTop.offsetHeight;
+    }
+    const nav = document.querySelector('.internal-nav');
+    if (nav) {
+      const navStyle = window.getComputedStyle(nav);
+      if (navStyle.position === 'sticky' || navStyle.position === 'fixed') {
+        total += nav.offsetHeight;
+      }
+    }
+    return total;
+  }
+
+  const originalScrollTo = window.scrollTo;
+  let jumpExtraOffset = 0;
+  window.scrollTo = function (options) {
+    if (options && typeof options === 'object' && options.top !== undefined) {
+      options = Object.assign({}, options);
+      options.top = (options.top || 0) - jumpExtraOffset;
+    }
+    return originalScrollTo.apply(this, arguments);
+  };
+
+  document.addEventListener('click', function (e) {
+    const target = e.target.closest('a[href^="#"]');
+    if (!target) return;
+    const href = target.getAttribute('href') || '';
+    if (!href.startsWith('#') || href.length < 2) return;
+    if (href.includes('.html')) return;
+    const el = document.querySelector(href);
+    if (!el) return;
+    const stickyH = getTotalStickyHeight();
+    jumpExtraOffset = stickyH + 25;
+    setTimeout(() => { jumpExtraOffset = 0; }, 300);
+  }, true);
+
+  window.addEventListener('load', function () {
+    if (location.hash && location.hash.length > 1) {
+      setTimeout(() => {
+        const stickyH = getTotalStickyHeight();
+        jumpExtraOffset = stickyH + 25;
+        setTimeout(() => { jumpExtraOffset = 0; }, 500);
+      }, 100);
+    }
+  });
+  console.log('[Patch UCT04] Jump Offset aktif.');
+})();
+</script>
+</body>
+</html>
