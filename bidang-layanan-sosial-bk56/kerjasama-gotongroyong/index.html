@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#177245">
+<title>Kerjasama & Gotong Royong | BK SMPN 56 Jakarta — Bidang Sosial</title>
+<meta name="description" content="Materi Bimbingan Konseling: Kerjasama & Gotong Royong untuk siswa SMP. Membangun semangat kolaborasi, kerja tim, dan nilai luhur gotong royong Indonesia.">
+<meta name="keywords" content="kerjasama, gotong royong, kerja tim, kolaborasi, BK SMP, bimbingan sosial, teamwork, Pancasila">
+<meta name="author" content="Tim BK SMP Negeri 56 Jakarta">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://smpn56jkt.sch.id/bimbingan-konseling/sosial/kerjasama-gotong-royong.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+--primary: #177245;
+--primary-dark: #0f5230;
+--secondary: #2e8b57;
+--accent: #d4a017;
+--light: #ecf0f1;
+--dark: #2c3e50;
+--success: #27ae60;
+--white: #ffffff;
+--border: #e0e0e0;
+--sosial: #177245;
+--sosial-dark: #0f5230;
+}
+html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+body {
+font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+line-height: 1.7;
+color: #333;
+background-color: #f5f6fa;
+-webkit-font-smoothing: antialiased;
+}
+.top-bar {
+background: linear-gradient(135deg, var(--sosial), var(--sosial-dark));
+color: #fff;
+padding: 10px 20px;
+font-size: 0.82rem;
+text-align: center;
+}
+.top-bar a { color: #ffd700; text-decoration: none; font-weight: 600; }
+.top-bar a:hover { text-decoration: underline; }
+.page-header {
+background: linear-gradient(135deg, var(--sosial), var(--sosial-dark));
+color: var(--white);
+padding: 50px 20px 40px;
+text-align: center;
+position: relative;
+overflow: hidden;
+}
+.page-header::before {
+content: '👥';
+position: absolute;
+font-size: 15rem;
+opacity: 0.08;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+}
+.breadcrumb-materi {
+display: inline-flex;
+gap: 8px;
+align-items: center;
+background: rgba(255,255,255,0.15);
+padding: 6px 16px;
+border-radius: 20px;
+font-size: 0.82rem;
+margin-bottom: 20px;
+backdrop-filter: blur(10px);
+}
+.breadcrumb-materi a { color: #fff; text-decoration: none; }
+.breadcrumb-materi a:hover { text-decoration: underline; }
+.page-header h1 {
+font-size: 2.3rem;
+font-weight: 800;
+margin-bottom: 12px;
+position: relative;
+}
+.page-header .subtitle {
+font-size: 1.05rem;
+opacity: 0.95;
+max-width: 700px;
+margin: 0 auto;
+position: relative;
+}
+.badge-bidang {
+display: inline-block;
+background: rgba(255,255,255,0.2);
+padding: 5px 14px;
+border-radius: 15px;
+font-size: 0.78rem;
+font-weight: 600;
+margin-top: 15px;
+position: relative;
+}
+.internal-nav {
+background: var(--white);
+border-bottom: 2px solid var(--border);
+position: sticky;
+top: 0;
+z-index: 100;
+box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+overflow-x: auto;
+}
+.internal-nav ul {
+list-style: none;
+display: flex;
+justify-content: center;
+flex-wrap: nowrap;
+max-width: 1200px;
+margin: 0 auto;
+padding: 0 10px;
+}
+.internal-nav ul li a {
+color: var(--dark);
+text-decoration: none;
+padding: 14px 18px;
+display: block;
+font-size: 0.85rem;
+font-weight: 500;
+white-space: nowrap;
+border-bottom: 3px solid transparent;
+transition: all 0.3s;
+}
+.internal-nav ul li a:hover,
+.internal-nav ul li a.active {
+color: var(--sosial);
+border-bottom-color: var(--sosial);
+background: rgba(23, 114, 69, 0.05);
+}
+.container {
+max-width: 900px;
+margin: 0 auto;
+padding: 40px 20px;
+}
+.materi-section {
+background: var(--white);
+border-radius: 15px;
+padding: 35px;
+margin-bottom: 30px;
+box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+border-left: 5px solid var(--sosial);
+}
+.materi-section h2 {
+color: var(--sosial-dark);
+font-size: 1.5rem;
+margin-bottom: 18px;
+display: flex;
+align-items: center;
+gap: 10px;
+font-weight: 700;
+}
+.materi-section h2 .sec-icon {
+background: linear-gradient(135deg, var(--sosial), var(--sosial-dark));
+color: #fff;
+width: 40px;
+height: 40px;
+border-radius: 10px;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 1.2rem;
+flex-shrink: 0;
+}
+.materi-section p {
+color: #444;
+font-size: 0.95rem;
+margin-bottom: 12px;
+text-align: justify;
+}
+.materi-section ul, .materi-section ol {
+margin: 12px 0 12px 20px;
+color: #444;
+}
+.materi-section li {
+margin-bottom: 8px;
+font-size: 0.93rem;
+}
+.materi-section strong { color: var(--sosial-dark); }
+.highlight-box {
+background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+border-left: 4px solid var(--sosial);
+padding: 18px 22px;
+border-radius: 10px;
+margin: 18px 0;
+}
+.highlight-box h4 {
+color: var(--sosial-dark);
+margin-bottom: 8px;
+font-size: 1rem;
+}
+.highlight-box p {
+font-size: 0.9rem;
+margin: 0;
+}
+.quote-box {
+background: linear-gradient(135deg, #fff8e1, #ffecb3);
+border-radius: 12px;
+padding: 25px 30px;
+margin: 25px 0;
+position: relative;
+font-style: italic;
+color: #5d4037;
+text-align: center;
+font-size: 1.05rem;
+}
+.quote-box::before {
+content: '"';
+position: absolute;
+top: -10px;
+left: 15px;
+font-size: 4rem;
+color: var(--accent);
+opacity: 0.4;
+font-family: Georgia, serif;
+}
+.cta-box {
+background: linear-gradient(135deg, var(--sosial), var(--sosial-dark));
+color: #fff;
+padding: 30px;
+border-radius: 15px;
+text-align: center;
+margin: 30px 0;
+}
+.cta-box h3 {
+font-size: 1.3rem;
+margin-bottom: 10px;
+}
+.cta-box p {
+opacity: 0.95;
+margin-bottom: 18px;
+}
+.btn-cta {
+display: inline-block;
+background: var(--white);
+color: var(--sosial-dark);
+padding: 12px 28px;
+border-radius: 25px;
+text-decoration: none;
+font-weight: 600;
+transition: all 0.3s;
+margin: 5px;
+}
+.btn-cta:hover {
+transform: translateY(-2px);
+box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+footer {
+background: var(--dark);
+color: #bbb;
+text-align: center;
+padding: 25px 20px;
+font-size: 0.85rem;
+}
+footer a { color: var(--accent); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+@media (max-width: 768px) {
+.page-header h1 { font-size: 1.7rem; }
+.materi-section { padding: 25px 20px; }
+.materi-section h2 { font-size: 1.25rem; }
+.internal-nav ul { justify-content: flex-start; }
+}
+.internal-nav ul {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: 12px;
+list-style: none;
+padding: 0;
+margin: 0;
+}
+.internal-nav ul li a {
+font-size: 16px;
+text-decoration: none;
+color: #333;
+display: inline-flex;
+align-items: center;
+}
+.internal-nav ul li a.btn-back {
+font-size: inherit;
+font-weight: normal;
+}
+.internal-nav ul li a:hover,
+.internal-nav ul li a.btn-back:hover {
+color: #0f5230;
+}
+</style>
+<!-- ========== PATCH UNIVERSAL: INSTANT JUMP + ANTI-OVERLAP ========== -->
+<style id="patch-instant-jump-css">
+  html {
+    scroll-behavior: auto !important;
+    scroll-padding-top: 120px !important; /* offset lebih besar dari tinggi navbar */
+  }
+  html, body, main, section, .container, .materi-section {
+    scroll-snap-type: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+  /* Pastikan section punya padding-top cukup agar tidak tertutup */
+  .materi-section {
+    scroll-margin-top: 120px !important;
+  }
+</style>
+</head>
+<body>
+<div class="top-bar">
+📚 Materi Bidang Sosial |
+<a href="https://appseet11-cmd.github.io/New-BK56/" target="_self">🏠 BK SMPN 56</a> |
+<a href="evaluasi-proses.html" target="_self">📋 Evaluasi Proses</a> |
+<a href="evaluasi-hasil.html" target="_self">📊 Evaluasi Hasil</a> |
+<a href="materi-resources.html" target="_self">📎 Download Materi</a>
+</div>
+<header class="page-header">
+<div class="breadcrumb-materi">
+<a href="../index.html" target="_self">BK</a> ›
+<a href="../index.html#bidang-layanan" target="_self">Bidang Sosial</a> ›
+<span>Kerjasama & Gotong Royong</span>
+</div>
+<h1>👥 Kerjasama & Gotong Royong</h1>
+<p class="subtitle">Berat sama dipikul, ringan sama dijinjing. Membangun semangat kolaborasi sebagai kekuatan terbesar bangsa Indonesia.</p>
+<span class="badge-bidang">Bidang Sosial • Kelas VII - IX SMP</span>
+</header>
+<nav class="internal-nav" aria-label="Navigasi Materi">
+<ul>
+<li><a href="#pendahuluan" class="active">Pendahuluan</a></li>
+<li><a href="#pemahaman">Pemahaman</a></li>
+<li><a href="#materi-inti">Materi Inti</a></li>
+<li><a href="#permasalahan">Tantangan</a></li>
+<li><a href="#solusi">Solusi</a></li>
+<li><a href="#kesimpulan">Kesimpulan</a></li>
+<li><a href="https://appseet11-cmd.github.io/New-BK56/#bidang-layanan" class="btn-back">← Back</a></li>
+</ul>
+</nav>
+<main class="container">
+<section class="materi-section" id="pendahuluan">
+<h2><span class="sec-icon">1</span> Pendahuluan</h2>
+<p>Pernahkah kamu memperhatikan semut yang bersama-sama membawa makanan jauh lebih besar dari tubuhnya? Atau pernahkah kamu ikut kerja bakti di lingkungan rumah, di mana seluruh warga turun tangan membersihkan selokan tanpa dibayar?</p>
+<p>Itulah <strong>kerjasama</strong> dan <strong>gotong royong</strong> — dua nilai luhur yang telah menjadi DNA bangsa Indonesia selama berabad-abad. Di era modern ini, ketika semua terasa bisa dikerjakan sendiri dengan teknologi, nilai-nilai ini justru <strong>semakin penting</strong> untuk dipelajari dan dipraktikkan.</p>
+<p>Materi ini akan membantumu memahami apa itu kerjasama dan gotong royong, mengapa keduanya menjadi fondasi masyarakat Indonesia, serta cara melatihnya dalam kehidupan sehari-hari sebagai siswa SMP — mulai dari kerja kelompok, piket kelas, hingga kegiatan sosial di masyarakat.</p>
+<div class="highlight-box">
+<h4>🎯 Tujuan Pembelajaran</h4>
+<p>Setelah mempelajari materi ini, siswa diharapkan mampu: (1) Menjelaskan pengertian dan nilai-nilai kerjasama & gotong royong, (2) Membedakan berbagai bentuk kerjasama (tim, kolaborasi, gotong royong), (3) Menerapkan prinsip kerja tim efektif (5P), dan (4) Menunjukkan sikap gotong royong dalam kehidupan sekolah dan masyarakat.</p>
+</div>
+</section>
+<section class="materi-section" id="pemahaman">
+<h2><span class="sec-icon">2</span> Pemahaman Konsep</h2>
+<h3 style="color:var(--sosial-dark); margin: 18px 0 10px;">🤝 Apa itu Kerjasama?</h3>
+<p><strong>Kerjasama</strong> (cooperation) adalah upaya bersama antara dua orang atau lebih untuk mencapai tujuan yang sama. Dalam kerjasama, setiap anggota memiliki peran, saling melengkapi, dan berbagi tanggung jawab.</p>
+<p>Kerjasama bukan berarti "semua mengerjakan hal yang sama", melainkan <strong>setiap orang menyumbangkan keahliannya</strong> untuk hasil yang lebih besar daripada jumlah kerja individual.</p>
+<h3 style="color:var(--sosial-dark); margin: 18px 0 10px;">🏘️ Apa itu Gotong Royong?</h3>
+<p><strong>Gotong royong</strong> adalah bentuk kerjasama khas Indonesia yang bersifat <strong>sukarela, ikhlas, dan tanpa pamrih</strong> untuk kepentingan bersama. Istilah ini berasal dari bahasa Jawa: <em>"gotong"</em> (memikul/mengangkat) dan <em>"royong"</em> (bersama-sama).</p>
+<p>Gotong royong adalah <strong>jiwa Pancasila</strong>, terutama sila ke-3: <em>"Persatuan Indonesia"</em>. Ia mencerminkan semangat kebersamaan, kekeluargaan, dan rela berkorban untuk kebaikan bersama.</p>
+<h3 style="color:var(--sosial-dark); margin: 18px 0 10px;">🔍 Perbedaan Kerjasama & Gotong Royong</h3>
+<ul>
+<li><strong>Kerjasama</strong> — bisa formal (kerja kelompok, proyek bisnis), ada pembagian tugas jelas, bisa ada imbalan</li>
+<li><strong>Gotong Royong</strong> — lebih informal, berbasis keikhlasan, untuk kepentingan bersama, tanpa mengharapkan imbalan materi</li>
+</ul>
+<div class="quote-box">
+Berat sama dipikul, ringan sama dijinjing.<br>
+Bersama kita teguh, sendiri kita rapuh.<br>
+Gotong royong adalah napas bangsa Indonesia.
+</div>
+<p>Keduanya saling melengkapi. Gotong royong adalah <strong>bentuk tertinggi dari kerjasama</strong> — ketika kerjasama dilakukan dengan hati yang ikhlas dan tujuan yang mulia.</p>
+</section>
+<section class="materi-section" id="materi-inti">
+<h2><span class="sec-icon">3</span> Materi Inti</h2>
+<h3 style="color:var(--sosial-dark); margin-bottom: 12px;">🌟 A. Ciri-Ciri Siswa yang Kooperatif & Gotong Royong</h3>
+<ol>
+<li><strong>Aktif dalam kerja kelompok</strong> — tidak pasif, tidak mendominasi, tapi berkontribusi sesuai kemampuan</li>
+<li><strong>Menghargai pendapat teman</strong> — mendengarkan sebelum menyanggah</li>
+<li><strong>Bertanggung jawab atas bagiannya</strong> — menyelesaikan tugas tepat waktu</li>
+<li><strong>Sukarela membantu</strong> — tidak menunggu disuruh untuk ikut piket atau kerja bakti</li>
+<li><strong>Tidak individualis</strong> — senang melihat teman berhasil, bukan iri</li>
+<li><strong>Rela berkorban</strong> — mau meluangkan waktu dan tenaga untuk kepentingan bersama</li>
+<li><strong>Menyelesaikan konflik dengan dewasa</strong> — tidak membiarkan perbedaan merusak tujuan bersama</li>
+</ol>
+<h3 style="color:var(--sosial-dark); margin: 20px 0 12px;">🛠️ B. Prinsip 5P Kerja Tim Efektif</h3>
+<p>Agar kerjasama berjalan lancar, terapkan prinsip <strong>5P</strong>:</p>
+<ol>
+<li><strong>🎯 Purpose (Tujuan Bersama)</strong> — semua anggota harus paham dan sepakat dengan tujuan yang ingin dicapai</li>
+<li><strong>👥 People (Orang yang Tepat)</strong> — setiap orang ditempatkan sesuai keahlian dan minatnya</li>
+<li><strong>📋 Plan (Rencana yang Jelas)</strong> — ada pembagian tugas, tenggat waktu, dan cara kerja</li>
+<li><strong>🔄 Process (Proses yang Terstruktur)</strong> — komunikasi rutin, evaluasi berkala, saling mendukung</li>
+<li><strong>🏆 Performance (Kinerja yang Diukur)</strong> — hasil kerja dievaluasi, keberhasilan dirayakan bersama</li>
+</ol>
+<h3 style="color:var(--sosial-dark); margin: 20px 0 12px;">🏘️ C. Bentuk-Bentuk Gotong Royong di Lingkungan Siswa</h3>
+<ol>
+<li><strong>🧹 Piket Kelas</strong> — membersihkan kelas secara bergiliran, menjaga kebersihan bersama</li>
+<li><strong>📚 Kerja Kelompok</strong> — menyelesaikan tugas proyek, presentasi, atau praktikum bersama</li>
+<li><strong>🎉 Panitia Kegiatan</strong> — menjadi panitia class meeting, pentas seni, atau peringatan hari besar</li>
+<li><strong>🌳 Kerja Bakti Sekolah</strong> — membersihkan lingkungan sekolah, menanam pohon, menghias kelas</li>
+<li><strong>💝 Bakti Sosial</strong> — penggalangan dana, kunjungan ke panti asuhan, bantuan bencana</li>
+<li><strong>🏡 Gotong Royong di Rumah</strong> — membantu orang tua, ikut bersih-bersih lingkungan RT/RW</li>
+</ol>
+<h3 style="color:var(--sosial-dark); margin: 20px 0 12px;">💡 D. Manfaat Kerjasama & Gotong Royong</h3>
+<ul>
+<li><strong>Pekerjaan lebih cepat selesai</strong> — "banyak tangan, ringan beban"</li>
+<li><strong>Hasil lebih berkualitas</strong> — gabungan ide dan keahlian menghasilkan karya terbaik</li>
+<li><strong>Hubungan sosial menguat</strong> — rasa solidaritas dan persaudaraan tumbuh</li>
+<li><strong>Belajar keterampilan hidup</strong> — komunikasi, kepemimpinan, negosiasi, empati</li>
+<li><strong>Membentuk karakter</strong> — melatih kerendahan hati, keikhlasan, dan tanggung jawab</li>
+</ul>
+<div class="highlight-box">
+<h4>💡 Tahukah Kamu?</h4>
+<p>Menurut penelitian dari MIT (Massachusetts Institute of Technology), tim yang anggotanya memiliki <strong>keberagaman latar belakang dan keahlian</strong> menghasilkan solusi 35% lebih inovatif dibanding tim yang homogen. Artinya, perbedaan dalam tim bukan hambatan — ia adalah <strong>kekuatan</strong>!</p>
+</div>
+<h3 style="color:var(--sosial-dark); margin: 20px 0 12px;">📿 E. Landasan Spiritual & Pancasila</h3>
+<p>Gotong royong adalah nilai yang diajarkan oleh semua agama dan terangkum dalam Pancasila:</p>
+<ul>
+<li><strong>Pancasila Sila ke-3:</strong> <em>"Persatuan Indonesia"</em> — semangat persatuan di atas perbedaan</li>
+<li><strong>Islam:</strong> <em>"Tolong-menolonglah kamu dalam kebaikan dan takwa, dan jangan tolong-menolong dalam dosa dan permusuhan."</em> (QS. Al-Maidah: 2)</li>
+<li><strong>Kristen:</strong> <em>"Dua orang lebih baik dari pada satu, karena mereka menerima upah yang baik dalam usaha mereka."</em> (Pengkhotbah 4:9)</li>
+<li><strong>Buddha:</strong> <em>"Persatuan dalam komunitas adalah kekuatan terbesar."</em></li>
+<li><strong>Universal:</strong> <em>"If you want to go fast, go alone. If you want to go far, go together."</em> (African Proverb)</li>
+</ul>
+</section>
+<section class="materi-section" id="permasalahan">
+<h2><span class="sec-icon">4</span> Tantangan yang Sering Muncul</h2>
+<p>Dalam praktik kerjasama dan gotong royong, siswa SMP sering menghadapi beberapa tantangan berikut:</p>
+<ol>
+<li>
+<strong>😴 Free Rider (Penumpang Gelap)</strong>
+<p>Ada anggota kelompok yang tidak berkontribusi, hanya "menempel" pada kerja orang lain. Ini sangat merugikan dan memicu konflik.</p>
+</li>
+<li>
+<strong>👑 Dominasi Satu Orang</strong>
+<p>Satu anggota terlalu mendominasi, mengambil alih semua keputusan, sehingga anggota lain merasa tidak dihargai.</p>
+</li>
+<li>
+<strong>💬 Komunikasi Buruk</strong>
+<p>Kurang koordinasi, pesan tidak tersampaikan, atau ada anggota yang "menghilang" tanpa kabar saat kerja kelompok.</p>
+</li>
+<li>
+<strong>🔥 Konflik Pribadi</strong>
+<p>Perbedaan pendapat berubah jadi permusuhan pribadi. Kerja sama yang seharusnya produktif berubah jadi ajang saling menjatuhkan.</p>
+</li>
+<li>
+<strong>😒 Merasa "Lebih Pintar Sendirian"</strong>
+<p>Sebagian siswa merasa kerja kelompok memperlambatnya karena harus "menunggu" teman yang lambat. Ini pola pikir individualis yang berbahaya.</p>
+</li>
+<li>
+<strong>📱 Gangguan Gadget</strong>
+<p>Saat kerja kelompok, malah sibuk main HP. Fokus terpecah, kualitas kerja menurun.</p>
+</li>
+<li>
+<strong>🤷 Malas Ikut Gotong Royong</strong>
+<p>Merasa kerja bakti atau piket "bukan urusanku", lebih memilih main game atau nongkrong. Mentalitas individualis ini mengikis semangat kebersamaan.</p>
+</li>
+<li>
+<strong>🎭 Tidak Adil dalam Pembagian Tugas</strong>
+<p>Pembagian tugas tidak merata, ada yang kelebihan beban, ada yang santai. Ini memicu kecemburuan dan demotivasi.</p>
+</li>
+</ol>
+</section>
+<section class="materi-section" id="solusi">
+<h2><span class="sec-icon">5</span> Solusi & Strategi</h2>
+<h3 style="color:var(--sosial-dark); margin: 15px 0 10px;">✅ 1. Buat "Kontrak Tim" di Awal</h3>
+<p>Sebelum mulai kerja kelompok, sepakati bersama: apa tujuan kita? Siapa melakukan apa? Kapan deadline-nya? Bagaimana jika ada yang tidak berkontribusi? Kesepakatan di awal mencegah konflik di tengah jalan.</p>
+<h3 style="color:var(--sosial-dark); margin: 15px 0 10px;">✅ 2. Gunakan Teknik "Pembagian Berdasarkan Keahlian"</h3>
+<p>Kenali kekuatan masing-masing anggota. Si A jago desain, si B jago presentasi, si C jago riset, si D jago menulis. Bagilah tugas sesuai keahlian — hasilnya lebih maksimal dan semua merasa dihargai.</p>
+<h3 style="color:var(--sosial-dark); margin: 15px 0 10px;">✅ 3. Terapkan "Check-in Rutin"</h3>
+<p>Setiap 2-3 hari, kumpulkan tim (bisa via chat atau tatap muka) untuk update progres. Tanyakan: <em>"Ada kendala apa? Butuh bantuan apa?"</em> Ini mencegah anggota "menghilang" di tengah jalan.</p>
+<h3 style="color:var(--sosial-dark); margin: 15px 0 10px;">✅ 4. Jadilah "Pemimpin yang Melayani"</h3>
+<p>Jika kamu jadi ketua kelompok, jangan memerintah — tapi layani. Tanyakan kebutuhan anggota, fasilitasi komunikasi, dan pastikan semua suara didengar. Pemimpin yang baik adalah pelayan bagi timnya.</p>
+<h3 style="color:var(--sosial-dark); margin: 15px 0 10px;">✅ 5. Hadapi Free Rider dengan Tegas tapi Sopan</h3>
+<p>Jika ada anggota yang tidak berkontribusi, ajak bicara empat mata: <em>"Kami perhatikan kamu belum banyak berkontribusi. Ada kendala apa? Kami butuh bantuanmu di bagian..."</em> Beri kesempatan, tapi jika tetap tidak berubah, laporkan ke guru.</p>
+<h3 style="color:var(--sosial-dark); margin: 15px 0 10px;">✅ 6. Rayakan Keberhasilan Bersama</h3>
+<p>Ketika tugas selesai atau kerja bakti berhasil, rayakan bersama — bisa dengan foto bersama, ucapan terima kasih, atau sekadar tepuk tangan. Ini memperkuat ikatan tim dan motivasi untuk kerjasama berikutnya.</p>
+<h3 style="color:var(--sosial-dark); margin: 15px 0 10px;">✅ 7. Tanamkan Mentalitas "Kita", Bukan "Aku"</h3>
+<p>Ubah cara bicara dari <em>"Aku dapat nilai bagus"</em> menjadi <em>"Kami berhasil menyelesaikan ini bersama"</em>. Mentalitas kolektif adalah fondasi gotong royong.</p>
+<h3 style="color:var(--sosial-dark); margin: 15px 0 10px;">✅ 8. Mulai dari Hal Kecil</h3>
+<p>Tidak perlu langsung jadi ketua OSIS untuk berlatih gotong royong. Mulailah dari piket kelas, membantu teman yang kesulitan, atau ikut kerja bakti di lingkungan. Kebiasaan kecil membangun karakter besar.</p>
+<div class="quote-box">
+Sendiri kita bisa melakukan begitu sedikit.<br>
+Bersama kita bisa melakukan begitu banyak.<br>
+— Marie Curie
+</div>
+</section>
+<section class="materi-section" id="kesimpulan">
+<h2><span class="sec-icon">6</span> Kesimpulan</h2>
+<p>Kerjasama dan gotong royong bukan sekadar tugas sekolah — mereka adalah <strong>keterampilan hidup paling berharga</strong> yang akan kamu pakai seumur hidup. Di dunia kerja, di masyarakat, bahkan di keluarga, kemampuan bekerjasama akan menentukan seberapa jauh kamu bisa melangkah.</p>
+<p>Ingatlah tiga hal penting:</p>
+<ol>
+<li><strong>Bersama lebih kuat</strong> — tidak ada yang bisa dicapai sendirian yang tidak bisa dicapai lebih baik bersama</li>
+<li><strong>Keikhlasan adalah kunci</strong> — gotong royong yang sejati lahir dari hati yang rela, bukan karena paksaan</li>
+<li><strong>Perbedaan adalah kekuatan</strong> — tim yang beragam lebih inovatif dan tangguh dibanding tim yang seragam</li>
+</ol>
+<div class="highlight-box">
+<h4>🌈 Pesan Penutup</h4>
+<p>Sebagai generasi muda Indonesia, kamu adalah <strong>pewaris semangat gotong royong</strong> yang telah membangun negeri ini selama berabad-abad. Jangan biarkan nilai ini luntur oleh individualisme zaman modern. Jadilah agen perubahan — di sekolah, di rumah, di masyarakat — yang membawa semangat <em>"berat sama dipikul, ringan sama dijinjing"</em> ke dalam setiap langkahmu. Karena pada akhirnya, <strong>yang membuat Indonesia hebat bukanlah individu-individu cemerlang, melainkan kebersamaan yang tak terpisahkan</strong>.</p>
+</div>
+<div class="cta-box">
+<h3>📝 Lanjutkan Evaluasi</h3>
+<p>Setelah mempelajari materi, lanjutkan dengan mengisi instrumen evaluasi untuk mengukur pemahamanmu.</p>
+<a href="evaluasi-hasil.html" target="_self" class="btn-cta">📊 Isi Evaluasi Hasil (Siswa)</a>
+<a href="evaluasi-proses.html" target="_self" class="btn-cta">📋 Evaluasi Proses (Guru BK)</a>
+<a href="materi-resources.html" target="_self" class="btn-cta">📂 Download Materi</a>
+<a href="../index.html#bidang-layanan" target="_self" class="btn-cta">🏠 Kembali ke Bidang Layanan</a>
+</div>
+</section>
+</main>
+<footer>
+<p>&copy; 2026 <strong>Unit BK SMP Negeri 56 Jakarta</strong> — Bidang Sosial</p>
+<p style="margin-top:5px;">Bagian dari <a href="../index.html" target="_self">smpn56jkt.sch.id/bimbingan-konseling</a></p>
+</footer>
+<script>
+const navLinks = document.querySelectorAll('.internal-nav ul li a');
+const sections = document.querySelectorAll('.materi-section');
+window.addEventListener('scroll', () => {
+let current = '';
+sections.forEach(sec => {
+if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
+});
+navLinks.forEach(link => {
+link.classList.remove('active');
+if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+});
+}, { passive: true });
+</script>
+<!-- ========== PATCH UNIVERSAL: INSTANT JUMP + ANTI-OVERLAP (JS) ========== -->
+<script id="patch-instant-jump-js">
+(function () {
+  'use strict';
+
+  // Matikan smooth scroll
+  document.documentElement.style.scrollBehavior = 'auto';
+  document.body.style.scrollBehavior = 'auto';
+
+  /**
+   * Hitung offset navbar secara dinamis
+   * (tinggi navbar sticky + sedikit jarak napas)
+   */
+  function getNavOffset() {
+    const nav = document.querySelector('.internal-nav');
+    const topBar = document.querySelector('.top-bar');
+    let offset = 20; // jarak napas default
+
+    if (nav) {
+      offset += nav.offsetHeight;
+    }
+    if (topBar && window.getComputedStyle(topBar).position !== 'fixed') {
+      // topBar tidak fixed, jadi tidak perlu ditambah
+    }
+    return offset;
+  }
+
+  /**
+   * Fungsi instant jump ke elemen target
+   */
+  function instantJumpTo(selector) {
+    const el = document.querySelector(selector);
+    if (!el) return;
+
+    const offset = getNavOffset();
+    const elRect = el.getBoundingClientRect();
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    const targetTop = elRect.top + scrollTop - offset;
+
+    // Langsung lompat — tanpa animasi
+    window.scrollTo({ top: targetTop, behavior: 'auto' });
+
+    // Update URL hash tanpa trigger scroll ulang
+    if (history.replaceState) {
+      history.replaceState(null, '', selector);
+    } else {
+      location.hash = selector;
+    }
+
+    // Fokus untuk aksesibilitas (tanpa scroll)
+    el.setAttribute('tabindex', '-1');
+    el.focus({ preventScroll: true });
+  }
+
+  // Intersep SEMUA klik pada link internal & tombol navigasi
+  document.addEventListener('click', function (e) {
+    const target = e.target.closest('a[href^="#"], a[href*="#"]');
+    if (!target) return;
+
+    const href = target.getAttribute('href') || '';
+
+    // Jika anchor mengarah ke halaman lain (page.html#section)
+    if (href.includes('.html#') || href.includes('.htm#')) {
+      try { sessionStorage.setItem('instantJump', '1'); } catch (_) {}
+      return; // biarkan navigasi normal
+    }
+
+    // Anchor di halaman yang sama → instant jump
+    if (href.startsWith('#') && href.length > 1) {
+      e.preventDefault();
+      instantJumpTo(href);
+    }
+  }, true);
+
+  // Saat halaman dimuat dengan hash (dari link eksternal)
+  window.addEventListener('load', function () {
+    try { sessionStorage.removeItem('instantJump'); } catch (_) {}
+    if (location.hash && location.hash.length > 1) {
+      // Tunggu sebentar agar layout stabil
+      setTimeout(function () {
+        instantJumpTo(location.hash);
+      }, 50);
+    }
+  });
+
+  // Override scrollIntoView agar selalu instant + dengan offset
+  const originalScrollIntoView = Element.prototype.scrollIntoView;
+  Element.prototype.scrollIntoView = function (options) {
+    const offset = getNavOffset();
+    const elRect = this.getBoundingClientRect();
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    const targetTop = elRect.top + scrollTop - offset;
+    window.scrollTo({ top: targetTop, behavior: 'auto' });
+  };
+
+  console.log('[Patch] Instant Jump + Anti-Overlap aktif. Offset navbar:', getNavOffset() + 'px');
+})();
+</script>
+<!-- ============================================= -->
+<!-- 🌿 PATCH UNIVERSAL: TEMA ULTRA CANDU GREEN    -->
+<!--    UCT06 — Hijau Neon "Candu"                 -->
+<!-- ============================================= -->
+<style>
+.nav-pelengkap {
+  background: transparent !important;
+  border: none !important;
+  color: inherit !important;
+  font: inherit !important;
+  padding: 8px 14px !important;
+  text-decoration: none !important;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+.nav-pelengkap:hover {
+  color: #00FFA3 !important;
+  text-shadow: 0 0 8px rgba(0, 255, 163, 0.6);
+}
+</style>
+
+<script>
+(function() {
+  'use strict';
+  const URL_TARGET   = 'materi-resources.html';
+  const TEKS_TOMBOL  = 'Materi Pelengkap';
+  const TEKS_ANCHOR  = 'Materi Inti';
+  const TARGET_FRAME = '_self';
+
+  function injectTombol() {
+    const anchor = Array.from(document.querySelectorAll('a, button, [role="button"]'))
+      .find(el => el.textContent.trim() === TEKS_ANCHOR);
+    if (!anchor) {
+      console.warn('⚠️ "' + TEKS_ANCHOR + '" tidak ditemukan di navigasi.');
+      return;
+    }
+    if (anchor.parentElement.querySelector('.nav-pelengkap')) return;
+
+    const btn = document.createElement('a');
+    btn.className = 'nav-pelengkap';
+    btn.href = URL_TARGET;
+    btn.target = TARGET_FRAME;
+    btn.textContent = TEKS_TOMBOL;
+    anchor.insertAdjacentElement('afterend', btn);
+    console.log('✅ Tombol "' + TEKS_TOMBOL + '" ditambahkan (Tema UCT06)');
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', injectTombol);
+  } else {
+    injectTombol();
+  }
+})();
+</script>
+
+<!-- ========== PATCH: STICKY TOP-BAR, BREADCRUMB & INTERNAL NAV (UCT06) ========== -->
+<style id="patch-sticky-nav-css">
+:root {
+  --uct06-primary:   #00E676;
+  --uct06-deep:      #004D40;
+  --uct06-accent:    #00FFA3;
+  --uct06-lime:      #B2FF59;
+  --uct06-dark:      #0A2E1F;
+  --uct06-glow:      rgba(0, 230, 118, 0.45);
+}
+
+#sticky-top-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10002;
+  display: none;
+  flex-direction: column;
+  box-shadow: 0 4px 20px rgba(0, 230, 118, 0.25);
+  background: #fff;
+}
+#sticky-top-container.active {
+  display: flex;
+}
+
+/* Top Bar — Gradient Hijau Neon */
+#sticky-top-container .s-topbar {
+  background: linear-gradient(135deg, #00E676 0%, #004D40 100%);
+  color: #fff;
+  padding: 8px 20px;
+  font-size: 0.82rem;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+#sticky-top-container .s-topbar a {
+  color: #B2FF59;
+  text-decoration: none;
+  font-weight: 700;
+  transition: all 0.3s ease;
+}
+#sticky-top-container .s-topbar a:hover {
+  color: #fff;
+  text-shadow: 0 0 10px rgba(0, 255, 163, 0.8);
+}
+
+/* Breadcrumb — Deep Green Transparan */
+#sticky-top-container .s-breadcrumb {
+  background: rgba(0, 77, 64, 0.95);
+  backdrop-filter: blur(10px) saturate(150%);
+  color: #fff;
+  padding: 8px 20px;
+  font-size: 0.82rem;
+  text-align: center;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0 auto;
+  width: fit-content;
+  border-radius: 0 0 15px 15px;
+  border: 1px solid rgba(0, 230, 118, 0.2);
+}
+#sticky-top-container .s-breadcrumb a {
+  color: #00FFA3;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+#sticky-top-container .s-breadcrumb a:hover {
+  color: #B2FF59;
+  text-shadow: 0 0 6px rgba(0, 255, 163, 0.6);
+}
+
+/* Glow Line "Candu" — efek neon berdenyut di bawah container */
+#sticky-top-container.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg,
+    transparent,
+    #00FFA3,
+    #00E676,
+    #00FFA3,
+    transparent
+  );
+  animation: uct06-glow-pulse 2.5s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes uct06-glow-pulse {
+  0%, 100% { opacity: 0.5; box-shadow: 0 0 6px #00E676; }
+  50%      { opacity: 1;   box-shadow: 0 0 14px #00FFA3; }
+}
+
+/* Internal Nav (Menu Sidebar) */
+.internal-nav {
+  top: var(--nav-sticky-top, 0px) !important;
+  z-index: 10001 !important;
+  transition: top 0.2s ease-out;
+}
+
+/* Accessibility: matikan animasi jika user prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  #sticky-top-container.active::after {
+    animation: none;
+  }
+}
+</style>
+
+<script id="patch-sticky-nav-js">
+(function() {
+  'use strict';
+  const topBar      = document.querySelector('.top-bar');
+  const breadcrumb  = document.querySelector('.breadcrumb-materi');
+  const internalNav = document.querySelector('.internal-nav');
+  const pageHeader  = document.querySelector('.page-header');
+  if (!topBar || !breadcrumb || !internalNav || !pageHeader) return;
+
+  const stickyContainer = document.createElement('div');
+  stickyContainer.id = 'sticky-top-container';
+
+  const sTopBar = topBar.cloneNode(true);
+  sTopBar.className = 's-topbar';
+  stickyContainer.appendChild(sTopBar);
+
+  const sBreadcrumb = breadcrumb.cloneNode(true);
+  sBreadcrumb.className = 's-breadcrumb';
+  stickyContainer.appendChild(sBreadcrumb);
+
+  document.body.appendChild(stickyContainer);
+
+  function updateStickyState() {
+    const headerRect = pageHeader.getBoundingClientRect();
+    const isScrolledPast = headerRect.bottom <= 0;
+    if (isScrolledPast) {
+      if (!stickyContainer.classList.contains('active')) {
+        stickyContainer.classList.add('active');
+        const containerHeight = stickyContainer.offsetHeight;
+        document.documentElement.style.setProperty('--nav-sticky-top', containerHeight + 'px');
+      }
+    } else {
+      if (stickyContainer.classList.contains('active')) {
+        stickyContainer.classList.remove('active');
+        document.documentElement.style.setProperty('--nav-sticky-top', '0px');
+      }
+    }
+  }
+
+  window.addEventListener('scroll', updateStickyState, { passive: true });
+  window.addEventListener('resize', updateStickyState, { passive: true });
+  updateStickyState();
+  console.log('[Patch UCT06] Sticky Top & Nav aktif — tema Ultra Candu Green');
+})();
+</script>
+
+<!-- ========== PATCH: OFFSET JUMP + JARAK NAPAS JUDUL ========== -->
+<style id="patch-jump-offset-css">
+.materi-section {
+  scroll-margin-top: 180px !important;
+}
+.materi-section::before {
+  content: '';
+  display: block;
+  height: 15px;
+}
+</style>
+
+<script id="patch-jump-offset-js">
+(function () {
+  'use strict';
+  function getTotalStickyHeight() {
+    let total = 0;
+    const stickyTop = document.getElementById('sticky-top-container');
+    if (stickyTop && stickyTop.classList.contains('active')) {
+      total += stickyTop.offsetHeight;
+    }
+    const nav = document.querySelector('.internal-nav');
+    if (nav) {
+      const navStyle = window.getComputedStyle(nav);
+      if (navStyle.position === 'sticky' || navStyle.position === 'fixed') {
+        total += nav.offsetHeight;
+      }
+    }
+    return total;
+  }
+
+  const originalScrollTo = window.scrollTo;
+  let jumpExtraOffset = 0;
+  window.scrollTo = function (options) {
+    if (options && typeof options === 'object' && options.top !== undefined) {
+      options = Object.assign({}, options);
+      options.top = (options.top || 0) - jumpExtraOffset;
+    }
+    return originalScrollTo.apply(this, arguments);
+  };
+
+  document.addEventListener('click', function (e) {
+    const target = e.target.closest('a[href^="#"]');
+    if (!target) return;
+    const href = target.getAttribute('href') || '';
+    if (!href.startsWith('#') || href.length < 2) return;
+    if (href.includes('.html')) return;
+    const el = document.querySelector(href);
+    if (!el) return;
+    const stickyH = getTotalStickyHeight();
+    jumpExtraOffset = stickyH + 25;
+    setTimeout(() => { jumpExtraOffset = 0; }, 300);
+  }, true);
+
+  window.addEventListener('load', function () {
+    if (location.hash && location.hash.length > 1) {
+      setTimeout(() => {
+        const stickyH = getTotalStickyHeight();
+        jumpExtraOffset = stickyH + 25;
+        setTimeout(() => { jumpExtraOffset = 0; }, 500);
+      }, 100);
+    }
+  });
+  console.log('[Patch UCT06] Jump Offset aktif.');
+})();
+</script>
+</body>
+</html>
