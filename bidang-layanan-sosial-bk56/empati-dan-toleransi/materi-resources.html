@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Materi Pendukung | BK SMPN 56</title>
+<style>
+:root {
+    --candy-green: #52B788;
+    --candy-green-dark: #2D6A4F;
+    --candy-green-deeper: #1B4332;
+    --candy-green-light: #D8F3DC;
+    --candy-green-soft: #F0FAF4;
+    --candy-mint: #74C69D;
+    --candy-accent: #95D5B2;
+    --text-main: #2D3A3A;
+    --text-light: #5A6B6B;
+    --danger: #E63946;
+    --danger-dark: #C1121F;
+    --warning: #F4A261;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { 
+    font-family: 'Segoe UI', Tahoma, sans-serif; 
+    background: linear-gradient(135deg, var(--candy-green-soft) 0%, #E8F8F0 100%);
+    color: var(--text-main); 
+    line-height: 1.6; 
+    min-height: 100vh;
+}
+
+.header { 
+    background: linear-gradient(135deg, var(--candy-green-deeper), var(--candy-green-dark), var(--candy-green));
+    color: #fff; 
+    padding: 25px 20px; 
+    text-align: center; 
+    box-shadow: 0 4px 20px rgba(45, 106, 79, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    border-radius: 50%;
+}
+
+.header h1 { 
+    font-size: 1.6em; 
+    margin-bottom: 4px; 
+    position: relative;
+    z-index: 1;
+}
+
+.header .subtitle { 
+    font-size: 0.9em; 
+    opacity: 0.95;
+    position: relative;
+    z-index: 1;
+}
+
+.header-nav { 
+    margin-top: 14px; 
+    display: flex; 
+    justify-content: center; 
+    gap: 16px; 
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+}
+
+.header-nav a { 
+    color: #fff; 
+    text-decoration: none; 
+    padding: 7px 16px; 
+    border: 1.5px solid rgba(255,255,255,0.5); 
+    border-radius: 20px; 
+    font-size: 0.85em; 
+    transition: all 0.3s;
+    backdrop-filter: blur(4px);
+}
+
+.header-nav a:hover { 
+    background: rgba(255,255,255,0.25); 
+    border-color: #fff;
+    transform: translateY(-2px);
+}
+
+.container { max-width: 800px; margin: 0 auto; padding: 20px; }
+
+.info-box { 
+    background: linear-gradient(135deg, var(--candy-green-light), #E8F8F0);
+    border-left: 4px solid var(--candy-green); 
+    padding: 14px 18px; 
+    border-radius: 10px; 
+    margin-bottom: 20px; 
+    font-size: 0.9em;
+    box-shadow: 0 2px 8px rgba(82, 183, 136, 0.1);
+    color: var(--candy-green-dark);
+}
+
+.form-card, .daftar-card { 
+    background: #fff; 
+    border-radius: 14px; 
+    padding: 24px; 
+    box-shadow: 0 4px 20px rgba(45, 106, 79, 0.08); 
+    margin-bottom: 24px; 
+    border: 1px solid rgba(82, 183, 136, 0.15);
+    transition: box-shadow 0.3s;
+}
+
+.form-card:hover, .daftar-card:hover {
+    box-shadow: 0 6px 25px rgba(82, 183, 136, 0.15);
+}
+
+.form-card h2, .daftar-header h2 { 
+    font-size: 1.2em; 
+    margin-bottom: 16px; 
+    color: var(--candy-green-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.form-group { margin-bottom: 14px; }
+
+.form-group label { 
+    display: block; 
+    font-weight: 600; 
+    margin-bottom: 6px; 
+    font-size: 0.9em; 
+    color: var(--text-main); 
+}
+
+.form-group label .req { color: var(--danger); }
+
+.form-group input, .form-group select { 
+    width: 100%; 
+    padding: 11px 14px; 
+    border: 2px solid #E0E8E5; 
+    border-radius: 10px; 
+    font-size: 0.95em; 
+    transition: all 0.3s;
+    background: #FAFCFB;
+}
+
+.form-group input:focus, .form-group select:focus { 
+    outline: none; 
+    border-color: var(--candy-green);
+    box-shadow: 0 0 0 4px rgba(82, 183, 136, 0.15);
+    background: #fff;
+}
+
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+
+.btn { 
+    padding: 11px 22px; 
+    border: none; 
+    border-radius: 10px; 
+    font-size: 0.95em; 
+    font-weight: 600; 
+    cursor: pointer; 
+    transition: all 0.3s; 
+    display: inline-flex; 
+    align-items: center; 
+    gap: 6px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+
+.btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+.btn:active { transform: translateY(0); }
+
+.btn-simpan { 
+    background: linear-gradient(135deg, var(--candy-green), var(--candy-mint));
+    color: #fff; 
+}
+.btn-simpan:hover { background: linear-gradient(135deg, var(--candy-green-dark), var(--candy-green)); }
+
+.btn-reset { 
+    background: #F0F7F3; 
+    color: var(--candy-green-dark); 
+    border: 1.5px solid var(--candy-accent);
+}
+.btn-reset:hover { background: var(--candy-green-light); }
+
+.btn-sync { 
+    background: linear-gradient(135deg, var(--candy-mint), var(--candy-green));
+    color: #fff; 
+}
+.btn-sync:hover { background: linear-gradient(135deg, var(--candy-green), var(--candy-green-dark)); }
+
+.btn-hapus-semua { 
+    background: linear-gradient(135deg, var(--danger), var(--danger-dark));
+    color: #fff; 
+}
+.btn-hapus-semua:hover { background: linear-gradient(135deg, var(--danger-dark), #8B0000); }
+
+.btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none !important; }
+
+.catatan { 
+    background: linear-gradient(135deg, #FFF8E7, #FFFBEF);
+    border-left: 4px solid var(--warning); 
+    padding: 12px 16px; 
+    border-radius: 10px; 
+    margin-top: 16px; 
+    font-size: 0.85em; 
+    color: #7D5A00; 
+}
+
+.daftar-header { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    flex-wrap: wrap; 
+    gap: 10px; 
+    margin-bottom: 16px; 
+}
+
+.filter-row { 
+    display: flex; 
+    gap: 8px; 
+    flex-wrap: wrap; 
+    margin-bottom: 16px; 
+}
+
+.filter-btn { 
+    padding: 7px 15px; 
+    border: 2px solid #E0E8E5; 
+    border-radius: 20px; 
+    background: #fff; 
+    font-size: 0.82em; 
+    cursor: pointer;
+    transition: all 0.3s;
+    color: var(--text-main);
+}
+
+.filter-btn:hover, .filter-btn.active { 
+    border-color: var(--candy-green); 
+    background: var(--candy-green-light); 
+    color: var(--candy-green-dark);
+    transform: translateY(-1px);
+}
+
+.file-list { list-style: none; }
+
+.file-item { 
+    display: flex; 
+    align-items: center; 
+    gap: 12px; 
+    padding: 14px 16px; 
+    border: 1.5px solid #E8F0EC; 
+    border-radius: 12px; 
+    margin-bottom: 10px; 
+    background: #FAFCFB;
+    transition: all 0.3s;
+}
+
+.file-item:hover { 
+    background: var(--candy-green-soft); 
+    border-color: var(--candy-green);
+    transform: translateX(4px);
+    box-shadow: 0 3px 10px rgba(82, 183, 136, 0.12);
+}
+
+.file-icon { font-size: 1.6em; flex-shrink: 0; }
+
+.file-info { flex: 1; min-width: 0; }
+
+.file-info .judul { 
+    font-weight: 600; 
+    font-size: 0.95em; 
+    display: block; 
+    margin-bottom: 2px;
+    color: var(--candy-green-deeper);
+}
+
+.file-info .meta { font-size: 0.8em; color: #888; }
+
+.file-info .meta a { 
+    color: var(--candy-green-dark); 
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.file-info .meta a:hover { color: var(--candy-green); text-decoration: underline; }
+
+.btn-hapus-item { 
+    background: linear-gradient(135deg, var(--danger), var(--danger-dark));
+    color: #fff; 
+    border: none; 
+    border-radius: 8px; 
+    padding: 8px 14px; 
+    font-size: 0.85em; 
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-hapus-item:hover { 
+    background: linear-gradient(135deg, var(--danger-dark), #8B0000);
+    transform: scale(1.05);
+}
+
+.empty-state { text-align: center; padding: 40px 20px; color: #999; }
+.empty-state .icon { font-size: 3em; margin-bottom: 10px; }
+
+#modalPwd { 
+    display: none; 
+    position: fixed; 
+    inset: 0; 
+    background: rgba(27, 67, 50, 0.6); 
+    z-index: 99999; 
+    justify-content: center; 
+    align-items: center;
+    backdrop-filter: blur(4px);
+}
+
+#modalPwd .box { 
+    background: #fff; 
+    border-radius: 16px; 
+    padding: 28px 30px; 
+    width: 90%; 
+    max-width: 400px; 
+    box-shadow: 0 20px 60px rgba(27, 67, 50, 0.3); 
+    border-top: 5px solid var(--candy-green);
+    animation: modalPop 0.3s ease;
+}
+
+@keyframes modalPop {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+#modalPwd h3 { 
+    margin: 0 0 6px 0; 
+    color: var(--candy-green-dark); 
+}
+
+#modalPwd p { 
+    margin: 0 0 18px 0; 
+    color: var(--text-light); 
+    font-size: 0.92em; 
+}
+
+#modalPwd input { 
+    width: 100%; 
+    padding: 12px 14px; 
+    border: 2px solid #E0E8E5; 
+    border-radius: 10px; 
+    font-size: 1em; 
+    box-sizing: border-box;
+    transition: all 0.3s;
+}
+
+#modalPwd input:focus { 
+    outline: none; 
+    border-color: var(--candy-green);
+    box-shadow: 0 0 0 4px rgba(82, 183, 136, 0.15);
+}
+
+#modalPwd .actions { 
+    display: flex; 
+    gap: 10px; 
+    margin-top: 18px; 
+    justify-content: flex-end; 
+}
+
+#modalPwd .actions button { 
+    padding: 10px 20px; 
+    border: none; 
+    border-radius: 10px; 
+    font-size: 0.95em; 
+    font-weight: 600; 
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+#modalPwd .btn-cancel { 
+    background: #F0F7F3; 
+    color: var(--candy-green-dark); 
+}
+#modalPwd .btn-cancel:hover { background: var(--candy-green-light); }
+
+#modalPwd .btn-ok { 
+    background: linear-gradient(135deg, var(--danger), var(--danger-dark));
+    color: #fff; 
+}
+#modalPwd .btn-ok:hover { background: linear-gradient(135deg, var(--danger-dark), #8B0000); }
+
+#modalPwd .err { 
+    color: var(--danger); 
+    font-size: 0.85em; 
+    margin-top: 8px; 
+    display: none; 
+}
+
+.spinner { 
+    display: inline-block; 
+    width: 14px; 
+    height: 14px; 
+    border: 2px solid currentColor; 
+    border-right-color: transparent; 
+    border-radius: 50%; 
+    animation: spin 0.65s linear infinite; 
+    vertical-align: -2px; 
+    margin-right: 6px; 
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.toast { 
+    position: fixed; 
+    bottom: 24px; 
+    right: 24px; 
+    padding: 14px 22px; 
+    border-radius: 12px; 
+    color: #fff; 
+    font-weight: 600; 
+    font-size: 0.92em; 
+    z-index: 999999; 
+    transform: translateY(100px); 
+    opacity: 0; 
+    transition: all 0.3s ease; 
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2); 
+    max-width: 320px; 
+}
+
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast.success { background: linear-gradient(135deg, var(--candy-green), var(--candy-green-dark)); }
+.toast.error { background: linear-gradient(135deg, var(--danger), var(--danger-dark)); }
+.toast.info { background: linear-gradient(135deg, var(--candy-mint), var(--candy-green)); }
+
+.footer { 
+    text-align: center; 
+    padding: 24px; 
+    color: var(--text-light); 
+    font-size: 0.85em; 
+    margin-top: 30px; 
+    background: #fff;
+    border-top: 2px solid var(--candy-green-light);
+}
+
+.footer a { 
+    color: var(--candy-green-dark); 
+    text-decoration: none;
+    font-weight: 600;
+}
+.footer a:hover { color: var(--candy-green); }
+
+/* Status Panel */
+.status-panel {
+    position: fixed; 
+    bottom: 10px; 
+    left: 10px; 
+    background: var(--candy-green-deeper);
+    color: #B7E4C7;
+    padding: 12px; 
+    border-radius: 10px; 
+    font-family: monospace; 
+    font-size: 0.72em;
+    max-width: 320px; 
+    max-height: 220px; 
+    overflow-y: auto; 
+    z-index: 99998;
+    display: none; 
+    box-shadow: 0 4px 12px rgba(27, 67, 50, 0.3);
+    border: 1px solid var(--candy-green);
+}
+
+.status-panel.show { display: block; }
+.status-panel .log-line { 
+    margin-bottom: 4px; 
+    border-bottom: 1px solid var(--candy-green-dark); 
+    padding-bottom: 4px; 
+}
+.status-panel .log-ok { color: #95D5B2; }
+.status-panel .log-err { color: #FFB3B3; }
+.status-panel .log-info { color: #B7E4C7; }
+.status-panel .log-warn { color: #F4D35E; }
+
+.status-toggle {
+    position: fixed; 
+    bottom: 10px; 
+    left: 10px; 
+    z-index: 99999;
+    background: linear-gradient(135deg, var(--candy-green-dark), var(--candy-green-deeper));
+    color: #fff; 
+    border: 2px solid var(--candy-green);
+    border-radius: 50%;
+    width: 44px; 
+    height: 44px; 
+    cursor: pointer; 
+    font-size: 1.2em;
+    box-shadow: 0 4px 12px rgba(45, 106, 79, 0.4);
+    transition: all 0.3s;
+}
+
+.status-toggle:hover {
+    transform: scale(1.1) rotate(15deg);
+    box-shadow: 0 6px 18px rgba(82, 183, 136, 0.5);
+}
+/* Tombol Ke Halaman Utama - Transparan (Universal) */
+.btn-home-transparent {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: transparent;
+  color: #2c3e50;
+  text-decoration: none;
+  border: 2px solid #2c3e50;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95em;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.btn-home-transparent:hover {
+  color: #4facfe;
+  border-color: #4facfe;
+  transform: translateY(-2px);
+}
+
+.btn-home-transparent:active {
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .btn-home-transparent {
+    padding: 8px 14px;
+    font-size: 0.9em;
+  }
+}
+</style>
+</head>
+<body>
+<div class="header">
+<h1>📎 Materi Pendukung</h1>
+<div class="subtitle">Empati Dan Toleransi — BK SMPN 56</div>
+<div class="header-nav">
+<a href="index.html">📚 Materi Bidang Sosial</a>
+<a href="https://appseet11-cmd.github.io/New-BK56/">🏠 BK SMPN 56</a>
+<a href="index.html" class="btn-home-transparent">🏠 Ke Halaman Utama</a>
+</div>
+</div>
+<div class="container">
+<div class="info-box">
+📂 <strong>Materi Pendukung</strong> — Koleksi file PPT, PDF, DOC, dan video
+</div>
+<div class="form-card">
+<h2>➕ Tambahkan File Baru</h2>
+<form id="formFile">
+<div class="form-group">
+<label>Judul File <span class="req">*</span></label>
+<input type="text" id="inputJudul" placeholder="Contoh: PPT Bab 1 - Active Recall" required>
+</div>
+<div class="form-group">
+<label>Jenis File <span class="req">*</span></label>
+<select id="inputJenis" required>
+<option value="">-- Pilih Jenis --</option>
+<option value="PPT">📊 Presentasi (PPT)</option>
+<option value="PDF">📄 Dokumen (PDF)</option>
+<option value="DOC">📝 Dokumen (DOC/DOCX)</option>
+<option value="Video">🎥 Video</option>
+</select>
+</div>
+<div class="form-group">
+<label>Link/URL File <span class="req">*</span></label>
+<input type="url" id="inputUrl" placeholder="https://drive.google.com/..." required>
+</div>
+<div class="btn-row">
+<button type="submit" class="btn btn-simpan" id="btnSimpan">💾 Simpan File</button>
+<button type="button" class="btn btn-reset" id="btnReset">🔄 Reset Form</button>
+</div>
+</form>
+<div class="catatan">
+💡 File akan tersimpan di browser DAN Spreadsheet (sheet: <strong>Materi_Files</strong>).
+</div>
+</div>
+<div class="daftar-card">
+<div class="daftar-header">
+<h2>📚 Daftar File <span id="jumlahFile">(0)</span></h2>
+<div class="btn-row" style="margin:0;">
+<button class="btn btn-sync" id="btnSync">🔄 Sync</button>
+<button class="btn btn-hapus-semua" id="btnHapusSemua">🗑️ Hapus Semua</button>
+</div>
+</div>
+<div class="filter-row" id="filterRow">
+<button class="filter-btn active" data-filter="semua">Semua</button>
+<button class="filter-btn" data-filter="PPT">📊 PPT</button>
+<button class="filter-btn" data-filter="PDF">📄 PDF</button>
+<button class="filter-btn" data-filter="DOC">📝 DOC</button>
+<button class="filter-btn" data-filter="Video">🎥 Video</button>
+</div>
+<ul class="file-list" id="fileList"></ul>
+</div>
+</div>
+<div id="modalPwd">
+<div class="box">
+<h3>🔒 <span id="mJudul">Konfirmasi</span></h3>
+<p id="mDesk">Masukkan password:</p>
+<input type="password" id="mInput" placeholder="Ketik password..." autocomplete="off">
+<div class="err" id="mErr">❌ Password salah!</div>
+<div class="actions">
+<button class="btn-cancel" id="mBatal">Batal</button>
+<button class="btn-ok" id="mOk">Hapus</button>
+</div>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+<!-- Tombol toggle status panel -->
+<button class="status-toggle" id="btnStatus" title="Lihat status server">📡</button>
+<div class="status-panel" id="statusPanel"></div>
+<div class="footer">
+© 2026 Unit BK SMP Negeri 56 Jakarta — Bidang Belajar
+</div>
+<script>
+(function() {
+'use strict';
+// ============================================
+// ⚙️ KONFIGURASI — ⚠️ WAJIB GANTI URL INI!
+// ============================================
+const URL_APPS_SCRIPT = 'https://script.google.com/macros/s/AKfycbw6gLxmOGgTftuH6Nc-8qhqPvw7GcmtQ2sYsMhbeeGRRatShyYDEUebCF8zWVKFrisWaA/exec';
+const DAFTAR_PASSWORD = ['palupi6676', 'halaliah67', 'wahyuni80', 'putri96'];
+const STORAGE_KEY = 'materiFilesBK56';
+// ============================================
+// 📡 STATUS PANEL (untuk debug)
+// ============================================
+const statusPanel = document.getElementById('statusPanel');
+const btnStatus = document.getElementById('btnStatus');
+btnStatus.addEventListener('click', function() {
+statusPanel.classList.toggle('show');
+});
+function logStatus(pesan, tipe) {
+const waktu = new Date().toLocaleTimeString();
+const kelas = tipe === 'ok' ? 'log-ok' : tipe === 'err' ? 'log-err' : tipe === 'warn' ? 'log-warn' : 'log-info';
+const icon = tipe === 'ok' ? '✅' : tipe === 'err' ? '❌' : tipe === 'warn' ? '⚠️' : 'ℹ️';
+const line = document.createElement('div');
+line.className = 'log-line ' + kelas;
+line.textContent = '[' + waktu + '] ' + icon + ' ' + pesan;
+statusPanel.appendChild(line);
+statusPanel.scrollTop = statusPanel.scrollHeight;
+console.log('[' + tipe + '] ' + pesan);
+}
+logStatus('Aplikasi dimuat', 'info');
+logStatus('URL: ' + URL_APPS_SCRIPT, 'info');
+// ============================================
+// 🍞 TOAST
+// ============================================
+function showToast(pesan, tipe) {
+const toast = document.getElementById('toast');
+if (!toast) return;
+toast.textContent = pesan;
+toast.className = 'toast ' + (tipe || 'info') + ' show';
+setTimeout(function() { toast.classList.remove('show'); }, 3500);
+}
+// ============================================
+// 💾 LOCALSTORAGE
+// ============================================
+function getFiles() {
+try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+catch(e) { return []; }
+}
+function saveFiles(files) {
+localStorage.setItem(STORAGE_KEY, JSON.stringify(files));
+}
+function getIcon(jenis) {
+const icons = { 'PPT': '📊', 'PDF': '📄', 'DOC': '📝', 'Video': '🎥' };
+return icons[jenis] || '📁';
+}
+function escapeHtml(str) {
+if (!str) return '';
+return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+// ============================================
+// 🖼️ RENDER
+// ============================================
+let filterAktif = 'semua';
+function renderFiles() {
+const files = getFiles();
+const list = document.getElementById('fileList');
+const jumlah = document.getElementById('jumlahFile');
+if (!list) return;
+const filtered = filterAktif === 'semua'
+? files
+: files.filter(function(f) { return f.jenis === filterAktif; });
+if (jumlah) jumlah.textContent = '(' + files.length + ')';
+if (filtered.length === 0) {
+list.innerHTML =
+'<li class="empty-state">' +
+'<div class="icon">📭</div>' +
+'<div><strong>Belum Ada File</strong></div>' +
+'<div style="font-size:0.88em;margin-top:6px;">Gunakan form di atas untuk menambahkan file.</div>' +
+'</li>';
+return;
+}
+let html = '';
+filtered.forEach(function(file) {
+html +=
+'<li class="file-item" data-id="' + file.id + '">' +
+'<span class="file-icon">' + getIcon(file.jenis) + '</span>' +
+'<div class="file-info">' +
+'<span class="judul">' + escapeHtml(file.judul) + '</span>' +
+'<span class="meta">' + escapeHtml(file.jenis) + ' • <a href="' + escapeHtml(file.url) + '" target="_blank" rel="noopener">🔗 Buka</a></span>' +
+'</div>' +
+'<button class="btn-hapus-item" onclick="window.hapusFile(\'' + file.id + '\')">🗑️</button>' +
+'</li>';
+});
+list.innerHTML = html;
+}
+// ============================================
+// ➕ SIMPAN FILE
+// ============================================
+async function simpanFile(e) {
+if (e) e.preventDefault();
+const judul = document.getElementById('inputJudul').value.trim();
+const jenis = document.getElementById('inputJenis').value;
+const url   = document.getElementById('inputUrl').value.trim();
+if (!judul || !jenis || !url) {
+showToast('⚠️ Harap isi semua field!', 'error');
+return false;
+}
+const btnSimpan = document.getElementById('btnSimpan');
+const htmlAsli = btnSimpan ? btnSimpan.innerHTML : '';
+if (btnSimpan) {
+btnSimpan.innerHTML = '<span class="spinner"></span>Menyimpan...';
+btnSimpan.disabled = true;
+}
+const fileId = 'file_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6);
+const fileData = {
+id: fileId,
+judul: judul,
+jenis: jenis,
+url: url,
+tanggal: new Date().toISOString()
+};
+logStatus('Mulai simpan: ' + judul, 'info');
+try {
+// 1. Simpan ke LocalStorage DULU (agar langsung muncul)
+const files = getFiles();
+files.push(fileData);
+saveFiles(files);
+renderFiles();
+logStatus('LocalStorage updated (' + files.length + ' file)', 'ok');
+// 2. Kirim ke Apps Script
+logStatus('Mengirim ke server...', 'info');
+const response = await fetch(URL_APPS_SCRIPT, {
+method: 'POST',
+mode: 'no-cors',
+headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+body: JSON.stringify({
+action: 'add',
+id: fileId,
+judul: judul,
+jenis: jenis,
+url: url,
+tanggal: fileData.tanggal
+})
+});
+logStatus('Response type: ' + response.type, 'info');
+logStatus('Data terkirim ke server', 'ok');
+// 3. Reset form & sukses
+const form = document.getElementById('formFile');
+if (form) form.reset();
+showToast('✅ File "' + judul + '" berhasil disimpan!', 'success');
+logStatus('File tersimpan: ' + judul, 'ok');
+} catch (err) {
+logStatus('Error: ' + err.message, 'err');
+showToast('❌ Gagal: ' + err.message, 'error');
+} finally {
+if (btnSimpan) {
+btnSimpan.innerHTML = htmlAsli;
+btnSimpan.disabled = false;
+}
+}
+return false;
+}
+// ============================================
+// 🔄 SYNC (DENGAN PENGAMAN ANTI-HTML)
+// ============================================
+async function syncFiles() {
+const btnSync = document.getElementById('btnSync');
+const htmlAsli = btnSync ? btnSync.innerHTML : '';
+if (btnSync) {
+btnSync.innerHTML = '<span class="spinner"></span>Syncing...';
+btnSync.disabled = true;
+}
+try {
+const response = await fetch(URL_APPS_SCRIPT, { method: 'GET' });
+// 🛡️ PENGAMAN: Cek apakah response benar-benar JSON, bukan HTML
+const contentType = response.headers.get("content-type");
+if (contentType && contentType.indexOf("application/json") !== -1) {
+var dataFromSheet = await response.json();
+} else {
+// Jika bukan JSON, berarti URL salah (mengarah ke HTML/Drive)
+const textResponse = await response.text();
+if (textResponse.includes('<!DOCTYPE html>') || textResponse.includes('<html')) {
+throw new Error('URL SALAH! Server mengembalikan halaman HTML, bukan data Spreadsheet. Cek URL_APPS_SCRIPT!');
+}
+throw new Error('Format response tidak valid: ' + contentType);
+}
+if (Array.isArray(dataFromSheet)) {
+saveFiles(dataFromSheet);
+renderFiles();
+showToast('✅ Sync berhasil! ' + dataFromSheet.length + ' file.', 'success');
+console.log('✅ Sync:', dataFromSheet.length, 'file');
+} else {
+throw new Error('Data dari server bukan Array.');
+}
+} catch (err) {
+console.error('❌ Sync error:', err);
+showToast('❌ Gagal sync: ' + err.message, 'error');
+} finally {
+if (btnSync) {
+btnSync.innerHTML = htmlAsli;
+btnSync.disabled = false;
+}
+}
+}
+// ============================================
+// 🗑️ HAPUS PER-ITEM
+// ============================================
+window.hapusFile = function(fileId) {
+const files = getFiles();
+const file = files.find(function(f) { return f.id === fileId; });
+if (!file) return;
+bukaModal(
+'🗑️ Hapus File',
+'Yakin hapus "' + file.judul + '"? Masukkan password.',
+function() {
+const filesUpdated = files.filter(function(f) { return f.id !== fileId; });
+saveFiles(filesUpdated);
+renderFiles();
+fetch(URL_APPS_SCRIPT, {
+method: 'POST',
+mode: 'no-cors',
+headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+body: JSON.stringify({ action: 'delete', fileId: fileId })
+}).then(function() {
+logStatus('Hapus dari server: ' + fileId, 'ok');
+}).catch(function(err) {
+logStatus('Gagal hapus dari server: ' + err.message, 'err');
+});
+showToast('✅ File "' + file.judul + '" dihapus!', 'success');
+}
+);
+};
+// ============================================
+// 🗑️ HAPUS SEMUA
+// ============================================
+function hapusSemua() {
+const files = getFiles();
+if (files.length === 0) {
+showToast('📭 Tidak ada file.', 'info');
+return;
+}
+bukaModal(
+'⚠️ Hapus Semua',
+files.length + ' file akan dihapus! Masukkan password.',
+function() {
+saveFiles([]);
+renderFiles();
+fetch(URL_APPS_SCRIPT, {
+method: 'POST',
+mode: 'no-cors',
+headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+body: JSON.stringify({ action: 'deleteAll' })
+}).then(function() {
+logStatus('Hapus semua dari server', 'ok');
+}).catch(function(err) {
+logStatus('Gagal hapus semua: ' + err.message, 'err');
+});
+showToast('✅ Semua file dihapus!', 'success');
+}
+);
+}
+// ============================================
+// 🔒 MODAL PASSWORD
+// ============================================
+const modal = document.getElementById('modalPwd');
+const mInput = document.getElementById('mInput');
+const mErr = document.getElementById('mErr');
+const mJudul = document.getElementById('mJudul');
+const mDesk = document.getElementById('mDesk');
+const mBatal = document.getElementById('mBatal');
+const mOk = document.getElementById('mOk');
+let aksiTertunda = null;
+function bukaModal(judul, deskripsi, fungsiAksi) {
+mJudul.textContent = judul;
+mDesk.textContent = deskripsi;
+mInput.value = '';
+mErr.style.display = 'none';
+modal.style.display = 'flex';
+aksiTertunda = fungsiAksi;
+setTimeout(function() { mInput.focus(); }, 100);
+}
+function tutupModal() {
+modal.style.display = 'none';
+mInput.value = '';
+mErr.style.display = 'none';
+}
+mBatal.addEventListener('click', function() { tutupModal(); aksiTertunda = null; });
+mOk.addEventListener('click', function() {
+const pwd = mInput.value.trim();
+if (DAFTAR_PASSWORD.includes(pwd)) {
+const aksi = aksiTertunda;
+tutupModal();
+aksiTertunda = null;
+if (typeof aksi === 'function') {
+try { aksi(); } catch(err) { logStatus('Error: ' + err.message, 'err'); }
+}
+} else {
+mErr.style.display = 'block';
+mInput.value = '';
+mInput.focus();
+}
+});
+mInput.addEventListener('keydown', function(e) {
+if (e.key === 'Enter') mOk.click();
+if (e.key === 'Escape') mBatal.click();
+});
+modal.addEventListener('click', function(e) {
+if (e.target === modal) mBatal.click();
+});
+// ============================================
+// 🎯 EVENT LISTENERS
+// ============================================
+const form = document.getElementById('formFile');
+if (form) form.addEventListener('submit', simpanFile);
+const btnReset = document.getElementById('btnReset');
+if (btnReset) btnReset.addEventListener('click', function() {
+if (form) form.reset();
+showToast('🔄 Form direset.', 'info');
+});
+const btnSyncEl = document.getElementById('btnSync');
+if (btnSyncEl) btnSyncEl.addEventListener('click', syncFiles);
+const btnHapusSemua = document.getElementById('btnHapusSemua');
+if (btnHapusSemua) btnHapusSemua.addEventListener('click', hapusSemua);
+const filterRow = document.getElementById('filterRow');
+if (filterRow) {
+filterRow.addEventListener('click', function(e) {
+const btn = e.target.closest('.filter-btn');
+if (!btn) return;
+document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
+btn.classList.add('active');
+filterAktif = btn.getAttribute('data-filter');
+renderFiles();
+});
+}
+// ============================================
+// 🚀 INIT
+// ============================================
+renderFiles();
+logStatus('Aplikasi siap', 'ok');
+})();
+</script>
+</body>
+</html>

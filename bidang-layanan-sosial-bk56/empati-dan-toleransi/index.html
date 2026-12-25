@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#177245">
+<title>Empati & Toleransi | BK SMPN 56 Jakarta — Bidang Sosial</title>
+<meta name="description" content="Materi Bimbingan Konseling: Empati & Toleransi untuk siswa SMP. Membangun kepedulian terhadap sesama, menghargai perbedaan, dan menciptakan lingkungan yang inklusif.">
+<meta name="keywords" content="empati, toleransi, kepedulian, perbedaan, BK SMP, bimbingan sosial, empathy, inclusion">
+<meta name="author" content="Tim BK SMP Negeri 56 Jakarta">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://smpn56jkt.sch.id/bimbingan-konseling/sosial/empati-toleransi.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+--primary: #177245;
+--primary-dark: #0f5230;
+--secondary: #2e8b57;
+--accent: #d4a017;
+--light: #ecf0f1;
+--dark: #2c3e50;
+--success: #27ae60;
+--white: #ffffff;
+--border: #e0e0e0;
+--sosial: #177245;
+--sosial-dark: #0f5230;
+}
+html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+body {
+font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+line-height: 1.7;
+color: #333;
+background-color: #f5f6fa;
+-webkit-font-smoothing: antialiased;
+}
+.top-bar {
+background: linear-gradient(135deg, var(--sosial), var(--sosial-dark));
+color: #fff;
+padding: 10px 20px;
+font-size: 0.82rem;
+text-align: center;
+}
+.top-bar a { color: #ffd700; text-decoration: none; font-weight: 600; }
+.top-bar a:hover { text-decoration: underline; }
+.page-header {
+background: linear-gradient(135deg, var(--sosial), var(--sosial-dark));
+color: var(--white);
+padding: 50px 20px 40px;
+text-align: center;
+position: relative;
+overflow: hidden;
+}
+.page-header::before {
+content: '💚';
+position: absolute;
+font-size: 15rem;
+opacity: 0.08;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+}
+.breadcrumb-materi {
+display: inline-flex;
+gap: 8px;
+align-items: center;
+background: rgba(255,255,255,0.15);
+padding: 6px 16px;
+border-radius: 20px;
+font-size: 0.82rem;
+margin-bottom: 20px;
+backdrop-filter: blur(10px);
+}
+.breadcrumb-materi a { color: #fff; text-decoration: none; }
+.breadcrumb-materi a:hover { text-decoration: underline; }
+.page-header h1 {
+font-size: 2.3rem;
+font-weight: 800;
+margin-bottom: 12px;
+position: relative;
+}
+.page-header .subtitle {
+font-size: 1.05rem;
+opacity: 0.95;
+max-width: 700px;
+margin: 0 auto;
+position: relative;
+}
+.badge-bidang {
+display: inline-block;
+background: rgba(255,255,255,0.2);
+padding: 5px 14px;
+border-radius: 15px;
+font-size: 0.78rem;
+font-weight: 600;
+margin-top: 15px;
+position: relative;
+}
+.internal-nav {
+background: var(--white);
+border-bottom: 2px solid var(--border);
+position: sticky;
+top: 0;
+z-index: 100;
+box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+overflow-x: auto;
+}
+.internal-nav ul {
+list-style: none;
+display: flex;
+justify-content: center;
+flex-wrap: nowrap;
+max-width: 1200px;
+margin: 0 auto;
+padding: 0 10px;
+}
+.internal-nav ul li a {
+color: var(--dark);
+text-decoration: none;
+padding: 14px 18px;
+display: block;
+font-size: 0.85rem;
+font-weight: 500;
+white-space: nowrap;
+border-bottom: 3px solid transparent;
+transition: all 0.3s;
+}
+.internal-nav ul li a:hover,
+.internal-nav ul li a.active {
+color: var(--sosial);
+border-bottom-color: var(--sosial);
+background: rgba(23, 114, 69, 0.05);
+}
+.container {
+max-width: 900px;
+margin: 0 auto;
+padding: 40px 20px;
+}
+.materi-section {
+background: var(--white);
+border-radius: 15px;
+padding: 35px;
+margin-bottom: 30px;
+box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+border-left: 5px solid var(--sosial);
+}
+.materi-section h2 {
+color: var(--sosial-dark);
+font-size: 1.5rem;
+margin-bottom: 18px;
+display: flex;
+align-items: center;
+gap: 10px;
+font-weight: 700;
+}
+.materi-section h2 .sec-icon {
+background: linear-gradient(135deg, var(--sosial), var(--sosial-dark));
+color: #fff;
+width: 40px;
+height: 40px;
+border-radius: 10px;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 1.2rem;
+flex-shrink: 0;
+}
+.materi-section p {
+color: #444;
+font-size: 0.95rem;
+margin-bottom: 12px;
+text-align: justify;
+}
+.materi-section ul, .materi-section ol {
+margin: 12px 0 12px 20px;
+color: #444;
+}
+.materi-section li {
+margin-bottom: 8px;
+font-size: 0.93rem;
+}
+.materi-section strong { color: var(--sosial-dark); }
+.highlight-box {
+background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+border-left: 4px solid var(--sosial);
+padding: 18px 22px;
+border-radius: 10px;
+margin: 18px 0;
+}
+.highlight-box h4 {
+color: var(--sosial-dark);
+margin-bottom: 8px;
+font-size: 1rem;
+}
+.highlight-box p {
+font-size: 0.9rem;
+margin: 0;
+}
+.quote-box {
+background: linear-gradient(135deg, #fff8e1, #ffecb3);
+border-radius: 12px;
+padding: 25px 30px;
+margin: 25px 0;
+position: relative;
+font-style: italic;
+color: #5d4037;
+text-align: center;
+font-size: 1.05rem;
+}
+.quote-box::before {
+content: '"';
+position: absolute;
+top: -10px;
+left: 15px;
+font-size: 4rem;
+color: var(--accent);
+opacity: 0.4;
+font-family: Georgia, serif;
+}
+.cta-box {
+background: linear-gradient(135deg, var(--sosial), var(--sosial-dark));
+color: #fff;
+padding: 30px;
+border-radius: 15px;
+text-align: center;
+margin: 30px 0;
+}
+.cta-box h3 {
+font-size: 1.3rem;
+margin-bottom: 10px;
+}
+.cta-box p {
+opacity: 0.95;
+margin-bottom: 18px;
+}
+.btn-cta {
+display: inline-block;
+background: var(--white);
+color: var(--sosial-dark);
+padding: 12px 28px;
+border-radius: 25px;
+text-decoration: none;
+font-weight: 600;
+transition: all 0.3s;
+margin: 5px;
+}
+.btn-cta:hover {
+transform: translateY(-2px);
+box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+footer {
+background: var(--dark);
+color: #bbb;
+text-align: center;
+padding: 25px 20px;
+font-size: 0.85rem;
+}
+footer a { color: var(--accent); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+@media (max-width: 768px) {
+.page-header h1 { font-size: 1.7rem; }
+.materi-section { padding: 25px 20px; }
+.materi-section h2 { font-size: 1.25rem; }
+.internal-nav ul { justify-content: flex-start; }
+}
+.internal-nav ul {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: 12px;
+list-style: none;
+padding: 0;
+margin: 0;
+}
+.internal-nav ul li a {
+font-size: 16px;
+text-decoration: none;
+color: #333;
+display: inline-flex;
+align-items: center;
+}
+.internal-nav ul li a.btn-back {
+font-size: inherit;
+font-weight: normal;
+}
+.internal-nav ul li a:hover,
+.internal-nav ul li a.btn-back:hover {
+color: #0f5230;
+}
+</style>
+<!-- ========== PATCH UNIVERSAL: INSTANT JUMP + ANTI-OVERLAP ========== -->
+<style id="patch-instant-jump-css">
+  html {
+    scroll-behavior: auto !important;
+    scroll-padding-top: 120px !important; /* offset lebih besar dari tinggi navbar */
+  }
+  html, body, main, section, .container, .materi-section {
+    scroll-snap-type: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+  /* Pastikan section punya padding-top cukup agar tidak tertutup */
+  .materi-section {
+    scroll-margin-top: 120px !important;
+  }
+</style>
+</head>
+<body>
+<div class="top-bar">
+📚 Materi Bidang Sosial |
+<a href="https://appseet11-cmd.github.io/New-BK56/" target="_self">🏠 BK SMPN 56</a> |
+<a href="evaluasi-proses.html" target="_self">📋 Evaluasi Proses</a> |
+<a href="evaluasi-hasil.html" target="_self">📊 Evaluasi Hasil</a> |
+<a href="materi-resources.html" target="_self">📎 Download Materi</a>
+</div>
+<header class="page-header">
+<div class="breadcrumb-materi">
+<a href="../index.html" target="_self">BK</a> ›
+<a href="../index.html#bidang-layanan" target="_self">Bidang Sosial</a> ›
+<span>Empati & Toleransi</span>
+</div>
+<h1>💚 Empati & Toleransi</h1>
+<p class="subtitle">Membangun kepedulian terhadap sesama, menghargai perbedaan, dan menciptakan lingkungan yang inklusif — fondasi masyarakat yang damai.</p>
+<span class="badge-bidang">Bidang Sosial • Kelas VII - IX SMP</span>
+</header>
+<nav class="internal-nav" aria-label="Navigasi Materi">
+<ul>
+<li><a href="#pendahuluan" class="active">Pendahuluan</a></li>
+<li><a href="#pemahaman">Pemahaman</a></li>
+<li><a href="#materi-inti">Materi Inti</a></li>
+<li><a href="#permasalahan">Tantangan</a></li>
+<li><a href="#solusi">Solusi</a></li>
+<li><a href="#kesimpulan">Kesimpulan</a></li>
+<li><a href="https://appseet11-cmd.github.io/New-BK56/#bidang-layanan" class="btn-back">← Back</a></li>
+</ul>
+</nav>
+<main class="container">
+<section class="materi-section" id="pendahuluan">
+<h2><span class="sec-icon">1</span> Pendahuluan</h2>
+<p>Pernahkah kamu melihat temanmu sedang sedih, lalu kamu ikut merasa sedih? Atau pernahkah kamu bertemu orang yang berbeda agama, suku, atau budaya, dan kamu merasa ingin mengenalnya lebih dekat?</p>
+<p>Itulah <strong>empati</strong> dan <strong>toleransi</strong> — dua kekuatan luar biasa yang dimiliki manusia. Di dunia yang semakin terkoneksi namun juga semakin terpecah belah, kedua nilai ini menjadi <strong>lebih penting dari sebelumnya</strong>.</p>
+<p>Materi ini akan membantumu memahami apa itu empati dan toleransi, mengapa keduanya menjadi fondasi kehidupan sosial yang sehat, serta cara melatihnya dalam kehidupan sehari-hari sebagai siswa SMP yang hidup di tengah keberagaman.</p>
+<div class="highlight-box">
+<h4>🎯 Tujuan Pembelajaran</h4>
+<p>Setelah mempelajari materi ini, siswa diharapkan mampu: (1) Menjelaskan pengertian dan jenis-jenis empati, (2) Memahami makna toleransi dalam kehidupan bermasyarakat, (3) Menerapkan teknik <em>perspective-taking</em> untuk memahami perasaan orang lain, dan (4) Menunjukkan sikap toleran terhadap perbedaan suku, agama, ras, dan budaya.</p>
+</div>
+</section>
+<section class="materi-section" id="pemahaman">
+<h2><span class="sec-icon">2</span> Pemahaman Konsep</h2>
+<h3 style="color:var(--sosial-dark); margin: 18px 0 10px;">💗 Apa itu Empati?</h3>
+<p><strong>Empati</strong> adalah kemampuan untuk memahami dan merasakan apa yang dialami orang lain — seolah-olah kamu berada di posisinya. Empati bukan sekadar "kasihan", melainkan <strong>benar-benar mencoba memahami</strong> dari sudut pandang orang tersebut.</p>
+<p>Ada dua jenis empati:</p>
+<ul>
+<li><strong>Empati Kognitif</strong> — kemampuan memahami apa yang dipikirkan orang lain ("Aku mengerti kenapa kamu merasa begitu")</li>
+<li><strong>Empati Afektif</strong> — kemampuan merasakan apa yang dirasakan orang lain ("Aku ikut sedih melihatmu sedih")</li>
+</ul>
+<h3 style="color:var(--sosial-dark); margin: 18px 0 10px;">🌍 Apa itu Toleransi?</h3>
+<p><strong>Toleransi</strong> adalah sikap menghargai, menerima, dan membiarkan perbedaan — baik dalam agama, suku, ras, pendapat, gaya hidup, maupun pilihan pribadi — tanpa merasa terancam atau ingin memaksakan kehendak.</p>
+<p>Toleransi bukan berarti <strong>menyetujui</strong> semua hal, melainkan <strong>menghormati hak orang lain</strong> untuk berbeda. Toleransi adalah fondasi masyarakat yang damai dan inklusif.</p>
+<div class="quote-box">
+Empati adalah kemampuan untuk berkata:<br>
+"Aku tidak harus mengalami apa yang kamu alami<br>
+untuk peduli pada apa yang kamu rasakan."
+</div>
+<p>Empati dan toleransi saling melengkapi. <strong>Empati membukakan pintu hati</strong>, sementara <strong>toleransi menjaganya tetap terbuka</strong> bagi siapa saja — termasuk mereka yang berbeda dengan kita.</p>
+</section>
+<section class="materi-section" id="materi-inti">
+<h2><span class="sec-icon">3</span> Materi Inti</h2>
+<h3 style="color:var(--sosial-dark); margin-bottom: 12px;">🌟 A. Ciri-Ciri Siswa yang Empatik & Toleran</h3>
+<ol>
+<li><strong>Pendengar yang baik</strong> — tidak memotong pembicaraan, benar-benar hadir saat teman bercerita</li>
+<li><strong>Tidak mudah menghakimi</strong> — mencoba memahami sebelum menilai</li>
+<li><strong>Membela yang lemah</strong> — berani bersuara ketika melihat ketidakadilan atau bullying</li>
+<li><strong>Teman dari berbagai latar belakang</strong> — berteman tanpa memandang suku, agama, atau status sosial</li>
+<li><strong>Menghargai pendapat berbeda</strong> — tidak memaksakan kehendak dalam diskusi</li>
+<li><strong>Peka terhadap lingkungan</strong> — menyadari ketika ada teman yang sedang kesulitan atau tersisihkan</li>
+<li><strong>Mau meminta maaf</strong> — ketika menyadari telah menyakiti perasaan orang lain</li>
+</ol>
+<h3 style="color:var(--sosial-dark); margin: 20px 0 12px;">🛠️ B. Teknik Praktis: Perspective-Taking</h3>
+<p><strong>Perspective-taking</strong> adalah kemampuan membayangkan diri berada di posisi orang lain. Tekniknya:</p>
+<ul>
+<li><strong>Tanyakan pada dirimu:</strong> "Jika aku berada di posisinya, apa yang akan aku rasakan?"</li>
+<li><strong>Dengarkan tanpa menyela</strong> — biarkan ia bercerita sampai selesai</li>
+<li><strong>Validasi perasaannya</strong> — "Wajar kalau kamu merasa begitu..."</li>
+<li><strong>Jangan langsung memberi nasihat</strong> — kadang orang hanya butuh didengar</li>
+<li><strong>Tanyakan:</strong> "Ada yang bisa aku bantu?"</li>
+</ul>
+<h3 style="color:var(--sosial-dark); margin: 20px 0 12px;">🤝 C. Bentuk-Bentuk Toleransi dalam Kehidupan Siswa</h3>
+<ol>
+<li><strong>Toleransi Beragama</strong> — menghormati teman yang berbeda agama, tidak mengganggu ibadahnya, mengucapkan selamat hari raya</li>
+<li><strong>Toleransi Suku & Budaya</strong> — mau belajar tentang budaya lain, tidak mengejek logat atau tradisi daerah</li>
+<li><strong>Toleransi Pendapat</strong> — menghargai perbedaan pandangan dalam diskusi, tidak memaksakan kehendak</li>
+<li><strong>Toleransi Fisik</strong> — tidak mem-bully teman berdasarkan bentuk tubuh, warna kulit, atau cacat fisik</li>
+<li><strong>Toleransi Pilihan Hidup</strong> — menghormati pilihan hobi, gaya, atau minat teman meski berbeda dengan kita</li>
+</ol>
+<h3 style="color:var(--sosial-dark); margin: 20px 0 12px;">💡 D. Perbedaan Empati vs Simpati</h3>
+<div class="highlight-box">
+<h4>📝 Perbedaan Penting</h4>
+<p><strong>Simpati:</strong> "Kasihan sekali kamu. Aku turut berduka." (dari luar, ada jarak)</p>
+<p><strong>Empati:</strong> "Aku bisa merasakan betapa beratnya ini bagimu. Aku di sini untukmu." (turut merasakan, ada koneksi)</p>
+<p>Empati menciptakan <strong>koneksi</strong>, sementara simpati sering menciptakan <strong>jarak</strong>. Peneliti Brené Brown mengatakan: <em>"Empati adalah pilihan yang rentan karena untuk terhubung, kita harus membiarkan diri kita sendiri merasakan."</em></p>
+</div>
+<h3 style="color:var(--sosial-dark); margin: 20px 0 12px;">📿 E. Landasan Spiritual Empati & Toleransi</h3>
+<p>Semua agama dan filosofi luhur mengajarkan pentingnya empati dan toleransi:</p>
+<ul>
+<li><strong>Islam:</strong> <em>"Tidak beriman salah seorang dari kalian hingga ia mencintai untuk saudaranya apa yang ia cintai untuk dirinya sendiri."</em> (HR. Bukhari)</li>
+<li><strong>Kristen:</strong> <em>"Segala sesuatu yang kamu kehendaki supaya orang perbuat kepadamu, perbuatlah demikian juga kepada mereka."</em> (Matius 7:12)</li>
+<li><strong>Buddha:</strong> <em>"Karena mencintai diri sendiri, janganlah menyakiti orang lain."</em></li>
+<li><strong>Universal:</strong> <em>"Jangan perlakukan orang lain dengan cara yang tidak kamu ingin mereka perlakukan kepadamu."</em> (Aturan Emas / Golden Rule)</li>
+</ul>
+<div class="highlight-box">
+<h4>💡 Tahukah Kamu?</h4>
+<p>Menurut penelitian dari Greater Good Science Center (UC Berkeley), orang yang rutin melatih empati memiliki <strong>hubungan sosial lebih kuat, kesehatan mental lebih baik, dan tingkat stres lebih rendah</strong>. Empati bukan hanya baik untuk orang lain — ia juga baik untuk dirimu sendiri!</p>
+</div>
+</section>
+<section class="materi-section" id="permasalahan">
+<h2><span class="sec-icon">4</span> Tantangan yang Sering Muncul</h2>
+<p>Dalam mempraktikkan empati dan toleransi, siswa SMP sering menghadapi beberapa tantangan berikut:</p>
+<ol>
+<li>
+<strong>📱 Hilangnya Empati di Dunia Digital</strong>
+<p>Di media sosial, orang mudah berkomentar kasar karena tidak melihat wajah atau perasaan orang yang disakiti. Layar HP menjadi "tameng" yang membuat empati tumpul.</p>
+</li>
+<li>
+<strong>👥 Kelompok Eksklusif (Geng-gengan)</strong>
+<p>Membentuk kelompok pertemanan yang menutup diri dari orang lain, bahkan merendahkan kelompok yang dianggap "berbeda" atau "tidak keren".</p>
+</li>
+<li>
+<strong>🔥 Polarisasi & Fanatisme</strong>
+<p>Merasa kelompoknya paling benar, lalu menolak berinteraksi dengan yang berbeda. Sering terjadi dalam isu SARA di media sosial.</p>
+</li>
+<li>
+<strong>😔 Empati Fatigue (Kelelahan Empati)</strong>
+<p>Terlalu banyak melihat berita sedih, penderitaan, atau konflik di media sosial membuat sebagian siswa menjadi "mati rasa" dan tidak peduli lagi.</p>
+</li>
+<li>
+<strong>🎭 Bullying & Perundungan</strong>
+<p>Perilaku merendahkan, mengucilkan, atau menyakiti orang lain — baik fisik, verbal, maupun cyber — adalah bentuk nyata dari hilangnya empati.</p>
+</li>
+<li>
+<strong>🤐 Takut Berbeda</strong>
+<p>Mengikuti arus mayoritas meski hati tidak setuju, karena takut dikucilkan. Ini adalah bentuk <em>ketidak-toleranan pada diri sendiri</em>.</p>
+</li>
+<li>
+<strong>🏠 Kurangnya Teladan di Rumah</strong>
+<p>Jika di rumah terbiasa mendengar ujaran kebencian atau diskriminasi, anak akan menganggap itu normal dan menirunya di sekolah.</p>
+</li>
+</ol>
+</section>
+<section class="materi-section" id="solusi">
+<h2><span class="sec-icon">5</span> Solusi & Strategi</h2>
+<h3 style="color:var(--sosial-dark); margin: 15px 0 10px;">✅ 1. Latih "Sepatu Empati" Setiap Hari</h3>
+<p>Bayangkan kamu memakai sepatu orang lain. Tanyakan: <em>"Apa yang sedang ia alami? Apa yang ia rasakan? Apa yang ia butuhkan dariku?"</em> Kebiasaan kecil ini akan mengasah kepekaanmu.</p>
+<h3 style="color:var(--sosial-dark); margin: 15px 0 10px;">✅ 2. Perluas Lingkaran Pertemanan</h3>
+<p>Cobalah berkenalan dengan orang yang berbeda dari kamu — berbeda suku, agama, hobi, atau latar belakang. Kamu akan terkejut betapa banyak kesamaan yang kalian miliki.</p>
+<h3 style="color:var(--sosial-dark); margin: 15px 0 10px;">✅ 3. Jadilah "Upstander", Bukan "Bystander"</h3>
+<p>Ketika melihat bullying atau ketidakadilan, jangan hanya diam. Berani bersuara atau melapor kepada guru BK. <strong>Satu suara bisa mengubah segalanya.</strong></p>
+<h3 style="color:var(--sosial-dark); margin: 15px 0 10px;">✅ 4. Konsumsi Konten yang Mendiversifikasi</h3>
+<p>Ikuti akun-akun yang memperkenalkan budaya, agama, atau perspektif berbeda. Ini memperluas wawasan dan melatih toleransi secara alami.</p>
+<h3 style="color:var(--sosial-dark); margin: 15px 0 10px;">✅ 5. Praktik "Active Listening"</h3>
+<p>Saat teman bercerita, letakkan HP-mu. Tatap matanya. Dengarkan sampai selesai. Ulangi apa yang ia katakan untuk memastikan pemahaman. <strong>Mendengar adalah bentuk empati paling sederhana namun paling kuat.</strong></p>
+<h3 style="color:var(--sosial-dark); margin: 15px 0 10px;">✅ 6. Tulis "Jurnal Empati"</h3>
+<p>Setiap malam, tuliskan satu momen di mana kamu merasakan empati hari ini — atau satu momen di mana kamu seharusnya lebih empatik. Refleksi ini akan melatih kepekaanmu.</p>
+<h3 style="color:var(--sosial-dark); margin: 15px 0 10px;">✅ 7. Ikuti Kegiatan Lintas Budaya</h3>
+<p>Ikuti pertukaran pelajar, festival budaya, atau kegiatan keagamaan bersama teman berbeda agama. Pengalaman langsung adalah guru toleransi terbaik.</p>
+<h3 style="color:var(--sosial-dark); margin: 15px 0 10px;">✅ 8. Berani Berkata "Tidak Setuju" dengan Sopan</h3>
+<p>Toleransi bukan berarti setuju dengan semua hal. Kamu boleh tidak setuju, tapi sampaikan dengan hormat: <em>"Aku menghargai pandanganmu, tapi aku punya perspektif berbeda..."</em></p>
+<div class="quote-box">
+Perbedaan bukan alasan untuk bermusuhan.<br>
+Ia adalah undangan untuk belajar,<br>
+tumbuh, dan menjadi lebih kaya jiwa.
+</div>
+</section>
+<section class="materi-section" id="kesimpulan">
+<h2><span class="sec-icon">6</span> Kesimpulan</h2>
+<p>Empati dan toleransi bukan sekadar nilai moral — mereka adalah <strong>keterampilan hidup yang bisa dilatih</strong>. Semakin sering kamu mempraktikkannya, semakin kuat otot empati dan toleransimu.</p>
+<p>Ingatlah tiga hal penting:</p>
+<ol>
+<li><strong>Empati adalah pilihan</strong> — setiap hari kamu bisa memilih untuk peduli atau acuh. Pilihlah peduli.</li>
+<li><strong>Toleransi dimulai dari diri sendiri</strong> — sebelum mentoleransi orang lain, belajarlah menerima dirimu sendiri dengan segala kelebihan dan kekurangan.</li>
+<li><strong>Perbedaan adalah kekayaan</strong> — dunia akan membosankan jika semua orang sama. Perbedaanlah yang membuat hidup berwarna.</li>
+</ol>
+<div class="highlight-box">
+<h4>🌈 Pesan Penutup</h4>
+<p>Di tengah dunia yang sering terpecah belah, jadilah <strong>jembatan penghubung</strong>. Jadilah orang yang membuat orang lain merasa diterima, didengar, dan dihargai — apa pun latar belakangnya. Karena pada akhirnya, <strong>yang paling diingat orang bukanlah apa yang kamu katakan, tapi bagaimana kamu membuat mereka merasa</strong>.</p>
+</div>
+<div class="cta-box">
+<h3>📝 Lanjutkan Evaluasi</h3>
+<p>Setelah mempelajari materi, lanjutkan dengan mengisi instrumen evaluasi untuk mengukur pemahamanmu.</p>
+<a href="evaluasi-hasil.html" target="_self" class="btn-cta">📊 Isi Evaluasi Hasil (Siswa)</a>
+<a href="evaluasi-proses.html" target="_self" class="btn-cta">📋 Evaluasi Proses (Guru BK)</a>
+<a href="materi-resources.html" target="_self" class="btn-cta">📂 Download Materi</a>
+<a href="../index.html#bidang-layanan" target="_self" class="btn-cta">🏠 Kembali ke Bidang Layanan</a>
+</div>
+</section>
+</main>
+<footer>
+<p>&copy; 2026 <strong>Unit BK SMP Negeri 56 Jakarta</strong> — Bidang Sosial</p>
+<p style="margin-top:5px;">Bagian dari <a href="../index.html" target="_self">smpn56jkt.sch.id/bimbingan-konseling</a></p>
+</footer>
+<script>
+const navLinks = document.querySelectorAll('.internal-nav ul li a');
+const sections = document.querySelectorAll('.materi-section');
+window.addEventListener('scroll', () => {
+let current = '';
+sections.forEach(sec => {
+if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
+});
+navLinks.forEach(link => {
+link.classList.remove('active');
+if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+});
+}, { passive: true });
+</script>
+<!-- ========== PATCH UNIVERSAL: INSTANT JUMP + ANTI-OVERLAP (JS) ========== -->
+<script id="patch-instant-jump-js">
+(function () {
+  'use strict';
+
+  // Matikan smooth scroll
+  document.documentElement.style.scrollBehavior = 'auto';
+  document.body.style.scrollBehavior = 'auto';
+
+  /**
+   * Hitung offset navbar secara dinamis
+   * (tinggi navbar sticky + sedikit jarak napas)
+   */
+  function getNavOffset() {
+    const nav = document.querySelector('.internal-nav');
+    const topBar = document.querySelector('.top-bar');
+    let offset = 20; // jarak napas default
+
+    if (nav) {
+      offset += nav.offsetHeight;
+    }
+    if (topBar && window.getComputedStyle(topBar).position !== 'fixed') {
+      // topBar tidak fixed, jadi tidak perlu ditambah
+    }
+    return offset;
+  }
+
+  /**
+   * Fungsi instant jump ke elemen target
+   */
+  function instantJumpTo(selector) {
+    const el = document.querySelector(selector);
+    if (!el) return;
+
+    const offset = getNavOffset();
+    const elRect = el.getBoundingClientRect();
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    const targetTop = elRect.top + scrollTop - offset;
+
+    // Langsung lompat — tanpa animasi
+    window.scrollTo({ top: targetTop, behavior: 'auto' });
+
+    // Update URL hash tanpa trigger scroll ulang
+    if (history.replaceState) {
+      history.replaceState(null, '', selector);
+    } else {
+      location.hash = selector;
+    }
+
+    // Fokus untuk aksesibilitas (tanpa scroll)
+    el.setAttribute('tabindex', '-1');
+    el.focus({ preventScroll: true });
+  }
+
+  // Intersep SEMUA klik pada link internal & tombol navigasi
+  document.addEventListener('click', function (e) {
+    const target = e.target.closest('a[href^="#"], a[href*="#"]');
+    if (!target) return;
+
+    const href = target.getAttribute('href') || '';
+
+    // Jika anchor mengarah ke halaman lain (page.html#section)
+    if (href.includes('.html#') || href.includes('.htm#')) {
+      try { sessionStorage.setItem('instantJump', '1'); } catch (_) {}
+      return; // biarkan navigasi normal
+    }
+
+    // Anchor di halaman yang sama → instant jump
+    if (href.startsWith('#') && href.length > 1) {
+      e.preventDefault();
+      instantJumpTo(href);
+    }
+  }, true);
+
+  // Saat halaman dimuat dengan hash (dari link eksternal)
+  window.addEventListener('load', function () {
+    try { sessionStorage.removeItem('instantJump'); } catch (_) {}
+    if (location.hash && location.hash.length > 1) {
+      // Tunggu sebentar agar layout stabil
+      setTimeout(function () {
+        instantJumpTo(location.hash);
+      }, 50);
+    }
+  });
+
+  // Override scrollIntoView agar selalu instant + dengan offset
+  const originalScrollIntoView = Element.prototype.scrollIntoView;
+  Element.prototype.scrollIntoView = function (options) {
+    const offset = getNavOffset();
+    const elRect = this.getBoundingClientRect();
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    const targetTop = elRect.top + scrollTop - offset;
+    window.scrollTo({ top: targetTop, behavior: 'auto' });
+  };
+
+  console.log('[Patch] Instant Jump + Anti-Overlap aktif. Offset navbar:', getNavOffset() + 'px');
+})();
+</script>
+<!-- ============================================= -->
+<!-- 🌿 PATCH UNIVERSAL: TEMA ULTRA CANDU GREEN    -->
+<!--    UCT06 — Hijau Neon "Candu"                 -->
+<!-- ============================================= -->
+<style>
+.nav-pelengkap {
+  background: transparent !important;
+  border: none !important;
+  color: inherit !important;
+  font: inherit !important;
+  padding: 8px 14px !important;
+  text-decoration: none !important;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+.nav-pelengkap:hover {
+  color: #00FFA3 !important;
+  text-shadow: 0 0 8px rgba(0, 255, 163, 0.6);
+}
+</style>
+
+<script>
+(function() {
+  'use strict';
+  const URL_TARGET   = 'materi-resources.html';
+  const TEKS_TOMBOL  = 'Materi Pelengkap';
+  const TEKS_ANCHOR  = 'Materi Inti';
+  const TARGET_FRAME = '_self';
+
+  function injectTombol() {
+    const anchor = Array.from(document.querySelectorAll('a, button, [role="button"]'))
+      .find(el => el.textContent.trim() === TEKS_ANCHOR);
+    if (!anchor) {
+      console.warn('⚠️ "' + TEKS_ANCHOR + '" tidak ditemukan di navigasi.');
+      return;
+    }
+    if (anchor.parentElement.querySelector('.nav-pelengkap')) return;
+
+    const btn = document.createElement('a');
+    btn.className = 'nav-pelengkap';
+    btn.href = URL_TARGET;
+    btn.target = TARGET_FRAME;
+    btn.textContent = TEKS_TOMBOL;
+    anchor.insertAdjacentElement('afterend', btn);
+    console.log('✅ Tombol "' + TEKS_TOMBOL + '" ditambahkan (Tema UCT06)');
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', injectTombol);
+  } else {
+    injectTombol();
+  }
+})();
+</script>
+
+<!-- ========== PATCH: STICKY TOP-BAR, BREADCRUMB & INTERNAL NAV (UCT06) ========== -->
+<style id="patch-sticky-nav-css">
+:root {
+  --uct06-primary:   #00E676;
+  --uct06-deep:      #004D40;
+  --uct06-accent:    #00FFA3;
+  --uct06-lime:      #B2FF59;
+  --uct06-dark:      #0A2E1F;
+  --uct06-glow:      rgba(0, 230, 118, 0.45);
+}
+
+#sticky-top-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10002;
+  display: none;
+  flex-direction: column;
+  box-shadow: 0 4px 20px rgba(0, 230, 118, 0.25);
+  background: #fff;
+}
+#sticky-top-container.active {
+  display: flex;
+}
+
+/* Top Bar — Gradient Hijau Neon */
+#sticky-top-container .s-topbar {
+  background: linear-gradient(135deg, #00E676 0%, #004D40 100%);
+  color: #fff;
+  padding: 8px 20px;
+  font-size: 0.82rem;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+#sticky-top-container .s-topbar a {
+  color: #B2FF59;
+  text-decoration: none;
+  font-weight: 700;
+  transition: all 0.3s ease;
+}
+#sticky-top-container .s-topbar a:hover {
+  color: #fff;
+  text-shadow: 0 0 10px rgba(0, 255, 163, 0.8);
+}
+
+/* Breadcrumb — Deep Green Transparan */
+#sticky-top-container .s-breadcrumb {
+  background: rgba(0, 77, 64, 0.95);
+  backdrop-filter: blur(10px) saturate(150%);
+  color: #fff;
+  padding: 8px 20px;
+  font-size: 0.82rem;
+  text-align: center;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0 auto;
+  width: fit-content;
+  border-radius: 0 0 15px 15px;
+  border: 1px solid rgba(0, 230, 118, 0.2);
+}
+#sticky-top-container .s-breadcrumb a {
+  color: #00FFA3;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+#sticky-top-container .s-breadcrumb a:hover {
+  color: #B2FF59;
+  text-shadow: 0 0 6px rgba(0, 255, 163, 0.6);
+}
+
+/* Glow Line "Candu" — efek neon berdenyut di bawah container */
+#sticky-top-container.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg,
+    transparent,
+    #00FFA3,
+    #00E676,
+    #00FFA3,
+    transparent
+  );
+  animation: uct06-glow-pulse 2.5s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes uct06-glow-pulse {
+  0%, 100% { opacity: 0.5; box-shadow: 0 0 6px #00E676; }
+  50%      { opacity: 1;   box-shadow: 0 0 14px #00FFA3; }
+}
+
+/* Internal Nav (Menu Sidebar) */
+.internal-nav {
+  top: var(--nav-sticky-top, 0px) !important;
+  z-index: 10001 !important;
+  transition: top 0.2s ease-out;
+}
+
+/* Accessibility: matikan animasi jika user prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  #sticky-top-container.active::after {
+    animation: none;
+  }
+}
+</style>
+
+<script id="patch-sticky-nav-js">
+(function() {
+  'use strict';
+  const topBar      = document.querySelector('.top-bar');
+  const breadcrumb  = document.querySelector('.breadcrumb-materi');
+  const internalNav = document.querySelector('.internal-nav');
+  const pageHeader  = document.querySelector('.page-header');
+  if (!topBar || !breadcrumb || !internalNav || !pageHeader) return;
+
+  const stickyContainer = document.createElement('div');
+  stickyContainer.id = 'sticky-top-container';
+
+  const sTopBar = topBar.cloneNode(true);
+  sTopBar.className = 's-topbar';
+  stickyContainer.appendChild(sTopBar);
+
+  const sBreadcrumb = breadcrumb.cloneNode(true);
+  sBreadcrumb.className = 's-breadcrumb';
+  stickyContainer.appendChild(sBreadcrumb);
+
+  document.body.appendChild(stickyContainer);
+
+  function updateStickyState() {
+    const headerRect = pageHeader.getBoundingClientRect();
+    const isScrolledPast = headerRect.bottom <= 0;
+    if (isScrolledPast) {
+      if (!stickyContainer.classList.contains('active')) {
+        stickyContainer.classList.add('active');
+        const containerHeight = stickyContainer.offsetHeight;
+        document.documentElement.style.setProperty('--nav-sticky-top', containerHeight + 'px');
+      }
+    } else {
+      if (stickyContainer.classList.contains('active')) {
+        stickyContainer.classList.remove('active');
+        document.documentElement.style.setProperty('--nav-sticky-top', '0px');
+      }
+    }
+  }
+
+  window.addEventListener('scroll', updateStickyState, { passive: true });
+  window.addEventListener('resize', updateStickyState, { passive: true });
+  updateStickyState();
+  console.log('[Patch UCT06] Sticky Top & Nav aktif — tema Ultra Candu Green');
+})();
+</script>
+
+<!-- ========== PATCH: OFFSET JUMP + JARAK NAPAS JUDUL ========== -->
+<style id="patch-jump-offset-css">
+.materi-section {
+  scroll-margin-top: 180px !important;
+}
+.materi-section::before {
+  content: '';
+  display: block;
+  height: 15px;
+}
+</style>
+
+<script id="patch-jump-offset-js">
+(function () {
+  'use strict';
+  function getTotalStickyHeight() {
+    let total = 0;
+    const stickyTop = document.getElementById('sticky-top-container');
+    if (stickyTop && stickyTop.classList.contains('active')) {
+      total += stickyTop.offsetHeight;
+    }
+    const nav = document.querySelector('.internal-nav');
+    if (nav) {
+      const navStyle = window.getComputedStyle(nav);
+      if (navStyle.position === 'sticky' || navStyle.position === 'fixed') {
+        total += nav.offsetHeight;
+      }
+    }
+    return total;
+  }
+
+  const originalScrollTo = window.scrollTo;
+  let jumpExtraOffset = 0;
+  window.scrollTo = function (options) {
+    if (options && typeof options === 'object' && options.top !== undefined) {
+      options = Object.assign({}, options);
+      options.top = (options.top || 0) - jumpExtraOffset;
+    }
+    return originalScrollTo.apply(this, arguments);
+  };
+
+  document.addEventListener('click', function (e) {
+    const target = e.target.closest('a[href^="#"]');
+    if (!target) return;
+    const href = target.getAttribute('href') || '';
+    if (!href.startsWith('#') || href.length < 2) return;
+    if (href.includes('.html')) return;
+    const el = document.querySelector(href);
+    if (!el) return;
+    const stickyH = getTotalStickyHeight();
+    jumpExtraOffset = stickyH + 25;
+    setTimeout(() => { jumpExtraOffset = 0; }, 300);
+  }, true);
+
+  window.addEventListener('load', function () {
+    if (location.hash && location.hash.length > 1) {
+      setTimeout(() => {
+        const stickyH = getTotalStickyHeight();
+        jumpExtraOffset = stickyH + 25;
+        setTimeout(() => { jumpExtraOffset = 0; }, 500);
+      }, 100);
+    }
+  });
+  console.log('[Patch UCT06] Jump Offset aktif.');
+})();
+</script>
+</body>
+</html>
