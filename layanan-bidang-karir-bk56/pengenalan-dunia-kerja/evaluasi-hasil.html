@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ED872D">
+<title>Evaluasi Hasil Layanan | Pengenalan Dunia Kerja — BK SMPN 56</title>
+<meta name="description" content="Instrumen Evaluasi Hasil Layanan Bimbingan Klasikal untuk siswa SMP Negeri 56 Jakarta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+--primary: #ED872D;
+--primary-dark: #C65D0E;
+--secondary: #F5A623;
+--accent: #2c3e50;
+--light: #ecf0f1;
+--dark: #2c3e50;
+--success: #27ae60;
+--karir: #ED872D;
+--karir-dark: #C65D0E;
+--white: #ffffff;
+--border: #e0e0e0;
+}
+html { scroll-behavior: smooth; }
+body {
+font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+line-height: 1.7;
+color: #333;
+background-color: #f5f6fa;
+-webkit-font-smoothing: antialiased;
+}
+.top-bar {
+background: linear-gradient(135deg, var(--karir), var(--karir-dark));
+color: #fff;
+padding: 10px 20px;
+font-size: 0.82rem;
+text-align: center;
+display: flex;
+justify-content: center;
+flex-wrap: wrap;
+gap: 8px 15px;
+}
+.top-bar a {
+color: #ffd700;
+text-decoration: none;
+font-weight: 600;
+transition: opacity 0.3s;
+}
+.top-bar a:hover { text-decoration: underline; opacity: 0.9; }
+.top-bar .separator { opacity: 0.5; }
+.page-header {
+background: linear-gradient(135deg, var(--karir), var(--karir-dark));
+color: var(--white);
+padding: 45px 20px 40px;
+text-align: center;
+position: relative;
+overflow: hidden;
+}
+.page-header::before {
+content: '📊';
+position: absolute;
+font-size: 14rem;
+opacity: 0.08;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+}
+.breadcrumb-materi {
+display: inline-flex;
+gap: 8px;
+align-items: center;
+background: rgba(255,255,255,0.15);
+padding: 6px 16px;
+border-radius: 20px;
+font-size: 0.82rem;
+margin-bottom: 18px;
+backdrop-filter: blur(10px);
+position: relative;
+}
+.breadcrumb-materi a { color: #fff; text-decoration: none; }
+.breadcrumb-materi a:hover { text-decoration: underline; }
+.page-header h1 {
+font-size: 2rem;
+font-weight: 800;
+margin-bottom: 10px;
+position: relative;
+}
+.page-header .subtitle {
+font-size: 0.98rem;
+opacity: 0.95;
+max-width: 700px;
+margin: 0 auto;
+position: relative;
+}
+.badge-info {
+display: inline-block;
+background: rgba(255,255,255,0.2);
+padding: 5px 14px;
+border-radius: 15px;
+font-size: 0.78rem;
+font-weight: 600;
+margin-top: 15px;
+position: relative;
+}
+.container {
+max-width: 950px;
+margin: 0 auto;
+padding: 30px 20px;
+}
+.form-card {
+background: var(--white);
+border-radius: 15px;
+padding: 35px;
+margin-bottom: 25px;
+box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+border-left: 5px solid var(--karir);
+}
+.form-card h2 {
+color: var(--karir-dark);
+font-size: 1.35rem;
+margin-bottom: 20px;
+display: flex;
+align-items: center;
+gap: 10px;
+font-weight: 700;
+}
+.form-card h2 .sec-icon {
+background: linear-gradient(135deg, var(--karir), var(--karir-dark));
+color: #fff;
+width: 40px;
+height: 40px;
+border-radius: 10px;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 1.2rem;
+flex-shrink: 0;
+}
+.identitas-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+gap: 15px;
+margin-bottom: 20px;
+}
+.identitas-item label {
+display: block;
+font-size: 0.85rem;
+color: var(--dark);
+font-weight: 600;
+margin-bottom: 6px;
+}
+.identitas-item label .required {
+color: #c0392b;
+}
+.identitas-item input, .identitas-item select {
+width: 100%;
+padding: 11px 14px;
+border: 2px solid var(--border);
+border-radius: 8px;
+font-size: 0.92rem;
+font-family: inherit;
+transition: border-color 0.3s;
+}
+.identitas-item input:focus, .identitas-item select:focus {
+outline: none;
+border-color: var(--karir);
+box-shadow: 0 0 0 3px rgba(237, 135, 45, 0.15);
+}
+.petunjuk-box {
+background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+border-left: 4px solid #1976d2;
+padding: 15px 20px;
+border-radius: 8px;
+margin-bottom: 25px;
+font-size: 0.88rem;
+color: #0d47a1;
+}
+.petunjuk-box strong { color: #0d47a1; }
+.legend-box {
+background: #f8f9fa;
+padding: 12px 18px;
+border-radius: 8px;
+margin-bottom: 20px;
+display: flex;
+gap: 15px;
+flex-wrap: wrap;
+font-size: 0.82rem;
+color: #555;
+}
+.legend-item {
+display: flex;
+align-items: center;
+gap: 5px;
+}
+.legend-item strong { color: var(--karir-dark); }
+.evaluasi-table {
+width: 100%;
+border-collapse: collapse;
+background: var(--white);
+border-radius: 10px;
+overflow: hidden;
+box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+margin-bottom: 20px;
+}
+.evaluasi-table thead {
+background: linear-gradient(135deg, var(--karir), var(--karir-dark));
+color: #fff;
+}
+.evaluasi-table th, .evaluasi-table td {
+padding: 14px 12px;
+text-align: center;
+font-size: 0.88rem;
+border-bottom: 1px solid #eee;
+vertical-align: middle;
+}
+.evaluasi-table th {
+font-weight: 600;
+font-size: 0.82rem;
+text-transform: uppercase;
+letter-spacing: 0.3px;
+}
+.evaluasi-table th:nth-child(2),
+.evaluasi-table td:nth-child(2) {
+text-align: left;
+}
+.evaluasi-table tbody tr:hover {
+background: #fff3e0;
+}
+.evaluasi-table td.no-col {
+font-weight: 700;
+color: var(--karir-dark);
+width: 40px;
+}
+.evaluasi-table td.pernyataan-col {
+text-align: left;
+color: var(--dark);
+line-height: 1.5;
+font-size: 0.88rem;
+}
+.evaluasi-table td.kategori-col {
+font-size: 0.78rem;
+color: #888;
+font-style: italic;
+}
+.score-radio {
+display: flex;
+justify-content: center;
+gap: 6px;
+}
+.score-radio label {
+display: flex;
+align-items: center;
+justify-content: center;
+width: 34px;
+height: 34px;
+border: 2px solid var(--border);
+border-radius: 50%;
+cursor: pointer;
+font-weight: 600;
+font-size: 0.85rem;
+color: #666;
+transition: all 0.25s;
+background: #fafafa;
+}
+.score-radio label:hover {
+border-color: var(--karir);
+color: var(--karir);
+transform: scale(1.08);
+}
+.score-radio input[type="radio"] {
+display: none;
+}
+.score-radio input[type="radio"]:checked + label {
+background: linear-gradient(135deg, var(--karir), var(--karir-dark));
+color: #fff;
+border-color: var(--karir-dark);
+box-shadow: 0 3px 8px rgba(237, 135, 45, 0.3);
+}
+.action-plan {
+background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+border-radius: 12px;
+padding: 25px;
+margin-top: 25px;
+border-left: 5px solid var(--secondary);
+}
+.action-plan h3 {
+color: var(--primary-dark);
+font-size: 1.1rem;
+margin-bottom: 15px;
+display: flex;
+align-items: center;
+gap: 8px;
+}
+.action-question {
+margin-bottom: 18px;
+}
+.action-question label {
+display: block;
+font-weight: 600;
+color: var(--dark);
+margin-bottom: 8px;
+font-size: 0.92rem;
+}
+.action-question textarea {
+width: 100%;
+padding: 12px 14px;
+border: 2px solid var(--border);
+border-radius: 8px;
+font-size: 0.9rem;
+font-family: inherit;
+resize: vertical;
+min-height: 90px;
+transition: border-color 0.3s;
+background: #fff;
+}
+.action-question textarea:focus {
+outline: none;
+border-color: var(--secondary);
+box-shadow: 0 0 0 3px rgba(245, 166, 35, 0.15);
+}
+.panduan-box {
+background: var(--white);
+border-radius: 12px;
+padding: 25px;
+margin-top: 25px;
+box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+border-top: 4px solid var(--secondary);
+}
+.panduan-box h3 {
+color: var(--dark);
+font-size: 1.1rem;
+margin-bottom: 15px;
+}
+.panduan-box table {
+width: 100%;
+border-collapse: collapse;
+margin-top: 10px;
+}
+.panduan-box th, .panduan-box td {
+padding: 10px 12px;
+text-align: left;
+font-size: 0.85rem;
+border-bottom: 1px solid #eee;
+}
+.panduan-box th {
+background: #f8f9fa;
+color: var(--dark);
+font-weight: 600;
+}
+.kategori-badge {
+display: inline-block;
+padding: 3px 10px;
+border-radius: 12px;
+font-size: 0.75rem;
+font-weight: 600;
+}
+.kategori-badge.sangat-baik { background: #d4edda; color: #155724; }
+.kategori-badge.baik { background: #d1ecf1; color: #0c5460; }
+.kategori-badge.cukup { background: #fff3cd; color: #856404; }
+.kategori-badge.kurang { background: #f8d7da; color: #721c24; }
+.btn-group {
+display: flex;
+gap: 12px;
+justify-content: center;
+flex-wrap: wrap;
+margin-top: 30px;
+}
+.btn {
+padding: 12px 28px;
+border: none;
+border-radius: 25px;
+font-size: 0.92rem;
+font-weight: 600;
+cursor: pointer;
+text-decoration: none;
+display: inline-flex;
+align-items: center;
+gap: 8px;
+transition: all 0.3s;
+font-family: inherit;
+}
+.btn-primary {
+background: linear-gradient(135deg, var(--karir), var(--karir-dark));
+color: #fff;
+}
+.btn-primary:hover {
+transform: translateY(-2px);
+box-shadow: 0 6px 15px rgba(237, 135, 45, 0.3);
+}
+.btn-primary:disabled {
+opacity: 0.6;
+cursor: not-allowed;
+transform: none;
+}
+.btn-outline {
+background: #fff;
+color: var(--karir);
+border: 2px solid var(--karir);
+}
+.btn-outline:hover {
+background: var(--karir);
+color: #fff;
+}
+.status-msg {
+padding: 15px 20px;
+border-radius: 10px;
+margin-top: 20px;
+font-size: 0.9rem;
+font-weight: 500;
+display: none;
+}
+.status-msg.success {
+background: #d4edda;
+color: #155724;
+border-left: 4px solid var(--success);
+display: block;
+}
+.status-msg.error {
+background: #f8d7da;
+color: #721c24;
+border-left: 4px solid #c0392b;
+display: block;
+}
+.status-msg.loading {
+background: #fff3cd;
+color: #856404;
+border-left: 4px solid var(--secondary);
+display: block;
+}
+footer {
+background: var(--dark);
+color: #bbb;
+text-align: center;
+padding: 25px 20px;
+font-size: 0.85rem;
+margin-top: 40px;
+}
+footer a { color: var(--secondary); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+@media (max-width: 768px) {
+.page-header h1 { font-size: 1.5rem; }
+.form-card { padding: 22px 18px; }
+.evaluasi-table th, .evaluasi-table td {
+padding: 10px 6px;
+font-size: 0.78rem;
+}
+.score-radio label {
+width: 28px;
+height: 28px;
+font-size: 0.78rem;
+}
+}
+
+</style>
+<style id="patch-perfect-center-subtitle">
+/* Paksa container header agar semua anak center */
+.page-header, .hero, header.hero, .evaluasi-header {
+  text-align: center !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+}
+
+/* Paksa Judul (H1) center sempurna */
+.page-header h1, .hero h1, .evaluasi-header h1 {
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  width: 100% !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* Paksa Subtitle (P) center sempurna sejajar dengan H1 */
+.page-header p, .hero p, .evaluasi-header p, 
+.page-header > p, .hero > p, .evaluasi-header > p {
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  line-height: 1.4 !important;
+}
+
+/* Pastikan badge dan link navigasi juga center */
+.page-header .badge, .hero .badge, 
+.page-header a, .hero a {
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  display: block !important;
+  width: fit-content !important;
+}
+</style>
+</head>
+<body>
+<div class="top-bar">
+<a href="index.html" target="_self">📖 Materi</a>
+<span class="separator">|</span>
+<a href="evaluasi-proses.html" target="_self">📋 Evaluasi Proses</a>
+<span class="separator">|</span>
+<a href="evaluasi-hasil.html" target="_self" style="color:#fff;">📊 Evaluasi Hasil</a>
+<span class="separator">|</span>
+<a href="materi-resources.html" target="_self">📎 Download</a>
+<span class="separator">|</span>
+<a href="https://appseet11-cmd.github.io/New-BK56/" target="_self">🏠 BK SMPN 56</a>
+</div>
+<header class="page-header">
+<div class="breadcrumb-materi">
+<a href="../index.html" target="_self">BK</a> ›
+<a href="index.html" target="_self">Pengenalan Dunia Kerja</a> ›
+<span>Evaluasi Hasil</span>
+</div>
+<h1>📊 Instrumen Evaluasi Hasil Layanan</h1>
+<p class="subtitle">Refleksi Diri Setelah Mengikuti Bimbingan Klasikal</p>
+<span class="badge-info">Diisi oleh Siswa • Kelas VII - IX / Semester Genap</span>
+<div style="text-align: center; margin-top: 16px; position: relative; z-index: 9999; display: flex; flex-direction: column; align-items: center; gap: 12px;">
+  
+  <!-- Tombol Baru: Ke Halaman Materi (Tanpa Border & Tanpa Background) -->
+  <a href="index.html" 
+     target="_self"
+     style="color: #ffffff !important; text-decoration: none !important; font-family: Arial, sans-serif; font-size: 16px; font-weight: bold; cursor: pointer !important; pointer-events: auto !important; position: relative; z-index: 9999; transition: color 0.3s ease; background: transparent !important; border: none !important; padding: 4px 8px; border-radius: 4px;" 
+     onmouseover="this.style.color='#FFD700'; this.style.backgroundColor='rgba(255, 215, 0, 0.1)'" 
+     onmouseout="this.style.color='#ffffff'; this.style.backgroundColor='transparent'">
+     📖 Ke Halaman Materi
+  </a>
+</div>
+</header>
+<main class="container">
+<form id="evaluasiHasilForm" autocomplete="off">
+<section class="form-card">
+<h2><span class="sec-icon">👤</span> Identitas Siswa</h2>
+<div class="identitas-grid">
+<div class="identitas-item">
+<label>Nomor Induk Siswa (NIS) <span class="required">*</span></label>
+<input type="text" id="nis" name="nis" placeholder="Contoh: 2024001" required pattern="[0-9]{5,10}" title="NIS harus berupa angka 5-10 digit">
+</div>
+<div class="identitas-item">
+<label>Nama Lengkap <span class="required">*</span></label>
+<input type="text" id="namaSiswa" name="namaSiswa" placeholder="Nama lengkap sesuai rapor" required>
+</div>
+<div class="identitas-item">
+<label>Kelas <span class="required">*</span></label>
+<select id="kelas" name="kelas" required>
+<option value="">-- Pilih Kelas --</option>
+<option>7A</option><option>7B</option><option>7C</option><option>7D</option>
+<option>7E</option><option>7F</option><option>7G</option><option>7H</option>
+<option>7I</option><option>7J</option><option>8A</option><option>8B</option>
+<option>8C</option><option>8D</option><option>8E</option><option>8F</option>
+<option>8G</option><option>8H</option><option>8I</option><option>9A</option>
+<option>9B</option><option>9C</option><option>9D</option><option>9E</option>
+<option>9F</option><option>9G</option><option>9H</option><option>9I</option>
+</select>
+</div>
+<div class="identitas-item">
+<label>Nomor Absen <span class="required">*</span></label>
+<input type="number" id="absen" name="absen" placeholder="Contoh: 15" min="1" max="40" required>
+</div>
+</div>
+<div class="petunjuk-box">
+<strong>📌 Petunjuk Pengisian:</strong> Berilah tanda centang (✓) pada kolom jawaban yang paling menggambarkan dirimu setelah mengikuti layanan ini.
+</div>
+<div class="legend-box">
+<div class="legend-item"><strong>1</strong> = Tidak Sesuai (TS)</div>
+<div class="legend-item"><strong>2</strong> = Cukup Sesuai (CS)</div>
+<div class="legend-item"><strong>3</strong> = Sesuai (S)</div>
+<div class="legend-item"><strong>4</strong> = Sangat Sesuai (SS)</div>
+</div>
+</section>
+<section class="form-card">
+<h2><span class="sec-icon">1</span> Pernyataan Refleksi Diri</h2>
+<table class="evaluasi-table">
+<thead>
+<tr>
+<th>No</th>
+<th style="text-align:left;">Pernyataan Refleksi Diri</th>
+<th>1<br><small>TS</small></th>
+<th>2<br><small>CS</small></th>
+<th>3<br><small>S</small></th>
+<th>4<br><small>SS</small></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="no-col">1</td>
+<td class="pernyataan-col">
+<strong>Understanding (Pemahaman):</strong><br>
+Saya mampu menjelaskan perbedaan sektor formal, informal, dan wirausaha, serta mengidentifikasi minimal 3 kelompok profesi yang sesuai dengan minat saya.
+<div class="kategori-col">Aspek Kognitif</div>
+</td>
+<td>
+<div class="score-radio">
+<input type="radio" id="p1s1" name="pernyataan1" value="1" required><label for="p1s1">1</label>
+<input type="radio" id="p1s2" name="pernyataan1" value="2"><label for="p1s2">2</label>
+<input type="radio" id="p1s3" name="pernyataan1" value="3"><label for="p1s3">3</label>
+<input type="radio" id="p1s4" name="pernyataan1" value="4"><label for="p1s4">4</label>
+</div>
+</td>
+</tr>
+<tr>
+<td class="no-col">2</td>
+<td class="pernyataan-col">
+<strong>Comfort (Kenyamanan):</strong><br>
+Saya merasa lebih termotivasi dan antusias untuk mulai mengeksplorasi dunia kerja, serta tidak lagi merasa cemas atau bingung membayangkan masa depan karir saya.
+<div class="kategori-col">Aspek Afektif</div>
+</td>
+<td>
+<div class="score-radio">
+<input type="radio" id="p2s1" name="pernyataan2" value="1" required><label for="p2s1">1</label>
+<input type="radio" id="p2s2" name="pernyataan2" value="2"><label for="p2s2">2</label>
+<input type="radio" id="p2s3" name="pernyataan2" value="3"><label for="p2s3">3</label>
+<input type="radio" id="p2s4" name="pernyataan2" value="4"><label for="p2s4">4</label>
+</div>
+</td>
+</tr>
+<tr>
+<td class="no-col">3</td>
+<td class="pernyataan-col">
+<strong>Confidence (Percaya Diri):</strong><br>
+Saya merasa lebih percaya diri bahwa saya bisa mencapai cita-cita karir saya melalui pendidikan dan pengembangan keterampilan yang tepat, tanpa terpengaruh stereotip gender atau tekanan sosial.
+<div class="kategori-col">Aspek Afektif</div>
+</td>
+<td>
+<div class="score-radio">
+<input type="radio" id="p3s1" name="pernyataan3" value="1" required><label for="p3s1">1</label>
+<input type="radio" id="p3s2" name="pernyataan3" value="2"><label for="p3s2">2</label>
+<input type="radio" id="p3s3" name="pernyataan3" value="3"><label for="p3s3">3</label>
+<input type="radio" id="p3s4" name="pernyataan3" value="4"><label for="p3s4">4</label>
+</div>
+</td>
+</tr>
+<tr>
+<td class="no-col">4</td>
+<td class="pernyataan-col">
+<strong>Action (Tindakan Nyata):</strong><br>
+Saya berkomitmen untuk mulai mengembangkan keterampilan 4C (Critical Thinking, Creativity, Collaboration, Communication) dan melakukan minimal 1 eksplorasi karir nyata (wawancara tokoh, observasi, atau ikut ekskul relevan) dalam 1 bulan ke depan.
+<div class="kategori-col">Aspek Behavioral</div>
+</td>
+<td>
+<div class="score-radio">
+<input type="radio" id="p4s1" name="pernyataan4" value="1" required><label for="p4s1">1</label>
+<input type="radio" id="p4s2" name="pernyataan4" value="2"><label for="p4s2">2</label>
+<input type="radio" id="p4s3" name="pernyataan4" value="3"><label for="p4s3">3</label>
+<input type="radio" id="p4s4" name="pernyataan4" value="4"><label for="p4s4">4</label>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section class="form-card">
+<h2><span class="sec-icon">2</span> Rencana Tindakan (Action Plan)</h2>
+<div class="action-plan">
+<h3>🎯 Refleksi & Komitmen Diri</h3>
+<div class="action-question">
+<label>1. Tuliskan 1 profesi atau bidang kerja yang paling menarik minatmu saat ini, dan jelaskan mengapa bidang itu cocok dengan kepribadian serta nilai-nilai yang kamu pegang!</label>
+<textarea id="actionPlan1" name="actionPlan1" placeholder="Contoh: Profesi yang paling menarik minat saya adalah Data Analyst karena saya suka menganalisis informasi dan memecahkan masalah. Bidang ini cocok dengan kepribadian saya yang teliti dan logis, serta sejalan dengan nilai saya tentang pentingnya kebenaran berbasis data..." required></textarea>
+</div>
+<div class="action-question">
+<label>2. Tuliskan 1 langkah konkret yang akan kamu lakukan dalam 1 bulan ke depan untuk mulai mengeksplorasi dunia kerja (misal: wawancara tokoh, ikut ekskul, magang singkat, atau belajar skill baru)!</label>
+<textarea id="actionPlan2" name="actionPlan2" placeholder="Contoh: Dalam 1 bulan ke depan, saya akan: (1) Mewawancarai paman saya yang bekerja sebagai programmer untuk mengetahui kesehariannya, (2) Bergabung dengan klub coding di sekolah, (3) Mengikuti kursus online gratis di Dicoding selama 30 menit/hari..." required></textarea>
+</div>
+</div>
+<div class="status-msg" id="statusMsg"></div>
+<div class="btn-group">
+<button type="submit" class="btn btn-primary" id="submitBtn">
+💾 Kirim Evaluasi Hasil
+</button>
+<button type="reset" class="btn btn-outline">
+🔄 Reset Form
+</button>
+<a href="index.html" target="_self" class="btn btn-outline">
+📖 Kembali ke Materi
+</a>
+</div>
+</section>
+<section class="form-card">
+<h2><span class="sec-icon">📖</span> Panduan Penilaian & Interpretasi Skor</h2>
+<p style="color:#555; font-size:0.9rem; margin-bottom:15px;">
+<em>(Bagian ini untuk Guru BK — tidak perlu diisi siswa)</em>
+</p>
+<div class="panduan-box">
+<h3>📊 Rumus Skor Akhir</h3>
+<p style="background:#f8f9fa; padding:12px; border-radius:8px; font-family:monospace; text-align:center; font-size:0.95rem; margin:10px 0;">
+Skor Akhir = (Total Skor Perolehan / Skor Maksimal) × 100
+</p>
+<p style="font-size:0.85rem; color:#666; margin-top:10px;">
+<strong>Skor Maksimal</strong> = 4 pernyataan × 4 skor tertinggi = <strong>16</strong>
+</p>
+<h3 style="margin-top:20px;">📈 Klasifikasi Hasil</h3>
+<table>
+<thead>
+<tr>
+<th>Rentang Skor</th>
+<th>Klasifikasi</th>
+<th>Tindak Lanjut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>81 - 100</strong></td>
+<td><span class="kategori-badge sangat-baik">Sangat Baik</span></td>
+<td>Siswa memiliki pemahaman dan kesadaran karir yang sangat baik. Dapat dijadikan duta eksplorasi karir atau peer counselor di kelas.</td>
+</tr>
+<tr>
+<td><strong>61 - 80</strong></td>
+<td><span class="kategori-badge baik">Baik</span></td>
+<td>Siswa sudah memahami dunia kerja dengan baik, namun butuh penguatan untuk mulai melakukan eksplorasi karir nyata.</td>
+</tr>
+<tr>
+<td><strong>41 - 60</strong></td>
+<td><span class="kategori-badge cukup">Cukup</span></td>
+<td>Siswa masih bingung atau ragu dengan arah karirnya, butuh bimbingan kelompok lanjutan atau asesmen minat bakat lebih mendalam.</td>
+</tr>
+<tr>
+<td><strong>&lt; 40</strong></td>
+<td><span class="kategori-badge kurang">Kurang</span></td>
+<td>Siswa terindikasi belum memiliki kesadaran karir sama sekali atau mengalami tekanan eksternal yang menghambat eksplorasi, rekomendasikan untuk Konseling Individu.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</form>
+</main>
+<footer>
+<p>&copy; 2026 <strong>Unit BK SMP Negeri 56 Jakarta</strong> — Evaluasi Hasil Layanan</p>
+<p style="margin-top:5px;">Materi: <a href="index.html" target="_self">Pengenalan Dunia Kerja</a></p>
+</footer>
+<script>
+// ============================================================
+// ⚠️ URL BACKEND — SAMAKAN DI SEMUA FILE!
+// ============================================================
+const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbw-rwVDRlJJvIuMgdIBX9WRHGxF0qruYMh935DDwUjLCl0vpm4bVGRs3ZKwZDp8kfJH/exec';
+
+const GURU_BK_MAPPING = {
+'7A': { nama: 'Siti Wahyuni, S.Pd', nip: '198005242022212008' },
+'7B': { nama: 'Siti Wahyuni, S.Pd', nip: '198005242022212008' },
+'7C': { nama: 'Siti Wahyuni, S.Pd', nip: '198005242022212008' },
+'7D': { nama: 'Siti Wahyuni, S.Pd', nip: '198005242022212008' },
+'7E': { nama: 'Rizqi Putri Sholihatin, S.Pd', nip: '199611282025212045' },
+'7F': { nama: 'Rizqi Putri Sholihatin, S.Pd', nip: '199611282025212045' },
+'7G': { nama: 'Rizqi Putri Sholihatin, S.Pd', nip: '199611282025212045' },
+'7H': { nama: 'Rizqi Putri Sholihatin, S.Pd', nip: '199611282025212045' },
+'7I': { nama: 'Siti Wahyuni, S.Pd', nip: '198005242022212008' },
+'7J': { nama: 'Rizqi Putri Sholihatin, S.Pd', nip: '199611282025212045' },
+'8A': { nama: 'Halaliah, S.Pd', nip: '196708102016102001' },
+'8B': { nama: 'Halaliah, S.Pd', nip: '196708102016102001' },
+'8C': { nama: 'Halaliah, S.Pd', nip: '196708102016102001' },
+'8D': { nama: 'Halaliah, S.Pd', nip: '196708102016102001' },
+'8E': { nama: 'Halaliah, S.Pd', nip: '196708102016102001' },
+'8F': { nama: 'Halaliah, S.Pd', nip: '196708102016102001' },
+'8G': { nama: 'Halaliah, S.Pd', nip: '196708102016102001' },
+'8H': { nama: 'Siti Wahyuni, S.Pd', nip: '198005242022212008' },
+'8I': { nama: 'Siti Wahyuni, S.Pd', nip: '198005242022212008' },
+'9A': { nama: 'Sotya Palupi, S.Pd, MM', nip: '197610292008012014' },
+'9B': { nama: 'Sotya Palupi, S.Pd, MM', nip: '197610292008012014' },
+'9C': { nama: 'Sotya Palupi, S.Pd, MM', nip: '197610292008012014' },
+'9D': { nama: 'Sotya Palupi, S.Pd, MM', nip: '197610292008012014' },
+'9E': { nama: 'Sotya Palupi, S.Pd, MM', nip: '197610292008012014' },
+'9F': { nama: 'Sotya Palupi, S.Pd, MM', nip: '197610292008012014' },
+'9G': { nama: 'Sotya Palupi, S.Pd, MM', nip: '197610292008012014' },
+'9H': { nama: 'Sotya Palupi, S.Pd, MM', nip: '197610292008012014' },
+'9I': { nama: 'Sotya Palupi, S.Pd, MM', nip: '197610292008012014' }
+};
+
+const DEFAULT_KEPALA_SEKOLAH = { nama: 'Karjo, S.Pd.', nip: '197101311998021002' };
+
+function ensureHiddenField(id, name) {
+let field = document.getElementById(id);
+if (!field) {
+field = document.createElement('input');
+field.type = 'hidden';
+field.id = id;
+field.name = name;
+document.getElementById('evaluasiHasilForm').appendChild(field);
+}
+return field;
+}
+
+function applyDefaultPejabat() {
+const ksNama = ensureHiddenField('namaKepsek_hidden', 'namaKepsek');
+const ksNip = ensureHiddenField('nipKepsek_hidden', 'nipKepsek');
+if (!ksNama.value) ksNama.value = DEFAULT_KEPALA_SEKOLAH.nama;
+if (!ksNip.value) ksNip.value = DEFAULT_KEPALA_SEKOLAH.nip;
+}
+
+function applyGuruBKByKelas(kelas) {
+const guruInfo = GURU_BK_MAPPING[kelas];
+if (!guruInfo) return;
+const guruNama = ensureHiddenField('namaGuru_hidden', 'namaGuru');
+const guruNip = ensureHiddenField('nipGuru_hidden', 'nipGuru');
+guruNama.value = guruInfo.nama;
+guruNip.value = guruInfo.nip;
+let infoBox = document.getElementById('guruBK_auto_info');
+if (!infoBox) {
+infoBox = document.createElement('div');
+infoBox.id = 'guruBK_auto_info';
+infoBox.style.cssText = 'background:#d4edda; padding:12px 18px; border-radius:8px; margin-top:15px; font-size:0.88rem; color:#155724; border-left:4px solid #27ae60;';
+const petunjukBox = document.querySelector('.petunjuk-box');
+if (petunjukBox) petunjukBox.parentNode.insertBefore(infoBox, petunjukBox.nextSibling);
+}
+infoBox.innerHTML = '👩‍🏫 <strong>Guru BK Kelas ' + kelas + ':</strong> ' + guruInfo.nama + ' <br><small style="color:#555;">NIP: ' + guruInfo.nip + '</small>';
+console.log('✅ Auto-fill Guru BK untuk kelas', kelas);
+}
+
+const kelasSelect = document.getElementById('kelas');
+if (kelasSelect) {
+kelasSelect.addEventListener('change', function() {
+if (this.value) applyGuruBKByKelas(this.value);
+});
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+applyDefaultPejabat();
+console.log('🎯 Script Evaluasi Hasil aktif');
+});
+
+const form = document.getElementById('evaluasiHasilForm');
+const statusMsg = document.getElementById('statusMsg');
+const submitBtn = document.getElementById('submitBtn');
+
+function showStatus(type, message) {
+statusMsg.className = 'status-msg ' + type;
+statusMsg.innerHTML = message.replace(/\n/g, '<br>');
+statusMsg.style.display = 'block';
+window.scrollTo({ top: statusMsg.offsetTop - 100, behavior: 'smooth' });
+}
+
+form.addEventListener('submit', async function(e) {
+e.preventDefault();
+const formData = new FormData(form);
+const data = Object.fromEntries(formData.entries());
+
+if (!/^\d{5,10}$/.test(data.nis)) {
+showStatus('error', '⚠️ NIS harus berupa angka 5-10 digit!');
+return;
+}
+for (let i = 1; i <= 4; i++) {
+if (!data['pernyataan' + i]) {
+showStatus('error', '⚠️ Mohon lengkapi semua pernyataan refleksi diri (1-4)!');
+return;
+}
+}
+
+const totalSkor = parseInt(data.pernyataan1) + parseInt(data.pernyataan2) +
+parseInt(data.pernyataan3) + parseInt(data.pernyataan4);
+const skorAkhir = Math.round((totalSkor / 16) * 100);
+let kategori = '';
+if (skorAkhir >= 81) kategori = 'Sangat Baik';
+else if (skorAkhir >= 61) kategori = 'Baik';
+else if (skorAkhir >= 41) kategori = 'Cukup';
+else kategori = 'Kurang';
+
+data.action = 'submitHasil';
+data.jenisEvaluasi = 'HASIL';
+data.topik = 'Keterampilan & Strategi Belajar';
+data.totalSkor = totalSkor;
+data.skorMaksimal = 16;
+data.skorAkhir = skorAkhir;
+data.kategori = kategori;
+data.timestamp = new Date().toISOString();
+
+submitBtn.disabled = true;
+submitBtn.innerHTML = '⏳ Mengirim... (tunggu 30-60 detik)';
+showStatus('loading', '📤 Mengirim ke server & membuat PDF...');
+
+try {
+const formPayload = new FormData();
+Object.keys(data).forEach(k => formPayload.append(k, data[k]));
+
+const response = await fetch(BACKEND_URL, {
+method: 'POST',
+body: formPayload
+});
+
+const result = await response.json();
+console.log('=== RESPONSE BACKEND ===');
+console.log('Success:', result.success);
+console.log('Message:', result.message);
+console.log('PDF Link:', result.pdfLink);
+console.log('Row Count:', result.rowCount);
+console.log('Error:', result.error);
+console.log('========================');
+
+if (result.success) {
+showStatus('success',
+'✅ Evaluasi Hasil berhasil!\n' +
+'📊 Skor: ' + skorAkhir + ' | Kategori: ' + kategori + '\n' +
+'📄 PDF: ' + (result.pdfLink || 'Sedang diproses') + '\n' +
+'👤 Tanda Tangan: ' + data.namaKepsek + ' & ' + data.namaGuru
+);
+form.reset();
+submitBtn.innerHTML = '✅ Terkirim';
+const infoBox = document.getElementById('guruBK_auto_info');
+if (infoBox) infoBox.remove();
+setTimeout(() => {
+submitBtn.disabled = false;
+submitBtn.innerHTML = '💾 Kirim Evaluasi Hasil';
+}, 3000);
+} else {
+showStatus('error', '❌ ' + (result.error || 'Unknown'));
+submitBtn.disabled = false;
+submitBtn.innerHTML = '💾 Kirim Evaluasi Hasil';
+}
+} catch (err) {
+console.error('❌ Error:', err);
+showStatus('error', '❌ ' + err.message + '\n💡 Cek URL deployment & Console (F12)');
+submitBtn.disabled = false;
+submitBtn.innerHTML = '💾 Kirim Evaluasi Hasil';
+}
+});
+</script>
+
+<!-- ============================================================ -->
+<!-- PATCH TOMBOL GURU BK & KEPSEK (ATURAN BARU)                  -->
+<!-- evaluasi-hasil.html: KEDUANYA cari per NIS                   -->
+<!-- ============================================================ -->
+<style id="patch-pdf-access">
+#pdfAccessBar{position:fixed;right:20px;bottom:20px;z-index:99998;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+#pdfAccessBar button{padding:12px 20px;border:none;border-radius:30px;font-size:.88rem;font-weight:700;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:8px;box-shadow:0 6px 20px rgba(0,0,0,.2);transition:all .3s;color:#fff}
+#pdfAccessBar button:hover{transform:translateY(-3px);box-shadow:0 10px 25px rgba(0,0,0,.3)}
+#pdfAccessBar .guru-bk-btn{background:linear-gradient(135deg,#4682B4,#36648B)}
+#pdfAccessBar .kepsek-btn{background:linear-gradient(135deg,#f39c12,#d68910)}
+.pdf-modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);z-index:99999;display:none;align-items:center;justify-content:center;padding:20px}
+.pdf-modal-overlay.active{display:flex}
+.pdf-modal{background:#fff;border-radius:18px;max-width:560px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.pdf-modal-header{padding:22px 25px;color:#fff;border-radius:18px 18px 0 0;position:relative}
+.pdf-modal-header.guru-bk{background:linear-gradient(135deg,#4682B4,#36648B)}
+.pdf-modal-header.kepsek{background:linear-gradient(135deg,#f39c12,#d68910)}
+.pdf-modal-header h3{font-size:1.2rem;margin:0 0 4px}
+.pdf-modal-header p{font-size:.85rem;opacity:.95;margin:0}
+.pdf-modal-close{position:absolute;top:15px;right:15px;background:rgba(255,255,255,.2);border:none;color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:1.1rem}
+.pdf-modal-close:hover{background:rgba(255,255,255,.35);transform:rotate(90deg)}
+.pdf-modal-body{padding:25px}
+.pdf-form-group{margin-bottom:18px}
+.pdf-form-group label{display:block;font-weight:600;color:#2c3e50;margin-bottom:8px;font-size:.9rem}
+.pdf-input-wrap{position:relative}
+.pdf-input{width:100%;padding:12px 45px 12px 14px;border:2px solid #e0e0e0;border-radius:10px;font-size:.95rem;font-family:inherit;box-sizing:border-box}
+.pdf-input:focus{outline:none;border-color:#4682B4;box-shadow:0 0 0 3px rgba(70,130,180,.15)}
+.pdf-toggle-pw{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:.85rem;color:#888;padding:5px}
+.pdf-btn{width:100%;padding:13px;border:none;border-radius:10px;font-size:.95rem;font-weight:700;cursor:pointer;font-family:inherit;color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.pdf-btn.guru-bk{background:linear-gradient(135deg,#4682B4,#36648B)}
+.pdf-btn.kepsek{background:linear-gradient(135deg,#f39c12,#d68910)}
+.pdf-btn:hover{transform:translateY(-2px);box-shadow:0 6px 15px rgba(0,0,0,.2)}
+.pdf-btn.secondary{background:#fff;color:#4682B4;border:2px solid #4682B4}
+.pdf-btn.secondary:hover{background:#4682B4;color:#fff}
+.pdf-alert{padding:12px 15px;border-radius:10px;font-size:.88rem;margin-bottom:15px;display:none}
+.pdf-alert.show{display:block}
+.pdf-alert.error{background:#f8d7da;color:#721c24;border-left:4px solid #c0392b}
+.pdf-alert.success{background:#d4edda;color:#155724;border-left:4px solid #27ae60}
+.pdf-alert.info{background:#fff3cd;color:#856404;border-left:4px solid #f39c12}
+.pdf-results{margin-top:20px;display:none}
+.pdf-results.show{display:block}
+.pdf-results-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:10px;border-bottom:2px solid #e0e0e0}
+.pdf-results-header h4{color:#2c3e50;font-size:1rem;margin:0}
+.pdf-results-count{background:#4682B4;color:#fff;padding:3px 12px;border-radius:15px;font-size:.78rem;font-weight:600}
+.pdf-result-item{background:#f8f9fa;border:2px solid #e0e0e0;border-radius:10px;padding:14px;margin-bottom:10px}
+.pdf-result-item:hover{border-color:#4682B4;transform:translateX(3px)}
+.pdf-result-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:10px;font-size:.82rem}
+.pdf-result-meta span{color:#666}
+.pdf-result-meta strong{color:#2c3e50}
+.pdf-result-link{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;background:linear-gradient(135deg,#4682B4,#36648B);color:#fff !important;text-decoration:none;border-radius:20px;font-size:.85rem;font-weight:600}
+.pdf-result-link:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgba(70,130,180,.3)}
+.pdf-empty{text-align:center;padding:30px 20px;color:#888}
+.pdf-empty .empty-icon{font-size:3rem;margin-bottom:10px;opacity:.4}
+.pdf-loader{text-align:center;padding:30px;color:#4682B4;font-weight:600}
+.pdf-pw-hint{background:#fff8e1;border-left:3px solid #f39c12;padding:10px 14px;border-radius:6px;font-size:.8rem;color:#5d4037;margin-top:12px}
+.pdf-pw-hint strong{color:#3e2723}
+@media (max-width:600px){
+#pdfAccessBar{right:10px;bottom:10px}
+#pdfAccessBar button{padding:10px 16px;font-size:.82rem}
+.pdf-modal{max-width:100%;margin:10px}
+.pdf-modal-body{padding:18px}
+.pdf-result-meta{grid-template-columns:1fr}
+}
+</style>
+
+<div id="pdfAccessBar">
+<button class="guru-bk-btn" id="btnGuruBK" type="button" title="Akses Laporan PDF Evaluasi Hasil"><span>Guru BK</span></button>
+<button class="kepsek-btn" id="btnKepsek" type="button" title="Akses Laporan PDF Evaluasi Hasil"><span>Kepsek</span></button>
+</div>
+
+<!-- MODAL GURU BK: CARI PER NIS (ATURAN BARU) -->
+<div class="pdf-modal-overlay" id="modalGuruBK">
+<div class="pdf-modal">
+<div class="pdf-modal-header guru-bk">
+<button class="pdf-modal-close" data-close="modalGuruBK">X</button>
+<h3>Akses Guru BK</h3>
+<p>Laporan PDF Evaluasi Hasil - Pencarian per NIS</p>
+</div>
+<div class="pdf-modal-body">
+<div class="pdf-alert" id="alertGuruBK"></div>
+<div id="stepPwGuru">
+<div class="pdf-form-group">
+<label>Masukkan Password Guru BK</label>
+<div class="pdf-input-wrap">
+<input type="password" class="pdf-input" id="inputPwGuru" placeholder="Password..." autocomplete="off">
+<button type="button" class="pdf-toggle-pw" data-toggle="inputPwGuru">Lihat</button>
+</div>
+</div>
+<button class="pdf-btn guru-bk" id="btnVerifyGuru">Verifikasi Password</button>
+<div class="pdf-pw-hint"><strong>Info:</strong> Password berbeda untuk tiap tingkat kelas (VII/VIII/IX) dan 1 password master.</div>
+</div>
+<div id="stepSearchGuru" style="display:none;">
+<div class="pdf-form-group">
+<label>Masukkan NIS Siswa</label>
+<input type="text" class="pdf-input" id="inputNISGuru" placeholder="Contoh: 2024001" pattern="[0-9]{5,10}">
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;">
+<button class="pdf-btn guru-bk" id="btnSearchGuruHasil" style="flex:1;">Cari Laporan</button>
+<button class="pdf-btn secondary" id="btnLogoutGuru" style="flex:0 0 auto;">Logout</button>
+</div>
+<div class="pdf-results" id="resultsGuruHasil"></div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- MODAL KEPSEK: CARI PER NIS -->
+<div class="pdf-modal-overlay" id="modalKepsek">
+<div class="pdf-modal">
+<div class="pdf-modal-header kepsek">
+<button class="pdf-modal-close" data-close="modalKepsek">X</button>
+<h3>Akses Kepala Sekolah</h3>
+<p>Laporan PDF Evaluasi Hasil - Pencarian per NIS</p>
+</div>
+<div class="pdf-modal-body">
+<div class="pdf-alert" id="alertKepsek"></div>
+<div id="stepPwKepsek">
+<div class="pdf-form-group">
+<label>Masukkan Password Kepala Sekolah</label>
+<div class="pdf-input-wrap">
+<input type="password" class="pdf-input" id="inputPwKepsek" placeholder="Password..." autocomplete="off">
+<button type="button" class="pdf-toggle-pw" data-toggle="inputPwKepsek">Lihat</button>
+</div>
+</div>
+<button class="pdf-btn kepsek" id="btnVerifyKepsek">Verifikasi Password</button>
+<div class="pdf-pw-hint"><strong>Info:</strong> Password khusus Kepala Sekolah untuk melihat laporan hasil evaluasi seluruh siswa berdasarkan NIS.</div>
+</div>
+<div id="stepSearchKepsek" style="display:none;">
+<div class="pdf-form-group">
+<label>Masukkan NIS Siswa</label>
+<input type="text" class="pdf-input" id="inputNIS" placeholder="Contoh: 2024001" pattern="[0-9]{5,10}">
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;">
+<button class="pdf-btn kepsek" id="btnSearchKepsek" style="flex:1;">Cari Laporan</button>
+<button class="pdf-btn secondary" id="btnLogoutKepsek" style="flex:0 0 auto;">Logout</button>
+</div>
+<div class="pdf-results" id="resultsKepsek"></div>
+</div>
+</div>
+</div>
+</div>
+
+<script id="patch-pdf-access-js">
+(function(){
+// ⭐ URL SAMA PERSIS DENGAN BACKEND_URL DI ATAS!
+var BACKEND_URL = 'https://script.google.com/macros/s/AKfycbw-rwVDRlJJvIuMgdIBX9WRHGxF0qruYMh935DDwUjLCl0vpm4bVGRs3ZKwZDp8kfJH/exec';
+
+var state = {
+guruBK: { authenticated: false, level: null, label: null, password: null },
+kepsek: { authenticated: false, password: null }
+};
+
+function $(sel){ return document.querySelector(sel); }
+function $$(sel){ return document.querySelectorAll(sel); }
+
+function showAlert(id, type, message){
+var el = document.getElementById(id);
+el.className = 'pdf-alert show ' + type;
+el.innerHTML = message;
+if (type === 'success' || type === 'error'){
+setTimeout(function(){ el.classList.remove('show'); }, 5000);
+}
+}
+
+function hideAlert(id){ document.getElementById(id).classList.remove('show'); }
+
+function openModal(modalId){
+document.getElementById(modalId).classList.add('active');
+document.body.style.overflow = 'hidden';
+}
+
+function closeModal(modalId){
+document.getElementById(modalId).classList.remove('active');
+document.body.style.overflow = '';
+}
+
+function escapeHtml(text){
+var div = document.createElement('div');
+div.textContent = String(text);
+return div.innerHTML;
+}
+
+function formatTanggal(dateStr){
+if (!dateStr || dateStr === '-') return '-';
+var bulan = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+try {
+var d = new Date(dateStr);
+if (isNaN(d.getTime())) return dateStr;
+return d.getDate() + ' ' + bulan[d.getMonth()] + ' ' + d.getFullYear();
+} catch (e) { return dateStr; }
+}
+
+async function verifyGuruBK(){
+  var pw = $('#inputPwGuru').value.trim();
+  if (!pw){ showAlert('alertGuruBK', 'error', 'Password tidak boleh kosong!'); return; }
+  showAlert('alertGuruBK', 'info', 'Memverifikasi...');
+  var url = BACKEND_URL + '?action=verifyPassword&password=' + encodeURIComponent(pw) + '&role=guru_bk';
+  try {
+    var res = await fetch(url, { method: 'GET' });
+    var result = await res.json();
+    if (result.success){
+      state.guruBK = { authenticated: true, level: result.level, label: result.label, password: pw };
+      showAlert('alertGuruBK', 'success', 'Login berhasil! Akses: <strong>' + result.label + '</strong>');
+      setTimeout(function(){
+        $('#stepPwGuru').style.display = 'none';
+        $('#stepSearchGuru').style.display = 'block';
+        hideAlert('alertGuruBK');
+        // ⭐ TIDAK ADA filter kelas - Guru BK cari per NIS
+      }, 800);
+    } else {
+      showAlert('alertGuruBK', 'error', 'Password salah! ' + (result.error || ''));
+      $('#inputPwGuru').value = '';
+    }
+  } catch (e) { showAlert('alertGuruBK', 'error', 'Koneksi gagal: ' + e.message); }
+}
+
+// Fungsi pencarian laporan HASIL untuk Guru BK (per NIS)
+async function searchLaporanHasilGuru(){
+  var nis = $('#inputNISGuru').value.trim();
+  if (!nis){ showAlert('alertGuruBK', 'error', 'Masukkan NIS siswa!'); return; }
+  if (!/^\d{5,10}$/.test(nis)){ showAlert('alertGuruBK', 'error', 'NIS harus angka 5-10 digit!'); return; }
+  if (!state.guruBK.authenticated){ showAlert('alertGuruBK', 'error', 'Sesi habis. Silakan login ulang.'); return; }
+  var resultsDiv = $('#resultsGuruHasil');
+  resultsDiv.classList.add('show');
+  resultsDiv.innerHTML = '<div class="pdf-loader">Mencari laporan...</div>';
+  var url = BACKEND_URL + '?action=searchHasilByNIS&nis=' + encodeURIComponent(nis) + '&password=' + encodeURIComponent(state.guruBK.password) + '&role=guru_bk';
+  try {
+    var res = await fetch(url, { method: 'GET' });
+    var result = await res.json();
+    if (!result.success){
+      resultsDiv.innerHTML = '<div class="pdf-empty"><div class="empty-icon">!</div><h4>Gagal</h4><p>' + escapeHtml(result.error) + '</p></div>';
+      return;
+    }
+    if (result.count === 0){
+      resultsDiv.innerHTML = '<div class="pdf-empty"><div class="empty-icon">!</div><h4>Tidak Ditemukan</h4><p>' + escapeHtml(result.message || 'Tidak ada laporan untuk NIS: ' + nis) + '</p></div>';
+      return;
+    }
+    renderResults('resultsGuruHasil', result.data, 'nis', nis);
+  } catch (e) {
+    resultsDiv.innerHTML = '<div class="pdf-empty"><div class="empty-icon">!</div><h4>Error</h4><p>' + escapeHtml(e.message) + '</p></div>';
+  }
+}
+
+async function verifyKepsek(){
+var pw = $('#inputPwKepsek').value.trim();
+if (!pw){ showAlert('alertKepsek', 'error', 'Password tidak boleh kosong!'); return; }
+showAlert('alertKepsek', 'info', 'Memverifikasi...');
+var url = BACKEND_URL + '?action=verifyPassword&password=' + encodeURIComponent(pw) + '&role=kepsek';
+try {
+var res = await fetch(url, { method: 'GET' });
+var result = await res.json();
+if (result.success){
+state.kepsek = { authenticated: true, password: pw };
+showAlert('alertKepsek', 'success', 'Login berhasil sebagai Kepala Sekolah.');
+setTimeout(function(){
+$('#stepPwKepsek').style.display = 'none';
+$('#stepSearchKepsek').style.display = 'block';
+hideAlert('alertKepsek');
+}, 800);
+} else {
+showAlert('alertKepsek', 'error', 'Password salah! ' + (result.error || ''));
+$('#inputPwKepsek').value = '';
+}
+} catch (e) { showAlert('alertKepsek', 'error', 'Koneksi gagal: ' + e.message); }
+}
+
+function logoutGuru(){
+  state.guruBK = { authenticated: false, level: null, label: null, password: null };
+  $('#stepPwGuru').style.display = 'block';
+  $('#stepSearchGuru').style.display = 'none';
+  $('#inputPwGuru').value = '';
+  var r1 = $('#resultsGuruHasil');
+  if (r1) { r1.classList.remove('show'); r1.innerHTML = ''; }
+  var r2 = $('#resultsGuru');
+  if (r2) { r2.classList.remove('show'); r2.innerHTML = ''; }
+}
+
+// Tambahkan event listener baru
+$('#btnSearchGuruHasil').addEventListener('click', searchLaporanHasilGuru);
+$('#inputNISGuru').addEventListener('keypress', function(e){ if (e.key === 'Enter') searchLaporanHasilGuru(); });
+
+function logoutKepsek(){
+state.kepsek = { authenticated: false, password: null };
+$('#stepPwKepsek').style.display = 'block';
+$('#stepSearchKepsek').style.display = 'none';
+$('#inputPwKepsek').value = '';
+var r1 = $('#resultsKepsek');
+if (r1) { r1.classList.remove('show'); r1.innerHTML = ''; }
+}
+
+// ⭐ FUNGSI PENCARIAN LAPORAN HASIL PER NIS (untuk Guru BK)
+async function searchLaporanHasilGuru(){
+var nis = $('#inputNISGuru').value.trim();
+if (!nis){ showAlert('alertGuruBK', 'error', 'Masukkan NIS siswa!'); return; }
+if (!/^\d{5,10}$/.test(nis)){ showAlert('alertGuruBK', 'error', 'NIS harus angka 5-10 digit!'); return; }
+if (!state.guruBK.authenticated){ showAlert('alertGuruBK', 'error', 'Sesi habis. Silakan login ulang.'); return; }
+var resultsDiv = $('#resultsGuruHasil');
+resultsDiv.classList.add('show');
+resultsDiv.innerHTML = '<div class="pdf-loader">Mencari laporan...</div>';
+var url = BACKEND_URL + '?action=searchHasilByNIS&nis=' + encodeURIComponent(nis) + '&password=' + encodeURIComponent(state.guruBK.password) + '&role=guru_bk';
+try {
+var res = await fetch(url, { method: 'GET' });
+var result = await res.json();
+console.log('🔍 Hasil pencarian Guru BK:', result);
+if (!result.success){
+resultsDiv.innerHTML = '<div class="pdf-empty"><div class="empty-icon">!</div><h4>Gagal</h4><p>' + escapeHtml(result.error) + '</p></div>';
+return;
+}
+if (result.count === 0){
+resultsDiv.innerHTML = '<div class="pdf-empty"><div class="empty-icon">!</div><h4>Tidak Ditemukan</h4><p>' + escapeHtml(result.message || 'Tidak ada laporan untuk NIS: ' + nis) + '</p></div>';
+return;
+}
+renderResults('resultsGuruHasil', result.data, 'nis', nis);
+} catch (e) {
+resultsDiv.innerHTML = '<div class="pdf-empty"><div class="empty-icon">!</div><h4>Error</h4><p>' + escapeHtml(e.message) + '</p></div>';
+}
+}
+
+// ⭐ FUNGSI PENCARIAN LAPORAN HASIL PER NIS (untuk Kepsek)
+async function searchLaporanHasilKepsek(){
+var nis = $('#inputNIS').value.trim();
+if (!nis){ showAlert('alertKepsek', 'error', 'Masukkan NIS siswa!'); return; }
+if (!/^\d{5,10}$/.test(nis)){ showAlert('alertKepsek', 'error', 'NIS harus angka 5-10 digit!'); return; }
+if (!state.kepsek.authenticated){ showAlert('alertKepsek', 'error', 'Sesi habis. Silakan login ulang.'); return; }
+var resultsDiv = $('#resultsKepsek');
+resultsDiv.classList.add('show');
+resultsDiv.innerHTML = '<div class="pdf-loader">Mencari laporan...</div>';
+var url = BACKEND_URL + '?action=searchHasilByNIS&nis=' + encodeURIComponent(nis) + '&password=' + encodeURIComponent(state.kepsek.password) + '&role=kepsek';
+try {
+var res = await fetch(url, { method: 'GET' });
+var result = await res.json();
+console.log('🔍 Hasil pencarian Kepsek:', result);
+if (!result.success){
+resultsDiv.innerHTML = '<div class="pdf-empty"><div class="empty-icon">!</div><h4>Gagal</h4><p>' + escapeHtml(result.error) + '</p></div>';
+return;
+}
+if (result.count === 0){
+resultsDiv.innerHTML = '<div class="pdf-empty"><div class="empty-icon">!</div><h4>Tidak Ditemukan</h4><p>' + escapeHtml(result.message || 'Tidak ada laporan untuk NIS: ' + nis) + '</p></div>';
+return;
+}
+renderResults('resultsKepsek', result.data, 'nis', nis);
+} catch (e) {
+resultsDiv.innerHTML = '<div class="pdf-empty"><div class="empty-icon">!</div><h4>Error</h4><p>' + escapeHtml(e.message) + '</p></div>';
+}
+}
+
+function renderResults(containerId, items, searchType, searchValue){
+var container = document.getElementById(containerId);
+if (!items || items.length === 0){
+container.innerHTML = '<div class="pdf-results-header"><h4>Hasil Pencarian</h4><span class="pdf-results-count">0 data</span></div><div class="pdf-empty"><div class="empty-icon">!</div><h4>Tidak Ditemukan</h4><p>Tidak ada laporan PDF untuk ' + (searchType === 'kelas' ? 'kelas' : 'NIS') + ': <strong>' + escapeHtml(searchValue) + '</strong></p></div>';
+return;
+}
+var html = '<div class="pdf-results-header"><h4>Laporan Ditemukan</h4><span class="pdf-results-count">' + items.length + ' data</span></div>';
+for (var idx = 0; idx < items.length; idx++){
+var item = items[idx];
+var tanggal = formatTanggal(item.Tanggal || item.Timestamp || '-');
+var namaFile = item['Nama File PDF'] || 'Laporan.pdf';
+var link = item['Link PDF'] || '';
+var nis = item['NIS'] || '-';
+var namaSiswa = item['Nama Siswa'] || '-';
+var kelas = item['Kelas'] || '-';
+var absen = item['Absen'] || '-';
+var skorAkhir = item['Skor Akhir'] || '-';
+var kategori = item['Kategori'] || '-';
+
+html += '<div class="pdf-result-item"><div class="pdf-result-meta">' +
+'<span>📅 Tanggal: <strong>' + tanggal + '</strong></span>' +
+'<span>🆔 NIS: <strong>' + escapeHtml(nis) + '</strong></span>' +
+'<span>👤 Nama: <strong>' + escapeHtml(namaSiswa) + '</strong></span>' +
+'<span>🏫 Kelas/Absen: <strong>' + escapeHtml(kelas) + '/' + escapeHtml(absen) + '</strong></span>' +
+'<span>📊 Skor: <strong>' + skorAkhir + ' (' + escapeHtml(kategori) + ')</strong></span>' +
+'</div>' +
+'<div style="font-size:.82rem;color:#666;margin-bottom:8px;word-break:break-all;">' + escapeHtml(namaFile) + '</div>';
+
+if (link) {
+html += '<a href="' + escapeHtml(link) + '" target="_blank" class="pdf-result-link">📥 Buka / Download PDF</a>';
+} else {
+html += '<span style="color:#888;font-size:.82rem;">⚠️ PDF belum tersedia</span>';
+}
+html += '</div>';
+}
+container.innerHTML = html;
+}
+
+// Event Listeners
+$('#btnGuruBK').addEventListener('click', function(){ openModal('modalGuruBK'); });
+$('#btnKepsek').addEventListener('click', function(){ openModal('modalKepsek'); });
+$$('.pdf-modal-close').forEach(function(btn){ btn.addEventListener('click', function(){ closeModal(btn.dataset.close); }); });
+$$('.pdf-modal-overlay').forEach(function(overlay){ overlay.addEventListener('click', function(e){ if (e.target === overlay) closeModal(overlay.id); }); });
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape'){ $$('.pdf-modal-overlay.active').forEach(function(m){ closeModal(m.id); }); } });
+$$('.pdf-toggle-pw').forEach(function(btn){
+btn.addEventListener('click', function(){
+var input = document.getElementById(btn.dataset.toggle);
+if (input.type === 'password'){ input.type = 'text'; btn.textContent = 'Sembunyi'; }
+else { input.type = 'password'; btn.textContent = 'Lihat'; }
+});
+});
+$('#btnVerifyGuru').addEventListener('click', verifyGuruBK);
+$('#btnVerifyKepsek').addEventListener('click', verifyKepsek);
+$('#inputPwGuru').addEventListener('keypress', function(e){ if (e.key === 'Enter') verifyGuruBK(); });
+$('#inputPwKepsek').addEventListener('keypress', function(e){ if (e.key === 'Enter') verifyKepsek(); });
+$('#btnLogoutGuru').addEventListener('click', logoutGuru);
+$('#btnLogoutKepsek').addEventListener('click', logoutKepsek);
+$('#btnSearchGuruHasil').addEventListener('click', searchLaporanHasilGuru);
+$('#btnSearchKepsek').addEventListener('click', searchLaporanHasilKepsek);
+$('#inputNISGuru').addEventListener('keypress', function(e){ if (e.key === 'Enter') searchLaporanHasilGuru(); });
+$('#inputNIS').addEventListener('keypress', function(e){ if (e.key === 'Enter') searchLaporanHasilKepsek(); });
+console.log('[Patch] Tombol Guru BK & Kepsek aktif - Aturan: Cari per NIS');
+})();
+</script>
+<!-- ============================================= -->
+<!-- 📐 PATCH UNIVERSAL: HEADER KOMPAK & CENTER    -->
+<!--    untuk evaluasi-hasil.html (semua mapel)    -->
+<!-- ============================================= -->
+<style id="patch-header-compact-css">
+:root {
+  --hdr-pad-top:    14px;
+  --hdr-pad-bottom: 18px;
+  --hdr-gap:        5px;
+  --hdr-link-gap:   4px;
+}
+
+/* 1️⃣ Header utama — kurangi padding vertikal */
+.page-header,
+.evaluasi-header,
+.hero,
+.hero-header,
+header.hero {
+  padding-top: var(--hdr-pad-top) !important;
+  padding-bottom: var(--hdr-pad-bottom) !important;
+}
+
+/* 2️⃣ Breadcrumb — rapatkan ke judul */
+.breadcrumb-materi,
+.breadcrumb {
+  margin-bottom: 2px !important;
+  padding-top: 4px !important;
+  padding-bottom: 4px !important;
+}
+
+/* 3️⃣ Judul — line-height ketat, margin kecil, CENTER */
+.page-header h1,
+.evaluasi-header h1,
+.hero h1,
+.hero h2,
+.page-header h2 {
+  margin: 4px 0 3px !important;
+  line-height: 1.15 !important;
+  text-align: center !important;
+}
+
+/* 4️⃣ Subtitle — CENTER, rapatkan */
+.page-header p,
+.evaluasi-header p,
+.hero p,
+.subtitle,
+.page-subtitle,
+.header-subtitle {
+  margin: 2px 0 4px !important;
+  line-height: 1.35 !important;
+  text-align: center !important;  /* ← INI YANG BARU */
+  display: block !important;
+  width: 100% !important;
+}
+
+/* 5️⃣ Badge info (Diisi oleh Siswa • Kelas VII-IX) */
+.badge-info,
+.info-badge,
+.hero-badge,
+.badge {
+  margin: 4px auto 8px !important;
+  padding: 4px 14px !important;
+  display: inline-block;
+}
+
+/* 6️⃣ Link navigasi header — CENTER */
+.page-header a,
+.evaluasi-header a {
+  line-height: 1.5 !important;
+  text-align: center !important;
+}
+
+/* 7️⃣ Container link navigasi — CENTER */
+.page-header div,
+.evaluasi-header div {
+  text-align: center !important;
+}
+</style>
+
+<script id="patch-header-compact-js">
+(function() {
+  'use strict';
+
+  /**
+   * Cari container header berdasarkan judul "Instrumen Evaluasi"
+   */
+  function findHeader() {
+    const title = Array.from(document.querySelectorAll('h1, h2'))
+      .find(h => /Instrumen Evaluasi/i.test(h.textContent));
+    if (!title) return null;
+
+    let el = title.parentElement;
+    while (el && el !== document.body) {
+      if (/header|hero|banner/i.test(el.className || '')) return el;
+      el = el.parentElement;
+    }
+    return title.parentElement;
+  }
+
+  /**
+   * Rapatkan jarak antar link navigasi
+   */
+  function compactLinks() {
+    const links = Array.from(document.querySelectorAll('a'));
+    const back   = links.find(a => a.textContent.includes('Kembali ke Menu Utama'));
+    const materi = links.find(a => a.textContent.includes('Ke Halaman Materi'));
+    if (!back) return;
+
+    const box = back.parentElement;
+    if (!box) return;
+
+    box.style.gap        = '4px';
+    box.style.marginTop  = '8px';
+    box.style.alignItems = 'center';
+    box.style.textAlign    = 'center';
+    box.style.display      = 'flex';
+    box.style.flexDirection = 'column';
+
+    [back, materi].forEach(a => {
+      if (!a) return;
+      a.style.fontSize   = '15px';
+      a.style.lineHeight = '1.45';
+      a.style.padding    = '1px 8px';
+      a.style.textAlign    = 'center';
+    });
+  }
+
+  /**
+   * Paksa semua teks di header menjadi center
+   */
+  function forceCenter() {
+    const header = findHeader();
+    if (!header) return;
+
+    // Paksa container header center
+    header.style.textAlign = 'center';
+
+    // Paksa semua anak langsung center
+    Array.from(header.children).forEach(child => {
+      const cs = window.getComputedStyle(child);
+      const mt = parseFloat(cs.marginTop)    || 0;
+      const mb = parseFloat(cs.marginBottom) || 0;
+      if (mt > 8) child.style.marginTop = '6px';
+      if (mb > 8) child.style.marginBottom = '6px';
+      
+      // Khusus untuk <p> (subtitle), paksa center
+      if (child.tagName === 'P') {
+        child.style.textAlign = 'center';
+        child.style.display = 'block';
+        child.style.width = '100%';
+      }
+    });
+  }
+
+  function apply() {
+    forceCenter();
+    compactLinks();
+    console.log('📐 [Patch] Header kompak & center aktif.');
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', apply);
+  } else {
+    apply();
+  }
+})();
+</script>
+</body>
+</html>
