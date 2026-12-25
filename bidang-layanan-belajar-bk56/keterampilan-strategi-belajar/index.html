@@ -709,72 +709,287 @@ if (link.getAttribute('href') === '#' + current) link.classList.add('active');
 })();
 </script>
 <!-- ============================================= -->
-<!-- 🔗 PATCH UNIVERSAL: TOMBOL MATERI PELENGKAP   -->
+<!-- 💙 PATCH UNIVERSAL: TEMA ULTRA CANDY BLUE     -->
+<!--    UCT04 — Biru Neon "Candy"                  -->
 <!-- ============================================= -->
 <style>
-  .nav-pelengkap {
-    background: transparent !important;
-    border: none !important;
-    color: inherit !important;
-    font: inherit !important;
-    padding: 8px 14px !important;
-    text-decoration: none !important;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: color 0.2s;
-  }
-  .nav-pelengkap:hover {
-    color: #e74c3c !important;
-  }
+.nav-pelengkap {
+  background: transparent !important;
+  border: none !important;
+  color: inherit !important;
+  font: inherit !important;
+  padding: 8px 14px !important;
+  text-decoration: none !important;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+.nav-pelengkap:hover {
+  color: #00E5FF !important;
+  text-shadow: 0 0 8px rgba(0, 229, 255, 0.6);
+}
 </style>
 
 <script>
 (function() {
   'use strict';
-
   // ============================================
   // ⚙️ KONFIGURASI — GANTI SESUAI KEBUTUHAN
   // ============================================
-  const URL_TARGET   = 'materi-resources.html';  // URL file tujuan
-  const TEKS_TOMBOL  = 'Materi Pelengkap';       // Teks tombol
-  const TEKS_ANCHOR  = 'Materi Inti';            // Teks menu patokan (posisi kanan)
-  const TARGET_FRAME = '_self';                  // '_self' = tab sama, '_blank' = tab baru
+  const URL_TARGET   = 'materi-resources.html';
+  const TEKS_TOMBOL  = 'Materi Pelengkap';
+  const TEKS_ANCHOR  = 'Materi Inti';
+  const TARGET_FRAME = '_self';
 
-  // ============================================
-  // 🚀 INJECT TOMBOL
-  // ============================================
   function injectTombol() {
-    // Cari link "Materi Inti" di navigasi
     const anchor = Array.from(document.querySelectorAll('a, button, [role="button"]'))
       .find(el => el.textContent.trim() === TEKS_ANCHOR);
-
     if (!anchor) {
       console.warn('⚠️ "' + TEKS_ANCHOR + '" tidak ditemukan di navigasi.');
       return;
     }
-
-    // Cegah duplikat
     if (anchor.parentElement.querySelector('.nav-pelengkap')) return;
 
-    // Buat tombol link baru
     const btn = document.createElement('a');
     btn.className = 'nav-pelengkap';
     btn.href = URL_TARGET;
     btn.target = TARGET_FRAME;
     btn.textContent = TEKS_TOMBOL;
-
-    // Sisipkan DI SEBELAH KANAN anchor
     anchor.insertAdjacentElement('afterend', btn);
-
-    console.log('✅ Tombol "' + TEKS_TOMBOL + '" ditambahkan di sebelah "' + TEKS_ANCHOR + '"');
+    console.log('✅ Tombol "' + TEKS_TOMBOL + '" ditambahkan (Tema UCT04)');
   }
 
-  // Jalankan saat DOM ready
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', injectTombol);
   } else {
     injectTombol();
   }
+})();
+</script>
+
+<!-- ========== PATCH: STICKY TOP-BAR, BREADCRUMB & INTERNAL NAV (UCT04) ========== -->
+<style id="patch-sticky-nav-css">
+:root {
+  --uct04-primary:   #2196F3;
+  --uct04-deep:      #0D47A1;
+  --uct04-accent:    #00E5FF;
+  --uct04-sky:       #80D8FF;
+  --uct04-dark:      #0A1929;
+  --uct04-candy:     #FF4081;
+  --uct04-glow:      rgba(33, 150, 243, 0.45);
+}
+
+#sticky-top-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10002;
+  display: none;
+  flex-direction: column;
+  box-shadow: 0 4px 20px rgba(33, 150, 243, 0.25);
+  background: #fff;
+}
+#sticky-top-container.active {
+  display: flex;
+}
+
+/* Top Bar — Gradient Biru Candy */
+#sticky-top-container .s-topbar {
+  background: linear-gradient(135deg, #2196F3 0%, #0D47A1 100%);
+  color: #fff;
+  padding: 8px 20px;
+  font-size: 0.82rem;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+#sticky-top-container .s-topbar a {
+  color: #80D8FF;
+  text-decoration: none;
+  font-weight: 700;
+  transition: all 0.3s ease;
+}
+#sticky-top-container .s-topbar a:hover {
+  color: #fff;
+  text-shadow: 0 0 10px rgba(0, 229, 255, 0.8);
+}
+
+/* Breadcrumb — Deep Blue Transparan */
+#sticky-top-container .s-breadcrumb {
+  background: rgba(13, 71, 161, 0.95);
+  backdrop-filter: blur(10px) saturate(150%);
+  color: #fff;
+  padding: 8px 20px;
+  font-size: 0.82rem;
+  text-align: center;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0 auto;
+  width: fit-content;
+  border-radius: 0 0 15px 15px;
+  border: 1px solid rgba(0, 229, 255, 0.2);
+}
+#sticky-top-container .s-breadcrumb a {
+  color: #00E5FF;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+#sticky-top-container .s-breadcrumb a:hover {
+  color: #80D8FF;
+  text-shadow: 0 0 6px rgba(0, 229, 255, 0.6);
+}
+
+/* Glow Line "Candy" — efek neon berdenyut di bawah container */
+#sticky-top-container.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg,
+    transparent,
+    #00E5FF,
+    #2196F3,
+    #FF4081,
+    #2196F3,
+    #00E5FF,
+    transparent
+  );
+  animation: uct04-candy-pulse 3s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes uct04-candy-pulse {
+  0%, 100% { opacity: 0.5; box-shadow: 0 0 6px #2196F3; }
+  50%      { opacity: 1;   box-shadow: 0 0 14px #00E5FF; }
+}
+
+/* Internal Nav (Menu Sidebar) */
+.internal-nav {
+  top: var(--nav-sticky-top, 0px) !important;
+  z-index: 10001 !important;
+  transition: top 0.2s ease-out;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  #sticky-top-container.active::after {
+    animation: none;
+  }
+}
+</style>
+
+<script id="patch-sticky-nav-js">
+(function() {
+  'use strict';
+  const topBar      = document.querySelector('.top-bar');
+  const breadcrumb  = document.querySelector('.breadcrumb-materi');
+  const internalNav = document.querySelector('.internal-nav');
+  const pageHeader  = document.querySelector('.page-header');
+  if (!topBar || !breadcrumb || !internalNav || !pageHeader) return;
+
+  const stickyContainer = document.createElement('div');
+  stickyContainer.id = 'sticky-top-container';
+
+  const sTopBar = topBar.cloneNode(true);
+  sTopBar.className = 's-topbar';
+  stickyContainer.appendChild(sTopBar);
+
+  const sBreadcrumb = breadcrumb.cloneNode(true);
+  sBreadcrumb.className = 's-breadcrumb';
+  stickyContainer.appendChild(sBreadcrumb);
+
+  document.body.appendChild(stickyContainer);
+
+  function updateStickyState() {
+    const headerRect = pageHeader.getBoundingClientRect();
+    const isScrolledPast = headerRect.bottom <= 0;
+    if (isScrolledPast) {
+      if (!stickyContainer.classList.contains('active')) {
+        stickyContainer.classList.add('active');
+        const containerHeight = stickyContainer.offsetHeight;
+        document.documentElement.style.setProperty('--nav-sticky-top', containerHeight + 'px');
+      }
+    } else {
+      if (stickyContainer.classList.contains('active')) {
+        stickyContainer.classList.remove('active');
+        document.documentElement.style.setProperty('--nav-sticky-top', '0px');
+      }
+    }
+  }
+
+  window.addEventListener('scroll', updateStickyState, { passive: true });
+  window.addEventListener('resize', updateStickyState, { passive: true });
+  updateStickyState();
+  console.log('[Patch UCT04] Sticky Top & Nav aktif — tema Ultra Candy Blue');
+})();
+</script>
+
+<!-- ========== PATCH: OFFSET JUMP + JARAK NAPAS JUDUL ========== -->
+<style id="patch-jump-offset-css">
+.materi-section {
+  scroll-margin-top: 180px !important;
+}
+.materi-section::before {
+  content: '';
+  display: block;
+  height: 15px;
+}
+</style>
+
+<script id="patch-jump-offset-js">
+(function () {
+  'use strict';
+  function getTotalStickyHeight() {
+    let total = 0;
+    const stickyTop = document.getElementById('sticky-top-container');
+    if (stickyTop && stickyTop.classList.contains('active')) {
+      total += stickyTop.offsetHeight;
+    }
+    const nav = document.querySelector('.internal-nav');
+    if (nav) {
+      const navStyle = window.getComputedStyle(nav);
+      if (navStyle.position === 'sticky' || navStyle.position === 'fixed') {
+        total += nav.offsetHeight;
+      }
+    }
+    return total;
+  }
+
+  const originalScrollTo = window.scrollTo;
+  let jumpExtraOffset = 0;
+  window.scrollTo = function (options) {
+    if (options && typeof options === 'object' && options.top !== undefined) {
+      options = Object.assign({}, options);
+      options.top = (options.top || 0) - jumpExtraOffset;
+    }
+    return originalScrollTo.apply(this, arguments);
+  };
+
+  document.addEventListener('click', function (e) {
+    const target = e.target.closest('a[href^="#"]');
+    if (!target) return;
+    const href = target.getAttribute('href') || '';
+    if (!href.startsWith('#') || href.length < 2) return;
+    if (href.includes('.html')) return;
+    const el = document.querySelector(href);
+    if (!el) return;
+    const stickyH = getTotalStickyHeight();
+    jumpExtraOffset = stickyH + 25;
+    setTimeout(() => { jumpExtraOffset = 0; }, 300);
+  }, true);
+
+  window.addEventListener('load', function () {
+    if (location.hash && location.hash.length > 1) {
+      setTimeout(() => {
+        const stickyH = getTotalStickyHeight();
+        jumpExtraOffset = stickyH + 25;
+        setTimeout(() => { jumpExtraOffset = 0; }, 500);
+      }, 100);
+    }
+  });
+  console.log('[Patch UCT04] Jump Offset aktif.');
 })();
 </script>
 </body>

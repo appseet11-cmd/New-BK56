@@ -410,6 +410,50 @@ font-size: 0.78rem;
 .ttd-section { grid-template-columns: 1fr; gap: 20px; }
 }
 </style>
+<style id="patch-perfect-center-subtitle">
+/* Paksa container header agar semua anak center */
+.page-header, .hero, header.hero, .evaluasi-header {
+  text-align: center !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+}
+
+/* Paksa Judul (H1) center sempurna */
+.page-header h1, .hero h1, .evaluasi-header h1 {
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  width: 100% !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* Paksa Subtitle (P) center sempurna sejajar dengan H1 */
+.page-header p, .hero p, .evaluasi-header p, 
+.page-header > p, .hero > p, .evaluasi-header > p {
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  line-height: 1.4 !important;
+}
+
+/* Pastikan badge dan link navigasi juga center */
+.page-header .badge, .hero .badge, 
+.page-header a, .hero a {
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  display: block !important;
+  width: fit-content !important;
+}
+</style>
 </head>
 <body>
 <div class="top-bar">
@@ -432,13 +476,14 @@ font-size: 0.78rem;
 <h1>📋 Instrumen Evaluasi Proses Layanan</h1>
 <p class="subtitle">Bimbingan Klasikal — Topik Keterampilan & Strategi Belajar</p>
 <span class="badge-info">Diisi oleh Guru BK • Kelas VII - IX / Semester Genap</span>
-<div style="text-align: center; margin-top: 16px; position: relative; z-index: 9999;">
-  <a href="https://appseet11-cmd.github.io/New-BK56/#bidang-layanan" 
+<div style="text-align: center; margin-top: 16px; position: relative; z-index: 9999; display: flex; flex-direction: column; align-items: center; gap: 12px;">
+  <!-- Tombol Baru: Ke Halaman Materi (Tanpa Border & Tanpa Background) -->
+  <a href="index.html" 
      target="_self"
-     style="color: #ffffff !important; text-decoration: none !important; font-family: Arial, sans-serif; font-size: 16px; font-weight: bold; cursor: pointer !important; pointer-events: auto !important; position: relative; z-index: 9999; transition: color 0.3s ease;" 
-     onmouseover="this.style.color='#00E5FF'" 
-     onmouseout="this.style.color='#ffffff'">
-     ← Kembali ke Menu Utama
+     style="color: #ffffff !important; text-decoration: none !important; font-family: Arial, sans-serif; font-size: 16px; font-weight: bold; cursor: pointer !important; pointer-events: auto !important; position: relative; z-index: 9999; transition: color 0.3s ease; background: transparent !important; border: none !important; padding: 4px 8px; border-radius: 4px;" 
+     onmouseover="this.style.color='#FFD700'; this.style.backgroundColor='rgba(255, 215, 0, 0.1)'" 
+     onmouseout="this.style.color='#ffffff'; this.style.backgroundColor='transparent'">
+     📖 Ke Halaman Materi
   </a>
 </div>
 </header>
@@ -1183,6 +1228,173 @@ $('#btnSearchGuru').addEventListener('click', searchLaporanProses);
 $('#btnSearchKepsek').addEventListener('click', searchLaporanHasil);
 $('#inputNIS').addEventListener('keypress', function(e){ if (e.key === 'Enter') searchLaporanHasil(); });
 console.log('[Patch] Tombol Guru BK & Kepsek aktif');
+})();
+</script>
+<!-- ============================================= -->
+<!-- 📐 PATCH UNIVERSAL: HEADER KOMPAK & CENTER    -->
+<!--    untuk evaluasi-hasil.html (semua mapel)    -->
+<!-- ============================================= -->
+<style id="patch-header-compact-css">
+:root {
+  --hdr-pad-top:    14px;
+  --hdr-pad-bottom: 18px;
+  --hdr-gap:        5px;
+  --hdr-link-gap:   4px;
+}
+
+/* 1️⃣ Header utama — kurangi padding vertikal */
+.page-header,
+.evaluasi-header,
+.hero,
+.hero-header,
+header.hero {
+  padding-top: var(--hdr-pad-top) !important;
+  padding-bottom: var(--hdr-pad-bottom) !important;
+}
+
+/* 2️⃣ Breadcrumb — rapatkan ke judul */
+.breadcrumb-materi,
+.breadcrumb {
+  margin-bottom: 2px !important;
+  padding-top: 4px !important;
+  padding-bottom: 4px !important;
+}
+
+/* 3️⃣ Judul — line-height ketat, margin kecil, CENTER */
+.page-header h1,
+.evaluasi-header h1,
+.hero h1,
+.hero h2,
+.page-header h2 {
+  margin: 4px 0 3px !important;
+  line-height: 1.15 !important;
+  text-align: center !important;
+}
+
+/* 4️⃣ Subtitle — CENTER, rapatkan */
+.page-header p,
+.evaluasi-header p,
+.hero p,
+.subtitle,
+.page-subtitle,
+.header-subtitle {
+  margin: 2px 0 4px !important;
+  line-height: 1.35 !important;
+  text-align: center !important;  /* ← INI YANG BARU */
+  display: block !important;
+  width: 100% !important;
+}
+
+/* 5️⃣ Badge info (Diisi oleh Siswa • Kelas VII-IX) */
+.badge-info,
+.info-badge,
+.hero-badge,
+.badge {
+  margin: 4px auto 8px !important;
+  padding: 4px 14px !important;
+  display: inline-block;
+}
+
+/* 6️⃣ Link navigasi header — CENTER */
+.page-header a,
+.evaluasi-header a {
+  line-height: 1.5 !important;
+  text-align: center !important;
+}
+
+/* 7️⃣ Container link navigasi — CENTER */
+.page-header div,
+.evaluasi-header div {
+  text-align: center !important;
+}
+</style>
+
+<script id="patch-header-compact-js">
+(function() {
+  'use strict';
+
+  /**
+   * Cari container header berdasarkan judul "Instrumen Evaluasi"
+   */
+  function findHeader() {
+    const title = Array.from(document.querySelectorAll('h1, h2'))
+      .find(h => /Instrumen Evaluasi/i.test(h.textContent));
+    if (!title) return null;
+
+    let el = title.parentElement;
+    while (el && el !== document.body) {
+      if (/header|hero|banner/i.test(el.className || '')) return el;
+      el = el.parentElement;
+    }
+    return title.parentElement;
+  }
+
+  /**
+   * Rapatkan jarak antar link navigasi
+   */
+  function compactLinks() {
+    const links = Array.from(document.querySelectorAll('a'));
+    const back   = links.find(a => a.textContent.includes('Kembali ke Menu Utama'));
+    const materi = links.find(a => a.textContent.includes('Ke Halaman Materi'));
+    if (!back) return;
+
+    const box = back.parentElement;
+    if (!box) return;
+
+    box.style.gap        = '4px';
+    box.style.marginTop  = '8px';
+    box.style.alignItems = 'center';
+    box.style.textAlign    = 'center';
+    box.style.display      = 'flex';
+    box.style.flexDirection = 'column';
+
+    [back, materi].forEach(a => {
+      if (!a) return;
+      a.style.fontSize   = '15px';
+      a.style.lineHeight = '1.45';
+      a.style.padding    = '1px 8px';
+      a.style.textAlign    = 'center';
+    });
+  }
+
+  /**
+   * Paksa semua teks di header menjadi center
+   */
+  function forceCenter() {
+    const header = findHeader();
+    if (!header) return;
+
+    // Paksa container header center
+    header.style.textAlign = 'center';
+
+    // Paksa semua anak langsung center
+    Array.from(header.children).forEach(child => {
+      const cs = window.getComputedStyle(child);
+      const mt = parseFloat(cs.marginTop)    || 0;
+      const mb = parseFloat(cs.marginBottom) || 0;
+      if (mt > 8) child.style.marginTop = '6px';
+      if (mb > 8) child.style.marginBottom = '6px';
+      
+      // Khusus untuk <p> (subtitle), paksa center
+      if (child.tagName === 'P') {
+        child.style.textAlign = 'center';
+        child.style.display = 'block';
+        child.style.width = '100%';
+      }
+    });
+  }
+
+  function apply() {
+    forceCenter();
+    compactLinks();
+    console.log('📐 [Patch] Header kompak & center aktif.');
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', apply);
+  } else {
+    apply();
+  }
 })();
 </script>
 </body>
